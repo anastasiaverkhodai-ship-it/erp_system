@@ -1,0 +1,134 @@
+[
+  {
+    "id": "tests.hr.test_payroll_source_locking::test_finalize_refreshes_sources_and_prevents_late_attendance_changes",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_source_locking::test_concurrent_overlapping_schedule_assignments_are_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_source_locking::test_mid_month_hire_uses_full_month_norm",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_source_locking::test_norm_migration_preserves_existing_tables",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_payroll_replay::test_reviewed_work_replays_salary_and_guarantee_without_mutating_old_basis",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_payroll_replay::test_reject_invalid_minutes[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_payroll_replay::test_reject_invalid_minutes[1441]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_payroll_replay::test_reject_invalid_minutes[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_finalization_concurrency_postgresql::test_finalization_respects_company_mutation_lock",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_finalization_concurrency_postgresql::test_attendance_update_respects_company_mutation_lock",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_correction_api::test_apply_requires_both_company_permissions[permissions0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_correction_api::test_apply_requires_both_company_permissions[permissions1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_correction_api::test_apply_requires_both_company_permissions[permissions2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_correction_api::test_apply_rolls_back_calculation_or_commit_failure[failure0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_correction_api::test_apply_rolls_back_calculation_or_commit_failure[failure1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_correction_api::test_application_read_is_company_scoped",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_correction_postgresql::test_recall_then_reviewed_work_pays_only_salary_difference",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_correction_postgresql::test_unposted_attendance_correction_posts_full_new_liability",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_finalization_state_race_postgresql::test_finalization_first_rejects_late_attendance_update",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_finalization_state_race_postgresql::test_attendance_first_is_used_by_finalization",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_attendance_premiums_postgresql::test_reviewed_night_overtime_recalculates_salary_taxes_and_due",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_hardening::test_monthly_pay_uses_worked_time[9600-20000.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_hardening::test_monthly_pay_uses_worked_time[4800-10000.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_hardening::test_monthly_pay_uses_worked_time[0-0.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_hardening::test_monthly_overtime_requires_explicit_earning",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_hardening::test_open_ended_assignment_reaches_overlap_validation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_hardening::test_create_permission_does_not_authorize_posting[router0-/companies/1/payroll-calculations/1/accounting-journal]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_hardening::test_create_permission_does_not_authorize_posting[router1-/companies/1/payroll-disbursements/1/accounting-journal]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_calendar_postgresql::test_shortened_certificate_preserves_order_and_recalculates_paid_payroll",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_calendar_postgresql::test_cross_month_calendar_removes_paid_days_and_keeps_payments",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_calendar_postgresql::test_shortened_sick_and_actual_work_settle_together",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_calendar_postgresql::test_corrected_zero_work_inside_sick_calendar_remains_classified_history",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_calendar_postgresql::test_medical_review_covers_same_employee_secondary_contract",
+    "status": "PASS"
+  }
+]
