@@ -1,0 +1,58 @@
+[
+  {
+    "id": "tests.hr.test_payroll_opening_inputs::test_opening_debt_matches_gl_without_duplicate_posting",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_opening_inputs::test_history_and_leave_are_idempotent_and_not_recalculated",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_opening_inputs::test_opening_input_migration_preserves_history",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_opening_disbursement::test_opening_partial_payments_retries_reversal_and_dated_balances",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_opening_disbursement::test_opening_draft_cancel_company_and_date_guards",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_opening_disbursement::test_opening_payout_uses_bank_reconciliation_and_protects_reversal",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_opening_disbursement::test_opening_disbursement_migration_roundtrip_and_preservation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_opening_disbursement::test_opening_requests_are_serialized_and_do_not_overpay",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_opening_disbursement::test_opening_disbursement_http_create_list_post_and_access",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_balance_postgresql::test_account_accrual_and_idempotency",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_balance_postgresql::test_reserved_leave_approval_and_cancellation_restore_days",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_balance_postgresql::test_additional_leave_prorates_against_working_calendar",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_balance_postgresql::test_failed_day_return_does_not_cancel_request",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_balance_postgresql::test_social_second_ground_adds_only_increment_after_eligibility_date",
+    "status": "PASS"
+  }
+]

@@ -1,0 +1,25 @@
+..............                                                           [100%]
+=============================== warnings summary ===============================
+tests/hr/test_payroll_opening_inputs.py: 19 warnings
+tests/hr/test_payroll_opening_disbursement.py: 72 warnings
+tests/hr/test_payroll_leave_balance_postgresql.py: 10 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_payroll_opening_inputs.py: 1 warning
+tests/hr/test_payroll_opening_disbursement.py: 10 warnings
+  /Users/anastasia/Projects/erp_system/app/services/accounting_posting.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    journal_entry.posted_at = datetime.utcnow()
+
+tests/hr/test_payroll_opening_disbursement.py::test_opening_partial_payments_retries_reversal_and_dated_balances
+tests/hr/test_payroll_opening_disbursement.py::test_opening_payout_uses_bank_reconciliation_and_protects_reversal
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:955: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    posted_at=datetime.utcnow(),
+
+tests/hr/test_payroll_opening_disbursement.py::test_opening_partial_payments_retries_reversal_and_dated_balances
+tests/hr/test_payroll_opening_disbursement.py::test_opening_payout_uses_bank_reconciliation_and_protects_reversal
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:977: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    original_entry.reversed_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+14 passed, 116 warnings in 25.39s
