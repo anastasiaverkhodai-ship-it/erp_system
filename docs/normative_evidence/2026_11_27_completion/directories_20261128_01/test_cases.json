@@ -1,0 +1,162 @@
+[
+  {
+    "id": "tests.hr.test_employee_foundation::test_employee_model_metadata",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_company_scoped_employee_number_uniqueness",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_same_employee_number_across_companies",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_create_employee",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_list_employees_company_isolated",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_get_employee_company_isolated",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_update_employee",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_optional_valid_user_link",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_cross_company_user_link_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_termination_date_chronology",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_terminated_requires_termination_date",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_service_flush_only",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_api_transaction_ownership",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_openapi_employee_routes",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_foundation::test_real_postgresql_employee_schema",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employment_structure::test_department_cycles_and_reparenting",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employment_structure::test_concurrent_reparenting_cannot_create_cycle",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employment_structure::test_concurrent_overlapping_contracts_are_serialized",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employment_structure::test_contract_boundaries_cancellation_and_directory_usage",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employment_structure::test_company_isolation_inactive_directory_and_employee_dates",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employment_structure::test_payment_details_checksum_normalization_and_audit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employment_structure::test_http_access_validation_audit_and_rollback",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employment_structure::test_migration_default_permissions_baseline_and_preservation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_salary_rate_table_contract",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_salary_rate_types",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_currency_normalization",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_invalid_currency_rejected[]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_invalid_currency_rejected[UA]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_invalid_currency_rejected[UAHH]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_invalid_currency_rejected[12A]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_non_positive_amount_rejected[amount0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_non_positive_amount_rejected[amount1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_open_ended_ranges_overlap",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_inclusive_boundary_overlaps",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_adjacent_ranges_do_not_overlap",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_service_transaction_ownership",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates::test_salary_rate_has_no_accounting_posting",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates_postgresql::test_salary_rate_real_postgresql_crud_history_and_boundaries[salary_rates]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates_postgresql::test_salary_rate_company_isolation_and_contract_window[salary_rates]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_employee_salary_rates_postgresql::test_salary_rate_concurrent_overlap_real_postgresql[salary_rates]",
+    "status": "PASS"
+  }
+]

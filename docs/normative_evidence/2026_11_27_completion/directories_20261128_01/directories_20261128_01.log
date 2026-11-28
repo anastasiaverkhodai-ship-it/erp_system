@@ -1,0 +1,26 @@
+........................................                                 [100%]
+=============================== warnings summary ===============================
+tests/hr/test_employee_foundation.py::test_employee_model_metadata
+  tests/hr/test_employee_foundation.py:369: PytestWarning: The test <Function test_employee_model_metadata> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    def test_employee_model_metadata():
+
+tests/hr/test_employee_foundation.py: 50 warnings
+tests/hr/test_employment_structure.py: 38 warnings
+tests/hr/test_employee_salary_rates_postgresql.py: 12 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_employee_foundation.py::test_service_flush_only
+  tests/hr/test_employee_foundation.py:676: PytestWarning: The test <Function test_service_flush_only> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    def test_service_flush_only():
+
+tests/hr/test_employee_foundation.py::test_api_transaction_ownership
+  tests/hr/test_employee_foundation.py:695: PytestWarning: The test <Function test_api_transaction_ownership> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    def test_api_transaction_ownership():
+
+tests/hr/test_employee_foundation.py::test_openapi_employee_routes
+  tests/hr/test_employee_foundation.py:713: PytestWarning: The test <Function test_openapi_employee_routes> is marked with '@pytest.mark.asyncio' but it is not an async function. Please remove the asyncio mark. If the test is not marked explicitly, check for global marks applied via 'pytestmark'.
+    def test_openapi_employee_routes():
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+40 passed, 104 warnings in 31.86s

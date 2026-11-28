@@ -4,6 +4,7 @@ from datetime import date
 from decimal import Decimal
 from uuid import uuid4
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 from app.models.company import Company
@@ -15,7 +16,7 @@ from app.models.user import User
 from app.schemas.employee_salary_rate import SalaryRateCreate, SalaryRateUpdate
 from app.services.employee_salary_rate_service import create_salary_rate, update_salary_rate
 from app.services.hr_change_service import list_changes
-pytestmark = pytest.mark.asyncio
+pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize("migrated_evidence_engine", ["salary_rates"], indirect=True)]
 
 def _database_url():
     from app.core.config import settings
@@ -115,8 +116,8 @@ async def _seed(session):
 def _create_payload(contract_id, start, end=None, amount='5000.00'):
     return SalaryRateCreate(employment_contract_id=contract_id, rate_type='monthly', amount=Decimal(amount), currency_code='EUR', effective_from=start, effective_to=end)
 
-async def test_salary_rate_real_postgresql_crud_history_and_boundaries():
-    engine = create_async_engine(_database_url(), pool_pre_ping=True)
+async def test_salary_rate_real_postgresql_crud_history_and_boundaries(migrated_evidence_engine):
+    engine = migrated_evidence_engine
     Session = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
     try:
         async with Session() as session:
@@ -150,8 +151,8 @@ async def test_salary_rate_real_postgresql_crud_history_and_boundaries():
     finally:
         await engine.dispose()
 
-async def test_salary_rate_company_isolation_and_contract_window():
-    engine = create_async_engine(_database_url(), pool_pre_ping=True)
+async def test_salary_rate_company_isolation_and_contract_window(migrated_evidence_engine):
+    engine = migrated_evidence_engine
     Session = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
     try:
         async with Session() as session:
@@ -173,8 +174,8 @@ async def test_salary_rate_company_isolation_and_contract_window():
     finally:
         await engine.dispose()
 
-async def test_salary_rate_concurrent_overlap_real_postgresql():
-    engine = create_async_engine(_database_url(), pool_pre_ping=True)
+async def test_salary_rate_concurrent_overlap_real_postgresql(migrated_evidence_engine):
+    engine = migrated_evidence_engine
     Session = async_sessionmaker(engine, expire_on_commit=False, class_=AsyncSession)
     company_id = None
     contract_id = None
