@@ -5,13 +5,13 @@ import re
 import subprocess
 import sys
 
-from datetime import date
+from datetime import date, datetime, timezone
 from decimal import Decimal
 from uuid import uuid4
 
 import pytest
 
-from sqlalchemy import func, select, text
+from sqlalchemy import MetaData, Table, func, select, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
@@ -26,7 +26,51 @@ from app.services.payroll_termination_severance_preflight import (
     preflight_termination_severance,
 )
 
-from test_payroll_vacation_postgresql import _seed_identity
+from types import SimpleNamespace
+from app.models.user import User
+from app.models.employee import Employee
+from app.models.employment_contract import EmploymentContract
+from test_payroll_vacation_postgresql import _required_values
+
+
+async def _seed_historical_identity(db):
+    """Seed c063 without sending columns introduced by later migrations.
+
+    Reflect the historical company table rather than changing current models
+    or adding future columns to the schema whose rollback is under test.
+    """
+    assert await db.scalar(text("SELECT version_num FROM alembic_version")) == "13d4a7b8c063"
+    conn = await db.connection()
+    company_table = await conn.run_sync(lambda sync: Table(
+        "companies", MetaData(), autoload_with=sync))
+    assert "salary_payment_day" not in company_table.c
+    token = uuid4().hex
+    company_id = await db.scalar(company_table.insert().values(
+        name=f"Historical severance {token}", is_active=True,
+        created_at=datetime.now(timezone.utc).replace(tzinfo=None),
+        inventory_valuation_method="fifo", chart_of_accounts_template="general_291",
+        vat_policy_enabled=False,
+    ).returning(company_table.c.id))
+    company = SimpleNamespace(id=company_id)
+    user = User(**_required_values(User, {
+        "email":f"historical-severance-{token}@example.invalid",
+        "password_hash":"test-only", "first_name":"Historical", "last_name":"Reviewer",
+    }))
+    db.add(user); await db.flush()
+    employee = Employee(**_required_values(Employee, {
+        "company_id":company.id, "employee_number":f"HS-{token[:12]}",
+        "first_name":"Historical", "last_name":"Employee",
+        "hire_date":date(2026,1,1), "created_by":user.id, "status":"active",
+    }))
+    db.add(employee); await db.flush()
+    contract = EmploymentContract(**_required_values(EmploymentContract, {
+        "company_id":company.id, "employee_id":employee.id,
+        "contract_number":f"HS-{token[:12]}", "contract_type":"standard",
+        "work_arrangement":"full_time", "start_date":date(2026,1,1),
+        "end_date":None, "status":"active", "created_by":user.id,
+    }))
+    db.add(contract); await db.flush()
+    return company, user, employee, contract
 
 
 pytestmark = pytest.mark.asyncio
@@ -113,7 +157,7 @@ async def test_severance_migration_and_history_e2e(empty_migration_database):
         ) as db:
 
             company, user, employee, contract = (
-                await _seed_identity(db)
+                await _seed_historical_identity(db)
             )
 
             contract.status = "ended"

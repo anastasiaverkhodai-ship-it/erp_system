@@ -8,6 +8,7 @@ from decimal import Decimal
 from uuid import uuid4
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 
 from sqlalchemy import func, inspect, select, text
 from sqlalchemy.engine import make_url
@@ -63,10 +64,9 @@ def require_clone():
     return str(settings.database_url)
 
 
-async def test_full_payroll_service_with_severance():
-    engine = create_async_engine(
-        require_clone(), pool_pre_ping=True
-    )
+@pytest.mark.parametrize("migrated_evidence_engine", ["severance_financial"], indirect=True)
+async def test_full_payroll_service_with_severance(migrated_evidence_engine):
+    engine = migrated_evidence_engine
 
     Session = async_sessionmaker(
         engine,

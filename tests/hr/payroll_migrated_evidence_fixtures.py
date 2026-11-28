@@ -210,6 +210,8 @@ async def migrated_evidence_engine(request):
             column_updates["payroll_cash_documents"] = ["amount"]
             column_updates["payroll_disbursements"] += ["cash_account_id_snapshot"]
         if profile == "severance_financial":
+            # Negative financial entrypoints assert payslip row counts unchanged.
+            tables = tuple(sorted(set(tables) | {"payroll_payslips"}))
             inserts.update({"employment_events", "payroll_termination_severances", "payroll_severance_statutory_snapshots"})
             column_updates["employment_contracts"] += ["end_date", "status"]
     elif profile == "salary_rates":

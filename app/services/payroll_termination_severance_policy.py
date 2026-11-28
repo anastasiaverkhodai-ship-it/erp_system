@@ -70,6 +70,14 @@ def classify_severance_basis(
             "average_months", 1, provision, reference
         )
 
+    if basis.ground == "employer_breach":
+        # Art. 44: statutory floor only. A higher collective-agreement
+        # entitlement must not be represented as this minimum calculation.
+        # The structured ground and its document reference are mandatory.
+        return SeverancePolicy(
+            "average_months", 3, provision, reference
+        )
+
     # Art. 38/39 does not, by itself, prove employer breach.
     # Education, retirement and other grounds must not be
     # interpreted as automatic severance eligibility.

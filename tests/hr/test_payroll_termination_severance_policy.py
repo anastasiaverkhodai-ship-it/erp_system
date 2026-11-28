@@ -135,3 +135,31 @@ def test_incorrect_legal_ground_is_rejected():
             "labour_code_provision": "36.1",
             "source_reference": "Mismatched order",
         })
+
+
+@pytest.mark.parametrize("provision", ["38", "39"])
+def test_documented_employer_breach_has_three_month_statutory_floor(provision):
+    policy = classify_severance_basis({
+        "ground": "employer_breach", "labour_code_provision": provision,
+        "source_reference": "Test-only documented employer breach and termination order",
+    })
+    assert policy.multiplier == 3
+    assert calculate_statutory_severance_minimum(
+        policy, average_monthly_earnings=Decimal("12000.00")
+    ) == Decimal("36000.00")
+
+
+@pytest.mark.parametrize("provision,reference", [
+    ("40.1", "Test-only evidence"), ("38", " "), ("39", ""),
+])
+def test_employer_breach_requires_matching_provision_and_document(provision, reference):
+    with pytest.raises(ValueError):
+        classify_severance_basis({
+            "ground": "employer_breach", "labour_code_provision": provision,
+            "source_reference": reference,
+        })
+
+
+def test_employer_breach_does_not_invent_leave_recovery_exemption():
+    from app.schemas.employment_termination_basis import EXEMPT_GROUNDS
+    assert "employer_breach" not in EXEMPT_GROUNDS

@@ -7,6 +7,7 @@ from decimal import Decimal
 from uuid import uuid4
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy import func, select, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import IntegrityError
@@ -53,11 +54,9 @@ def isolated_database_url():
     return str(settings.database_url)
 
 
-async def test_real_postgresql_severance_payroll_line():
-    engine = create_async_engine(
-        isolated_database_url(),
-        pool_pre_ping=True,
-    )
+@pytest.mark.parametrize("migrated_evidence_engine", ["severance_financial"], indirect=True)
+async def test_real_postgresql_severance_payroll_line(migrated_evidence_engine):
+    engine = migrated_evidence_engine
 
     token = uuid4().hex[:12]
 
@@ -66,7 +65,9 @@ async def test_real_postgresql_severance_payroll_line():
             revision = await conn.scalar(
                 text("SELECT version_num FROM alembic_version")
             )
-            assert revision == "p13d6grant261105"
+            from alembic.config import Config
+            from alembic.script import ScriptDirectory
+            assert revision == ScriptDirectory.from_config(Config("alembic.ini")).get_current_head()
 
             constraints = {
                 name: definition

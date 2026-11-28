@@ -1,0 +1,20 @@
+........................................................................ [ 73%]
+..........................                                               [100%]
+=============================== warnings summary ===============================
+tests/hr/test_employment_events.py: 20 warnings
+tests/hr/test_secondary_employment.py: 10 warnings
+tests/hr/test_payroll_termination_severance_postgresql.py: 1 warning
+tests/hr/test_payroll_termination_severance_line_postgresql.py: 2 warnings
+tests/hr/test_payroll_termination_severance_full_service_postgresql.py: 3 warnings
+tests/hr/test_payroll_d5_termination_intake_postgresql.py: 16 warnings
+tests/hr/test_payroll_severance_verified_source_postgresql.py: 15 warnings
+tests/hr/test_payroll_leave_recovery_exemption.py: 16 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_payroll_d5_termination_intake_postgresql.py::test_real_pg_termination_intake_and_negative_paths
+  /Users/anastasia/Projects/erp_system/app/services/accounting_posting.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    journal_entry.posted_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+98 passed, 84 warnings in 41.40s

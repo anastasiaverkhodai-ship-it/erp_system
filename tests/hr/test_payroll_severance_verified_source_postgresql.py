@@ -46,7 +46,12 @@ pytestmark = [
 ]
 
 
-async def test_verified_initial_severance_persistence(employee_engine):
+@pytest.mark.parametrize("ground,provision,multiplier", [
+    ("redundancy", "40.1", 1),
+    ("employer_breach", "38", 3),
+    ("employer_breach", "39", 3),
+])
+async def test_verified_initial_severance_persistence(employee_engine, ground, provision, multiplier):
     scenario = 'positive'
     async with AsyncSession(
         employee_engine,
@@ -320,20 +325,14 @@ async def test_verified_initial_severance_persistence(employee_engine):
                 effective_date=date(2026, 9, 30),
                 order_number="SEV-PG-2026-09",
                 order_date=date(2026, 9, 30),
-                reason="Documented isolated redundancy",
+                reason="Documented isolated termination",
+                termination_basis={"ground": ground, "labour_code_provision": provision,
+                    "source_reference": "Test-only documented termination ground"},
                 request_key="severance-pg-event",
             ),
         )
 
-        event.request_payload = {
-            **(event.request_payload or {}),
-            "termination_basis": {
-                "ground": "redundancy",
-                "labour_code_provision": "40.1",
-                "source_reference": "Isolated E2E redundancy order",
-            },
-        }
-        await db.flush()
+        assert event.request_payload["termination_basis"]["ground"] == ground
 
         settlement_period = PayrollPeriod(
             company_id=company_id,
@@ -375,9 +374,10 @@ async def test_verified_initial_severance_persistence(employee_engine):
         assert saved.revision == 1
         assert saved.supersedes_id is None
         assert saved.base_amount == D("12000.00")
-        assert saved.gross_amount == D("12000.00")
+        assert saved.gross_amount == D("12000.00") * multiplier
+        assert saved.multiplier == multiplier
         assert saved.policy_category == "average_months"
-        assert saved.policy_ground == "redundancy"
+        assert saved.policy_ground == ground
         assert saved.termination_event_id == event.id
 
         count = len(list((
@@ -428,7 +428,7 @@ async def test_verified_initial_severance_persistence(employee_engine):
             )
 
         print("INITIAL SOURCE REVISION 1 = PASS")
-        print("IMMUTABLE AMOUNT = 12000.00 UAH")
+        print(f"IMMUTABLE AMOUNT = {saved.gross_amount} UAH")
         print("DUPLICATE INITIAL SOURCE = BLOCKED")
 
 
@@ -488,7 +488,7 @@ async def test_verified_initial_severance_persistence(employee_engine):
         corrected_basis = replace(
             original_basis,
             base_amount=D("12500.00"),
-            gross_amount=D("12500.00"),
+            gross_amount=D("12500.00") * multiplier,
             basis_reference=(
                 original_basis.basis_reference
                 + "; CONTROLLED CORRECTION TEST"
@@ -521,7 +521,7 @@ async def test_verified_initial_severance_persistence(employee_engine):
             assert corrected.revision == 2
             assert corrected.supersedes_id == saved.id
             assert corrected.base_amount == D("12500.00")
-            assert corrected.gross_amount == D("12500.00")
+            assert corrected.gross_amount == D("12500.00") * multiplier
 
             # A second branch from revision 1 must fail.
             with pytest.raises(
@@ -567,8 +567,8 @@ async def test_verified_initial_severance_persistence(employee_engine):
         assert [row.revision for row in versions] == [1, 2]
         assert versions[0].id == saved.id
         assert versions[1].supersedes_id == versions[0].id
-        assert versions[0].gross_amount == D("12000.00")
-        assert versions[1].gross_amount == D("12500.00")
+        assert versions[0].gross_amount == D("12000.00") * multiplier
+        assert versions[1].gross_amount == D("12500.00") * multiplier
 
         print("REVISION 1 UNCHANGED = PASS")
         print("REVISION 2 CHAIN = PASS")

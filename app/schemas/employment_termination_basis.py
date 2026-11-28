@@ -21,7 +21,7 @@ class EmploymentTerminationBasis(BaseModel):
     ground: Literal['military_service','transfer_or_elected_position',
         'refusal_relocation_or_changed_terms','redundancy','incompatibility',
         'long_incapacity','reinstatement_of_previous_employee','education',
-        'retirement','other']
+        'retirement','employer_breach','other']
     labour_code_provision: str = Field(min_length=1, max_length=100)
     source_reference: str = Field(min_length=1, max_length=1000)
 
@@ -35,6 +35,11 @@ class EmploymentTerminationBasis(BaseModel):
 
     @model_validator(mode='after')
     def provision_matches_ground(self):
+        # Employer breach is a distinct documented ground. It is not an
+        # automatic leave-recovery exemption and cannot be inferred from
+        # a bare reference to Article 38 or 39.
+        if self.ground == 'employer_breach' and self.labour_code_provision not in {'38', '39'}:
+            raise ValueError('Employer breach requires documented Labour Code article 38 or 39')
         expected=EXEMPT_GROUNDS.get(self.ground)
         allowed = {expected}
         if self.ground in {'education','retirement'}:

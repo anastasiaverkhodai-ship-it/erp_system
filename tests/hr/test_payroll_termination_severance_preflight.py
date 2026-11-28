@@ -71,6 +71,8 @@ def fixtures(ground="redundancy", provision="40.1"):
         ("military_service", "36.3", "minimum_wages", 2),
         ("other", "41.5", "average_months", 6),
         ("other", "38", "manual_review", None),
+        ("employer_breach", "38", "average_months", 3),
+        ("employer_breach", "39", "average_months", 3),
     ],
 )
 async def test_documented_termination_is_linked(
