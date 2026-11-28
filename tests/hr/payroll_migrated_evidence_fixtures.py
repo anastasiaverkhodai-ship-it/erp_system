@@ -158,7 +158,20 @@ async def migrated_evidence_engine(request):
             "payroll_deduction_legal_evidence": ["id"],
         })
     profile = getattr(request, "param", "payroll")
-    if profile == "cash_inventory":
+    if profile in ("deduction_ledger", "deduction_ledger_immutability"):
+        tables = ("companies", "users", "employees", "employment_contracts",
+                  "payroll_deduction_instructions", "payroll_deduction_remainders",
+                  "payroll_deduction_remainder_events", "payroll_deduction_remittance_plans",
+                  "payroll_deduction_remittance_events")
+        inserts = set(tables)
+        column_updates = {t: ["id"] for t in (
+            "payroll_deduction_instructions", "payroll_deduction_remainders",
+            "payroll_deduction_remittance_plans")}
+        if profile == "deduction_ledger_immutability":
+            # Exercise real rejecting triggers, not only ACL rejection. Restored below.
+            column_updates["payroll_deduction_remittance_plans"] += ["available_amount"]
+            column_updates["payroll_deduction_remittance_events"] = ["amount"]
+    elif profile == "cash_inventory":
         tables = ("cash_desks", "payments", "journal_entries", "payroll_disbursements",
                   "cash_desk_opening_evidence", "cash_desk_opening_reviews")
         inserts, column_updates = set(), {}
@@ -290,6 +303,10 @@ async def migrated_evidence_engine(request):
                     if not await conn.scalar(text("SELECT has_table_privilege('erp_user', :t, 'DELETE')"), {"t": qualified}):
                         await conn.execute(text(f"GRANT DELETE ON TABLE {qualified} TO erp_user"))
                         added.append(("TABLE", qualified, "DELETE"))
+                if profile == "deduction_ledger_immutability" and table in ("payroll_deduction_remittance_plans", "payroll_deduction_remittance_events"):
+                    if not await conn.scalar(text("SELECT has_table_privilege('erp_user', :t, 'DELETE')"), {"t": qualified}):
+                        await conn.execute(text(f"GRANT DELETE ON TABLE {qualified} TO erp_user"))
+                        added.append(("TABLE", qualified, "DELETE"))
                 for column in column_updates.get(table, ()):
                     if not await conn.scalar(text(
                         "SELECT has_column_privilege('erp_user', :t, :c, 'UPDATE')"
@@ -328,7 +345,7 @@ async def migrated_evidence_engine(request):
                     "has_table_privilege(current_user,:t,'UPDATE'), "
                     "has_table_privilege(current_user,:t,'DELETE'), "
                     "has_table_privilege(current_user,:t,'TRUNCATE')"
-                ), {"t": "public." + table})).one() == (True, table in inserts or table in {"payroll_regulatory_internal_snapshots", "payroll_regulatory_aggregate_snapshots", "payroll_bank_batches", "payroll_bank_batch_allocations", "payroll_paid_income", "payroll_payment_tax_document_integrity", "payroll_payment_tax_document_reviews", "payroll_payment_tax_secure_custody", "payroll_external_receipt_registry"}, False, profile in ("advance_financial", "bank_batch", "payout_bank", "cross_calculation") and table == "bank_statement_reconciliation_active_links", False)
+                ), {"t": "public." + table})).one() == (True, table in inserts or table in {"payroll_regulatory_internal_snapshots", "payroll_regulatory_aggregate_snapshots", "payroll_bank_batches", "payroll_bank_batch_allocations", "payroll_paid_income", "payroll_payment_tax_document_integrity", "payroll_payment_tax_document_reviews", "payroll_payment_tax_secure_custody", "payroll_external_receipt_registry"}, False, (profile in ("advance_financial", "bank_batch", "payout_bank", "cross_calculation") and table == "bank_statement_reconciliation_active_links") or (profile == "deduction_ledger_immutability" and table in ("payroll_deduction_remittance_plans", "payroll_deduction_remittance_events")), False)
                 actual_updates = set((await conn.execute(text(
                     "SELECT attname FROM pg_attribute WHERE attrelid=to_regclass(:t) "
                     "AND attnum > 0 AND NOT attisdropped "
@@ -355,3 +372,40 @@ async def migrated_evidence_engine(request):
         finally:
             await owner.dispose()
 
+
+
+async def seed_deduction_ledger_identity(db):
+    """Own every identity inside the caller's rollback-only transaction."""
+    from datetime import date
+    from uuid import uuid4
+    from app.models.company import Company
+    from app.models.user import User
+    from app.models.employee import Employee
+    from app.models.employment_contract import EmploymentContract
+
+    token = uuid4().hex
+    company = Company(name=f"Ledger E2E {token}")
+    actor = User(email=f"ledger-{token}@example.invalid", password_hash="not-a-login",
+                 first_name="Test", last_name="Ledger")
+    db.add_all([company, actor])
+    await db.flush()
+    employee = Employee(company_id=company.id, employee_number=token,
+                        first_name="Test", last_name="Ledger", hire_date=date(2025, 1, 1), created_by=actor.id)
+    db.add(employee)
+    await db.flush()
+    contract = EmploymentContract(company_id=company.id, employee_id=employee.id,
+                                  contract_number=token, contract_type="employment",
+                                  start_date=date(2025, 1, 1), created_by=actor.id)
+    db.add(contract)
+    await db.flush()
+    return company.id, contract.id, actor.id
+
+
+async def assert_deduction_identity_rolled_back(conn, company, contract, actor):
+    from sqlalchemy import text
+    for table, column, value in (("companies", "id", company),
+                                 ("employees", "company_id", company),
+                                 ("employment_contracts", "id", contract),
+                                 ("users", "id", actor)):
+        assert await conn.scalar(text(f"SELECT count(*) FROM {table} WHERE {column}=:value"),
+                                 {"value": value}) == 0

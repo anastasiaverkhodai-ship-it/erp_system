@@ -10,7 +10,6 @@ This is technical reconciliation, not confirmation of:
 - payroll posting.
 """
 
-import asyncio
 import os
 from dataclasses import replace
 from decimal import Decimal
@@ -20,11 +19,12 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
-    create_async_engine,
 )
-from sqlalchemy.pool import NullPool
 
-from app.core.database import engine as configured_engine
+from payroll_migrated_evidence_fixtures import (
+    migrated_evidence_engine, seed_deduction_ledger_identity,
+    assert_deduction_identity_rolled_back,
+)
 
 from app.services.payroll_deduction_remittance_reconciliation import (
     InstructionEvidence,
@@ -47,18 +47,13 @@ INSTRUCTION_SQL = "\n                                INSERT INTO\n              
     os.environ.get("RUN_POSTGRES_E2E") != "1",
     reason="Set RUN_POSTGRES_E2E=1",
 )
-def test_real_postgresql_three_source_remittance_reconciliation():
-    asyncio.run(_run_e2e())
+@pytest.mark.asyncio
+@pytest.mark.parametrize("migrated_evidence_engine", ["deduction_ledger"], indirect=True)
+async def test_real_postgresql_three_source_remittance_reconciliation(migrated_evidence_engine):
+    await _run_e2e(migrated_evidence_engine)
 
 
-async def _run_e2e():
-
-    engine = create_async_engine(
-        configured_engine.url,
-        poolclass=NullPool,
-        echo=False,
-    )
-
+async def _run_e2e(engine):
     token = uuid4().hex[:16]
 
     request_key = "c4-d3-instruction-" + token
@@ -88,30 +83,10 @@ async def _run_e2e():
                 ) as db:
 
                     # ========================================
-                    # 1. EXISTING LOCAL FIXTURE REFERENCES
+                    # 1. TRANSACTION-OWNED FIXTURE REFERENCES
                     # ========================================
 
-                    fixture = (
-                        await db.execute(
-                            text("""
-                                SELECT
-                                    ec.company_id,
-                                    ec.id,
-                                    u.id
-                                FROM employment_contracts AS ec
-                                CROSS JOIN users AS u
-                                ORDER BY ec.id, u.id
-                                LIMIT 1
-                            """)
-                        )
-                    ).one_or_none()
-
-                    assert fixture is not None, (
-                        "Existing employment contract and user "
-                        "required for isolated PostgreSQL E2E"
-                    )
-
-                    company, contract, actor = fixture
+                    company, contract, actor = await seed_deduction_ledger_identity(db)
 
                     # ========================================
                     # 2. SOURCE INSTRUCTION
@@ -574,6 +549,7 @@ async def _run_e2e():
         # ================================================
 
         async with engine.connect() as verification:
+            await assert_deduction_identity_rolled_back(verification, company, contract, actor)
 
             counts = {}
 

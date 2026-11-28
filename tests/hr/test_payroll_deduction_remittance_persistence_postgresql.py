@@ -4,7 +4,6 @@ All fixture data is rolled back.
 No bank payments, payroll posting or legal authorization.
 """
 
-import asyncio
 import os
 from decimal import Decimal
 from uuid import uuid4
@@ -15,11 +14,12 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
-    create_async_engine,
 )
-from sqlalchemy.pool import NullPool
 
-from app.core.database import engine as configured_engine
+from payroll_migrated_evidence_fixtures import (
+    migrated_evidence_engine, seed_deduction_ledger_identity,
+    assert_deduction_identity_rolled_back,
+)
 
 from app.services.payroll_deduction_remittance_persistence_service import (
     RemittancePersistenceError,
@@ -39,18 +39,13 @@ INSTRUCTION_SQL = "\n                                INSERT INTO\n              
     os.environ.get("RUN_POSTGRES_E2E") != "1",
     reason="Set RUN_POSTGRES_E2E=1",
 )
-def test_real_postgresql_remittance_persistence():
-    asyncio.run(_run_e2e())
+@pytest.mark.asyncio
+@pytest.mark.parametrize("migrated_evidence_engine", ["deduction_ledger_immutability"], indirect=True)
+async def test_real_postgresql_remittance_persistence(migrated_evidence_engine):
+    await _run_e2e(migrated_evidence_engine)
 
 
-async def _run_e2e():
-
-    engine = create_async_engine(
-        configured_engine.url,
-        poolclass=NullPool,
-        echo=False,
-    )
-
+async def _run_e2e(engine):
     token = uuid4().hex[:16]
 
     key1 = "c4-remittance-a-" + token
@@ -107,27 +102,7 @@ async def _run_e2e():
                     expire_on_commit=False,
                 ) as db:
 
-                    fixture = (
-                        await db.execute(
-                            text("""
-                                SELECT
-                                    ec.company_id,
-                                    ec.id,
-                                    u.id
-                                FROM employment_contracts ec
-                                CROSS JOIN users u
-                                ORDER BY ec.id, u.id
-                                LIMIT 1
-                            """)
-                        )
-                    ).one_or_none()
-
-                    assert fixture is not None, (
-                        "Existing employment contract and user "
-                        "required for PostgreSQL E2E"
-                    )
-
-                    company, contract, actor = fixture
+                    company, contract, actor = await seed_deduction_ledger_identity(db)
 
                     instruction1 = await insert_instruction(
                         db, company, contract, actor, key1
@@ -573,6 +548,7 @@ async def _run_e2e():
         # --------------------------------------------
 
         async with engine.connect() as verification:
+            await assert_deduction_identity_rolled_back(verification, company, contract, actor)
 
             remaining_instructions = (
                 await verification.execute(

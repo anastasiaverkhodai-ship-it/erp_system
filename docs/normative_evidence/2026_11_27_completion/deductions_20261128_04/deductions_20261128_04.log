@@ -1,0 +1,71 @@
+........................................................................ [  9%]
+........................................................................ [ 18%]
+........................................................................ [ 27%]
+........................................................................ [ 36%]
+........................................................................ [ 45%]
+........................................................................ [ 54%]
+........................................................................ [ 63%]
+........................................................................ [ 73%]
+........................................................................ [ 82%]
+........................................................................ [ 91%]
+....................................................................     [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/hr/test_payroll_deduction_acceptance_postgresql.py: 10 warnings
+tests/hr/test_payroll_deduction_accounting_postgresql.py: 2 warnings
+tests/hr/test_payroll_deduction_aggregation_approved_postgresql.py: 3 warnings
+tests/hr/test_payroll_deduction_assessment_corrections.py: 56 warnings
+tests/hr/test_payroll_deduction_beneficiary_postgresql.py: 41 warnings
+tests/hr/test_payroll_deduction_d3_integrated_postgresql.py: 4 warnings
+tests/hr/test_payroll_deduction_d4_integrated_postgresql.py: 4 warnings
+tests/hr/test_payroll_deduction_execution_postgresql.py: 180 warnings
+tests/hr/test_payroll_deduction_historical_postgresql.py: 8 warnings
+tests/hr/test_payroll_deduction_payment_guard.py: 12 warnings
+tests/hr/test_payroll_deduction_postgresql.py: 8 warnings
+tests/hr/test_payroll_deduction_read_side_postgresql.py: 2 warnings
+tests/hr/test_payroll_deduction_remainder_persistence_postgresql.py: 2 warnings
+tests/hr/test_payroll_deduction_remittance_persistence_postgresql.py: 2 warnings
+tests/hr/test_payroll_deduction_remittance_reconciliation_postgresql.py: 2 warnings
+tests/hr/test_payroll_deduction_source_reconciliation_postgresql.py: 2 warnings
+tests/hr/test_payroll_deduction_trusted_approval_postgresql.py: 5 warnings
+tests/hr/test_payroll_minimum_wage_migration.py: 5 warnings
+tests/hr/test_payroll_minimum_wage_postgresql.py: 41 warnings
+tests/hr/test_payroll_supplements.py: 10 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_payroll_deduction_assessment_corrections.py: 8 warnings
+tests/hr/test_payroll_deduction_execution_postgresql.py: 25 warnings
+tests/hr/test_payroll_deduction_historical_postgresql.py: 1 warning
+tests/hr/test_payroll_deduction_postgresql.py: 1 warning
+tests/hr/test_payroll_minimum_wage_postgresql.py: 1 warning
+  /Users/anastasia/Projects/erp_system/app/services/accounting_posting.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    journal_entry.posted_at = datetime.utcnow()
+
+tests/hr/test_payroll_deduction_assessment_corrections.py::test_payslip_revisions_after_partial_payment_and_reversal
+tests/hr/test_payroll_deduction_assessment_corrections.py::test_payslip_revisions_after_partial_payment_and_reversal
+tests/hr/test_payroll_deduction_execution_postgresql.py::test_actual_bank_remittance_and_reversal_order[False]
+tests/hr/test_payroll_deduction_execution_postgresql.py::test_actual_bank_remittance_and_reversal_order[False]
+tests/hr/test_payroll_deduction_execution_postgresql.py::test_actual_bank_remittance_and_reversal_order[True]
+tests/hr/test_payroll_deduction_execution_postgresql.py::test_actual_bank_remittance_and_reversal_order[True]
+tests/hr/test_payroll_deduction_execution_postgresql.py::test_later_payment_reversal_does_not_release_past_salary_capacity
+tests/hr/test_payroll_deduction_historical_postgresql.py::test_historical_unauthorized_deduction_reversal
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:955: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    posted_at=datetime.utcnow(),
+
+tests/hr/test_payroll_deduction_assessment_corrections.py::test_payslip_revisions_after_partial_payment_and_reversal
+tests/hr/test_payroll_deduction_assessment_corrections.py::test_payslip_revisions_after_partial_payment_and_reversal
+tests/hr/test_payroll_deduction_execution_postgresql.py::test_actual_bank_remittance_and_reversal_order[False]
+tests/hr/test_payroll_deduction_execution_postgresql.py::test_actual_bank_remittance_and_reversal_order[False]
+tests/hr/test_payroll_deduction_execution_postgresql.py::test_actual_bank_remittance_and_reversal_order[True]
+tests/hr/test_payroll_deduction_execution_postgresql.py::test_actual_bank_remittance_and_reversal_order[True]
+tests/hr/test_payroll_deduction_execution_postgresql.py::test_later_payment_reversal_does_not_release_past_salary_capacity
+tests/hr/test_payroll_deduction_historical_postgresql.py::test_historical_unauthorized_deduction_reversal
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:977: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    original_entry.reversed_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+788 passed, 452 warnings in 108.18s (0:01:48)

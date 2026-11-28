@@ -1,0 +1,3154 @@
+[
+  {
+    "id": "tests.hr.test_payroll_deduction_acceptance_postgresql::test_persisted_evidence_whole_batch_and_company_isolation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_acceptance_postgresql::test_mixed_verified_categories_and_no_autoflush",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_acceptance_postgresql::test_cached_pending_evidence_cannot_be_verified_twice",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_acceptance_postgresql::test_migration_roundtrip_matches_model_and_preserves_history",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_guard::test_unauthorized_positive_deduction_is_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_guard::test_invalid_deduction_amount_is_blocked[amount0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_guard::test_invalid_deduction_amount_is_blocked[amount1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_guard::test_invalid_deduction_amount_is_blocked[amount2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_guard::test_invalid_deduction_amount_is_blocked[invalid]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_guard::test_invalid_deduction_amount_is_blocked[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_guard::test_zero_deduction_is_allowed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_orchestrator::test_trusted_orchestration_remains_non_posting",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_orchestrator::test_invalid_inputs_fail_before_db[changes0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_orchestrator::test_invalid_inputs_fail_before_db[changes1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_orchestrator::test_invalid_inputs_fail_before_db[changes2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_orchestrator::test_invalid_inputs_fail_before_db[changes3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_orchestrator::test_invalid_inputs_fail_before_db[changes4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_orchestrator::test_invalid_inputs_fail_before_db[changes5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_orchestrator::test_invalid_inputs_fail_before_db[changes6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_orchestrator::test_invalid_inputs_fail_before_db[changes7]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_orchestrator::test_d1_identity_mismatch_blocks_d2",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_orchestrator::test_d1_authorization_flag_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_orchestrator::test_d2_authorization_flag_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_orchestrator::test_d2_wrong_instruction_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_postgresql::test_unauthorized_deduction_cannot_post_journal",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_valid_preview_is_not_financial_authorization",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_second_instruction",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_invalid_inputs_fail_closed[changes0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_invalid_inputs_fail_closed[changes1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_invalid_inputs_fail_closed[changes2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_invalid_inputs_fail_closed[changes3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_invalid_inputs_fail_closed[changes4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_invalid_inputs_fail_closed[changes5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_invalid_inputs_fail_closed[changes6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_invalid_inputs_fail_closed[changes7]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_invalid_inputs_fail_closed[changes8]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_invalid_inputs_fail_closed[changes9]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_d2_authorization_bypass_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_d2_legal_authorization_bypass_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_incorrect_batch_total_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_duplicate_instruction_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_negative_allocated_amount_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_accounting_preflight::test_line_conservation_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_default_is_disabled",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_each_missing_requirement_blocks_activation[legal_rules_approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_each_missing_requirement_blocks_activation[document_authenticity_confirmed]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_each_missing_requirement_blocks_activation[priority_rules_approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_each_missing_requirement_blocks_activation[remainder_handling_approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_each_missing_requirement_blocks_activation[payroll_integration_enabled]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_none_does_not_count_as_approval[legal_rules_approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_none_does_not_count_as_approval[document_authenticity_confirmed]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_none_does_not_count_as_approval[priority_rules_approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_none_does_not_count_as_approval[remainder_handling_approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_none_does_not_count_as_approval[payroll_integration_enabled]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_truthy_values_do_not_count_as_approval[legal_rules_approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_truthy_values_do_not_count_as_approval[document_authenticity_confirmed]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_truthy_values_do_not_count_as_approval[priority_rules_approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_truthy_values_do_not_count_as_approval[remainder_handling_approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_truthy_values_do_not_count_as_approval[payroll_integration_enabled]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_invalid_requirements_fail_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_declared_prerequisites_can_be_evaluated",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_require_rejects_disabled_integration",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_activation_policy::test_require_accepts_declared_prerequisites",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_homogeneous_batches[employer_statutory-1000-2000]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_homogeneous_batches[enforcement_other-2000-5000]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_homogeneous_batches[enforcement_special-2500-5000]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_homogeneous_batches[minor_child_alimony-3500-7000]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_prior_withholding_and_exact_aggregate_boundary",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_overages_reject_whole_batch[items0-aggregate]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_overages_reject_whole_batch[items1-individual]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_overages_reject_whole_batch[items2-individual]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_overages_reject_whole_batch[items3-individual]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_overages_reject_whole_batch[items4-aggregate]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_all_mixed_categories_rejected_even_for_zero_amounts[categories0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_all_mixed_categories_rejected_even_for_zero_amounts[categories1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_all_mixed_categories_rejected_even_for_zero_amounts[categories2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_all_mixed_categories_rejected_even_for_zero_amounts[categories3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_all_mixed_categories_rejected_even_for_zero_amounts[categories4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_all_mixed_categories_rejected_even_for_zero_amounts[categories5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_all_mixed_categories_rejected_even_for_zero_amounts[categories6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_all_mixed_categories_rejected_even_for_zero_amounts[categories7]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_all_mixed_categories_rejected_even_for_zero_amounts[categories8]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_all_mixed_categories_rejected_even_for_zero_amounts[categories9]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_all_mixed_categories_rejected_even_for_zero_amounts[categories10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_all_mixed_categories_rejected_even_for_zero_amounts[categories11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_order_does_not_allocate_priority_or_change_total",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_evidence_on_later_item_returns_no_partial_success[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_evidence_on_later_item_returns_no_partial_success[bad_evidence1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_evidence_on_later_item_returns_no_partial_success[bad_evidence2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_evidence_on_later_item_returns_no_partial_success[bad_evidence3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_evidence_on_later_item_returns_no_partial_success[bad_evidence4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_evidence_on_later_item_returns_no_partial_success[bad_evidence5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_evidence_on_later_item_returns_no_partial_success[bad_evidence6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_scope_currency_dates[changes0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_scope_currency_dates[changes1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_scope_currency_dates[changes2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_scope_currency_dates[changes3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_scope_currency_dates[changes4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_scope_currency_dates[changes5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_missing_instruction_is_scoped_before_evidence_lookup",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_evidence_query_is_bound_to_company_and_instruction",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value0-requested_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value0-already_withheld]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value0-statutory_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value1-requested_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value1-already_withheld]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value1-statutory_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value2-requested_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value2-already_withheld]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value2-statutory_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value3-requested_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value3-already_withheld]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value3-statutory_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value4-requested_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value4-already_withheld]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value4-statutory_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value5-requested_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value5-already_withheld]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value5-statutory_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value6-requested_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value6-already_withheld]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[value6-statutory_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[True-requested_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[True-already_withheld]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[True-statutory_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[1.0-requested_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[1.0-already_withheld]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[1.0-statutory_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[1-requested_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[1-already_withheld]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[1-statutory_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[None-requested_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[None-already_withheld]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_money_rejected_before_read[None-statutory_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_snapshot_rejected_before_read[changes0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_snapshot_rejected_before_read[changes1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_snapshot_rejected_before_read[changes2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_snapshot_rejected_before_read[changes3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_snapshot_rejected_before_read[changes4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_snapshot_rejected_before_read[changes5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_snapshot_rejected_before_read[changes6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_snapshot_rejected_before_read[changes7]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_snapshot_rejected_before_read[changes8]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_snapshot_rejected_before_read[changes9]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_snapshot_rejected_before_read[changes10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_invalid_snapshot_rejected_before_read[changes11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_empty_snapshot_and_zero_net_are_non_authorizing",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_zero_net_rejects_positive_deduction",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_reads_run_with_autoflush_disabled",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregate_safety::test_unapproved_deduction_cannot_enter_payroll",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_approved_postgresql::test_real_postgresql_approved_aggregation_rollback[deduction]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_db_integration::test_empty_preview_does_not_query_database",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_db_integration::test_missing_approval_fails_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_db_integration::test_duplicate_approval_reference_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_db_integration::test_invalid_approval_id_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_db_integration::test_company_scoped_query_and_contract_delegation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_db_integration::test_other_company_approval_not_accepted",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_db_integration::test_downstream_posting_authorization_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_db_integration::test_invalid_company_rejected_before_query",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_db_integration::test_no_transaction_ownership_or_payroll_posting",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_integration::test_empty_preview_is_non_posting",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_integration::test_invalid_company_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_integration::test_invalid_date_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_integration::test_list_of_lines_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_integration::test_plain_policy_line_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_integration::test_untyped_approval_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_integration::test_existing_approval_gate_is_required",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_integration::test_existing_aggregation_policy_is_called",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_integration::test_no_payroll_posting_or_database_writes",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_integration::test_result_cannot_authorize_posting",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_integration::test_approval_type_is_enforced",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_empty_policy",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_priority_ordering",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_aggregate_limit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_available_amount_limit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_individual_limit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_unallocated_remainder",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_equal_priority_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_duplicate_instruction_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_unknown_category_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_all_known_categories[employer_statutory]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_all_known_categories[enforcement_other]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_all_known_categories[enforcement_special]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_all_known_categories[minor_child_alimony]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_available_amount[-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_available_amount[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_available_amount[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_available_amount[1.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_aggregate_limit[-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_aggregate_limit[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_aggregate_limit[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_aggregate_limit[1.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_requested_amount[-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_requested_amount[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_requested_amount[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_requested_amount[1.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_individual_limit[-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_individual_limit[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_individual_limit[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_individual_limit[1.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_priority[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_priority[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_invalid_priority[1.5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_zero_available_amount",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_zero_aggregate_limit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_multiple_claims_conservation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_output_never_authorizes_payroll",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_policy::test_no_database_write_methods",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_empty",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_priority_allocation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_individual_cap",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_aggregate_cap",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_available_cap",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_equal_priority_determinism",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_duplicate_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_invalid_amount_rejected[-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_invalid_amount_rejected[1.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_invalid_amount_rejected[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_invalid_amount_rejected[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_invalid_priority_rejected[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_invalid_priority_rejected[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_zero_available",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_conservation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_aggregation_service::test_no_database_writes",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_approval_preflight_service::test_matching_evidence_and_approval",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_approval_preflight_service::test_category_mismatch_blocks_approval_read",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_approval_preflight_service::test_rule_version_mismatch_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_approval_preflight_service::test_missing_verified_evidence_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_approval_preflight_service::test_missing_persisted_approval_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_approval_preflight_service::test_invalid_input_fails_before_db_reads[change0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_approval_preflight_service::test_invalid_input_fails_before_db_reads[change1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_approval_preflight_service::test_invalid_input_fails_before_db_reads[change2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_approval_preflight_service::test_invalid_input_fails_before_db_reads[change3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_approval_preflight_service::test_invalid_input_fails_before_db_reads[change4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_assessment_corrections::test_correct_remaining_claim_keeps_paid_history_and_blocks_backdating",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_assessment_corrections::test_close_unpaid_claim_and_reject_changed_retry",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_assessment_corrections::test_payslip_revisions_after_partial_payment_and_reversal",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_batch_limit_preview::test_batch_respects_priority_and_global_cap",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_batch_limit_preview::test_zero_global_cap_preserves_full_remainder",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_batch_limit_preview::test_empty_batch_is_safe",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_batch_limit_preview::test_bad_batch_fails_before_db_read[requests0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_batch_limit_preview::test_bad_batch_fails_before_db_read[requests1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_batch_limit_preview::test_bad_batch_fails_before_db_read[requests2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_batch_limit_preview::test_bad_batch_fails_before_db_read[requests3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_batch_limit_preview::test_overstated_verified_result_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_batch_limit_preview::test_global_cap_above_net_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_beneficiary_postgresql::test_lifecycle_retries_permissions_and_raw_sql_protection",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_beneficiary_postgresql::test_http_validation_auth_and_independent_verification",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_beneficiary_postgresql::test_execution_resolution_rechecks_document_and_account",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_beneficiary_postgresql::test_cli_migration_roundtrip_preserves_existing_tables",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_beneficiary_postgresql::test_concurrent_verification_selects_one_recipient",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_beneficiary_postgresql::test_employer_recovery_is_not_an_external_bank_recipient",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_controlled_preview::test_preview_returns_candidate_amounts",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_controlled_preview::test_invalid_company_is_rejected[0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_controlled_preview::test_invalid_company_is_rejected[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_controlled_preview::test_invalid_company_is_rejected[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_controlled_preview::test_invalid_company_is_rejected[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_controlled_preview::test_invalid_company_is_rejected[1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_controlled_preview::test_invalid_instruction_is_rejected[0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_controlled_preview::test_invalid_instruction_is_rejected[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_controlled_preview::test_invalid_instruction_is_rejected[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_controlled_preview::test_invalid_instruction_is_rejected[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_controlled_preview::test_invalid_instruction_is_rejected[10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_controlled_preview::test_preview_never_changes_payroll",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_default_activation_is_denied",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_every_activation_requirement_is_mandatory[legal_rules_approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_every_activation_requirement_is_mandatory[document_authenticity_confirmed]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_every_activation_requirement_is_mandatory[priority_rules_approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_every_activation_requirement_is_mandatory[remainder_handling_approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_every_activation_requirement_is_mandatory[payroll_integration_enabled]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_declared_prerequisites_do_not_authorize_financial_execution",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_positive_deduction_remains_blocked[amount0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_positive_deduction_remains_blocked[amount1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_positive_deduction_remains_blocked[amount2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_invalid_deduction_remains_blocked[amount0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_invalid_deduction_remains_blocked[amount1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_invalid_deduction_remains_blocked[amount2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_zero_deduction_remains_allowed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d1_authorization_boundary::test_d1_missing_result_remains_allowed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_positive_amount_never_authorizes_posting[amount0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_positive_amount_never_authorizes_posting[amount1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_positive_amount_never_authorizes_posting[amount2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_positive_amount_never_authorizes_posting[amount3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_invalid_amount_never_authorizes_posting[amount0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_invalid_amount_never_authorizes_posting[amount1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_invalid_amount_never_authorizes_posting[amount2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_invalid_amount_never_authorizes_posting[amount3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_invalid_amount_never_authorizes_posting[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_invalid_amount_never_authorizes_posting[not-a-number]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_zero_amount_passes_guard_but_does_not_mean_posting",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_accounting_guard_precedes_any_journal_write",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_accounting_guard_precedes_existing_journal_lookup",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_accounting_service_does_not_own_commit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_api_owns_accounting_transaction",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_reversal_uses_existing_accounting_reversal_service",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_accounting_boundary::test_no_authorization_bypass_added_to_accounting_api",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d3_integrated_postgresql::test_d3_integrated_postgresql_e2e",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_d4_integrated_postgresql::test_d4_integrated_database_bridge_postgresql",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_policy::test_verified_evidence_resolves_classification",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_policy::test_missing_evidence_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_policy::test_unverified_evidence_rejected[pending]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_policy::test_unverified_evidence_rejected[rejected]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_policy::test_invalid_category_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_policy::test_missing_verifier_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_policy::test_blank_reference_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_policy::test_query_is_company_scoped",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_policy::test_invalid_identifiers_rejected[0-10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_policy::test_invalid_identifiers_rejected[1-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_service::test_pending_evidence",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_service::test_verified_evidence",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_service::test_verified_without_verifier_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_service::test_naive_verification_time_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_service::test_unverified_with_verifier_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_service::test_unknown_category_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_verification_service::test_pending_evidence_can_be_verified",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_verification_service::test_missing_evidence_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_verification_service::test_non_pending_evidence_rejected[verified]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_verification_service::test_non_pending_evidence_rejected[rejected]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_verification_service::test_invalid_identifiers_rejected[0-10-5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_verification_service::test_invalid_identifiers_rejected[1-0-5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_verification_service::test_invalid_identifiers_rejected[1-10-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_verification_service::test_verification_query_uses_row_lock_and_company",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_write_service::test_creates_pending_evidence",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_write_service::test_missing_instruction_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_write_service::test_duplicate_evidence_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_write_service::test_invalid_identifiers_rejected[0-10-5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_write_service::test_invalid_identifiers_rejected[1-0-5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_write_service::test_invalid_identifiers_rejected[1-10-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_write_service::test_invalid_category_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_evidence_write_service::test_instruction_query_is_company_scoped",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_partial_payment_accounting_and_idempotency",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_actual_bank_remittance_and_reversal_order[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_actual_bank_remittance_and_reversal_order[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_automatic_advance_withholds_only_confirmed_claim",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_later_payment_reversal_does_not_release_past_salary_capacity",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_withholding_http_details_permissions_and_company_isolation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_register_and_payslip_show_actual_partial_withholding",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_concurrent_payments_cannot_spend_confirmed_claim_twice",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_document_and_rule_http_independent_approval",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_opening_debt_partial_withholding_settles_without_new_income",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_historical_postgresql::test_historical_unauthorized_deduction_reversal",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_http_conflict_asgi::test_deduction_conflict_returns_http_409[GET-app.api.v1.payroll-read_payroll_register-/companies/1/payroll-periods/1/register-get_payroll_register-None-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_http_conflict_asgi::test_deduction_conflict_returns_http_409[POST-app.api.v1.payroll_calculations-generate_company_payroll_payslip-/companies/1/payroll-calculations/1/payslip/generate-generate_payroll_payslip-None-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_http_conflict_asgi::test_deduction_conflict_returns_http_409[POST-app.api.v1.payroll_disbursements-api_create_payroll_disbursement-/companies/1/payroll-calculations/1/disbursement-create_payroll_disbursement-payload2-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_http_conflict_asgi::test_deduction_conflict_returns_http_409[POST-app.api.v1.payroll_deductions-api_post_payroll_deduction_journal-/companies/1/payroll-deduction-results/1/accounting-journal-generate_and_post_payroll_deduction_journal-None-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_http_conflict_asgi::test_all_four_declared_routes_are_present",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_http_conflict_asgi::test_conflict_retains_business_error_inheritance",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_classification::test_classification[employer_statutory-20-20]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_classification::test_classification[enforcement_other-20-50]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_classification::test_classification[enforcement_special-50-50]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_classification::test_classification[minor_child_alimony-70-70]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_classification::test_unknown_category_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_classification::test_unverified_document_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_classification::test_missing_reference_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_evidence_contract::test_model_is_registered",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_evidence_contract::test_primary_key_uses_identity",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_evidence_contract::test_company_scoped_instruction_foreign_key",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_evidence_contract::test_constraint_names_fit_postgresql",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_evidence_contract::test_evidence_columns_exist",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_evidence_contract::test_migration_revision_chain",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_limit_service::test_verified_evidence_limits_requested_amount",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_limit_service::test_aggregate_remaining_is_enforced",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_limit_service::test_missing_verified_evidence_fails_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_limit_service::test_legal_limit_service_does_not_commit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_rule_contract::test_candidate_rules_require_legal_review[employer_statutory]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_rule_contract::test_candidate_rules_require_legal_review[enforcement_other]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_rule_contract::test_candidate_rules_require_legal_review[enforcement_special]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_rule_contract::test_candidate_rules_require_legal_review[minor_child_alimony]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_rule_contract::test_unapproved_rules_cannot_activate_payroll[employer_statutory]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_rule_contract::test_unapproved_rules_cannot_activate_payroll[enforcement_other]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_rule_contract::test_unapproved_rules_cannot_activate_payroll[enforcement_special]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_rule_contract::test_unapproved_rules_cannot_activate_payroll[minor_child_alimony]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_rule_contract::test_unknown_category_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_legal_rule_contract::test_candidate_percentages_match_classification",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_limit_policy::test_verified_aggregate_limits[20-2000.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_limit_policy::test_verified_aggregate_limits[50-5000.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_limit_policy::test_verified_aggregate_limits[70-7000.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_limit_policy::test_multiple_deductions_share_available_capacity",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_limit_policy::test_existing_over_limit_fails_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_limit_policy::test_unverified_percentage_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_limit_policy::test_invalid_money_is_rejected[value0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_limit_policy::test_invalid_money_is_rejected[value1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_limit_policy::test_invalid_money_is_rejected[value2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_limit_policy::test_zero_net_has_zero_deduction_capacity",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_equal_priority_is_proportional_and_order_independent",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_individual_cap_reallocates_remaining_capacity",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_later_priority_gets_only_remainder_and_preserves_claim_debt",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_residual_cent_is_deterministic",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_invalid_money_rejected[bad0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_invalid_money_rejected[bad1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_invalid_money_rejected[bad2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_invalid_money_rejected[bad3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_invalid_money_rejected[1.0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_invalid_money_rejected[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_no_silent_capacity_above_payment",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_duplicate_document_cannot_consume_twice",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_seeded_conservation_caps_and_priority_across_1000_cases",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_exception_ceiling_does_not_raise_other_claims_joint_limit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_two_assessments_do_not_double_one_instruction_limit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_allocator::test_grouped_allocation_conservation_priority_and_permutation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_guard::test_employee_date_and_company_scope",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_payment_guard::test_new_advances_and_instruction_added_before_posting",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_postgresql::test_payroll_deduction_real_postgresql_e2e",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_read_side_postgresql::test_unauthorized_deduction_register_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_read_side_safety::test_unauthorized_positive_deduction_is_blocked[amount0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_read_side_safety::test_unauthorized_positive_deduction_is_blocked[amount1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_read_side_safety::test_unauthorized_positive_deduction_is_blocked[amount2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_read_side_safety::test_zero_deduction_is_allowed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_read_side_safety::test_invalid_deduction_amount_is_blocked[amount0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_read_side_safety::test_invalid_deduction_amount_is_blocked[amount1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_read_side_safety::test_invalid_deduction_amount_is_blocked[amount2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_read_side_safety::test_invalid_deduction_amount_is_blocked[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_read_side_safety::test_invalid_deduction_amount_is_blocked[invalid]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_read_side_safety::test_register_has_authorization_guard",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_read_side_safety::test_employee_balance_has_fail_closed_contract",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_opening_balance",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_partial_allocation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_carry_forward_multiple_periods",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_identical_event_replay_is_noop",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_changed_amount_replay_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_over_allocation_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_cross_company_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_wrong_instruction_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_invalid_event_amount_blocked[0.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_invalid_event_amount_blocked[-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_invalid_event_amount_blocked[1.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_invalid_event_amount_blocked[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_invalid_event_amount_blocked[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_replay_from_event_history",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_manual_duplicate_history_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_corrupt_overallocated_history_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_original_ledger_is_immutable",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_replay_after_full_settlement",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_ledger::test_no_database_write_or_posting_dependency",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_persistence_postgresql::test_real_postgresql_remainder_persistence[deduction_ledger]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_source_reconciliation_success",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_no_events",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_full_settlement",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_company_isolation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_instruction_isolation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_source_original_amount_mismatch",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_currency_mismatch",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_original_amount[-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_original_amount[1.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_original_amount[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_original_amount[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_source_currency[uah]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_source_currency[UA]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_source_currency[UAHH]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_source_currency[U1H]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_source_currency[]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_identifiers[0-10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_identifiers[-1-10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_identifiers[1-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_identifiers[1--1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_identifiers[True-10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_source_snapshot_is_immutable",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_result_is_immutable",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_posting_remains_disabled",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_source_object",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_invalid_ledger_object",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_duplicate_events_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_reconciliation::test_no_database_dependencies",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_schema::test_tables_registered",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_schema::test_company_scoped_instruction_fk",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_schema::test_company_scoped_event_fk",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_schema::test_unique_constraints",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_schema::test_amounts_use_decimal_numeric",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_schema::test_required_fields_and_currency",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_schema::test_check_constraints",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_schema::test_event_lookup_index",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_schema::test_postgresql_ddl_compiles",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_schema::test_migration_contract",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_schema::test_no_payroll_posting_activation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_opening_remainder",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_partial_allocation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_sequential_allocations_and_carry_forward",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_full_settlement",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_duplicate_event_is_noop",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_new_event_cannot_exceed_outstanding",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_duplicate_event_does_not_change_state",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_cross_company_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_wrong_instruction_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_invalid_allocation_rejected[-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_invalid_allocation_rejected[0.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_invalid_allocation_rejected[1.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_invalid_allocation_rejected[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_invalid_allocation_rejected[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_invalid_original_amount_rejected[-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_invalid_original_amount_rejected[1.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_invalid_original_amount_rejected[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_invalid_original_amount_rejected[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_invalid_event_identifier_rejected[]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_invalid_event_identifier_rejected[ ]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_invalid_event_identifier_rejected[ a]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_invalid_event_identifier_rejected[a ]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_original_state_is_immutable",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_manual_invariant_violation_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_duplicate_event_ids_in_state_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_service::test_no_database_or_posting_dependency",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_transaction_required_before_db_access",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_invalid_inputs_fail_before_reads[change0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_invalid_inputs_fail_before_reads[change1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_invalid_inputs_fail_before_reads[change2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_invalid_inputs_fail_before_reads[change3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_invalid_inputs_fail_before_reads[change4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_invalid_inputs_fail_before_reads[change5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_invalid_inputs_fail_before_reads[change6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_invalid_inputs_fail_before_reads[change7]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_invalid_inputs_fail_before_reads[change8]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_invalid_inputs_fail_before_reads[change9]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_invalid_inputs_fail_before_reads[change10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_missing_instruction_fails_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_unsupported_instruction_method_fails_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_invalid_fixed_amount_fails_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_bridge_has_no_payment_or_posting_dependencies",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_db_bridge::test_bridge_imports_existing_reconciliation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_company_id[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_company_id[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_company_id[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_company_id[0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_company_id[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_company_id[1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_company_id[1.0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_instruction_id[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_instruction_id[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_instruction_id[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_instruction_id[0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_instruction_id[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_instruction_id[5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_persistence_invalid_instruction_id[5.0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_session_must_be_async_session",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_baseline_conservation_and_no_authorization",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_invalid_remittance_amount[bad0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_invalid_remittance_amount[bad1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_invalid_remittance_amount[bad2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_invalid_remittance_amount[bad3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_invalid_remittance_amount[10.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_invalid_remittance_amount[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_invalid_remainder_amount[bad0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_invalid_remainder_amount[bad1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_invalid_remainder_amount[bad2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_invalid_remainder_amount[bad3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_invalid_remainder_amount[30.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_invalid_remainder_amount[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_bad_currency_rejected[usd]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_bad_currency_rejected[EURO]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_bad_currency_rejected[U1H]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_bad_currency_rejected[]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_bad_currency_rejected[ UAH]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_bad_currency_rejected[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_cross_company_remainder_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_cross_company_remittance_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_source_identity_mismatch_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_remainder_conservation_tampering",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_remittance_conservation_tampering",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_plan_ceiling_exceeds_source",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_remainder_event_count_cannot_be_negative",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_remittance_event_count_cannot_be_negative",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_no_remittance_allocation_without_event",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_no_remainder_allocation_without_event",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening::test_technical_reconciliation_is_not_payment_proof",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_hardening_postgresql::test_real_postgresql_remittance_lock_isolation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_contract::test_public_persistence_operations_present",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_contract::test_no_service_commit_or_rollback",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_contract::test_no_payment_execution_dependencies",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_contract::test_transaction_is_mandatory",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_contract::test_invalid_identifiers_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_contract::test_transaction_scoped_advisory_lock_present",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_contract::test_row_locking_present",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_contract::test_persisted_reconciliation_required",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_contract::test_technical_event_replay",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_contract::test_technical_overallocation_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_contract::test_no_database_schema_change",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_contract::test_no_legal_authorization",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_postgresql::test_real_postgresql_remittance_persistence[deduction_ledger_immutability]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_valid_technical_readiness_does_not_authorize_payment",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes7]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes8]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes9]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes12]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes13]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes14]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes15]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_untrusted_or_inconsistent_inputs_fail_closed[changes16]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_invalid_accounting_lines_fail_closed[row_changes0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_invalid_accounting_lines_fail_closed[row_changes1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_invalid_accounting_lines_fail_closed[row_changes2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_invalid_accounting_lines_fail_closed[row_changes3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_invalid_accounting_lines_fail_closed[row_changes4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_invalid_accounting_lines_fail_closed[row_changes5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_invalid_accounting_lines_fail_closed[row_changes6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_invalid_accounting_lines_fail_closed[row_changes7]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_invalid_accounting_lines_fail_closed[row_changes8]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_invalid_accounting_lines_fail_closed[row_changes9]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_missing_instruction_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_duplicate_accounting_instruction_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_empty_accounting_preflights_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_caller_cannot_turn_candidate_amount_into_payment",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_readiness::test_result_is_immutable",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_valid_independent_reconciliation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_remainder_and_remittance_are_not_equated",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_no_payment_authorization",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_company_isolation_remainder",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_company_isolation_remittance",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_instruction_isolation_remainder",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_instruction_isolation_remittance",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_currency_mismatch_remainder",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_currency_mismatch_remittance",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_source_opening_tampering",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_remainder_conservation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_remittance_conservation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_remittance_ceiling_not_above_instruction",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_beneficiary_must_not_be_blank",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_beneficiary_cannot_contain_control_characters",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_zero_events_cannot_have_applied_remainder",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_zero_events_cannot_have_allocated_remittance",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_positive_event_count_requires_positive_remainder_total",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_positive_event_count_requires_positive_remittance_total",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_invalid_monetary_evidence[bad_amount0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_invalid_monetary_evidence[bad_amount1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_invalid_monetary_evidence[bad_amount2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_invalid_monetary_evidence[bad_amount3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_invalid_identity[0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_invalid_identity[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_invalid_identity[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_invalid_identity[1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_invalid_event_count[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_invalid_event_count[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_invalid_event_count[1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_immutable_reconciliation_result",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_service_has_no_database_dependency",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation::test_invalid_evidence_types_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_reconciliation_postgresql::test_real_postgresql_three_source_remittance_reconciliation[deduction_ledger]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_empty_plan",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_partial_remittance_allocations",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_full_allocation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_overallocation_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_exact_replay_is_noop",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_changed_payload_replay_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_company_isolation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_instruction_isolation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_beneficiary_binding",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_currency_binding",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_available_amount[-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_available_amount[1.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_available_amount[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_available_amount[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_event_amount[0.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_event_amount[-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_event_amount[1.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_event_amount[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_event_amount[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_currency[uah]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_currency[UA]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_currency[UAHH]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_currency[U1H]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_currency[]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_beneficiary[]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_beneficiary[ ]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_beneficiary[ bad]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_beneficiary[bad ]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_beneficiary[bad\\nreference]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_company_id[0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_company_id[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_company_id[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_invalid_company_id[1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_duplicate_history_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_reconstruction_rejects_overallocation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_source_is_immutable",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_event_is_immutable",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_no_execution_authorization",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_rules::test_no_database_or_payment_execution_dependencies",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_schema::test_tables_registered_in_metadata",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_schema::test_models_share_base_metadata",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_schema::test_plan_composite_fk",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_schema::test_event_composite_fk",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_schema::test_company_scoped_uniqueness",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_schema::test_money_types",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_schema::test_database_constraints",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_schema::test_migration_contains_immutable_triggers",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_schema::test_migration_has_no_data_transfer",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_schema::test_remittance_is_not_payment_execution",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_pending_record_is_structurally_valid_but_not_approved",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_approved_record_passes_snapshot_validation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_creator_cannot_approve_own_rule",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_unverified_category_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_wrong_category_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_expired_rule_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_revoked_rule_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_naive_approval_timestamp_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_pending_cannot_contain_approval_metadata",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_invalid_rule_version",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_invalid_legal_reference",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_invalid_creator[0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_invalid_creator[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_invalid_creator[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_invalid_creator[10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_invalid_creator[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_invalid_validity_period",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_datetime_not_accepted_as_effective_date",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_approval_before_validity_rejected_by_policy",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_revocation_before_approval",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_invalid_approver[0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_invalid_approver[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_invalid_approver[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_invalid_approver[20]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_invalid_approver[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_contract::test_hardening_revoked_record_cannot_reactivate",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_write_service::test_create_pending_success",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_write_service::test_create_denied_without_permission",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_write_service::test_create_invalid_category_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_write_service::test_approve_independent_actor_success",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_write_service::test_approve_creator_cannot_self_approve",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_write_service::test_approve_missing_permission",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_write_service::test_approve_wrong_company_not_found",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_write_service::test_approve_twice_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_write_service::test_revoke_approved_success",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_write_service::test_revoke_pending_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_write_service::test_revoke_missing_permission",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_write_service::test_permissions_are_separate",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_rule_approval_write_service::test_service_never_commits_or_rolls_back",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_source_reconciliation_postgresql::test_real_postgresql_source_reconciliation[deduction_ledger]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_postgresql::test_trusted_approval_real_postgresql_e2e",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_service::test_approved_company_rule_is_resolved",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_service::test_missing_approval_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_service::test_duplicate_approval_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_service::test_other_company_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_service::test_wrong_rule_version_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_service::test_pending_approval_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_service::test_revoked_approval_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_service::test_expired_approval_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_service::test_future_approval_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_service::test_self_approval_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_service::test_unknown_status_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_service::test_invalid_company_fails_before_db_read",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_trusted_approval_service::test_missing_version_fails_before_db_read",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_verified_limit::test_individual_limits[employer_statutory-5000-2000.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_verified_limit::test_individual_limits[enforcement_other-4000-2000.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_verified_limit::test_individual_limits[enforcement_special-7000-5000.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_verified_limit::test_individual_limits[minor_child_alimony-9000-7000.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_verified_limit::test_aggregate_limit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_verified_limit::test_alimony_aggregate_limit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_verified_limit::test_request_below_limit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_verified_limit::test_zero_net",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_verified_limit::test_negative_amounts[-1-100-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_verified_limit::test_negative_amounts[10000--1-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_verified_limit::test_negative_amounts[10000-100--1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_verified_limit::test_invalid_classification",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_premiums_absences_and_assistance_do_not_absorb_guarantee",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_part_time_uses_full_time_norm_and_half_guarantee",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_no_work_produces_no_top_up_and_high_salary_is_not_reduced",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_hourly_guarantee_and_minute_rounding",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_unclassified_income_cannot_hide_a_shortfall[manual_adjustment]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_unclassified_income_cannot_hide_a_shortfall[unknown]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_unclassified_income_cannot_hide_a_shortfall[rest_day]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_invalid_amounts_rejected[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_invalid_amounts_rejected[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_invalid_amounts_rejected[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_invalid_time_and_precision_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_context_requires_documented_valid_classification[context0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_context_requires_documented_valid_classification[context1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_context_requires_documented_valid_classification[context2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_context_requires_documented_valid_classification[context3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_context_requires_documented_valid_classification[context4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_migration::test_minimum_wage_roundtrip_and_history_guard",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_monthly_top_up_excludes_overtime_and_holiday_bonus",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_part_time_norm_is_explicit_and_saved_request_cannot_change",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_top_up_flows_through_taxes_and_balanced_journal",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_midmonth_work_arrangement_change_requires_documented_norm",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_documented_adjustment_classification_changes_only_eligible_basis[amount0-ordinary_salary-expected_gross0-expected_top_up0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_documented_adjustment_classification_changes_only_eligible_basis[amount1-holiday_bonus-expected_gross1-expected_top_up1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_adjustment_cannot_reduce_another_earning_category",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_supplements::test_night_windows_use_actual_time_and_dst",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_supplements::test_premium_is_only_increment_above_base_salary",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_supplements::test_real_payroll_extra_time_classification_and_freeze",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_supplements::test_migration_replaces_checks",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_supplements::test_attendance_elapsed_time_matches_night_window_across_clock_change",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_supplements::test_overnight_attendance_cannot_double_count_adjacent_date",
+    "status": "PASS"
+  }
+]

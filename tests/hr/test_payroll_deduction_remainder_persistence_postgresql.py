@@ -3,7 +3,6 @@
 All fixture writes are rolled back. No payroll posting.
 """
 
-import asyncio
 import os
 from decimal import Decimal
 from uuid import uuid4
@@ -13,11 +12,12 @@ from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
-    create_async_engine,
 )
-from sqlalchemy.pool import NullPool
 
-from app.core.database import engine as configured_engine
+from payroll_migrated_evidence_fixtures import (
+    migrated_evidence_engine, seed_deduction_ledger_identity,
+    assert_deduction_identity_rolled_back,
+)
 from app.services.payroll_deduction_remainder_persistence_service import (
     DeductionPersistenceError,
     open_persisted_remainder,
@@ -30,21 +30,13 @@ from app.services.payroll_deduction_remainder_persistence_service import (
     os.environ.get("RUN_POSTGRES_E2E") != "1",
     reason="Set RUN_POSTGRES_E2E=1",
 )
-def test_real_postgresql_remainder_persistence():
-    asyncio.run(_run_e2e())
+@pytest.mark.asyncio
+@pytest.mark.parametrize("migrated_evidence_engine", ["deduction_ledger"], indirect=True)
+async def test_real_postgresql_remainder_persistence(migrated_evidence_engine):
+    await _run_e2e(migrated_evidence_engine)
 
 
-async def _run_e2e():
-    url = configured_engine.url
-
-    assert url.get_backend_name() == "postgresql"
-    assert url.host in ("localhost", "127.0.0.1", "::1")
-    assert url.database is not None and url.database.startswith("erp_r3_copy_")
-
-    engine = create_async_engine(
-        url, poolclass=NullPool
-    )
-
+async def _run_e2e(engine):
     token = uuid4().hex
     key = "c3b2-" + token
     e1 = "c3b2-a-" + token
@@ -61,24 +53,7 @@ async def _run_e2e():
                     autoflush=False,
                 ) as db:
 
-                    fixture = (
-                        await db.execute(
-                            text("""
-                                SELECT ec.company_id, ec.id, u.id
-                                FROM employment_contracts ec
-                                CROSS JOIN users u
-                                ORDER BY ec.id, u.id
-                                LIMIT 1
-                            """)
-                        )
-                    ).one_or_none()
-
-                    assert fixture is not None, (
-                        "An existing local employment contract "
-                        "and user are required"
-                    )
-
-                    company, contract, actor = fixture
+                    company, contract, actor = await seed_deduction_ledger_identity(db)
 
                     instruction = (
                         await db.execute(
@@ -415,6 +390,7 @@ async def _run_e2e():
 
         # Fresh connection: test fixture must not persist.
         async with engine.connect() as verification:
+            await assert_deduction_identity_rolled_back(verification, company, contract, actor)
             instruction_count = (
                 await verification.execute(
                     text("""
