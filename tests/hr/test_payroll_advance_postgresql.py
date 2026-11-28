@@ -5,6 +5,7 @@ from decimal import Decimal
 from uuid import uuid4
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
@@ -199,11 +200,9 @@ async def _seed_identity(session):
 
 
 @pytest.mark.asyncio
-async def test_payroll_advance_real_postgresql_e2e():
-    engine = create_async_engine(
-        _postgres_url(),
-        pool_pre_ping=True,
-    )
+@pytest.mark.parametrize("migrated_evidence_engine", ["advance_financial"], indirect=True)
+async def test_payroll_advance_real_postgresql_e2e(migrated_evidence_engine):
+    engine = migrated_evidence_engine
 
     Session = async_sessionmaker(
         engine,

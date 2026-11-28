@@ -1,0 +1,33 @@
+.................................................                        [100%]
+=============================== warnings summary ===============================
+tests/hr/test_payroll_advance_basis.py: 15 warnings
+tests/hr/test_payroll_advance_monthly_clearing_db_negative.py: 12 warnings
+tests/hr/test_payroll_advance_multiline_clearing_postgresql.py: 22 warnings
+tests/hr/test_payroll_advance_postgresql.py: 8 warnings
+tests/hr/test_payroll_advance_tax_settlement_postgresql.py: 64 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_payroll_advance_monthly_clearing_db_negative.py: 1 warning
+tests/hr/test_payroll_advance_multiline_clearing_postgresql.py: 8 warnings
+tests/hr/test_payroll_advance_postgresql.py: 1 warning
+tests/hr/test_payroll_advance_tax_settlement_postgresql.py: 17 warnings
+  /Users/anastasia/Projects/erp_system/app/services/accounting_posting.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    journal_entry.posted_at = datetime.utcnow()
+
+tests/hr/test_payroll_advance_postgresql.py::test_payroll_advance_real_postgresql_e2e[advance_financial]
+tests/hr/test_payroll_advance_tax_settlement_postgresql.py::test_advance_then_monthly_settlement_and_historical_reversal[personal_income_tax-advance_amount0-monthly_total0]
+tests/hr/test_payroll_advance_tax_settlement_postgresql.py::test_advance_then_monthly_settlement_and_historical_reversal[military_levy-advance_amount1-monthly_total1]
+tests/hr/test_payroll_advance_tax_settlement_postgresql.py::test_advance_then_monthly_settlement_and_historical_reversal[unified_social_contribution-advance_amount2-monthly_total2]
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:955: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    posted_at=datetime.utcnow(),
+
+tests/hr/test_payroll_advance_postgresql.py::test_payroll_advance_real_postgresql_e2e[advance_financial]
+tests/hr/test_payroll_advance_tax_settlement_postgresql.py::test_advance_then_monthly_settlement_and_historical_reversal[personal_income_tax-advance_amount0-monthly_total0]
+tests/hr/test_payroll_advance_tax_settlement_postgresql.py::test_advance_then_monthly_settlement_and_historical_reversal[military_levy-advance_amount1-monthly_total1]
+tests/hr/test_payroll_advance_tax_settlement_postgresql.py::test_advance_then_monthly_settlement_and_historical_reversal[unified_social_contribution-advance_amount2-monthly_total2]
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:977: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    original_entry.reversed_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+49 passed, 156 warnings in 24.83s

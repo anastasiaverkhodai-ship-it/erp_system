@@ -171,6 +171,9 @@ async def migrated_evidence_engine(request):
             # Exercise real rejecting triggers, not only ACL rejection. Restored below.
             column_updates["payroll_deduction_remittance_plans"] += ["available_amount"]
             column_updates["payroll_deduction_remittance_events"] = ["amount"]
+    elif profile == "advance_migration_read":
+        tables = ("alembic_version", "payroll_advance_tax_remittances")
+        inserts, column_updates = set(), {}
     elif profile == "cash_inventory":
         tables = ("cash_desks", "payments", "journal_entries", "payroll_disbursements",
                   "cash_desk_opening_evidence", "cash_desk_opening_reviews")

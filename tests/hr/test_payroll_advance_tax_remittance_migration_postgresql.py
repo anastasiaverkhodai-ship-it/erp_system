@@ -3,6 +3,7 @@
 import os
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy import text
 from alembic.config import Config
 from alembic.script import ScriptDirectory
@@ -21,8 +22,9 @@ pytestmark = [
 ]
 
 
-async def test_advance_tax_remittance_real_migration(migrated_copy_engine):
-    async with migrated_copy_engine.connect() as db:
+@pytest.mark.parametrize("migrated_evidence_engine", ["advance_migration_read"], indirect=True)
+async def test_advance_tax_remittance_real_migration(migrated_evidence_engine):
+    async with migrated_evidence_engine.connect() as db:
         revision = (
             await db.execute(
                 text("SELECT version_num FROM alembic_version")
@@ -143,56 +145,3 @@ async def test_advance_tax_remittance_real_migration(migrated_copy_engine):
     print("R6-B2-A CHECK CONSTRAINTS = PASS")
     print("R6-B2-A NEW TABLE INITIAL ROWS = ZERO")
 
-
-import pytest_asyncio
-from sqlalchemy.engine import make_url
-from sqlalchemy.ext.asyncio import create_async_engine
-from sqlalchemy.pool import NullPool
-
-from app.core.config import settings
-
-
-@pytest_asyncio.fixture
-async def migrated_copy_engine():
-    if os.getenv("RUN_POSTGRES_E2E") != "1":
-        raise RuntimeError("PostgreSQL E2E mode required")
-
-    url = make_url(settings.database_url)
-
-    if (
-        url.get_backend_name() != "postgresql"
-        or url.host not in ("localhost", "127.0.0.1", "::1")
-        or not (url.database or "").startswith("erp_r3_copy_")
-    ):
-        raise RuntimeError(
-            "STOP: Refusing non-isolated PostgreSQL target"
-        )
-
-    engine = create_async_engine(url, poolclass=NullPool)
-
-    try:
-        async with engine.connect() as connection:
-            database_name = (
-                await connection.execute(
-                    text("SELECT current_database()")
-                )
-            ).scalar_one()
-
-            assert database_name == url.database
-
-            revision = (
-                await connection.execute(
-                    text("SELECT version_num FROM alembic_version")
-                )
-            ).scalar_one()
-
-            assert revision == ScriptDirectory.from_config(Config("alembic.ini")).get_heads()[0]
-
-            await connection.rollback()
-
-        print("R6-B2-A ISOLATED DATABASE TARGET = VERIFIED")
-
-        yield engine
-
-    finally:
-        await engine.dispose()

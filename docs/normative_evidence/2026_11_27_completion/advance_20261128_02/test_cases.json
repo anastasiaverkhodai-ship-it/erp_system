@@ -1,0 +1,198 @@
+[
+  {
+    "id": "tests.hr.test_payroll_advance_api_access::test_advance_endpoints_reject_user_without_company_permission[GET-/companies/1/payroll-periods/2/employment-contracts/3/advance-None-get_payroll_advance]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_api_access::test_advance_endpoints_reject_user_without_company_permission[GET-/companies/1/payroll-periods/2/employment-contracts/3/advance-basis?advance_percentage=40-None-derive_payroll_advance_basis]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_api_access::test_advance_endpoints_reject_user_without_company_permission[POST-/companies/1/payroll-advances-payload2-create_automatic_payroll_advance]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_api_access::test_advance_endpoints_reject_user_without_company_permission[POST-/companies/1/payroll-advances/3/bank-reconciliations-payload3-reconcile_payroll_advance]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_api_access::test_advance_endpoints_reject_user_without_company_permission[POST-/companies/1/payroll-advances/3/bank-reconciliations/4/reverse-None-unmatch_payroll_advance]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_basis::test_advance_basis_requires_complete_first_half_and_uses_full_month_norm[monthly]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_basis::test_advance_basis_requires_complete_first_half_and_uses_full_month_norm[hourly]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_basis::test_advance_basis_requires_complete_first_half_and_uses_full_month_norm[mid_month_change]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_monthly_clearing_db_negative::test_clearing_rejects_unmatched_sources_without_db_leaks",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_monthly_tax_clearing::test_partial_remittance_and_final_balance",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_monthly_tax_clearing::test_no_remittance_is_not_treated_as_payment",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_monthly_tax_clearing::test_full_remittance",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_monthly_tax_clearing::test_invalid_clearing_rejected[double_advance]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_monthly_tax_clearing::test_invalid_clearing_rejected[wrong_monthly_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_monthly_tax_clearing::test_invalid_clearing_rejected[wrong_advance_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_monthly_tax_clearing::test_invalid_clearing_rejected[excess_pit_remittance]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_monthly_tax_clearing::test_invalid_clearing_rejected[excess_advance_tax]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_monthly_tax_clearing::test_invalid_clearing_rejected[negative_remittance]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_monthly_tax_clearing::test_invalid_clearing_rejected[fractional_cent]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_monthly_tax_clearing::test_invalid_clearing_rejected[missing_component]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_monthly_tax_clearing::test_invalid_clearing_rejected[nonfinite_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_multiline_clearing_postgresql::test_real_posted_clearing_rejects_multiline_statutory_taxes",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_multiline_guard_contract::test_duplicate_employee_component_rejected[personal_income_tax]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_multiline_guard_contract::test_duplicate_employee_component_rejected[military_levy]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_multiline_guard_contract::test_single_lines_accepted",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_multiline_guard_contract::test_usc_ignored_by_employee_withholding_guard",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_multiline_guard_contract::test_empty_lines_do_not_create_components",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_multiline_guard_contract::test_duplicate_after_usc_still_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_postgresql::test_payroll_advance_real_postgresql_e2e[advance_financial]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_remittance_migration_postgresql::test_advance_tax_remittance_real_migration[advance_migration_read]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_settlement_api::test_usc_advance_requires_both_company_permissions[permissions0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_settlement_api::test_usc_advance_requires_both_company_permissions[permissions1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_settlement_api::test_usc_advance_requires_both_company_permissions[permissions2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_settlement_api::test_advance_commit_failure_rolls_back",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_settlement_postgresql::test_advance_then_monthly_settlement_and_historical_reversal[personal_income_tax-advance_amount0-monthly_total0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_settlement_postgresql::test_advance_then_monthly_settlement_and_historical_reversal[military_levy-advance_amount1-monthly_total1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_settlement_postgresql::test_advance_then_monthly_settlement_and_historical_reversal[unified_social_contribution-advance_amount2-monthly_total2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_settlement_postgresql::test_advance_snapshot_cannot_impersonate_another_employee",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_source_proof::test_exact_source_proof_does_not_authorize_clearing",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_source_proof::test_inconsistent_snapshot_is_blocked[gross]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_source_proof::test_inconsistent_snapshot_is_blocked[paid]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_source_proof::test_inconsistent_snapshot_is_blocked[tax_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_source_proof::test_inconsistent_snapshot_is_blocked[tax_rate]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_source_proof::test_inconsistent_snapshot_is_blocked[duplicate]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_source_proof::test_inconsistent_snapshot_is_blocked[source]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_source_proof::test_inconsistent_snapshot_is_blocked[request]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_source_proof::test_inconsistent_snapshot_is_blocked[legacy]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_source_proof::test_enforcement_deduction_preserves_advance_gross_and_tax_source",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_source_proof::test_non_tax_withholding_cannot_be_added_on_top_of_original_net",
+    "status": "PASS"
+  }
+]
