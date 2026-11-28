@@ -16,11 +16,12 @@ from decimal import Decimal
 from uuid import uuid4
 
 import pytest
-from sqlalchemy import select, text
-from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
-from sqlalchemy.pool import NullPool
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.database import engine as configured_engine
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
+from app.models.company import Company
+from app.models.user import User
 
 from app.models.payroll_deduction_rule_approval import (
     PayrollDeductionRuleApproval,
@@ -78,32 +79,13 @@ def approved_status_value():
 
 
 @pytest.mark.asyncio
-async def test_real_postgresql_approved_aggregation_rollback():
+@pytest.mark.parametrize("migrated_evidence_engine", ["deduction"], indirect=True)
+async def test_real_postgresql_approved_aggregation_rollback(migrated_evidence_engine):
     assert os.getenv("RUN_POSTGRES_E2E") == "1"
 
-    url = configured_engine.url
-
-    # This E2E may insert rollback-only fixtures.
-    # Never execute it against a remote database.
-    if url.host not in {"localhost", "127.0.0.1", "::1"}:
-        pytest.fail(
-            "E2E requires local PostgreSQL; "
-            f"configured host is {url.host!r}"
-        )
-
-    if any(
-        value in (url.database or "").lower()
-        for value in ("production", "prod_db", "live_db")
-    ):
-        pytest.fail(
-            "E2E refuses a production-like database name"
-        )
-
-    engine = create_async_engine(
-        url,
-        poolclass=NullPool,
-        echo=False,
-    )
+    # The shared fixture requires an explicitly named disposable database,
+    # keeps real migration triggers, and restores every temporary privilege.
+    engine = migrated_evidence_engine
 
     temporary_id = None
 
@@ -118,42 +100,20 @@ async def test_real_postgresql_approved_aggregation_rollback():
                     autoflush=False,
                 ) as db:
 
-                    # Discover existing fixture identities.
-                    # These SELECT queries never change data.
-                    company_id = (
-                        await db.execute(
-                            text(
-                                "SELECT id FROM companies "
-                                "ORDER BY id LIMIT 1"
-                            )
-                        )
-                    ).scalar_one_or_none()
-
-                    user_ids = (
-                        await db.execute(
-                            text(
-                                "SELECT id FROM users "
-                                "ORDER BY id LIMIT 2"
-                            )
-                        )
-                    ).scalars().all()
-
-                    if company_id is None:
-                        pytest.fail(
-                            "No company fixture in local PostgreSQL"
-                        )
-
-                    if not user_ids:
-                        pytest.fail(
-                            "No user fixture in local PostgreSQL"
-                        )
-
-                    created_by = user_ids[0]
-                    approved_by = (
-                        user_ids[1]
-                        if len(user_ids) > 1
-                        else user_ids[0]
-                    )
+                    # Own all identities in this rollback-only transaction.
+                    # Empty copies and test order must not affect this scenario.
+                    token = uuid4().hex
+                    company = Company(name=f"Aggregation rollback {token}")
+                    actors = [User(
+                        email=f"aggregation-{token}-{i}@example.invalid",
+                        password_hash="not-a-login", first_name="Test",
+                        last_name=f"Reviewer {i}",
+                    ) for i in range(2)]
+                    db.add_all([company, *actors])
+                    await db.flush()
+                    company_id = company.id
+                    created_by, approved_by = (actor.id for actor in actors)
+                    assert created_by != approved_by
 
                     approval = PayrollDeductionRuleApproval(
                         company_id=company_id,
@@ -333,6 +293,12 @@ async def test_real_postgresql_approved_aggregation_rollback():
         assert remaining is None, (
             "Temporary approval leaked after rollback"
         )
+        async with engine.connect() as verify_conn:
+            assert await verify_conn.scalar(select(Company.id).where(
+                Company.id == company_id)) is None
+            assert not (await verify_conn.execute(select(User.id).where(
+                User.id.in_([created_by, approved_by])))).scalars().all()
+
 
         print("ROLLBACK ZERO-LEAK = PASS")
         print("REAL POSTGRESQL APPROVED-ROW E2E = PASS")

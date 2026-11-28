@@ -1,0 +1,190 @@
+[
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_employee_usc_limits_and_rounding_independent_of_call_order[amounts0-8000-10000-expected_bases0-1760]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_employee_usc_limits_and_rounding_independent_of_call_order[amounts1-None-10000-expected_bases1-2200]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_employee_usc_limits_and_rounding_independent_of_call_order[amounts2-None-None-expected_bases2-2.20]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_missing_employee_contract_calculation_blocks_tax",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_changed_peer_is_not_combined_with_saved_usc",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_employee_benefit_is_once_and_subject_to_aggregate_income[amounts0-3000-1600-1600-162]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_employee_benefit_is_once_and_subject_to_aggregate_income[amounts1-3000-1600-0-630]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_employee_usc_floor_excludes_disability_and_zero_income[rate0-amounts0-126.15]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_employee_usc_floor_excludes_disability_and_zero_income[rate1-amounts1-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_single_contract_usc_floor_eligibility[primary-rate0-1000-1760]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_single_contract_usc_floor_eligibility[primary-rate1-1000-84.10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_single_contract_usc_floor_eligibility[external_secondary-rate2-1000-220]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_single_contract_usc_floor_eligibility[primary-rate3-0-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_midmonth_tax_policy_is_not_applied_retroactively[profile]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_midmonth_tax_policy_is_not_applied_retroactively[base_rule]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_single_contract_requires_current_uah_earnings[currency]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_single_contract_requires_current_uah_earnings[revision]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_ended_contract_uses_policy_on_last_employment_day",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_midmonth_company_rate_requires_dated_income",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_contract_must_cover_payroll_income_period[cancelled]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_employee_tax_base::test_contract_must_cover_payroll_income_period[outside_period]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_tax_policy_api::test_tax_policy_api_dates_entitlement_and_history",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_premiums_absences_and_assistance_do_not_absorb_guarantee",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_part_time_uses_full_time_norm_and_half_guarantee",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_no_work_produces_no_top_up_and_high_salary_is_not_reduced",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_hourly_guarantee_and_minute_rounding",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_unclassified_income_cannot_hide_a_shortfall[manual_adjustment]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_unclassified_income_cannot_hide_a_shortfall[unknown]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_unclassified_income_cannot_hide_a_shortfall[rest_day]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_invalid_amounts_rejected[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_invalid_amounts_rejected[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_invalid_amounts_rejected[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_invalid_time_and_precision_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_context_requires_documented_valid_classification[context0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_context_requires_documented_valid_classification[context1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_context_requires_documented_valid_classification[context2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_context_requires_documented_valid_classification[context3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage::test_context_requires_documented_valid_classification[context4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_monthly_top_up_excludes_overtime_and_holiday_bonus",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_part_time_norm_is_explicit_and_saved_request_cannot_change",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_top_up_flows_through_taxes_and_balanced_journal",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_midmonth_work_arrangement_change_requires_documented_norm",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_documented_adjustment_classification_changes_only_eligible_basis[amount0-ordinary_salary-expected_gross0-expected_top_up0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_documented_adjustment_classification_changes_only_eligible_basis[amount1-holiday_bonus-expected_gross1-expected_top_up1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_postgresql::test_adjustment_cannot_reduce_another_earning_category",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_tax_rules_postgresql::test_payroll_tax_rules_real_postgresql_e2e[tax_rules]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_settlement_migrations::test_settlement_migrations_roundtrip",
+    "status": "PASS"
+  }
+]

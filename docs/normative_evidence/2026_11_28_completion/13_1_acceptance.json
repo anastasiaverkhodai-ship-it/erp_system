@@ -1,0 +1,86 @@
+{
+  "subphase": "13.1",
+  "date": "2026-11-28",
+  "technical_gate": "PASS",
+  "full_normative_acceptance": "PENDING_INDEPENDENT_REVIEW",
+  "source_review": "docs/normative_evidence/2026_11_28_completion/rules_source_review.json",
+  "evidence": [
+    {
+      "report": "docs/normative_evidence/2026_11_27_completion/aggregation_20261128_01/orchestration.json",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "paths": [
+        "tests/hr/test_payroll_deduction_aggregation_approved_postgresql.py"
+      ]
+    },
+    {
+      "report": "docs/normative_evidence/2026_11_27_completion/tax_rules_20261128_02/orchestration.json",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "paths": [
+        "tests/hr/test_payroll_tax_rules_postgresql.py"
+      ]
+    },
+    {
+      "report": "docs/normative_evidence/2026_11_27_completion/rules_20261128_03/orchestration.json",
+      "counts": {
+        "PASS": 47,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "paths": [
+        "tests/hr/test_payroll_employee_tax_base.py",
+        "tests/hr/test_payroll_tax_policy_api.py",
+        "tests/hr/test_payroll_minimum_wage.py",
+        "tests/hr/test_payroll_minimum_wage_postgresql.py",
+        "tests/hr/test_payroll_tax_rules_postgresql.py",
+        "tests/hr/test_payroll_settlement_migrations.py"
+      ]
+    },
+    {
+      "report": "docs/normative_evidence/2026_11_27_completion/rules_evidence_20261128_01/orchestration.json",
+      "counts": {
+        "PASS": 28,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "paths": [
+        "tests/hr/test_payroll_tax_evidence_service.py",
+        "tests/hr/test_payroll_tax_evidence_review_audit.py",
+        "tests/hr/test_payroll_tax_evidence_api.py",
+        "tests/hr/test_payroll_minimum_wage_migration.py"
+      ]
+    }
+  ],
+  "protected_files": {
+    "count": 119,
+    "unchanged": true
+  },
+  "production_accessed": false,
+  "approved_mappings": 0,
+  "official_generation": "BLOCKED",
+  "phase13": "OPEN",
+  "acceptance_scope": [
+    "Dated tax bases and employee aggregation",
+    "Tax policy access and source evidence",
+    "Independent evidence reviewer and retained decisions",
+    "Minimum wage classification and limits",
+    "Migration preservation and rollback",
+    "Approval aggregation rollback without inherited identities"
+  ],
+  "remaining": [
+    "Independent normative acceptance of the scope and form mappings",
+    "Other functional subphases have their own gates",
+    "Final candidate-wide regression and delivery"
+  ]
+}

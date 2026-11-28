@@ -1,0 +1,10 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/hr/test_payroll_deduction_aggregation_approved_postgresql.py::test_real_postgresql_approved_aggregation_rollback[deduction]
+tests/hr/test_payroll_deduction_aggregation_approved_postgresql.py::test_real_postgresql_approved_aggregation_rollback[deduction]
+tests/hr/test_payroll_deduction_aggregation_approved_postgresql.py::test_real_postgresql_approved_aggregation_rollback[deduction]
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 3 warnings in 0.71s

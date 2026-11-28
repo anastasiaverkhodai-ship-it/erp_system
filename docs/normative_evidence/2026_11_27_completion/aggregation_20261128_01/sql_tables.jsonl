@@ -1,0 +1,1 @@
+{"test": "tests/hr/test_payroll_deduction_aggregation_approved_postgresql.py::test_real_postgresql_approved_aggregation_rollback[deduction]", "tables": ["companies", "payroll_deduction_rule_approvals", "users"]}

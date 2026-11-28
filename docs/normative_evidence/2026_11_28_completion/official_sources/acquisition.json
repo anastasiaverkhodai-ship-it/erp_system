@@ -1,0 +1,176 @@
+{
+  "sources": [
+    {
+      "file": "order243.pdf",
+      "url": "https://mof.gov.ua/storage/files/%D0%9D%D0%B0%D0%BA%D0%B0%D0%B7%20243.pdf",
+      "authority_host": "mof.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:29.790291+00:00",
+      "normative_approval": false,
+      "curl_exit": 56,
+      "status": "FETCH_UNAVAILABLE",
+      "error": "curl: (56) The requested URL returned error: 403\n"
+    },
+    {
+      "file": "order284.pdf",
+      "url": "https://mof.gov.ua/storage/files/%D0%9D%D0%B0%D0%BA%D0%B0%D0%B7%20284.pdf",
+      "authority_host": "mof.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:29.790739+00:00",
+      "normative_approval": false,
+      "curl_exit": 56,
+      "status": "FETCH_UNAVAILABLE",
+      "error": "curl: (56) The requested URL returned error: 403\n"
+    },
+    {
+      "file": "amendments284.pdf",
+      "url": "https://mof.gov.ua/storage/files/%D0%97%D0%BC%D1%96%D0%BD%D0%B8%20%D0%BD%D0%B0%D0%BA%D0%B0%D0%B7%20284.pdf",
+      "authority_host": "mof.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:29.792926+00:00",
+      "normative_approval": false,
+      "curl_exit": 56,
+      "status": "FETCH_UNAVAILABLE",
+      "error": "curl: (56) The requested URL returned error: 403\n"
+    },
+    {
+      "file": "mof_index.html",
+      "url": "https://www.mof.gov.ua/uk/orders_of_the_Ministry_of_Finance_of_Ukraine_in_2026.",
+      "authority_host": "www.mof.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:29.794843+00:00",
+      "normative_approval": false,
+      "curl_exit": 56,
+      "status": "FETCH_UNAVAILABLE",
+      "error": "curl: (56) The requested URL returned error: 403\n"
+    },
+    {
+      "file": "order243_rada.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0751-26",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:30.201035+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "1347d0c5e80d715255989c523098e3ae5190dd305c27b31dc2fcb550ac3e44b9",
+      "bytes": 35307
+    },
+    {
+      "file": "order284_rada.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0780-26",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:30.201180+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "8dc7f930b42c6537e7f8aba2bcc2eb903c36bc1d3a3671d9725ee8312f1baf8e",
+      "bytes": 79440
+    },
+    {
+      "file": "order4_20260717.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20260717",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:30.214400+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "9720feac30ee6825387df544ef49a35eace501070163948b59ed82bb0b46c36d",
+      "bytes": 37992
+    },
+    {
+      "file": "order4_current.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:30.263193+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "FETCH_UNAVAILABLE",
+      "error": ""
+    },
+    {
+      "file": "order4_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:30.468562+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "89f6b9ce5db9c52751c4a47cff7b609735abe4201eabfc35989e1d05f88c1229",
+      "bytes": 358367
+    },
+    {
+      "file": "tax_code.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/2755-17",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:32.214523+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "FETCH_UNAVAILABLE",
+      "error": ""
+    },
+    {
+      "file": "usc_law.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/2464-17",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:32.297148+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "FETCH_UNAVAILABLE",
+      "error": ""
+    },
+    {
+      "file": "labour_code.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/322-08",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:32.321209+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "FETCH_UNAVAILABLE",
+      "error": ""
+    },
+    {
+      "file": "average100.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/100-95-%D0%BF",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:32.393363+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "FETCH_UNAVAILABLE",
+      "error": ""
+    },
+    {
+      "file": "insurance1266.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:32.408307+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "b8e78e2973dac5274992d7614517327aa07e54fc2b965dee5806ae6d7bbc210f",
+      "bytes": 134323
+    },
+    {
+      "file": "pfu_effective.html",
+      "url": "https://www.pfu.gov.ua/kr/438643-pro-zminy-do-poryadku-podannya-ob-yednanoyi-zvitnosti-z-yesv-ta-pdfo/",
+      "authority_host": "www.pfu.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:32.426722+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "bfeb187885b3dc81ae0fd6f2c6fa5f8694728f044de0999984cc35d3b02a5910",
+      "bytes": 99581
+    },
+    {
+      "file": "dps_forms.html",
+      "url": "https://www.tax.gov.ua/data/material/000/006/58768/Forms_deklar.htm",
+      "authority_host": "www.tax.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:32.502085+00:00",
+      "normative_approval": false,
+      "curl_exit": 56,
+      "status": "FETCH_UNAVAILABLE",
+      "error": "curl: (56) The requested URL returned error: 403\n"
+    }
+  ],
+  "approved_mappings": 0,
+  "web_alternatives": {
+    "mof_index": "accessible via web tool",
+    "rada_order243": "web timeout",
+    "rada_order4_dated": "web timeout"
+  }
+}

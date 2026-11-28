@@ -1,0 +1,6 @@
+[
+  {
+    "id": "tests.hr.test_payroll_tax_rules_postgresql::test_payroll_tax_rules_real_postgresql_e2e[tax_rules]",
+    "status": "PASS"
+  }
+]

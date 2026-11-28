@@ -1,0 +1,98 @@
+{
+  "sources": [
+    {
+      "file": "order243_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0751-26/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:00.312844+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "320ba3b67fe8512cb0dc93658b3ab5e7b404e43204e7b58537621be83a0bc1bd",
+      "bytes": 350858
+    },
+    {
+      "file": "order4_dated_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20260717/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:00.313105+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "744f1fb5c908f87aebdfedeb570f7a674373d697632118710eff793209955a9f",
+      "bytes": 358367
+    },
+    {
+      "file": "tax_code_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/2755-17/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:00.313237+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+      "bytes": 9495660
+    },
+    {
+      "file": "usc_law_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/2464-17/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:00.318227+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "1e7af76ec704213149a7b77bc9bc26095bb21c2d2c39a8defaa84e215e90902b",
+      "bytes": 658721
+    },
+    {
+      "file": "labour_code_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:03.034486+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "7f077a8d712d818e167647dae6e08aac9db45a4cdf45ce4bef2e79140aed1e95",
+      "bytes": 915214
+    },
+    {
+      "file": "average100_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/100-95-%D0%BF/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:03.137478+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "2f70516df72938ed0006e496b8ba9eb3b46a06236fb62acd135bfbd7fe85c9b5",
+      "bytes": 64513
+    },
+    {
+      "file": "order4_20250101_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20250101/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:03.569135+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "1dea33a57b774f0dc6a1c1396b6834ec7f6021153df015b76236f3e10336802d",
+      "bytes": 987576
+    },
+    {
+      "file": "order4_20260101_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20260101/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:05.188729+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "0388988afedf9f82d08a1799935c8873549e7e3a93876b7a34e287a78c2b1762",
+      "bytes": 280326
+    }
+  ],
+  "approved_mappings": 0,
+  "web_alternatives": {
+    "mof_index": "accessible via web tool",
+    "rada_order243": "web timeout",
+    "rada_order4_dated": "web timeout"
+  }
+}

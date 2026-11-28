@@ -1,0 +1,43 @@
+{
+  "sources": [
+    {
+      "file": "budget2026_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/4695-20/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:43:30.578175+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "3d8297b85da5be014d7b61d995f679ce81d6da2f18bf36e0651bd0dc0623839d",
+      "bytes": 256093
+    },
+    {
+      "file": "budget2026_initial.html",
+      "url": "https://data.rada.gov.ua/ogd/zak/perv/text/d550190.htm",
+      "authority_host": "data.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:43:30.579658+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "2ec3e4ccc1411250bad8d2894b61829b2f9b3722bc340e8c87b940af10c306fd",
+      "bytes": 266606
+    },
+    {
+      "file": "pay_law_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/108/95-%D0%B2%D1%80/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:43:30.581877+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "c0d5d35ef8b0be92d79254893cf4c38090727cf19d363aaf62c4ed66403119eb",
+      "bytes": 97802
+    }
+  ],
+  "approved_mappings": 0,
+  "web_alternatives": {
+    "mof_index": "accessible via web tool",
+    "rada_order243": "web timeout",
+    "rada_order4_dated": "web timeout"
+  }
+}

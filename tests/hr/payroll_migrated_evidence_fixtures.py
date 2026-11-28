@@ -1,0 +1,355 @@
+"""Scoped runtime privileges for real migration-owned evidence E2E only."""
+import pytest_asyncio
+
+
+@pytest_asyncio.fixture
+async def migrated_evidence_engine(request):
+    """Explicit seed/row-lock ACLs on a fully migrated disposable database.
+
+    Keep migration-owned public tables and their real triggers. Restore added
+    privileges after this fixture so subsequent negative tests cannot inherit
+    this writer's access. Never change role membership or production ACLs.
+    """
+    import os
+    import re
+    from sqlalchemy import text
+    from sqlalchemy.engine import make_url
+    from sqlalchemy.ext.asyncio import create_async_engine
+    from sqlalchemy.pool import NullPool
+
+    assert os.environ.get("RUN_POSTGRES_E2E") == "1"
+    runtime = make_url(os.environ["DATABASE_URL"])
+    observer = make_url(os.environ["ERP_TEST_OBSERVER_DATABASE_URL"])
+    assert re.fullmatch(r"erp_r3_copy_[0-9a-f]{16}", runtime.database or "")
+    assert observer.database == runtime.database
+    assert runtime.host in ("localhost", "127.0.0.1", "::1")
+    assert observer.host in (None, "localhost", "127.0.0.1", "::1")
+    assert (runtime.port or 5432) == (observer.port or 5432) == 5432
+    assert not runtime.query and not observer.query
+    assert runtime.username == "erp_user" and observer.username == "anastasia"
+    engine = create_async_engine(runtime.set(drivername="postgresql+asyncpg"),
+        poolclass=NullPool, connect_args={"server_settings": {"search_path": "public"}})
+    owner = create_async_engine(observer.set(drivername="postgresql+asyncpg"), poolclass=NullPool)
+    # Executed E2E reads plus dependencies of triggers on the write allowlist.
+    tables = ('accounting_periods',
+     'accounts',
+     'alembic_version',
+     'bank_accounts',
+     'cash_desks',
+     'companies',
+     'employee_salary_rates',
+     'employees',
+     'employment_contracts',
+     'employment_events',
+     'employment_schedule_assignments',
+     'hr_changes',
+     'journal_entries',
+     'journal_entry_lines',
+     'leave_requests',
+     'payments',
+     'payroll_advance_tax_remittances',
+     'payroll_advances',
+     'payroll_attendance_correction_requests',
+     'payroll_attendance_corrections',
+     'payroll_calculation_lines',
+     'payroll_calculations',
+     'payroll_corrections',
+     'payroll_d5_professional_evidence',
+     'payroll_d6_evidence',
+     'payroll_d6_evidence_reviews',
+     'payroll_dated_statutory_seals',
+     'payroll_deduction_assessments',
+     'payroll_deduction_beneficiaries',
+     'payroll_deduction_instructions',
+     'payroll_deduction_legal_evidence',
+     'payroll_deduction_results',
+     'payroll_deduction_rule_approval_events',
+     'payroll_deduction_rule_approvals',
+     'payroll_disbursements',
+     'payroll_earnings_history',
+     'payroll_employee_tax_profiles',
+     'payroll_input_salary_slices',
+     'payroll_inputs',
+     'payroll_insurance_evidence',
+     'payroll_insurance_funding',
+     'payroll_leave_compensation_extra_sources',
+     'payroll_leave_compensations',
+     'payroll_leave_corrections',
+     'payroll_paid_income',
+     'payroll_periods',
+     'payroll_recipient_remittance_lines',
+     'payroll_recipient_remittances',
+     'payroll_regulatory_internal_snapshots',
+     'payroll_regulatory_report_rows',
+     'payroll_regulatory_reports',
+     'payroll_severance_adjustment_journals',
+     'payroll_severance_independent_reviews',
+     'payroll_sick_correction_applications',
+     'payroll_sick_leave_calculation_sources',
+     'payroll_sick_leave_calculations',
+     'payroll_sick_payroll_revisions',
+     'payroll_sick_returns',
+     'payroll_statutory_base_rules',
+     'payroll_statutory_line_sources',
+     'payroll_statutory_rates',
+     'payroll_statutory_result_lines',
+     'payroll_statutory_results',
+     'payroll_supplements',
+     'payroll_tax_remittance',
+     'payroll_tax_remittance_lines',
+     'payroll_vacation_calculations',
+     'payroll_withholding_batches',
+     'payroll_withholding_lines',
+     'permissions',
+     'role_permissions',
+     'roles',
+     'user_company_roles',
+     'users')
+    inserts = {'accounting_periods',
+     'accounts',
+     'bank_accounts',
+     'companies',
+     'employees',
+     'employment_contracts',
+     'journal_entries',
+     'journal_entry_lines',
+     'leave_requests',
+     'payroll_calculation_lines',
+     'payroll_calculations',
+     'payroll_disbursements',
+     'payroll_earnings_history',
+     'payroll_inputs',
+     'payroll_insurance_evidence',
+     'payroll_periods',
+     'payroll_regulatory_report_rows',
+     'payroll_regulatory_reports',
+     'payroll_sick_leave_calculation_sources',
+     'payroll_sick_leave_calculations',
+     'payroll_statutory_rates',
+     'payroll_statutory_result_lines',
+     'payroll_statutory_results',
+     'payroll_tax_remittance',
+     'payroll_tax_remittance_lines',
+     'users'}
+    inserts.add("payroll_deduction_results")
+    added = []
+    column_updates = {'accounting_periods': ['id'],
+     'companies': ['id'],
+     'employees': ['tax_number', 'payment_iban', 'updated_at'],
+     'employment_contracts': ['start_date', 'updated_at'],
+     'journal_entries': ['status', 'posted_at'],
+     'leave_requests': ['leave_type', 'start_date', 'end_date', 'updated_at'],
+     'payroll_disbursements': ['confirmed_at'],
+     'payroll_inputs': ['history_sealed', 'history_epoch'],
+     'payroll_insurance_evidence': ['case_start', 'status', 'reviewed_by', 'reviewed_at'],
+     'payroll_periods': ['month', 'start_date', 'end_date', 'updated_at'],
+     'payroll_regulatory_report_rows': ['payroll_calculation_id', 'payload_json'],
+     'payroll_regulatory_reports': ['id'],
+     'payroll_sick_leave_calculations': ['insurance_evidence_id', 'insurance_assessment']}
+    column_updates["payroll_calculations"] = ["id"]  # FOR UPDATE; history trigger still rejects mutation.
+    if getattr(request, "param", "payroll") == "deduction":
+        inserts.update({"roles", "permissions", "role_permissions", "user_company_roles",
+                        "payroll_deduction_instructions", "payroll_deduction_legal_evidence",
+                        "payroll_deduction_rule_approvals", "payroll_deduction_rule_approval_events",
+                        "payroll_deduction_beneficiaries", "payroll_deduction_assessments"})
+        column_updates.update({
+            "payroll_deduction_rule_approvals": ["status", "approved_by", "approved_at"],
+            "payroll_deduction_beneficiaries": ["status", "verified_by", "verified_at"],
+            "payroll_deduction_legal_evidence": ["id"],
+        })
+    profile = getattr(request, "param", "payroll")
+    if profile == "cash_inventory":
+        tables = ("cash_desks", "payments", "journal_entries", "payroll_disbursements",
+                  "cash_desk_opening_evidence", "cash_desk_opening_reviews")
+        inserts, column_updates = set(), {}
+    elif profile == "cash_security":
+        tables = tuple(sorted(set(tables) | {"cash_desk_opening_evidence", "cash_desk_opening_reviews"}))
+        inserts.add("cash_desks")
+    elif profile in ("cash_financial", "payroll_financial", "severance_financial", "advance_financial", "bank_batch", "payout_bank", "payout_cash", "cross_calculation"):
+        tables = tuple(sorted(set(tables) | {'payroll_leave_day_corrections', 'counterparty_open_items', 'payroll_leave_openings', 'payroll_severance_statutory_snapshots', 'payroll_leave_transfers', 'payroll_leave_compensation_lines', 'payroll_leave_compensation_reversals', 'payroll_termination_severances', 'payroll_leave_accruals', 'payroll_leave_accounts', 'payment_settlement_allocations', 'work_schedule_days', 'payroll_leave_balance_entries', 'attendance_records', 'payroll_vacation_calculation_sources', 'work_schedules'}))
+        tables = tuple(sorted(set(tables) | {"payroll_cash_documents", "counterparties", "contracts", "cash_desk_opening_evidence", "cash_desk_opening_reviews"}))
+        inserts.update({"payroll_cash_documents", "cash_desks", "counterparties", "employee_salary_rates", "payroll_input_salary_slices", "cash_desk_opening_evidence", "cash_desk_opening_reviews", "payments"})
+        column_updates.update({"cash_desk_opening_evidence": ["id"], "cash_desks": ["id"], "payments": ["status", "confirmed_at", "cash_account_id_snapshot", "updated_at", "number", "direction", "currency_code", "amount"]})
+        if profile in ("payroll_financial", "severance_financial", "advance_financial", "bank_batch", "payout_bank", "payout_cash", "cross_calculation"):
+            tables = tuple(sorted(set(tables) | {"payroll_insurance_funding_lines", "purchase_landed_cost_events", "purchase_landed_cost_valuation_events", "purchase_landed_cost_capitalizations", "fixed_asset_acquisition_costs", "fixed_asset_repair_improvements", "fixed_asset_disposals", "bank_statement_reconciliation_active_links"}))
+            inserts -= {"payroll_cash_documents", "cash_desks", "counterparties", "cash_desk_opening_evidence", "cash_desk_opening_reviews", "payments"}
+            column_updates.pop("cash_desk_opening_evidence")
+            column_updates.pop("cash_desks")
+            column_updates.pop("payments")
+            column_updates["journal_entries"] += ["reversed_at", "reversed_by"]
+        if profile in ("advance_financial", "bank_batch", "payout_bank", "cross_calculation"):
+            # Advance E2E includes statement matching/unmatching and period finalization.
+            bank_tables = {"bank_statements", "bank_statement_lines", "bank_statement_reconciliations", "bank_statement_reconciliation_active_links"}
+            tables = tuple(sorted(set(tables) | bank_tables))
+            inserts.update(bank_tables | {"payroll_advances"})
+            column_updates["bank_statement_lines"] = ["id"]
+            column_updates["bank_statement_reconciliations"] = ["id"]
+            column_updates["bank_statement_reconciliation_active_links"] = ["id"]
+            column_updates["payroll_periods"] += ["status", "finalized_by", "finalized_at"]
+        if profile == "bank_batch":
+            tables = tuple(sorted(set(tables) | {"payroll_bank_batches", "payroll_bank_batch_allocations"}))
+            inserts.discard("payroll_advances")
+            column_updates["bank_statement_lines"] += ["amount", "currency_code"]
+            column_updates["payroll_disbursements"] += ["reversed_on"]
+        if profile in ("payout_bank", "payout_cash", "cross_calculation"):
+            tables = tuple(sorted(set(tables) | {"payroll_bank_batches", "payroll_bank_batch_allocations"}))
+            inserts.discard("payroll_advances")
+            column_updates["payroll_disbursements"] += ["reversed_on", "cancelled_at", "cancelled_by"]
+        if profile == "cross_calculation":
+            column_updates["bank_statement_lines"] += ["amount"]
+        if profile == "payout_bank":
+            tables = tuple(sorted(set(tables) | {"payroll_opening_debts", "payroll_opening_packages", "opening_balances"}))
+            column_updates["accounts"] = ["is_system"]
+        if profile == "payout_cash":
+            tables = tuple(sorted(set(tables) | {"cash_documents"}))
+            inserts.update({"cash_desks", "cash_desk_opening_evidence", "cash_desk_opening_reviews", "payroll_cash_documents"})
+            column_updates["cash_desks"] = ["id", "is_active", "currency_code", "accounting_account_id", "updated_at"]
+            column_updates["accounts"] = ["is_postable"]
+            column_updates["cash_desk_opening_evidence"] = ["id", "declared_amount"]
+            column_updates["cash_desk_opening_reviews"] = ["review_reference"]
+            column_updates["payroll_cash_documents"] = ["amount"]
+            column_updates["payroll_disbursements"] += ["cash_account_id_snapshot"]
+        if profile == "severance_financial":
+            inserts.update({"employment_events", "payroll_termination_severances", "payroll_severance_statutory_snapshots"})
+            column_updates["employment_contracts"] += ["end_date", "status"]
+    elif profile == "salary_rates":
+        tables = ("companies", "users", "employees", "employment_contracts", "employee_salary_rates", "hr_changes", "payroll_inputs", "payroll_input_salary_slices", "payroll_calculations", "payroll_corrections", "payroll_periods")
+        inserts = {"companies", "users", "employees", "employment_contracts", "employee_salary_rates", "hr_changes"}
+        column_updates = {"companies": ["id"], "employment_contracts": ["id", "end_date", "status", "updated_at"], "employee_salary_rates": ["id", "amount", "updated_at"]}
+    elif profile == "severance_read":
+        tables = ("payroll_severance_financial_proposals", "payroll_severance_independent_reviews",
+                  "payroll_severance_statutory_snapshots", "payroll_calculations")
+        inserts, column_updates = set(), {}
+    if profile == "tax_rules":
+        # Dated tax-rule E2E creates reviewed evidence and checks that later
+        # policy edits do not rewrite persisted results. Scope these writes
+        # to this fixture; the common teardown proves full ACL restoration.
+        tables = tuple(sorted(set(tables) | {
+            "payroll_employee_tax_evidence",
+        }))
+        inserts.update({"payroll_employee_tax_profiles", "payroll_statutory_base_rules",
+                        "payroll_employee_tax_evidence"})
+        column_updates["employment_contracts"] += ["employment_kind"]
+        column_updates["payroll_statutory_base_rules"] = ["benefit_amount", "rule_code", "updated_at"]
+        column_updates["payroll_employee_tax_profiles"] = ["benefit_code", "updated_at"]
+        column_updates["payroll_employee_tax_evidence"] = ["verification_status", "verified_by", "verified_at", "updated_at"]
+    # Capture table names only (no values/secrets) to review read scope.
+    from sqlalchemy import event
+    touched = set()
+    @event.listens_for(engine.sync_engine, "before_cursor_execute")
+    def record_tables(conn, cursor, statement, parameters, context, executemany):
+        touched.update(t for t in tables if re.search(r"\b" + t + r"\b", statement))
+
+    async def acl_snapshot(conn):
+        table_acl = (await conn.execute(text("""
+            SELECT c.relname, a.attname,
+                   has_table_privilege('erp_user', c.oid, 'SELECT') AS sel,
+                   has_table_privilege('erp_user', c.oid, 'INSERT') AS ins,
+                   has_table_privilege('erp_user', c.oid, 'UPDATE') AS upd,
+                   has_table_privilege('erp_user', c.oid, 'DELETE') AS del,
+                   has_table_privilege('erp_user', c.oid, 'TRUNCATE') AS trunc,
+                   has_column_privilege('erp_user', c.oid, a.attnum, 'UPDATE') AS colupd
+            FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+            JOIN pg_attribute a ON a.attrelid=c.oid AND a.attnum>0 AND NOT a.attisdropped
+            WHERE n.nspname='public' AND c.relkind='r' ORDER BY c.relname,a.attname
+        """))).all()
+        sequence_acl = (await conn.execute(text("""
+            SELECT c.relname, has_sequence_privilege('erp_user', c.oid, 'USAGE'),
+                   has_sequence_privilege('erp_user', c.oid, 'SELECT'),
+                   has_sequence_privilege('erp_user', c.oid, 'UPDATE')
+            FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
+            WHERE n.nspname='public' AND c.relkind='S' ORDER BY c.relname
+        """))).all()
+        return table_acl, sequence_acl
+    async with owner.connect() as conn:
+        before = await acl_snapshot(conn)
+    try:
+        async with engine.connect() as conn:
+            assert await conn.scalar(text("SELECT current_database()")) == runtime.database
+            assert await conn.scalar(text("SELECT current_user")) == "erp_user"
+            assert await conn.scalar(text("SHOW search_path")) == "public"
+        async with owner.begin() as conn:
+            assert await conn.scalar(text("SELECT current_database()")) == runtime.database
+            assert await conn.scalar(text("SELECT current_user")) == "anastasia"
+            for table in tables:
+                qualified = "public." + table
+                assert await conn.scalar(text(
+                    "SELECT pg_get_userbyid(relowner) FROM pg_class WHERE oid=to_regclass(:t)"
+                ), {"t": qualified}) in ("anastasia", "erp_snapshot_owner")
+                for privilege in (("SELECT", "INSERT") if table in inserts else ("SELECT",)):
+                    if not await conn.scalar(text(
+                        "SELECT has_table_privilege('erp_user', :t, :p)"
+                    ), {"t": qualified, "p": privilege}):
+                        await conn.execute(text(f"GRANT {privilege} ON TABLE {qualified} TO erp_user"))
+                        added.append(("TABLE", qualified, privilege))
+                # Only the derived active-link index is deleted by unmatch;
+                # immutable reconciliation events and all other tables stay protected.
+                if profile in ("advance_financial", "bank_batch", "payout_bank", "cross_calculation") and table == "bank_statement_reconciliation_active_links":
+                    if not await conn.scalar(text("SELECT has_table_privilege('erp_user', :t, 'DELETE')"), {"t": qualified}):
+                        await conn.execute(text(f"GRANT DELETE ON TABLE {qualified} TO erp_user"))
+                        added.append(("TABLE", qualified, "DELETE"))
+                for column in column_updates.get(table, ()):
+                    if not await conn.scalar(text(
+                        "SELECT has_column_privilege('erp_user', :t, :c, 'UPDATE')"
+                    ), {"t": qualified, "c": column}):
+                        privilege = f"UPDATE ({column})"
+                        await conn.execute(text(f"GRANT {privilege} ON TABLE {qualified} TO erp_user"))
+                        added.append(("TABLE", qualified, privilege))
+                if table in inserts:
+                    # pg_depend links serial and identity sequences to actual
+                    # owning columns, including non-id/composite-key tables.
+                    sequences = (await conn.execute(text("""
+                        SELECT ns.nspname || '.' || seq.relname
+                        FROM pg_depend d
+                        JOIN pg_class seq ON seq.oid=d.objid AND seq.relkind='S'
+                        JOIN pg_namespace ns ON ns.oid=seq.relnamespace
+                        JOIN pg_attribute a ON a.attrelid=d.refobjid
+                            AND a.attnum=d.refobjsubid AND NOT a.attisdropped
+                        WHERE d.classid='pg_class'::regclass
+                          AND d.refclassid='pg_class'::regclass
+                          AND d.refobjid=to_regclass(:t)
+                          AND d.deptype IN ('a','i')
+                    """), {"t": qualified})).scalars().all()
+                    for sequence in sequences:
+                        assert re.fullmatch(r"public\.[a-z_][a-z0-9_]*", sequence)
+                        assert await conn.scalar(text(
+                            "SELECT pg_get_userbyid(relowner) FROM pg_class WHERE oid=to_regclass(:t)"
+                        ), {"t": sequence}) in ("anastasia", "erp_snapshot_owner")
+                        if not await conn.scalar(text("SELECT has_sequence_privilege('erp_user', :t, 'USAGE')"), {"t": sequence}):
+                            await conn.execute(text(f"GRANT USAGE ON SEQUENCE {sequence} TO erp_user"))
+                            added.append(("SEQUENCE", sequence, "USAGE"))
+        async with engine.connect() as conn:
+            for table in tables:
+                assert (await conn.execute(text(
+                    "SELECT has_table_privilege(current_user,:t,'SELECT'), "
+                    "has_table_privilege(current_user,:t,'INSERT'), "
+                    "has_table_privilege(current_user,:t,'UPDATE'), "
+                    "has_table_privilege(current_user,:t,'DELETE'), "
+                    "has_table_privilege(current_user,:t,'TRUNCATE')"
+                ), {"t": "public." + table})).one() == (True, table in inserts or table in {"payroll_regulatory_internal_snapshots", "payroll_regulatory_aggregate_snapshots", "payroll_bank_batches", "payroll_bank_batch_allocations", "payroll_paid_income", "payroll_payment_tax_document_integrity", "payroll_payment_tax_document_reviews", "payroll_payment_tax_secure_custody", "payroll_external_receipt_registry"}, False, profile in ("advance_financial", "bank_batch", "payout_bank", "cross_calculation") and table == "bank_statement_reconciliation_active_links", False)
+                actual_updates = set((await conn.execute(text(
+                    "SELECT attname FROM pg_attribute WHERE attrelid=to_regclass(:t) "
+                    "AND attnum > 0 AND NOT attisdropped "
+                    "AND has_column_privilege(current_user, attrelid, attnum, 'UPDATE')"
+                ), {"t": "public." + table})).scalars())
+                assert actual_updates == set(column_updates.get(table, ()))
+        yield engine
+    finally:
+        audit_path = os.environ.get("ERP_TEST_SQL_TABLE_AUDIT")
+        if audit_path:
+            import json
+            from pathlib import Path
+            with Path(audit_path).open("a") as log:
+                log.write(json.dumps({"test": request.node.nodeid, "tables": sorted(touched)}) + "\n")
+        await engine.dispose()
+        try:
+            if added:
+                async with owner.begin() as conn:
+                    for kind, qualified, privilege in reversed(added):
+                        await conn.execute(text(f"REVOKE {privilege} ON {kind} {qualified} FROM erp_user"))
+            async with owner.connect() as conn:
+                assert await acl_snapshot(conn) == before
+            print("COMBINED ACL RESTORATION = PASS", flush=True)
+        finally:
+            await owner.dispose()
+

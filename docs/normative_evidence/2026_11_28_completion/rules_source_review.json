@@ -1,0 +1,457 @@
+{
+  "date": "2026-11-28",
+  "sources": [
+    {
+      "file": "budget2026_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/4695-20/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:43:30.578175+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "3d8297b85da5be014d7b61d995f679ce81d6da2f18bf36e0651bd0dc0623839d",
+      "bytes": 256093,
+      "path": "docs/normative_evidence/2026_11_28_completion/budget_sources/budget2026_print.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 330,
+      "independent_approval": false
+    },
+    {
+      "file": "budget2026_initial.html",
+      "url": "https://data.rada.gov.ua/ogd/zak/perv/text/d550190.htm",
+      "authority_host": "data.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:43:30.579658+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "2ec3e4ccc1411250bad8d2894b61829b2f9b3722bc340e8c87b940af10c306fd",
+      "bytes": 266606,
+      "path": "docs/normative_evidence/2026_11_28_completion/budget_sources/budget2026_initial.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 330,
+      "independent_approval": false
+    },
+    {
+      "file": "pay_law_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/108/95-%D0%B2%D1%80/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:43:30.581877+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "c0d5d35ef8b0be92d79254893cf4c38090727cf19d363aaf62c4ed66403119eb",
+      "bytes": 97802,
+      "path": "docs/normative_evidence/2026_11_28_completion/budget_sources/pay_law_print.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 214,
+      "independent_approval": false
+    },
+    {
+      "file": "order243_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0751-26/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:00.312844+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "320ba3b67fe8512cb0dc93658b3ab5e7b404e43204e7b58537621be83a0bc1bd",
+      "bytes": 350858,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order243_print.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 730,
+      "independent_approval": false
+    },
+    {
+      "file": "order4_dated_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20260717/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:00.313105+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "744f1fb5c908f87aebdfedeb570f7a674373d697632118710eff793209955a9f",
+      "bytes": 358367,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order4_dated_print.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 740,
+      "independent_approval": false
+    },
+    {
+      "file": "tax_code_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/2755-17/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:00.313237+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+      "bytes": 9495660,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/tax_code_print.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 18626,
+      "independent_approval": false
+    },
+    {
+      "file": "usc_law_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/2464-17/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:00.318227+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "1e7af76ec704213149a7b77bc9bc26095bb21c2d2c39a8defaa84e215e90902b",
+      "bytes": 658721,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/usc_law_print.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 1281,
+      "independent_approval": false
+    },
+    {
+      "file": "labour_code_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:03.034486+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "7f077a8d712d818e167647dae6e08aac9db45a4cdf45ce4bef2e79140aed1e95",
+      "bytes": 915214,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/labour_code_print.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 1859,
+      "independent_approval": false
+    },
+    {
+      "file": "average100_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/100-95-%D0%BF/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:03.137478+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "2f70516df72938ed0006e496b8ba9eb3b46a06236fb62acd135bfbd7fe85c9b5",
+      "bytes": 64513,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/average100_print.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 128,
+      "independent_approval": false
+    },
+    {
+      "file": "order4_20250101_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20250101/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:03.569135+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "1dea33a57b774f0dc6a1c1396b6834ec7f6021153df015b76236f3e10336802d",
+      "bytes": 987576,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order4_20250101_print.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 2495,
+      "independent_approval": false
+    },
+    {
+      "file": "order4_20260101_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20260101/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:42:05.188729+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "0388988afedf9f82d08a1799935c8873549e7e3a93876b7a34e287a78c2b1762",
+      "bytes": 280326,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order4_20260101_print.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 612,
+      "independent_approval": false
+    },
+    {
+      "file": "order243_rada.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0751-26",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:30.201035+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "1347d0c5e80d715255989c523098e3ae5190dd305c27b31dc2fcb550ac3e44b9",
+      "bytes": 35307,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/order243_rada.html",
+      "content_review": "METADATA_OR_EXPLANATION_NOT_FULL_LEGISLATIVE_TEXT",
+      "paragraph_count": 3,
+      "independent_approval": false
+    },
+    {
+      "file": "order284_rada.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0780-26",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:30.201180+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "8dc7f930b42c6537e7f8aba2bcc2eb903c36bc1d3a3671d9725ee8312f1baf8e",
+      "bytes": 79440,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/order284_rada.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 105,
+      "independent_approval": false
+    },
+    {
+      "file": "order4_20260717.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20260717",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:30.214400+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "9720feac30ee6825387df544ef49a35eace501070163948b59ed82bb0b46c36d",
+      "bytes": 37992,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/order4_20260717.html",
+      "content_review": "METADATA_OR_EXPLANATION_NOT_FULL_LEGISLATIVE_TEXT",
+      "paragraph_count": 3,
+      "independent_approval": false
+    },
+    {
+      "file": "order4_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:30.468562+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "89f6b9ce5db9c52751c4a47cff7b609735abe4201eabfc35989e1d05f88c1229",
+      "bytes": 358367,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/order4_print.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 740,
+      "independent_approval": false
+    },
+    {
+      "file": "insurance1266.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:32.408307+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "b8e78e2973dac5274992d7614517327aa07e54fc2b965dee5806ae6d7bbc210f",
+      "bytes": 134323,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/insurance1266.html",
+      "content_review": "FULL_TEXT_CAPTURED_REVIEW_BY_PROVISION",
+      "paragraph_count": 143,
+      "independent_approval": false
+    },
+    {
+      "file": "pfu_effective.html",
+      "url": "https://www.pfu.gov.ua/kr/438643-pro-zminy-do-poryadku-podannya-ob-yednanoyi-zvitnosti-z-yesv-ta-pdfo/",
+      "authority_host": "www.pfu.gov.ua",
+      "retrieved_utc": "2026-11-28T11:39:32.426722+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "bfeb187885b3dc81ae0fd6f2c6fa5f8694728f044de0999984cc35d3b02a5910",
+      "bytes": 99581,
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/pfu_effective.html",
+      "content_review": "METADATA_OR_EXPLANATION_NOT_FULL_LEGISLATIVE_TEXT",
+      "paragraph_count": 17,
+      "independent_approval": false
+    }
+  ],
+  "rules": [
+    {
+      "id": "PIT_STANDARD",
+      "status": "VERIFIED_CANDIDATE_PENDING_APPROVAL",
+      "review_scope": "Listed provisions only; no approval of every case or reporting field",
+      "source": "docs/normative_evidence/2026_11_28_completion/official_alternatives/tax_code_print.html",
+      "source_sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+      "provisions": [
+        {
+          "anchor": "n3851",
+          "url": "https://zakon.rada.gov.ua/laws/show/2755-17/print#n3851",
+          "text": "167.1. Ставка податку становить 18 відсотків бази оподаткування щодо доходів, нарахованих (виплачених, наданих) (крім випадків, визначених у пунктах 167.2-167.5 цієї статті) у тому числі, але не виключно у формі: заробітної плати, інших заохочувальних та компенсаційних виплат або інших виплат і винагород, які нараховуються (виплачуються, надаються) платнику у зв’язку з трудовими відносинами та за цивільно-правовими договорами."
+        }
+      ],
+      "implementation_interpretation": "Standard employment income: 18%; retain statutory exceptions and effective-dated company configuration.",
+      "tests": [
+        "tests/hr/test_payroll_employee_tax_base.py"
+      ],
+      "reviewer": null,
+      "approved": false
+    },
+    {
+      "id": "PIT_BENEFIT",
+      "status": "VERIFIED_CANDIDATE_PENDING_APPROVAL",
+      "review_scope": "Listed provisions only; no approval of every case or reporting field",
+      "source": "docs/normative_evidence/2026_11_28_completion/official_alternatives/tax_code_print.html",
+      "source_sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+      "provisions": [
+        {
+          "anchor": "n3917",
+          "url": "https://zakon.rada.gov.ua/laws/show/2755-17/print#n3917",
+          "text": "169.1.1. у розмірі, що дорівнює 50 відсоткам розміру прожиткового мінімуму для працездатної особи (у розрахунку на місяць), встановленому законом на 1 січня звітного податкового року, - для будь-якого платника податку;"
+        },
+        {
+          "anchor": "n3953",
+          "url": "https://zakon.rada.gov.ua/laws/show/2755-17/print#n3953",
+          "text": "169.4.1. Податкова соціальна пільга застосовується до доходу, нарахованого на користь платника податку протягом звітного податкового місяця як заробітна плата (інші прирівняні до неї відповідно до законодавства виплати, компенсації та винагороди), якщо його розмір не перевищує суми, що дорівнює розміру місячного прожиткового мінімуму, діючого для працездатної особи на 1 січня звітного податкового року, помноженого на 1,4 та округленого до найближчих 10 гривень."
+        }
+      ],
+      "implementation_interpretation": "Base benefit is 50% of working-age subsistence minimum; income threshold is 1.4 times minimum rounded to nearest 10. Documentary eligibility remains mandatory.",
+      "tests": [
+        "tests/hr/test_payroll_tax_policy_api.py",
+        "tests/hr/test_payroll_tax_evidence_api.py"
+      ],
+      "reviewer": null,
+      "approved": false
+    },
+    {
+      "id": "MILITARY_STANDARD",
+      "status": "VERIFIED_CANDIDATE_PENDING_APPROVAL",
+      "review_scope": "Listed provisions only; no approval of every case or reporting field",
+      "source": "docs/normative_evidence/2026_11_28_completion/official_alternatives/tax_code_print.html",
+      "source_sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+      "provisions": [
+        {
+          "anchor": "n22758",
+          "url": "https://zakon.rada.gov.ua/laws/show/2755-17/print#n22758",
+          "text": "1) для платників, зазначених у підпункті 1 підпункту 1.1 цього пункту, - 5 відсотків від об’єкта оподаткування, визначеного підпунктом 1 підпункту 1.2 цього пункту, крім доходів, які оподатковуються за ставкою, визначеною підпунктом 4 цього підпункту;"
+        }
+      ],
+      "implementation_interpretation": "5% for the specified category; do not generalize to separately listed statutory exceptions.",
+      "tests": [
+        "tests/hr/test_payroll_tax_rules_postgresql.py"
+      ],
+      "reviewer": null,
+      "approved": false
+    },
+    {
+      "id": "USC_STANDARD",
+      "status": "VERIFIED_CANDIDATE_PENDING_APPROVAL",
+      "review_scope": "Listed provisions only; no approval of every case or reporting field",
+      "source": "docs/normative_evidence/2026_11_28_completion/official_alternatives/usc_law_print.html",
+      "source_sha256": "1e7af76ec704213149a7b77bc9bc26095bb21c2d2c39a8defaa84e215e90902b",
+      "provisions": [
+        {
+          "anchor": "n201",
+          "url": "https://zakon.rada.gov.ua/laws/show/2464-17/print#n201",
+          "text": "5. Єдиний внесок для платників, зазначених у статті 4 цього Закону, встановлюється у розмірі 22 відсотки до визначеної статтею 7 цього Закону бази нарахування єдиного внеску."
+        }
+      ],
+      "implementation_interpretation": "22% on applicable base, with separate floor/ceiling and exception rules.",
+      "tests": [
+        "tests/hr/test_payroll_employee_tax_base.py"
+      ],
+      "reviewer": null,
+      "approved": false
+    },
+    {
+      "id": "USC_DISABILITY",
+      "status": "VERIFIED_CANDIDATE_PENDING_APPROVAL",
+      "review_scope": "Listed provisions only; no approval of every case or reporting field",
+      "source": "docs/normative_evidence/2026_11_28_completion/official_alternatives/usc_law_print.html",
+      "source_sha256": "1e7af76ec704213149a7b77bc9bc26095bb21c2d2c39a8defaa84e215e90902b",
+      "provisions": [
+        {
+          "anchor": "n213",
+          "url": "https://zakon.rada.gov.ua/laws/show/2464-17/print#n213",
+          "text": "13. Єдиний внесок для підприємств, установ і організацій, фізичних осіб - підприємців, у тому числі тих, які обрали спрощену систему оподаткування, в яких працюють особи з інвалідністю, встановлюється у розмірі 8,41 відсотка визначеної пунктом 1 частини першої статті 7 цього Закону бази нарахування єдиного внеску для працюючих осіб з інвалідністю."
+        }
+      ],
+      "implementation_interpretation": "8.41% in the specified employment/disability scope; retain verified evidence and effective interval.",
+      "tests": [
+        "tests/hr/test_payroll_employee_tax_base.py"
+      ],
+      "reviewer": null,
+      "approved": false
+    },
+    {
+      "id": "BUDGET2026_VALUES",
+      "status": "VERIFIED_CANDIDATE_PENDING_APPROVAL",
+      "review_scope": "Listed provisions only; no approval of every case or reporting field",
+      "source": "docs/normative_evidence/2026_11_28_completion/budget_sources/budget2026_print.html",
+      "source_sha256": "3d8297b85da5be014d7b61d995f679ce81d6da2f18bf36e0651bd0dc0623839d",
+      "provisions": [
+        {
+          "anchor": "n26",
+          "url": "https://zakon.rada.gov.ua/laws/show/4695-20/print#n26",
+          "text": "Стаття 7. Установити з 1 січня 2026 року прожитковий мінімум на одну особу в розрахунку на місяць у розмірі 3209 гривень, а для основних соціальних і демографічних груп населення:"
+        },
+        {
+          "anchor": "n29",
+          "url": "https://zakon.rada.gov.ua/laws/show/4695-20/print#n29",
+          "text": "працездатних осіб - 3328 гривень;"
+        },
+        {
+          "anchor": "n33",
+          "url": "https://zakon.rada.gov.ua/laws/show/4695-20/print#n33",
+          "text": "Стаття 8. Установити з 1 січня 2026 року мінімальну заробітну плату:"
+        },
+        {
+          "anchor": "n34",
+          "url": "https://zakon.rada.gov.ua/laws/show/4695-20/print#n34",
+          "text": "у місячному розмірі - 8647 гривень;"
+        },
+        {
+          "anchor": "n35",
+          "url": "https://zakon.rada.gov.ua/laws/show/4695-20/print#n35",
+          "text": "у погодинному розмірі - 52 гривні."
+        }
+      ],
+      "implementation_interpretation": "2026 monthly/hourly minimum 8647/52 UAH; working-age minimum 3328; derived base benefit 1664 and threshold 4660.",
+      "tests": [
+        "tests/hr/test_payroll_minimum_wage.py",
+        "tests/hr/test_payroll_minimum_wage_postgresql.py"
+      ],
+      "reviewer": null,
+      "approved": false
+    },
+    {
+      "id": "DEDUCTION_LIMITS",
+      "status": "VERIFIED_CANDIDATE_PENDING_APPROVAL",
+      "review_scope": "Listed provisions only; no approval of every case or reporting field",
+      "source": "docs/normative_evidence/2026_11_28_completion/official_alternatives/labour_code_print.html",
+      "source_sha256": "7f077a8d712d818e167647dae6e08aac9db45a4cdf45ce4bef2e79140aed1e95",
+      "provisions": [
+        {
+          "anchor": "n747",
+          "url": "https://zakon.rada.gov.ua/laws/show/322-08/print#n747",
+          "text": "При кожній виплаті заробітної плати загальний розмір усіх відрахувань не може перевищувати двадцяти процентів, а у випадках, окремо передбачених законодавством України, - п'ятидесяти процентів заробітної плати, яка належить до виплати працівникові."
+        },
+        {
+          "anchor": "n748",
+          "url": "https://zakon.rada.gov.ua/laws/show/322-08/print#n748",
+          "text": "При відрахуванні з заробітної плати за кількома виконавчими документами за працівником у всякому разі повинно бути збережено п'ятдесят процентів заробітку."
+        },
+        {
+          "anchor": "n749",
+          "url": "https://zakon.rada.gov.ua/laws/show/322-08/print#n749",
+          "text": "Обмеження, встановлені частинами першою і другою цієї статті, не поширюються на відрахування із заробітної плати при відбуванні виправних робіт і при стягненні аліментів на неповнолітніх дітей. У цих випадках розмір відрахувань із заробітної плати не може перевищувати сімдесяти відсотків."
+        },
+        {
+          "anchor": "n752",
+          "url": "https://zakon.rada.gov.ua/laws/show/322-08/print#n752",
+          "text": "Не допускаються відрахування з вихідної допомоги, компенсаційних та інших виплат, на які згідно з законодавством не звертається стягнення."
+        }
+      ],
+      "implementation_interpretation": "20/50/70% depend on legal category; protected payments excluded. Confirmed instruction amounts remain user-provided in agreed scope.",
+      "tests": [
+        "tests/hr/test_payroll_deduction_aggregation_approved_postgresql.py"
+      ],
+      "reviewer": null,
+      "approved": false
+    }
+  ],
+  "order284_date_resolution": {
+    "date": "2026-05-27",
+    "source": "docs/normative_evidence/2026_11_28_completion/official_sources/order284_rada.html",
+    "reason": "Registered Rada document explicitly dated 27.05.2026; Ministry index 26.05 is retained as a conflicting catalogue entry."
+  },
+  "order4_current_paragraphs_equal_20260717": true,
+  "prior_editions_captured": [
+    "2025-01-01",
+    "2026-01-01"
+  ],
+  "approved_mappings": 0,
+  "mapping_fields_independently_approved": 0,
+  "warning": "Obtaining full texts and reviewing listed provisions is not independent statutory approval. All 205 field mappings remain pending their own review."
+}

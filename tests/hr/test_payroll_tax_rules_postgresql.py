@@ -4,6 +4,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
@@ -47,11 +48,9 @@ from tests.hr.test_payroll_accounting_postgresql import (
 pytestmark = pytest.mark.asyncio
 
 
-async def test_payroll_tax_rules_real_postgresql_e2e():
-    engine = create_async_engine(
-        _postgres_url(),
-        pool_pre_ping=True,
-    )
+@pytest.mark.parametrize("migrated_evidence_engine", ["tax_rules"], indirect=True)
+async def test_payroll_tax_rules_real_postgresql_e2e(migrated_evidence_engine):
+    engine = migrated_evidence_engine
 
     Session = async_sessionmaker(
         engine,
