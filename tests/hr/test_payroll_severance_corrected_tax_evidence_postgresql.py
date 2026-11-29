@@ -3,6 +3,7 @@
 import os
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker
 
 from app.core.config import settings
@@ -12,11 +13,12 @@ from app.services.payroll_severance_corrected_tax_evidence import (
 )
 
 
+@pytest.mark.parametrize("migrated_evidence_engine", ["severance_read"], indirect=True)
 @pytest.mark.asyncio
-async def test_missing_company_proposal_fails_on_real_postgresql():
+async def test_missing_company_proposal_fails_on_real_postgresql(migrated_evidence_engine):
     assert os.environ.get("RUN_POSTGRES_E2E") == "1"
 
-    engine = create_async_engine(settings.database_url)
+    engine = migrated_evidence_engine
     try:
         session_factory = async_sessionmaker(
             engine, expire_on_commit=False

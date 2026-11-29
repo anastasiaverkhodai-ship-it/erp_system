@@ -5,11 +5,11 @@ from decimal import Decimal
 from uuid import uuid4
 
 import pytest
+from payroll_source_proof_fixtures import employee_engine, payroll_source_proof_engine
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
-    create_async_engine,
 )
 
 import app.models
@@ -189,11 +189,8 @@ async def _seed_identity(session):
 @pytest.mark.parametrize("leave_kind", [LeaveType.ANNUAL, LeaveType.ADDITIONAL, LeaveType.SOCIAL])
 @pytest.mark.parametrize("cross_month", [False, True])
 @pytest.mark.asyncio
-async def test_payroll_vacation_real_postgresql_e2e(cross_month, leave_kind):
-    engine = create_async_engine(
-        _postgres_url(),
-        pool_pre_ping=True,
-    )
+async def test_payroll_vacation_real_postgresql_e2e(cross_month, leave_kind, payroll_source_proof_engine):
+    engine = payroll_source_proof_engine
 
     Session = async_sessionmaker(
         engine,

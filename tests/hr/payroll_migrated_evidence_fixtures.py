@@ -1,9 +1,10 @@
 """Scoped runtime privileges for real migration-owned evidence E2E only."""
 import pytest_asyncio
+from contextlib import asynccontextmanager
 
 
-@pytest_asyncio.fixture
-async def migrated_evidence_engine(request):
+@asynccontextmanager
+async def migrated_evidence_context(profile="payroll", audit_label=None):
     """Explicit seed/row-lock ACLs on a fully migrated disposable database.
 
     Keep migration-owned public tables and their real triggers. Restore added
@@ -147,7 +148,7 @@ async def migrated_evidence_engine(request):
      'payroll_regulatory_reports': ['id'],
      'payroll_sick_leave_calculations': ['insurance_evidence_id', 'insurance_assessment']}
     column_updates["payroll_calculations"] = ["id"]  # FOR UPDATE; history trigger still rejects mutation.
-    if getattr(request, "param", "payroll") == "deduction":
+    if profile in ("deduction", "severance_execution"):
         inserts.update({"roles", "permissions", "role_permissions", "user_company_roles",
                         "payroll_deduction_instructions", "payroll_deduction_legal_evidence",
                         "payroll_deduction_rule_approvals", "payroll_deduction_rule_approval_events",
@@ -157,7 +158,6 @@ async def migrated_evidence_engine(request):
             "payroll_deduction_beneficiaries": ["status", "verified_by", "verified_at"],
             "payroll_deduction_legal_evidence": ["id"],
         })
-    profile = getattr(request, "param", "payroll")
     if profile in ("deduction_ledger", "deduction_ledger_immutability"):
         tables = ("companies", "users", "employees", "employment_contracts",
                   "payroll_deduction_instructions", "payroll_deduction_remainders",
@@ -181,12 +181,12 @@ async def migrated_evidence_engine(request):
     elif profile == "cash_security":
         tables = tuple(sorted(set(tables) | {"cash_desk_opening_evidence", "cash_desk_opening_reviews"}))
         inserts.add("cash_desks")
-    elif profile in ("cash_financial", "payroll_financial", "severance_financial", "advance_financial", "bank_batch", "payout_bank", "payout_cash", "cross_calculation"):
+    elif profile in ("cash_financial", "payroll_financial", "severance_financial", "severance_execution", "severance_snapshot_mutation", "advance_financial", "bank_batch", "payout_bank", "payout_cash", "cross_calculation"):
         tables = tuple(sorted(set(tables) | {'payroll_leave_day_corrections', 'counterparty_open_items', 'payroll_leave_openings', 'payroll_severance_statutory_snapshots', 'payroll_leave_transfers', 'payroll_leave_compensation_lines', 'payroll_leave_compensation_reversals', 'payroll_termination_severances', 'payroll_leave_accruals', 'payroll_leave_accounts', 'payment_settlement_allocations', 'work_schedule_days', 'payroll_leave_balance_entries', 'attendance_records', 'payroll_vacation_calculation_sources', 'work_schedules'}))
         tables = tuple(sorted(set(tables) | {"payroll_cash_documents", "counterparties", "contracts", "cash_desk_opening_evidence", "cash_desk_opening_reviews"}))
         inserts.update({"payroll_cash_documents", "cash_desks", "counterparties", "employee_salary_rates", "payroll_input_salary_slices", "cash_desk_opening_evidence", "cash_desk_opening_reviews", "payments"})
         column_updates.update({"cash_desk_opening_evidence": ["id"], "cash_desks": ["id"], "payments": ["status", "confirmed_at", "cash_account_id_snapshot", "updated_at", "number", "direction", "currency_code", "amount"]})
-        if profile in ("payroll_financial", "severance_financial", "advance_financial", "bank_batch", "payout_bank", "payout_cash", "cross_calculation"):
+        if profile in ("payroll_financial", "severance_financial", "severance_execution", "severance_snapshot_mutation", "advance_financial", "bank_batch", "payout_bank", "payout_cash", "cross_calculation"):
             tables = tuple(sorted(set(tables) | {"payroll_insurance_funding_lines", "purchase_landed_cost_events", "purchase_landed_cost_valuation_events", "purchase_landed_cost_capitalizations", "fixed_asset_acquisition_costs", "fixed_asset_repair_improvements", "fixed_asset_disposals", "bank_statement_reconciliation_active_links"}))
             inserts -= {"payroll_cash_documents", "cash_desks", "counterparties", "cash_desk_opening_evidence", "cash_desk_opening_reviews", "payments"}
             column_updates.pop("cash_desk_opening_evidence")
@@ -225,11 +225,43 @@ async def migrated_evidence_engine(request):
             column_updates["cash_desk_opening_reviews"] = ["review_reference"]
             column_updates["payroll_cash_documents"] = ["amount"]
             column_updates["payroll_disbursements"] += ["cash_account_id_snapshot"]
-        if profile == "severance_financial":
+        if profile in ("severance_financial", "severance_execution", "severance_snapshot_mutation"):
             # Negative financial entrypoints assert payslip row counts unchanged.
             tables = tuple(sorted(set(tables) | {"payroll_payslips"}))
             inserts.update({"employment_events", "payroll_termination_severances", "payroll_severance_statutory_snapshots"})
             column_updates["employment_contracts"] += ["end_date", "status"]
+        if profile == "severance_execution":
+            # Full reviewed correction scenario: source history, revision and financial delta.
+            extra = {"payroll_severance_correction_cases", "payroll_severance_financial_proposals"}
+            tables = tuple(sorted(set(tables) | {"payroll_deduction_assessment_closures", "payroll_deduction_result_lines",
+                "payroll_payslip_lines", "payroll_opening_debts", "payroll_opening_packages", "opening_balances"}))
+            inserts.update({"payroll_payslips", "payroll_payslip_lines", "payroll_advances",
+                "payroll_deduction_result_lines", "payroll_withholding_batches", "payroll_withholding_lines"})
+            tables = tuple(sorted(set(tables) | extra))
+            inserts.update(extra | {"payroll_severance_independent_reviews",
+                "payroll_severance_adjustment_journals", "roles", "permissions", "role_permissions",
+                "user_company_roles", "work_schedules", "work_schedule_days",
+                "employment_schedule_assignments", "attendance_records",
+                "payroll_sick_correction_applications", "payroll_sick_payroll_revisions",
+                "payroll_sick_returns", "payroll_corrections"})
+            column_updates["journal_entries"] += ["payroll_calculation_id"]
+            column_updates["user_company_roles"] = ["is_active"]
+            column_updates["payroll_severance_correction_cases"] = ["status"]
+            column_updates["payroll_severance_financial_proposals"] = ["status"]
+            column_updates["payroll_severance_independent_reviews"] = ["decision"]
+            column_updates["employment_events"] = ["id"]
+            column_updates["payroll_sick_correction_applications"] = ["id"]
+            column_updates["payroll_disbursements"] += ["reversed_on", "withheld_amount", "amount"]
+        if profile == "severance_snapshot_mutation":
+            column_updates["payroll_severance_statutory_snapshots"] = ["policy_code"]
+    elif profile == "severance_average_read":
+        tables = ("companies", "employment_contracts", "payroll_periods", "payroll_inputs",
+                  "payroll_calculations", "payroll_calculation_lines", "payroll_earnings_history",
+                  "attendance_records", "employment_schedule_assignments", "work_schedule_days")
+        inserts, column_updates = set(), {}
+    elif profile == "severance_snapshot_catalog":
+        tables = ("alembic_version", "payroll_severance_statutory_snapshots")
+        inserts, column_updates = set(), {}
     elif profile == "salary_rates":
         tables = ("companies", "users", "employees", "employment_contracts", "employee_salary_rates", "hr_changes", "payroll_inputs", "payroll_input_salary_slices", "payroll_calculations", "payroll_corrections", "payroll_periods")
         inserts = {"companies", "users", "employees", "employment_contracts", "employee_salary_rates", "hr_changes"}
@@ -251,6 +283,18 @@ async def migrated_evidence_engine(request):
         column_updates["payroll_statutory_base_rules"] = ["benefit_amount", "rule_code", "updated_at"]
         column_updates["payroll_employee_tax_profiles"] = ["benefit_code", "updated_at"]
         column_updates["payroll_employee_tax_evidence"] = ["verification_status", "verified_by", "verified_at", "updated_at"]
+    deletes, truncates = set(), set()
+    if profile in ("advance_financial", "bank_batch", "payout_bank", "cross_calculation"):
+        deletes.add("bank_statement_reconciliation_active_links")
+    if profile == "deduction_ledger_immutability":
+        deletes.update({"payroll_deduction_remittance_plans", "payroll_deduction_remittance_events"})
+    if profile == "severance_execution":
+        deletes.update({"payroll_severance_correction_cases", "payroll_severance_financial_proposals",
+                        "payroll_severance_independent_reviews"})
+    if profile == "severance_snapshot_mutation":
+        deletes.add("payroll_severance_statutory_snapshots")
+    if profile == "severance_snapshot_catalog":
+        truncates.add("payroll_severance_statutory_snapshots")
     # Capture table names only (no values/secrets) to review read scope.
     from sqlalchemy import event
     touched = set()
@@ -300,16 +344,12 @@ async def migrated_evidence_engine(request):
                     ), {"t": qualified, "p": privilege}):
                         await conn.execute(text(f"GRANT {privilege} ON TABLE {qualified} TO erp_user"))
                         added.append(("TABLE", qualified, privilege))
-                # Only the derived active-link index is deleted by unmatch;
-                # immutable reconciliation events and all other tables stay protected.
-                if profile in ("advance_financial", "bank_batch", "payout_bank", "cross_calculation") and table == "bank_statement_reconciliation_active_links":
-                    if not await conn.scalar(text("SELECT has_table_privilege('erp_user', :t, 'DELETE')"), {"t": qualified}):
-                        await conn.execute(text(f"GRANT DELETE ON TABLE {qualified} TO erp_user"))
-                        added.append(("TABLE", qualified, "DELETE"))
-                if profile == "deduction_ledger_immutability" and table in ("payroll_deduction_remittance_plans", "payroll_deduction_remittance_events"):
-                    if not await conn.scalar(text("SELECT has_table_privilege('erp_user', :t, 'DELETE')"), {"t": qualified}):
-                        await conn.execute(text(f"GRANT DELETE ON TABLE {qualified} TO erp_user"))
-                        added.append(("TABLE", qualified, "DELETE"))
+                # Explicit destructive-test privileges exercise rejecting real triggers.
+                for privilege, allowed in (("DELETE", deletes), ("TRUNCATE", truncates)):
+                    if table in allowed and not await conn.scalar(text(
+                        "SELECT has_table_privilege('erp_user', :t, :p)"), {"t": qualified, "p": privilege}):
+                        await conn.execute(text(f"GRANT {privilege} ON TABLE {qualified} TO erp_user"))
+                        added.append(("TABLE", qualified, privilege))
                 for column in column_updates.get(table, ()):
                     if not await conn.scalar(text(
                         "SELECT has_column_privilege('erp_user', :t, :c, 'UPDATE')"
@@ -348,7 +388,7 @@ async def migrated_evidence_engine(request):
                     "has_table_privilege(current_user,:t,'UPDATE'), "
                     "has_table_privilege(current_user,:t,'DELETE'), "
                     "has_table_privilege(current_user,:t,'TRUNCATE')"
-                ), {"t": "public." + table})).one() == (True, table in inserts or table in {"payroll_regulatory_internal_snapshots", "payroll_regulatory_aggregate_snapshots", "payroll_bank_batches", "payroll_bank_batch_allocations", "payroll_paid_income", "payroll_payment_tax_document_integrity", "payroll_payment_tax_document_reviews", "payroll_payment_tax_secure_custody", "payroll_external_receipt_registry"}, False, (profile in ("advance_financial", "bank_batch", "payout_bank", "cross_calculation") and table == "bank_statement_reconciliation_active_links") or (profile == "deduction_ledger_immutability" and table in ("payroll_deduction_remittance_plans", "payroll_deduction_remittance_events")), False)
+                ), {"t": "public." + table})).one() == (True, table in inserts or table in {"payroll_regulatory_internal_snapshots", "payroll_regulatory_aggregate_snapshots", "payroll_bank_batches", "payroll_bank_batch_allocations", "payroll_paid_income", "payroll_payment_tax_document_integrity", "payroll_payment_tax_document_reviews", "payroll_payment_tax_secure_custody", "payroll_external_receipt_registry"}, False, table in deletes, table in truncates)
                 actual_updates = set((await conn.execute(text(
                     "SELECT attname FROM pg_attribute WHERE attrelid=to_regclass(:t) "
                     "AND attnum > 0 AND NOT attisdropped "
@@ -357,12 +397,6 @@ async def migrated_evidence_engine(request):
                 assert actual_updates == set(column_updates.get(table, ()))
         yield engine
     finally:
-        audit_path = os.environ.get("ERP_TEST_SQL_TABLE_AUDIT")
-        if audit_path:
-            import json
-            from pathlib import Path
-            with Path(audit_path).open("a") as log:
-                log.write(json.dumps({"test": request.node.nodeid, "tables": sorted(touched)}) + "\n")
         await engine.dispose()
         try:
             if added:
@@ -374,6 +408,12 @@ async def migrated_evidence_engine(request):
             print("COMBINED ACL RESTORATION = PASS", flush=True)
         finally:
             await owner.dispose()
+        audit_path = os.environ.get("ERP_TEST_SQL_TABLE_AUDIT")
+        if audit_path:
+            import json
+            from pathlib import Path
+            with Path(audit_path).open("a") as log:
+                log.write(json.dumps({"test": audit_label or profile, "tables": sorted(touched)}) + "\n")
 
 
 
@@ -412,3 +452,9 @@ async def assert_deduction_identity_rolled_back(conn, company, contract, actor):
                                  ("users", "id", actor)):
         assert await conn.scalar(text(f"SELECT count(*) FROM {table} WHERE {column}=:value"),
                                  {"value": value}) == 0
+
+
+@pytest_asyncio.fixture
+async def migrated_evidence_engine(request):
+    async with migrated_evidence_context(getattr(request, "param", "payroll"), request.node.nodeid) as engine:
+        yield engine

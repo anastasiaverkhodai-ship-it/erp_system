@@ -8,6 +8,7 @@ import asyncio
 import os
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_context
 from sqlalchemy import text
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import DBAPIError
@@ -44,7 +45,11 @@ def _pg_char(value):
     return value
 
 
-async def _run_on_isolated_db(callback):
+async def _run_on_isolated_db(callback, engine=None):
+    if engine is None:
+        async with migrated_evidence_context("severance_snapshot_catalog") as isolated_engine:
+            return await _run_on_isolated_db(callback, isolated_engine)
+
     raw_url = os.environ.get("DATABASE_URL")
     assert raw_url, "DATABASE_URL must be provided by isolated runner"
 
@@ -61,7 +66,6 @@ async def _run_on_isolated_db(callback):
     )
 
     url = url.set(drivername="postgresql+asyncpg")
-    engine = create_async_engine(url)
 
     try:
         async with engine.connect() as conn:
@@ -70,7 +74,9 @@ async def _run_on_isolated_db(callback):
                     text("SELECT version_num FROM alembic_version")
                 )
             ).scalar_one()
-            assert version == "p13d6grant261105"
+            from alembic.config import Config
+            from alembic.script import ScriptDirectory
+            assert version == ScriptDirectory.from_config(Config("alembic.ini")).get_current_head()
 
             return await callback(conn)
     finally:

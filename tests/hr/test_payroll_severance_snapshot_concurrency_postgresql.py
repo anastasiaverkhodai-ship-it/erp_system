@@ -8,6 +8,7 @@ from decimal import Decimal
 from uuid import uuid4
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 
 from sqlalchemy import func, insert, select, text
 from sqlalchemy.engine import make_url
@@ -70,10 +71,9 @@ def require_clone():
     return str(settings.database_url)
 
 
-async def test_severance_snapshot_concurrent_idempotency_e2e():
-    engine = create_async_engine(
-        require_clone(), pool_pre_ping=True
-    )
+@pytest.mark.parametrize("migrated_evidence_engine", ["severance_financial"], indirect=True)
+async def test_severance_snapshot_concurrent_idempotency_e2e(migrated_evidence_engine):
+    engine = migrated_evidence_engine
 
     Session = async_sessionmaker(
         engine,
@@ -88,7 +88,9 @@ async def test_severance_snapshot_concurrent_idempotency_e2e():
             head = await conn.scalar(
                 text("SELECT version_num FROM alembic_version")
             )
-            assert head == "p13d6grant261105"
+            from alembic.config import Config
+            from alembic.script import ScriptDirectory
+            assert head == ScriptDirectory.from_config(Config("alembic.ini")).get_current_head()
 
         async with Session() as db:
             async with db.begin():

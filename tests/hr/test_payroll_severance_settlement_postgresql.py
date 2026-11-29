@@ -661,7 +661,7 @@ async def finance(db, company, user, employee, contract, calc, tax, *, deduction
                 "WHERE company_id = :company_id AND id = :row_id"
             )
 
-        with pytest.raises(DBAPIError):
+        with pytest.raises(DBAPIError, match="(?i)immutable"):
             async with db.begin_nested():
                 await db.execute(
                     statement,
@@ -959,17 +959,19 @@ async def finance(db, company, user, employee, contract, calc, tax, *, deduction
             db, **review_kwargs
         )
 
-    accountant_role_id = await db.scalar(
-        permission_sql(
-            "SELECT r.id FROM roles r "
-            "JOIN role_permissions rp ON rp.role_id = r.id "
-            "JOIN permissions p ON p.id = rp.permission_id "
-            "WHERE r.name = 'accountant' "
-            "AND p.name = 'journal_entries.approve'"
-        )
-    )
-
-    assert accountant_role_id is not None
+    # Own the role in this test instead of relying on seed data in an ERP copy.
+    from app.models.role import Role
+    from app.models.permission import Permission
+    from app.models.rbac import role_permissions
+    role = Role(name=f"severance-review-{token}")
+    db.add(role)
+    permission = await db.scalar(select(Permission).where(Permission.name == "journal_entries.approve"))
+    if permission is None:
+        permission = Permission(name="journal_entries.approve")
+        db.add(permission)
+    await db.flush()
+    await db.execute(role_permissions.insert(), {"role_id": role.id, "permission_id": permission.id})
+    accountant_role_id = role.id
 
     # assigned_at is mandatory in the real PostgreSQL schema.
     # This grant exists ONLY inside the isolated database copy.
@@ -1050,7 +1052,7 @@ async def finance(db, company, user, employee, contract, calc, tax, *, deduction
             },
         )
 
-    with pytest.raises(DBAPIError):
+    with pytest.raises(DBAPIError, match="(?i)immutable"):
         async with db.begin_nested():
             await db.execute(
                 review_sql_text(
@@ -1064,7 +1066,7 @@ async def finance(db, company, user, employee, contract, calc, tax, *, deduction
                 },
             )
 
-    with pytest.raises(DBAPIError):
+    with pytest.raises(DBAPIError, match="(?i)immutable"):
         async with db.begin_nested():
             await db.execute(
                 review_sql_text(

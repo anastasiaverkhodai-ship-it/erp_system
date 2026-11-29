@@ -5,6 +5,7 @@ import re
 from datetime import date
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy import inspect, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import create_async_engine
@@ -39,11 +40,9 @@ def clone_url():
     return str(settings.database_url)
 
 
-async def test_real_database_source_contract():
-    engine = create_async_engine(
-        clone_url(),
-        pool_pre_ping=True,
-    )
+@pytest.mark.parametrize("migrated_evidence_engine", ["severance_average_read"], indirect=True)
+async def test_real_database_source_contract(migrated_evidence_engine):
+    engine = migrated_evidence_engine
 
     try:
         async with engine.connect() as conn:

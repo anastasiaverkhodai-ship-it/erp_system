@@ -1,0 +1,2850 @@
+[
+  {
+    "id": "tests.hr.test_payroll_leave_advance::test_authorized_advance_is_bounded_idempotent_and_reversible",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_advance::test_advance_rejects_unproven_rights_and_excess[start0-24-six_months-Six months]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_advance::test_advance_rejects_unproven_rights_and_excess[start1-25-six_months-exceeds]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_advance::test_advance_rejects_unproven_rights_and_excess[start2-24-disability-dated disability]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_advance::test_advance_rejects_unproven_rights_and_excess[start3-24-subsequent_year-first working year]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_advance::test_documented_contract_exception_allows_early_full_leave",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_advance::test_future_accrual_settles_advance_without_second_grant",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_advance::test_disability_exception_preserves_actual_entitlement_evidence",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_advance::test_secondary_advance_requires_matching_primary_leave[external_secondary-main_end0-None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_advance::test_secondary_advance_requires_matching_primary_leave[internal_secondary-main_end1-None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_advance::test_secondary_advance_requires_matching_primary_leave[primary-main_end2-secondary employment]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_advance::test_secondary_advance_requires_matching_primary_leave[external_secondary-main_end3-documented primary leave]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_allocation::test_three_month_allocation_preserves_every_cent[0.01]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_allocation::test_three_month_allocation_preserves_every_cent[100.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_allocation::test_three_month_allocation_preserves_every_cent[1234.57]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_allocation::test_no_overlap_and_single_day",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_balance_postgresql::test_account_accrual_and_idempotency",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_balance_postgresql::test_reserved_leave_approval_and_cancellation_restore_days",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_balance_postgresql::test_additional_leave_prorates_against_working_calendar",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_balance_postgresql::test_failed_day_return_does_not_cancel_request",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_balance_postgresql::test_social_second_ground_adds_only_increment_after_eligibility_date",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_recall_preserves_daily_rounding_and_releases_exact_days",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_transfer_does_not_copy_old_average_to_new_leave",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_partial_use_all_paid_kinds[annual]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_partial_use_all_paid_kinds[additional]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_partial_use_all_paid_kinds[social]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_invalid_changes_are_rejected[overrides0-restricted]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_invalid_changes_are_rejected[overrides1-consent]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_invalid_changes_are_rejected[overrides2-statutory]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_invalid_changes_are_rejected[overrides3-legal source]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_invalid_changes_are_rejected[overrides4-money]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_invalid_changes_are_rejected[overrides5-every]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_invalid_changes_are_rejected[overrides6-return to work]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_invalid_changes_are_rejected[overrides7-exceed]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_invalid_changes_are_rejected[overrides8-overlap]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_change_plan::test_noncontiguous_used_dates_preserve_each_original_cent",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_compensation_postgresql::test_termination_consumes_rights_and_produces_attributed_payroll_lines[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_compensation_postgresql::test_termination_consumes_rights_and_produces_attributed_payroll_lines[total]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_compensation_postgresql::test_termination_consumes_rights_and_produces_attributed_payroll_lines[days]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_compensation_postgresql::test_termination_consumes_rights_and_produces_attributed_payroll_lines[bucket]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_compensation_postgresql::test_compensation_salary_substitution_with_confirmed_zero_history[from_2024-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_compensation_postgresql::test_compensation_salary_substitution_with_confirmed_zero_history[from_2024-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_compensation_postgresql::test_compensation_salary_substitution_with_confirmed_zero_history[before_2024-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_api::test_apply_requires_both_company_permissions[permissions0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_api::test_apply_requires_both_company_permissions[permissions1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_api::test_apply_requires_both_company_permissions[permissions2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_api::test_apply_rolls_back_calculation_or_commit_failure[failure0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_api::test_apply_rolls_back_calculation_or_commit_failure[failure1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_api::test_application_read_is_company_scoped",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_paid_vacation_correction_retains_payment_and_requires_review[0-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_paid_vacation_correction_retains_payment_and_requires_review[0-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_paid_vacation_correction_retains_payment_and_requires_review[5-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_paid_vacation_correction_retains_payment_and_requires_review[5-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_compensation_recheck_preserves_paid_final_settlement[50-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_compensation_recheck_preserves_paid_final_settlement[50-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_compensation_recheck_preserves_paid_final_settlement[100-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_compensation_recheck_preserves_paid_final_settlement[100-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_compensation_recheck_preserves_paid_final_settlement[200-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_compensation_recheck_preserves_paid_final_settlement[200-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_returned_days_increase_already_paid_compensation_once[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_returned_days_increase_already_paid_compensation_once[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_unpaid_and_partly_paid_leave_only_pays_remaining_difference[already_paid0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_unpaid_and_partly_paid_leave_only_pays_remaining_difference[already_paid1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_concurrent_review_applies_one_financial_revision",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_second_correction_keeps_first_calculation_source_history",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_failure_after_posting_rolls_back_entire_leave_correction",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_entitlement_math::test_leap_year_and_part_time_leave_duration",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_entitlement_math::test_disability_rate_change_and_service_exclusions",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_entitlement_math::test_2023_split_does_not_round_each_bucket_independently",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_entitlement_math::test_unknown_and_overlapping_rates_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_entitlement_math::test_compensation_uses_unrounded_quotient",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_entitlement_math::test_disability_annual_guarantees_require_evidence",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_final_settlement_postgresql::test_termination_compensation_flows_once_through_payroll_and_payment[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_final_settlement_postgresql::test_termination_compensation_flows_once_through_payroll_and_payment[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_replay_preserves_other_earnings_and_sealed_source[500-2-vacation_pay]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_replay_preserves_other_earnings_and_sealed_source[500-2-leave_compensation]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_replay_preserves_other_earnings_and_sealed_source[1500-6-vacation_pay]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_replay_preserves_other_earnings_and_sealed_source[1500-6-leave_compensation]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_replay_preserves_other_earnings_and_sealed_source[0-0-vacation_pay]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_replay_preserves_other_earnings_and_sealed_source[0-0-leave_compensation]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_rejects_invalid_replacement[amount-value0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_rejects_invalid_replacement[amount-value1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_rejects_invalid_replacement[amount-value2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_rejects_invalid_replacement[quantity-value3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_rejects_invalid_replacement[source_id-999]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_rejects_invalid_replacement[line_type-salary]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_rejects_invalid_replacement[rate-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_rejects_duplicate_source",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_payroll_replay::test_restores_zero_compensation_source_only_with_verified_membership",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_exemption_requires_matching_statutory_provision[military_service-36.3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_exemption_requires_matching_statutory_provision[transfer_or_elected_position-36.5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_exemption_requires_matching_statutory_provision[refusal_relocation_or_changed_terms-36.6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_exemption_requires_matching_statutory_provision[redundancy-40.1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_exemption_requires_matching_statutory_provision[incompatibility-40.2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_exemption_requires_matching_statutory_provision[long_incapacity-40.5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_exemption_requires_matching_statutory_provision[reinstatement_of_previous_employee-40.6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_exemption_requires_matching_statutory_provision[education-38]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_exemption_requires_matching_statutory_provision[retirement-38]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_nontermination_cannot_carry_exemption_evidence",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_termination_exemption_preserves_history_and_is_reversible[False-redundancy]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_termination_exemption_preserves_history_and_is_reversible[False-retirement]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_termination_exemption_preserves_history_and_is_reversible[False-None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_termination_exemption_preserves_history_and_is_reversible[False-other]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_termination_exemption_preserves_history_and_is_reversible[True-redundancy]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_termination_exemption_preserves_history_and_is_reversible[True-retirement]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_termination_exemption_preserves_history_and_is_reversible[True-None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_termination_exemption_preserves_history_and_is_reversible[True-other]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_fixed_term_employee_may_use_article_39[education]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_recovery_exemption::test_fixed_term_employee_may_use_article_39[retirement]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_retries::test_leave_retry_and_finalized_period_guard[vacation]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_leave_retries::test_leave_retry_and_finalized_period_guard[sick]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_hire_calendar::test_reference_month_from_actual_hire_calendar[3-8-61]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_hire_calendar::test_reference_month_from_actual_hire_calendar[4-9-30]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_hire_calendar::test_first_working_day_does_not_expand_sick_history_days",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_postgresql::test_payroll_vacation_real_postgresql_e2e[False-annual]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_postgresql::test_payroll_vacation_real_postgresql_e2e[False-additional]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_postgresql::test_payroll_vacation_real_postgresql_e2e[False-social]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_postgresql::test_payroll_vacation_real_postgresql_e2e[True-annual]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_postgresql::test_payroll_vacation_real_postgresql_e2e[True-additional]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_postgresql::test_payroll_vacation_real_postgresql_e2e[True-social]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_salary_basis::test_vacation_salary_substitution_preserves_documented_basis[True-annual]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_salary_basis::test_vacation_salary_substitution_preserves_documented_basis[True-additional]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_salary_basis::test_vacation_salary_substitution_preserves_documented_basis[True-social]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_salary_basis::test_vacation_salary_substitution_preserves_documented_basis[False-annual]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_salary_basis::test_vacation_salary_substitution_preserves_documented_basis[False-additional]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_salary_basis::test_vacation_salary_substitution_preserves_documented_basis[False-social]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_salary_basis::test_salary_substitution_cannot_hide_actual_or_missing_history[missing]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_vacation_salary_basis::test_salary_substitution_cannot_hide_actual_or_missing_history[positive]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_average_classification::test_supplements_included_and_one_offs_excluded",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_average_classification::test_paid_absence_requires_exact_monthly_allocation[annual]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_average_classification::test_paid_absence_requires_exact_monthly_allocation[sick]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_average_classification::test_previous_rule_snapshot_remains_immutable",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_average_history::test_history_basis_and_vacation_http",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_average_history::test_average_rejects_missing_ambiguous_or_unattributed_history",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_average_history::test_vacation_combines_imported_months_with_current_erp_salary",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_average_history::test_shorter_employment_and_unverified_future_calendar",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_adjustment_journal::test_positive_correction_journal",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_adjustment_journal::test_negative_correction_journal",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_adjustment_journal::test_net_only_change",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_adjustment_journal::test_unbalanced_delta_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_adjustment_journal::test_unreconciled_delta_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_adjustment_journal::test_zero_correction_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_assessment_real_postgresql::test_direct_assessment_of_real_verified_severance",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_positive_average",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_bad_evidence_fails_closed[changes0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_bad_evidence_fails_closed[changes1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_bad_evidence_fails_closed[changes2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_bad_evidence_fails_closed[changes3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_bad_evidence_fails_closed[changes4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_bad_evidence_fails_closed[changes5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_bad_evidence_fails_closed[changes6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_bad_evidence_fails_closed[changes7]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_bad_evidence_fails_closed[changes8]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_bad_evidence_fails_closed[changes9]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_bad_evidence_fails_closed[changes10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_bad_evidence_fails_closed[changes11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_bad_evidence_fails_closed[changes12]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_earnings::test_amount_is_not_silently_rounded",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_positive_postgresql::test_positive_two_month_average[positive]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_positive_postgresql::test_positive_two_month_average[unfinalized_period]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_positive_postgresql::test_positive_two_month_average[wrong_currency]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_positive_postgresql::test_positive_two_month_average[gross_mismatch]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_positive_postgresql::test_positive_two_month_average[attendance_mismatch]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_average_positive_postgresql::test_positive_two_month_average[unverified_minimum_wage]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_valid_revision_chain_reconciles_gross",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_three_revisions_latest_must_match",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[missing_original]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[missing_revision]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[broken_supersedes]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[wrong_company]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[wrong_input]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[wrong_event]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[wrong_original_gross]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[wrong_proposed_gross]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[same_proposed_gross]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[duplicate_revision]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[duplicate_source]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[invalid_amount]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[invalid_json]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[invalid_precision]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_source_or_proposal_rejected[missing_sources]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_company_rejected[0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_company_rejected[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_company_rejected[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_company_rejected[1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_missing_proposal_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_source_reconciliation::test_invalid_load_ids_do_not_query",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_exact_calculated_amounts_match_proposal",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_proposal_component_mismatch_rejected[gross-1201.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_proposal_component_mismatch_rejected[personal_income_tax-215.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_proposal_component_mismatch_rejected[military_levy-59.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_proposal_component_mismatch_rejected[employer_contribution-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_proposal_component_mismatch_rejected[net-923.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_corrected_source_gross_mismatch_rejected[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_corrected_source_gross_mismatch_rejected[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_corrected_source_gross_mismatch_rejected[1200.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_corrected_source_gross_mismatch_rejected[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_corrected_source_gross_mismatch_rejected[0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_corrected_source_gross_mismatch_rejected[1199.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_invalid_ids_rejected_before_queries[0-20-30]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_invalid_ids_rejected_before_queries[1-0-30]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_invalid_ids_rejected_before_queries[1-20-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_invalid_ids_rejected_before_queries[True-20-30]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_invalid_ids_rejected_before_queries[1-True-30]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_invalid_ids_rejected_before_queries[1-20-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_original_payroll_reuse_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_missing_proposal_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_corrected_calculation_must_be_newer_same_scope",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence::test_corrected_calculation_requires_original",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_corrected_tax_evidence_postgresql::test_missing_company_proposal_fails_on_real_postgresql[severance_read]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_documented_request",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_bad_requests_fail_closed[company_id-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_bad_requests_fail_closed[company_id-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_bad_requests_fail_closed[payroll_calculation_id--1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_bad_requests_fail_closed[actor_id-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_bad_requests_fail_closed[as_of-2026-09-30]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_bad_requests_fail_closed[evidence_date-2026-09-20]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_bad_requests_fail_closed[evidence_reference-short]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_bad_requests_fail_closed[request_key-x]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_future_evidence_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_exact_severance_case_source",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_wrong_source_line_is_rejected[change0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_wrong_source_line_is_rejected[change1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_wrong_source_line_is_rejected[change2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_wrong_source_line_is_rejected[change3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_wrong_source_line_is_rejected[change4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_correction_case::test_missing_or_duplicate_severance_lines_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_salary_only_reconciles",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_unclassified_income_rejected[minimum_wage]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_unclassified_income_rejected[supplement]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_unclassified_income_rejected[vacation_pay]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_unclassified_income_rejected[sick_pay]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_unclassified_income_rejected[severance]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_unclassified_income_rejected[manual_adjustment]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_unclassified_income_rejected[leave_compensation]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_unfinalized_period_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_gross_mismatch_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_missing_attendance_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_schedule_gap_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_duplicate_attendance_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_absent_day_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average::test_invalid_company_rejected_before_db_call",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_database_average_postgresql::test_real_database_source_contract[severance_average_read]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_dated_tax_allocation::test_explicit_allocation_reconciles",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_dated_tax_allocation::test_arithmetic_mismatch_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_dated_tax_allocation::test_duplicate_component_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_dated_tax_allocation::test_missing_component_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_dated_tax_allocation::test_invalid_money_rejected[bad0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_dated_tax_allocation::test_invalid_money_rejected[bad1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_dated_tax_allocation::test_invalid_money_rejected[bad2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_dated_tax_allocation::test_invalid_money_rejected[bad3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_dated_tax_allocation::test_invalid_money_rejected[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_dated_tax_allocation::test_invalid_money_rejected[1.5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_dated_tax_allocation::test_immutable_review",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_api::test_execute_requires_manage_create_and_approve[permissions0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_api::test_execute_requires_manage_create_and_approve[permissions1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_api::test_execute_requires_manage_create_and_approve[permissions2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_api::test_execute_requires_manage_create_and_approve[permissions3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_api::test_failure_rolls_back_everything[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_api::test_failure_rolls_back_everything[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_api::test_read_is_scoped_to_company[cases]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_api::test_read_is_scoped_to_company[proposals]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_api::test_read_is_scoped_to_company[applications]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_postgresql::test_paid_severance_recalculation_keeps_cash_and_settles_delta[gross0-False-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_postgresql::test_paid_severance_recalculation_keeps_cash_and_settles_delta[gross1-False-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_postgresql::test_paid_severance_recalculation_keeps_cash_and_settles_delta[gross2-True-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_postgresql::test_paid_severance_recalculation_keeps_cash_and_settles_delta[gross3-True-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_postgresql::test_paid_severance_recalculation_keeps_cash_and_settles_delta[gross4-False-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_complete_existing_documents_are_still_not_statutory_approval",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_missing_document_blocks_execution[proposal]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_missing_document_blocks_execution[case]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_missing_document_blocks_execution[review]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_missing_document_blocks_execution[link]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_missing_document_blocks_execution[journal]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_rejected_review_blocks",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_self_review_blocks",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_foreign_company_document_blocks",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_non_draft_journal_blocks[posted]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_non_draft_journal_blocks[reversed]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_non_draft_journal_blocks[void]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_missing_trusted_original_blocks",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_invalid_identifiers_rejected[0-20]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_invalid_identifiers_rejected[1-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_invalid_identifiers_rejected[True-20]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_invalid_identifiers_rejected[1-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_invalid_identifiers_rejected[-1-20]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_missing_database_rows_fail_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_invalid_identifiers_do_not_query_database",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_database_preflight_requires_corrected_source",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_database_preflight_rejects_invalid_revision_lineage",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_execution_readiness::test_database_preflight_rejects_misbound_source_result",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_reconciled_review_does_not_authorize_posting",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_same_person_cannot_review",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_changed_corrected_amount_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_changed_original_source_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_forged_authorization_is_rejected[statutory_source_verified]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_forged_authorization_is_rejected[journal_posting_authorized]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_forged_authorization_is_rejected[employee_recovery_authorized]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_forged_authorization_is_rejected[tax_refund_authorized]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_invalid_stored_net_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_incomplete_stored_snapshot_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_invalid_money_rejected[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_invalid_money_rejected[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_invalid_money_rejected[-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_invalid_money_rejected[10.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_approval_gate::test_snapshot_requires_exact_fields",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_delta_ledger::test_components_and_net_reconcile",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_delta_ledger::test_negative_correction_supported",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_delta_ledger::test_wrong_source_is_rejected[company_id-2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_delta_ledger::test_wrong_source_is_rejected[correction_case_id-11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_delta_ledger::test_wrong_source_is_rejected[status-approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_delta_ledger::test_original_source_gross_mismatch_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_delta_ledger::test_inconsistent_proposed_net_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_delta_ledger::test_same_original_and_corrected_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_guard::test_blocks_severance_without_dated_classification",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_guard::test_allows_non_severance_calculation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_integration_postgresql::test_persisted_severance_snapshot_financial_integration[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_integration_postgresql::test_persisted_severance_snapshot_financial_integration[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_proposal::test_original_and_corrected_financial_evidence",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_proposal::test_no_changed_amount_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_proposal::test_invalid_evidence_rejected[document_reference-short]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_proposal::test_invalid_evidence_rejected[document_date-2026-11-03]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_proposal::test_invalid_evidence_rejected[request_key-x]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_proposal::test_invalid_evidence_rejected[submitted_by-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_proposal::test_invalid_evidence_rejected[submitted_by-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_proposal::test_inconsistent_net_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_financial_proposal::test_negative_tax_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_identical_replay_returns_original",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[company_id-99]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[employment_contract_id-99]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[payroll_input_id-99]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[termination_event_id-99]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[revision-2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[supersedes_id-12]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[termination_date-value6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[order_number-CHANGED]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[policy_ground-other]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[policy_category-minimum_wages]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[labour_code_provision-OTHER]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[source_reference-CHANGED]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[multiplier-6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[basis_as_of-value13]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[basis_reference-CHANGED]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[base_amount-value15]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[gross_amount-value16]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[currency_code-USD]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_idempotent_replay::test_changed_evidence_rejected[created_by-77]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_income_classification::test_salary_only_preserves_existing_income",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_income_classification::test_mixed_salary_and_documented_severance",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_income_classification::test_severance_only_has_no_ordinary_gross",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_income_classification::test_gross_mismatch_fails_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_income_classification::test_undocumented_severance_source_fails_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_income_classification::test_severance_currency_mismatch_fails_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_income_classification::test_negative_manual_adjustment_preserves_signed_income",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_income_classification::test_negative_adjustment_with_severance_keeps_separate_bases",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_income_classification::test_positive_manual_adjustment_is_allowed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_income_classification::test_negative_severance_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_income_classification::test_negative_salary_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_income_classification::test_negative_total_gross_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_independent_review_record_valid",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_rejected_review_supported",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_review_rejected[reviewer_id-10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_review_rejected[reviewer_id-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_review_rejected[reviewer_id-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_review_rejected[review_reference-short]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_review_rejected[review_date-value4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_review_rejected[review_date-2026-11-03]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_review_rejected[decision-approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_review_rejected[decision-posted]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_review_rejected[request_key-short]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_inactive_proposal_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_active_company_reviewer_authorized",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_inactive_company_reviewer_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_reviewer_without_company_permission_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_company_reviewer_identity[0-11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_company_reviewer_identity[1-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_company_reviewer_identity[True-11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_company_reviewer_identity[1-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_independent_review::test_invalid_company_reviewer_identity[-1-11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_minimum_wage_provenance::test_invalid_identifiers_fail_before_db[0-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_minimum_wage_provenance::test_invalid_identifiers_fail_before_db[-1-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_minimum_wage_provenance::test_invalid_identifiers_fail_before_db[True-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_minimum_wage_provenance::test_invalid_identifiers_fail_before_db[1-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_minimum_wage_provenance::test_invalid_identifiers_fail_before_db[1-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_minimum_wage_provenance::test_invalid_identifiers_fail_before_db[1--1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_minimum_wage_provenance::test_verified_source_does_not_grant_financial_permission",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_real_totals_can_produce_review_only_snapshot",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_tampered_postgresql_total_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_wrong_calculation_identity_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_evidence_flags_cannot_be_self_approved",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_invalid_severance_source_ids_rejected[sources0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_invalid_severance_source_ids_rejected[sources1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_invalid_severance_source_ids_rejected[sources2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_invalid_severance_source_ids_rejected[sources3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_invalid_severance_source_ids_rejected[sources4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_bad_identity_stops_before_database[0-2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_bad_identity_stops_before_database[1-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_bad_identity_stops_before_database[True-2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_bad_identity_stops_before_database[1-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_statutory_header_full_reconciliation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_statutory_header_tampering_rejected[gross_amount-incorrect0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_statutory_header_tampering_rejected[employee_withholding_amount-incorrect1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_statutory_header_tampering_rejected[employer_contribution_amount-incorrect2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_mixed_financial_snapshot::test_statutory_header_tampering_rejected[net_amount-incorrect3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_positive_reconciled_two_months",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_order_of_sources_does_not_change_amount",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_january_year_boundary",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_incomplete_or_duplicate_sources[evidence0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_incomplete_or_duplicate_sources[evidence1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_incomplete_or_duplicate_sources[evidence2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_incomplete_or_duplicate_sources[evidence3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_incomplete_or_duplicate_sources[evidence4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_untrusted_source_rejected[change0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_untrusted_source_rejected[change1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_untrusted_source_rejected[change2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_untrusted_source_rejected[change3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_untrusted_source_rejected[change4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_untrusted_source_rejected[change5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_untrusted_source_rejected[change6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_untrusted_source_rejected[change7]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_untrusted_source_rejected[change8]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_untrusted_source_rejected[change9]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_untrusted_source_rejected[change10]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_untrusted_source_rejected[change11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_wrong_termination_month_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_invalid_company_scope_rejected[0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_invalid_company_scope_rejected[-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_monthly_sources::test_invalid_company_scope_rejected[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_multiline_guard::test_duplicate_component_rejected_without_source[personal_income_tax]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_multiline_guard::test_duplicate_component_rejected_without_source[military_levy]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_multiline_guard::test_duplicate_component_rejected_without_source[unified_social_contribution]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_multiline_guard::test_single_line_components_preserved",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_multiline_guard::test_empty_input",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_multiline_guard::test_reordered_input",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_multiline_guard::test_nonadjacent_duplicate_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_multiline_guard::test_partial_attribution_does_not_clear_duplicate",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_multiline_guard::test_fully_attributed_dated_multiline_is_not_rejected_early",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_multiline_guard::test_unknown_component_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_multiline_postgresql::test_real_severance_rejects_duplicate_statutory_component[personal_income_tax]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_multiline_postgresql::test_real_severance_rejects_duplicate_statutory_component[military_levy]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_net_tax_settlement::test_additional_payment_and_tax_difference",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_net_tax_settlement::test_overpayment_after_paid_severance",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_net_tax_settlement::test_partial_confirmed_return_reduces_exposure",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_net_tax_settlement::test_no_change_fully_settled",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_net_tax_settlement::test_bad_payment_rejected[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_net_tax_settlement::test_bad_payment_rejected[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_net_tax_settlement::test_bad_payment_rejected[3.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_net_tax_settlement::test_bad_payment_rejected[-1.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_net_tax_settlement::test_bad_payment_rejected[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_net_tax_settlement::test_bad_payment_rejected[invalid]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_net_tax_settlement::test_unreconciled_snapshot_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_net_tax_settlement::test_unconfirmed_excess_return_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_net_tax_settlement::test_immutable_result_and_fail_closed_permissions",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_requires_provenance[minimum_wage]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_requires_provenance[supplement]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_requires_provenance[manual_adjustment]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_two_month_excluded_types_not_silently_counted[vacation_pay]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_two_month_excluded_types_not_silently_counted[sick_pay]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_two_month_excluded_types_not_silently_counted[leave_compensation]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_two_month_excluded_types_not_silently_counted[severance]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_salary_only_reconciles",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_gross_mismatch_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_unknown_categories_blocked[unknown]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_unknown_categories_blocked[]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_unknown_categories_blocked[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_nonfinite_values_blocked[amount0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_nonfinite_values_blocked[amount1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_nonfinite_values_blocked[amount2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_wrong_currency_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_negative_salary_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_empty_month_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_all_declared_types_are_classified",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_verified_minimum_wage_explicit_contract",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_minimum_wage_without_exact_proof_is_blocked[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_minimum_wage_without_exact_proof_is_blocked[verified1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_minimum_wage_without_exact_proof_is_blocked[verified2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_minimum_wage_without_exact_proof_is_blocked[verified3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_minimum_wage_without_exact_proof_is_blocked[verified4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_minimum_wage_without_exact_proof_is_blocked[verified5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_minimum_wage_without_exact_proof_is_blocked[1200.00]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_classifier::test_other_components_remain_blocked_with_minimum_wage_proof",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_minimum_eligibility::test_eligible_top_up_remains_payment_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_minimum_eligibility::test_invalid_minimum_wage_proof_is_blocked[wrong_revision]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_minimum_eligibility::test_invalid_minimum_wage_proof_is_blocked[draft]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_minimum_eligibility::test_invalid_minimum_wage_proof_is_blocked[wrong_rule]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_minimum_eligibility::test_invalid_minimum_wage_proof_is_blocked[altered_assessment]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_minimum_eligibility::test_invalid_minimum_wage_proof_is_blocked[altered_line]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_minimum_eligibility::test_invalid_minimum_wage_proof_is_blocked[wrong_period]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_minimum_eligibility::test_invalid_minimum_wage_proof_is_blocked[other_earnings]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_order100_minimum_eligibility::test_invalid_minimum_wage_proof_is_blocked[already_authorized]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_positive_delta_package",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_negative_delta_produces_recovery_direction",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_zero_net_delta_does_not_authorize_settlement",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_invalid_source_lineage_rejected[company_id-2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_invalid_source_lineage_rejected[source_chain_verified-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_invalid_source_lineage_rejected[proposed_gross_reconciled-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_invalid_source_lineage_rejected[posting_authorized-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_invalid_source_lineage_rejected[original_source_id-999]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_invalid_source_lineage_rejected[corrected_source_id-100]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_invalid_source_lineage_rejected[corrected_revision-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_invalid_source_lineage_rejected[corrected_gross-value7]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_financial_delta_mismatch_rejected[company_id-2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_financial_delta_mismatch_rejected[case_id-11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_financial_delta_mismatch_rejected[proposal_id-21]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_financial_delta_mismatch_rejected[original_source_id-999]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_financial_delta_mismatch_rejected[original_calculation_id-999]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_financial_delta_mismatch_rejected[gross_delta-value5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_financial_delta_mismatch_rejected[net_delta-value6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_financial_delta_mismatch_rejected[reconciled-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_financial_delta_mismatch_rejected[military_levy_delta-value8]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_execution_readiness_mismatch_rejected[company_id-2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_execution_readiness_mismatch_rejected[corrected_source_chain_verified-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_execution_readiness_mismatch_rejected[proposed_gross_reconciled-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_execution_readiness_mismatch_rejected[posting_authorized-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_missing_proposal_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_missing_db_proposal_fails_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_invalid_db_identity_rejected_before_query[0-20]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_invalid_db_identity_rejected_before_query[1-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_invalid_db_identity_rejected_before_query[True-20]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_invalid_db_identity_rejected_before_query[1-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_invalid_db_identity_rejected_before_query[-1-20]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpaid_correction_package::test_no_approval_can_be_derived_from_financial_proposal",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_difference_classification[12000.00-10000.00-1-2000.00-POSTPAYMENT_ADDITIONAL_REVIEW]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_difference_classification[8000.00-10000.00-1--2000.00-POSTPAYMENT_OVERPAYMENT_REVIEW]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_difference_classification[10000.00-10000.00-1-0.00-POSTED_AMOUNT_UNCHANGED]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_difference_classification[12000.00-10000.00-0-2000.00-ADDITIONAL_ACCRUAL_REVIEW]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_difference_classification[8000.00-10000.00-0--2000.00-REDUCED_ACCRUAL_REVIEW]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_difference_classification[0.00-0.00-0-0.00-NO_POSTED_PAYMENT]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_invalid_money_rejected[NaN]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_invalid_money_rejected[Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_invalid_money_rejected[-Infinity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_invalid_money_rejected[1.001]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_invalid_money_rejected[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_invalid_money_rejected[abc]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_invalid_scope_stops_before_database[0-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_invalid_scope_stops_before_database[1-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_invalid_scope_stops_before_database[True-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_invalid_scope_stops_before_database[1-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_invalid_scope_stops_before_database[-1-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_missing_verified_source_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_assessment::test_assessment_is_not_payment_permission",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_funding::test_posted_funding_reconciles",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_funding::test_payment_tampering_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_funding::test_permission_forgery_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_funding::test_invalid_money_rejected[posted_employee_amount-bad0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_funding::test_invalid_money_rejected[posted_withheld_amount-bad1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_funding::test_invalid_money_rejected[remitted_personal_income_tax-bad2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_funding::test_invalid_money_rejected[remitted_military_levy-bad3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_funding::test_invalid_identity_stops_before_db[0-1-as_of0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_funding::test_invalid_identity_stops_before_db[1-0-as_of1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_funding::test_invalid_identity_stops_before_db[True-1-as_of2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_funding::test_invalid_identity_stops_before_db[1-1-2026-10-30]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_guard::test_active_payment_blocks_correction",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_guard::test_no_payment_allows_existing_revision_path",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_guard::test_invalid_scope_rejected[0-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_guard::test_invalid_scope_rejected[1-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_guard::test_invalid_scope_rejected[-1-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_guard::test_invalid_scope_rejected[1--1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_guard::test_invalid_scope_rejected[True-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_guard::test_invalid_scope_rejected[1-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_guard::test_invalid_scope_rejected[1-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_guard::test_guard_precedes_new_revision_creation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_position::test_complete_whole_payroll_reconciliation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_position::test_partial_payment_is_not_severance_debt",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_position::test_mismatched_payment_history_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_position::test_tax_overallocation_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_position::test_different_company_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_postpayment_position::test_no_forged_execution_permission",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_real_correction_guard_postgresql::test_real_correction_requires_severance_classification",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_real_r2_postgresql::test_genuine_severance_r1_payroll_correction_r2",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_real_two_month_correction_postgresql::test_real_two_month_corrected_minimum_wage_average",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_settlement_postgresql::test_severance_final_settlement[15-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_settlement_postgresql::test_severance_final_settlement[15-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_settlement_postgresql::test_severance_final_settlement[30-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_settlement_postgresql::test_severance_final_settlement[30-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_settlement_postgresql::test_severance_classification_http_permission_retry_and_company_scope",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_settlement_postgresql::test_severance_advance_offset[advance_amount0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_settlement_postgresql::test_severance_advance_offset[advance_amount1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_settlement_postgresql::test_current_policy_october_final_settlement",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_concurrency_postgresql::test_severance_snapshot_concurrent_idempotency_e2e[severance_financial]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_downgrade_postgresql::test_empty_severance_snapshot_downgrade_and_restore",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_insert_postgresql::test_severance_snapshot_insert_and_mutation_e2e[severance_snapshot_mutation]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_integration::test_positive_preview_uses_actual_payroll_lines",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_integration::test_missing_policy_fails_before_database_access",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_integration::test_empty_policy_list_fails_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_integration::test_ambiguous_policies_fail_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_integration::test_no_fallback_for_expired_policy",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_integration::test_invalid_company_is_rejected_before_read",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_integration::test_invalid_income_date_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_integration::test_no_severance_source_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_integration::test_cross_company_calculation_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_integration::test_integration_never_modifies_financial_guard",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_nonempty_downgrade_postgresql::test_nonempty_snapshot_blocks_downgrade[severance_financial]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_contract::test_snapshot_model_declares_required_fields",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_contract::test_migration_follows_exact_current_head",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_contract::test_company_scoped_fk_and_unique_constraint",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_contract::test_database_immutability_is_declared",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_contract::test_snapshot_values_have_database_constraints",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_contract::test_documented_source_provenance_is_enforced",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_service::test_all_snapshot_fields_have_mapping",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_service::test_atomic_service_exists",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_service::test_snapshot_validation_before_write",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_service::test_parent_row_lock_is_required",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_service::test_existing_snapshot_must_match",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_service::test_no_explicit_commit_or_rollback",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_service::test_no_financial_or_statutory_execution",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_service::test_snapshot_is_reverified_from_record",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_persistence_service::test_insert_uses_transaction_owned_flush",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_postgresql::test_postgresql_constraints_are_active_and_validated",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_postgresql::test_postgresql_source_column_is_jsonb",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_postgresql::test_postgresql_immutability_triggers_are_enabled",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_postgresql::test_postgresql_immutable_function_rejects_mutations",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_postgresql::test_postgresql_truncate_is_actually_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_snapshot_service_postgresql::test_severance_snapshot_service_persistence_e2e",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_statutory_snapshot::test_snapshot_has_expected_component_bases",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_statutory_snapshot::test_same_evidence_produces_same_fingerprint",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_statutory_snapshot::test_snapshot_is_frozen",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_statutory_snapshot::test_mutated_snapshot_fails_integrity_check",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_statutory_snapshot::test_tax_base_mismatch_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_statutory_snapshot::test_policy_outside_income_date_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_statutory_snapshot::test_undocumented_source_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_statutory_snapshot::test_wrong_currency_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_statutory_snapshot::test_invalid_company_id_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_tax_classification::test_mixed_income_excludes_severance_from_usc",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_tax_classification::test_severance_only_has_zero_usc_earnings_base",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_tax_classification::test_policy_before_effective_date_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_tax_classification::test_missing_policy_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_tax_classification::test_overlapping_policies_are_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_tax_classification::test_expired_policy_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_tax_classification::test_missing_source_reference_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_tax_classification::test_wrong_income_code_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_tax_classification::test_negative_ordinary_income_requires_correction_policy",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_tax_classification::test_snapshot_carries_rule_provenance",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_tax_classification::test_negative_validity_window_is_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_trusted_classification::test_reviewed_window_and_exact_bases[day0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_trusted_classification::test_reviewed_window_and_exact_bases[day1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_trusted_classification::test_reviewed_window_and_exact_bases[day2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_trusted_classification::test_reviewed_window_and_exact_bases[day3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_trusted_classification::test_reviewed_window_and_exact_bases[day4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_trusted_classification::test_unreviewed_dates_fail_closed[day0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_trusted_classification::test_ambiguous_registry_fails_closed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_trusted_classification::test_current_version_preserves_historical_snapshot_policy",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_basis_service::test_documented_average_month",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_basis_service::test_six_month_statutory_multiplier",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_basis_service::test_unsupported_policy_blocked[minimum_wages]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_basis_service::test_unsupported_policy_blocked[manual_review]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_basis_service::test_zero_average_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_basis_service::test_nonfinite_average_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_basis_service::test_missing_termination_order_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_basis_service::test_company_mismatch_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_basis_service::test_reference_db_limit_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_basis_service::test_invalid_identifiers_rejected_without_db",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_documented_changed_average_accepted",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_bad_evidence_reference_blocked[]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_bad_evidence_reference_blocked[ ]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_bad_evidence_reference_blocked[abc]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_bad_evidence_reference_blocked[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_no_change_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_scope_or_identity_change_blocked[company_id-2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_scope_or_identity_change_blocked[employment_contract_id-11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_scope_or_identity_change_blocked[termination_event_id-99]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_scope_or_identity_change_blocked[termination_date-value3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_scope_or_identity_change_blocked[order_number-OTHER]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_scope_or_identity_change_blocked[policy_category-minimum_wages]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_scope_or_identity_change_blocked[multiplier-6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_invalid_corrected_base_blocked[amount0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_invalid_corrected_base_blocked[amount1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_invalid_corrected_base_blocked[amount2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_invalid_corrected_base_blocked[amount3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_correction_before_termination_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_reference_only_change_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_amount_change_without_source_change_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_correction_service::test_amount_and_source_change_accepted",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_postgresql::test_verified_initial_severance_persistence[redundancy-40.1-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_postgresql::test_verified_initial_severance_persistence[employer_breach-38-3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_postgresql::test_verified_initial_severance_persistence[employer_breach-39-3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_invalid_request_keys[]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_invalid_request_keys[   ]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_invalid_request_keys[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_invalid_request_keys[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_invalid_request_keys[12]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_invalid_request_keys[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_valid_request_key",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_first_revision_is_available",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_existing_same_request_requires_verification",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_existing_other_revision_requires_correction",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_matching_legal_identity",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_identity_mismatch_rejected[basis-company_id-2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_identity_mismatch_rejected[basis-employment_contract_id-11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_identity_mismatch_rejected[basis-termination_event_id-26]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_identity_mismatch_rejected[basis-termination_date-value3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_identity_mismatch_rejected[basis-order_number-DIFFERENT]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_identity_mismatch_rejected[payroll_input-company_id-2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_identity_mismatch_rejected[payroll_input-employment_contract_id-11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_identity_mismatch_rejected[event-company_id-2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_identity_mismatch_rejected[event-employment_contract_id-11]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_identity_mismatch_rejected[event-event_type-hire]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_identity_mismatch_rejected[termination_basis-source_reference-]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_source_service::test_identity_mismatch_rejected[termination_basis-ground-]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_tax_bridge::test_pure_severance_can_proceed",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_tax_bridge::test_unsupported_source_fails_closed[3040.00-10000.00-ids0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_tax_bridge::test_unsupported_source_fails_closed[0.00-0.00-ids1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_tax_bridge::test_unsupported_source_fails_closed[100.00-0.00-ids2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_tax_bridge::test_unsupported_source_fails_closed[0.00-100.00-ids3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_tax_bridge::test_invalid_identity_does_not_query_database[0-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_tax_bridge::test_invalid_identity_does_not_query_database[1-0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_tax_bridge::test_invalid_identity_does_not_query_database[-1-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_tax_bridge::test_invalid_identity_does_not_query_database[True-1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_severance_verified_tax_bridge::test_invalid_identity_does_not_query_database[1-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remainder_persistence_postgresql::test_real_postgresql_remainder_persistence[deduction_ledger]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_deduction_remittance_persistence_postgresql::test_real_postgresql_remittance_persistence[deduction_ledger_immutability]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_advance_tax_remittance_migration_postgresql::test_advance_tax_remittance_real_migration[advance_migration_read]",
+    "status": "PASS"
+  }
+]

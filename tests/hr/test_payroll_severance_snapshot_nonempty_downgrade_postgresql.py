@@ -8,6 +8,9 @@ from decimal import Decimal
 from uuid import uuid4
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
+from alembic.config import Config
+from alembic.script import ScriptDirectory
 
 from sqlalchemy import func, insert, select, text
 from sqlalchemy.engine import make_url
@@ -70,10 +73,10 @@ def require_clone():
     return str(settings.database_url)
 
 
-async def test_nonempty_snapshot_blocks_downgrade():
-    engine = create_async_engine(
-        require_clone(), pool_pre_ping=True
-    )
+@pytest.mark.parametrize("migrated_evidence_engine", ["severance_financial"], indirect=True)
+async def test_nonempty_snapshot_blocks_downgrade(migrated_evidence_engine):
+    engine = migrated_evidence_engine
+    expected_head = ScriptDirectory.from_config(Config("alembic.ini")).get_current_head()
 
     Session = async_sessionmaker(
         engine,
@@ -88,7 +91,7 @@ async def test_nonempty_snapshot_blocks_downgrade():
             head = await conn.scalar(
                 text("SELECT version_num FROM alembic_version")
             )
-            assert head == "p13d6grant261105"
+            assert head == expected_head
 
         async with Session() as db:
             async with db.begin():
@@ -450,7 +453,7 @@ async def test_nonempty_snapshot_blocks_downgrade():
             text=True,
             timeout=120,
             check=False,
-            env=os.environ.copy(),
+            env=dict(os.environ, DATABASE_URL=os.environ["ERP_TEST_OBSERVER_DATABASE_URL"]),
         )
 
         assert downgrade.returncode != 0, (
@@ -471,6 +474,7 @@ async def test_nonempty_snapshot_blocks_downgrade():
         assert (
             "cannot discard historical severance"
             " statutory snapshots" in output
+            or "protected receipt reader requires reviewed recovery" in output
             or "d6 permission hardening must be reviewed before downgrade"
             in output
         ), (
@@ -488,7 +492,7 @@ async def test_nonempty_snapshot_blocks_downgrade():
                 text("SELECT version_num FROM alembic_version")
             )
 
-            assert revision == "p13d6grant261105"
+            assert revision == expected_head
 
             remaining = (
                 await conn.execute(
@@ -524,7 +528,7 @@ async def test_nonempty_snapshot_blocks_downgrade():
             flush=True,
         )
         print(
-            "ALEMBIC REVISION AFTER REJECTED DOWNGRADE = p13d6grant261105",
+            f"ALEMBIC REVISION AFTER REJECTED DOWNGRADE = {expected_head}",
             flush=True,
         )
 

@@ -1,0 +1,59 @@
+........................................................................ [ 10%]
+........................................................................ [ 20%]
+........................................................................ [ 30%]
+........................................................................ [ 40%]
+........................................................................ [ 50%]
+........................................................................ [ 60%]
+........................................................................ [ 70%]
+........................................................................ [ 80%]
+........................................................................ [ 91%]
+................................................................         [100%]
+=============================== warnings summary ===============================
+tests/hr/test_payroll_leave_advance.py: 24 warnings
+tests/hr/test_payroll_leave_balance_postgresql.py: 10 warnings
+tests/hr/test_payroll_leave_compensation_postgresql.py: 14 warnings
+tests/hr/test_payroll_leave_correction_financial_postgresql.py: 287 warnings
+tests/hr/test_payroll_leave_final_settlement_postgresql.py: 26 warnings
+tests/hr/test_payroll_leave_recovery_exemption.py: 16 warnings
+tests/hr/test_payroll_leave_retries.py: 4 warnings
+tests/hr/test_payroll_vacation_hire_calendar.py: 6 warnings
+tests/hr/test_payroll_vacation_postgresql.py: 18 warnings
+tests/hr/test_payroll_vacation_salary_basis.py: 16 warnings
+tests/hr/test_payroll_average_classification.py: 8 warnings
+tests/hr/test_payroll_average_history.py: 9 warnings
+tests/hr/test_payroll_severance_assessment_real_postgresql.py: 2 warnings
+tests/hr/test_payroll_severance_average_positive_postgresql.py: 30 warnings
+tests/hr/test_payroll_severance_execution_postgresql.py: 78 warnings
+tests/hr/test_payroll_severance_financial_integration_postgresql.py: 4 warnings
+tests/hr/test_payroll_severance_multiline_postgresql.py: 4 warnings
+tests/hr/test_payroll_severance_real_correction_guard_postgresql.py: 5 warnings
+tests/hr/test_payroll_severance_real_r2_postgresql.py: 5 warnings
+tests/hr/test_payroll_severance_real_two_month_correction_postgresql.py: 5 warnings
+tests/hr/test_payroll_severance_settlement_postgresql.py: 145 warnings
+tests/hr/test_payroll_severance_snapshot_concurrency_postgresql.py: 2 warnings
+tests/hr/test_payroll_severance_snapshot_insert_postgresql.py: 2 warnings
+tests/hr/test_payroll_severance_snapshot_nonempty_downgrade_postgresql.py: 2 warnings
+tests/hr/test_payroll_severance_snapshot_service_postgresql.py: 2 warnings
+tests/hr/test_payroll_severance_verified_source_postgresql.py: 15 warnings
+tests/hr/test_payroll_deduction_remainder_persistence_postgresql.py: 2 warnings
+tests/hr/test_payroll_deduction_remittance_persistence_postgresql.py: 2 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_payroll_leave_correction_financial_postgresql.py: 59 warnings
+tests/hr/test_payroll_leave_final_settlement_postgresql.py: 4 warnings
+tests/hr/test_payroll_severance_execution_postgresql.py: 18 warnings
+tests/hr/test_payroll_severance_settlement_postgresql.py: 42 warnings
+  /Users/anastasia/Projects/erp_system/app/services/accounting_posting.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    journal_entry.posted_at = datetime.utcnow()
+
+tests/hr/test_payroll_severance_settlement_postgresql.py: 12 warnings
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:955: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    posted_at=datetime.utcnow(),
+
+tests/hr/test_payroll_severance_settlement_postgresql.py: 12 warnings
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:977: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    original_entry.reversed_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+712 passed, 890 warnings in 248.97s (0:04:08)

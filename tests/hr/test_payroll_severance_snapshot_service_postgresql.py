@@ -8,6 +8,7 @@ from decimal import Decimal
 from uuid import uuid4
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_context
 
 from sqlalchemy import func, insert, select, text
 from sqlalchemy.engine import make_url
@@ -74,12 +75,17 @@ async def test_severance_snapshot_service_persistence_e2e():
     await _run_severance_snapshot_service_e2e()
 
 
-async def _run_severance_snapshot_service_e2e(*, exercise_financial_path=False, trusted_policy=False, financial_callback=None, termination_day=30, termination_month=9):
+async def _run_severance_snapshot_service_e2e(*, exercise_financial_path=False, trusted_policy=False, financial_callback=None, termination_day=30, termination_month=9, engine=None):
+    if engine is None:
+        async with migrated_evidence_context("severance_execution" if financial_callback else "severance_financial") as isolated_engine:
+            return await _run_severance_snapshot_service_e2e(
+                exercise_financial_path=exercise_financial_path, trusted_policy=trusted_policy,
+                financial_callback=financial_callback, termination_day=termination_day,
+                termination_month=termination_month, engine=isolated_engine)
+
     from calendar import monthrange
     last_day = monthrange(2026, termination_month)[1]
-    engine = create_async_engine(
-        require_clone(), pool_pre_ping=True
-    )
+    require_clone()
 
     Session = async_sessionmaker(
         engine,
