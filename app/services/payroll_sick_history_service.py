@@ -25,7 +25,8 @@ RULE_VERSION = ALLOCATION_VERSION
 
 
 def service_percentage(months, days=0, entitlement='standard'):
-    if entitlement in {'chornobyl_1_3','veteran','rehabilitated'}:
+    if entitlement in {'chornobyl_1_3','veteran','rehabilitated', 'maidan_victim',
+                       'fallen_veteran_defender_family','nazi_persecution_victim','eligible_blood_donor'}:
         return D(100)
     if entitlement != 'standard' or months < 0 or not 0 <= days <= 29:
         raise PayrollSickLeaveDerivationError('Unsupported insurance service or entitlement')

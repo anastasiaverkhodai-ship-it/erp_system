@@ -19,7 +19,7 @@ from app.services.payroll_sick_leave_service import PayrollSickLeaveConflictErro
 pytestmark=[pytest.mark.asyncio,pytest.mark.skipif(os.getenv('RUN_POSTGRES_E2E')!='1',reason='PostgreSQL required')]
 
 
-async def insurance_setup(db,recent=D(12),total=120):
+async def insurance_setup(db,recent=D(12),total=120, *, entitlement="standard"):
     company,user,contract,leave,_=await seed(db)
     leave.leave_type='sick'
     reviewer=User(email=f'insurance-reviewer-{uuid4().hex}@example.test',password_hash='test-only',
@@ -27,7 +27,8 @@ async def insurance_setup(db,recent=D(12),total=120):
     db.add(reviewer);await db.flush()
     data=InsuranceEvidenceCreate(employee_id=contract.employee_id,case_start=leave.start_date,
         total_service_months=total,recent_service_months=recent,issued_on=date(2026,9,28),
-        document_reference='Verified insurance-service statement',request_key='case-evidence')
+        document_reference='Verified insurance-service statement',request_key='case-evidence',
+        entitlement=entitlement, entitlement_reference=None if entitlement=='standard' else 'Case-specific qualifying entitlement document')
     evidence=await create_insurance_evidence(db,company_id=company.id,data=data,created_by=user.id)
     return company,user,contract,leave,reviewer,data,evidence
 
@@ -256,3 +257,28 @@ async def test_new_earlier_case_cannot_reallocate_existing_later_certificate(emp
         with pytest.raises(PayrollSickLeaveConflictError,match='Later or overlapping'):
             await calculate_sick_from_history(db,company_id=company.id,leave_request_id=earlier.id,
                 insurance_evidence_id=proof.id,calculated_by=user.id)
+
+
+@pytest.mark.parametrize('entitlement', ['maidan_victim', 'fallen_veteran_defender_family',
+    'nazi_persecution_victim', 'eligible_blood_donor'])
+async def test_documented_additional_entitlement_full_rate(employee_engine, entitlement):
+    async with AsyncSession(employee_engine, expire_on_commit=False) as db:
+        company, user, contract, leave, reviewer, data, evidence = await insurance_setup(
+            db, total=12, entitlement=entitlement)
+        args = dict(company_id=company.id, leave_request_id=leave.id,
+                    insurance_evidence_id=evidence.id, calculated_by=user.id)
+        with pytest.raises(PayrollInsuranceEvidenceError, match='Verified'):
+            await calculate_sick_from_history(db, **args)
+        with pytest.raises(PayrollInsuranceEvidenceError, match='independent reviewer'):
+            await review_insurance_evidence(db, company_id=company.id, evidence_id=evidence.id,
+                                           reviewed_by=user.id, approved=True)
+        await review_insurance_evidence(db, company_id=company.id, evidence_id=evidence.id,
+                                       reviewed_by=reviewer.id, approved=True)
+        result = await calculate_sick_from_history(db, **args)
+        assert result.benefit_percent == 100
+        assert result.daily_benefit_amount == 80 and result.sick_pay_amount == 560
+        assert result.insurance_assessment['entitlement'] == entitlement
+        assert result.insurance_assessment['entitlement_reference'] == data.entitlement_reference
+        assert (await calculate_sick_from_history(db, **args)).id == result.id
+        # Ordinary low-service cases remain 50%; the special rate is not generalized.
+        assert service_percentage(12) == 50

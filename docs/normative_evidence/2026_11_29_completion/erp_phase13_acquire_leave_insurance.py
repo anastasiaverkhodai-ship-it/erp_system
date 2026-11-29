@@ -1,0 +1,25 @@
+from pathlib import Path
+from urllib.parse import quote, urlparse
+import concurrent.futures, subprocess, json, hashlib, datetime
+
+root=Path('/Users/anastasia/Projects/erp_system/docs/normative_evidence/2026_11_29_completion/leave_insurance_sources')
+root.mkdir(parents=True,exist_ok=True)
+sources=[('leave_law_print.html','https://zakon.rada.gov.ua/laws/show/504/96-%D0%B2%D1%80/print'),('insurance_law_print.html','https://zakon.rada.gov.ua/laws/show/1105-14/print'),('martial_labour_print.html','https://zakon.rada.gov.ua/laws/show/2136-20/print'),('insurance_amendment4928_print.html','https://zakon.rada.gov.ua/laws/show/4928-20/print')]
+def acquire(item):
+ name,url=item
+ row={'file':name,'url':url,'authority_host':urlparse(url).hostname,'retrieved_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'normative_approval':False}
+ target=root/name
+ assert not target.exists(),name
+ r=subprocess.run(['curl','--fail','--location','--silent','--show-error','--proto','=https','--proto-redir','=https','--connect-timeout','10','--max-time','25','--max-filesize','20971520','--user-agent','Mozilla/5.0','--url',url],capture_output=True,timeout=30)
+ valid=r.returncode==0 and bool(r.stdout)
+ if valid and name.endswith('.pdf'):valid=r.stdout.startswith(b'%PDF-')
+ if valid and name.endswith('.html'):valid=b'<html' in r.stdout.lower() or b'<!doctype html' in r.stdout.lower()
+ if valid and any(t in r.stdout[:10000].lower() for t in [b'captcha',b'access denied',b'403 forbidden']):valid=False
+ row.update(curl_exit=r.returncode,status='ACQUIRED_REQUIRES_CONTENT_REVIEW' if valid else 'FETCH_UNAVAILABLE')
+ if valid:
+  target.write_bytes(r.stdout);row.update(sha256=hashlib.sha256(r.stdout).hexdigest(),bytes=len(r.stdout))
+ else:row['error']=r.stderr.decode(errors='replace')[:500]
+ print(name,row['status'],flush=True)
+ return row
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(acquire,sources))
+(root/'acquisition.json').write_text(json.dumps({'sources':results,'approved_mappings':0,'review_status':'Originals require provision and effective-period review; no independent approval'},ensure_ascii=False,indent=2))

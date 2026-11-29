@@ -11,7 +11,7 @@ class InsuranceEvidenceCreate(BaseModel):
     total_service_months: int = Field(ge=0, strict=True)
     service_days: int = Field(default=0, ge=0, le=29, strict=True)
     recent_service_months: Decimal = Field(ge=0, le=12, max_digits=6, decimal_places=3)
-    entitlement: Literal['standard','chornobyl_1_3','veteran','rehabilitated'] = 'standard'
+    entitlement: Literal['standard','chornobyl_1_3','veteran','rehabilitated','maidan_victim','fallen_veteran_defender_family','nazi_persecution_victim','eligible_blood_donor'] = 'standard'
     entitlement_reference: str | None = Field(default=None, min_length=1, max_length=500)
     document_reference: str = Field(min_length=1, max_length=500)
     issued_on: date

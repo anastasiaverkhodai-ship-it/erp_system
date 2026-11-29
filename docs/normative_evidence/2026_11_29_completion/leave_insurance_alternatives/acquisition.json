@@ -1,0 +1,47 @@
+{
+  "sources": [
+    {
+      "file": "insurance_law_ogd.html",
+      "url": "https://data.rada.gov.ua/ogd/zak/perv/text/d44052.htm",
+      "authority_host": "data.rada.gov.ua",
+      "retrieved_utc": "2026-11-29T11:34:12.616356+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "ACQUIRED_REQUIRES_CONTENT_REVIEW",
+      "sha256": "278daaa4805380e43b929fc76c8253e2fc404f141a39b2af1562296bdf17b66a",
+      "bytes": 300920
+    },
+    {
+      "file": "leave_law_rada.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/504/96-%D0%B2%D1%80",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-29T11:34:12.617047+00:00",
+      "normative_approval": false,
+      "curl_exit": 0,
+      "status": "FETCH_UNAVAILABLE",
+      "error": ""
+    },
+    {
+      "file": "martial_labour_ogd_print.html",
+      "url": "https://data.rada.gov.ua/laws/show/2136-20/print",
+      "authority_host": "data.rada.gov.ua",
+      "retrieved_utc": "2026-11-29T11:34:12.617169+00:00",
+      "normative_approval": false,
+      "curl_exit": 56,
+      "status": "FETCH_UNAVAILABLE",
+      "error": "curl: (56) The requested URL returned error: 429\n"
+    },
+    {
+      "file": "leave_tax_index.html",
+      "url": "https://www.tax.gov.ua/diyalnist-/zakonodavstvo-pro-diyalnis/zakoni-ukraini/74038.html",
+      "authority_host": "www.tax.gov.ua",
+      "retrieved_utc": "2026-11-29T11:34:12.618272+00:00",
+      "normative_approval": false,
+      "curl_exit": 56,
+      "status": "FETCH_UNAVAILABLE",
+      "error": "curl: (56) The requested URL returned error: 403\n"
+    }
+  ],
+  "approved_mappings": 0,
+  "review_status": "Originals require provision and effective-period review; no independent approval"
+}

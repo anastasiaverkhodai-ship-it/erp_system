@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "file": "leave_law_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/504/96-%D0%B2%D1%80/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-29T11:33:08.979708+00:00",
+      "normative_approval": false,
+      "curl_exit": 56,
+      "status": "FETCH_UNAVAILABLE",
+      "error": "curl: (56) The requested URL returned error: 429\n"
+    },
+    {
+      "file": "insurance_law_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/1105-14/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-29T11:33:08.982223+00:00",
+      "normative_approval": false,
+      "curl_exit": 56,
+      "status": "FETCH_UNAVAILABLE",
+      "error": "curl: (56) The requested URL returned error: 429\n"
+    },
+    {
+      "file": "martial_labour_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/2136-20/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-29T11:33:08.982663+00:00",
+      "normative_approval": false,
+      "curl_exit": 56,
+      "status": "FETCH_UNAVAILABLE",
+      "error": "curl: (56) The requested URL returned error: 429\n"
+    },
+    {
+      "file": "insurance_amendment4928_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/4928-20/print",
+      "authority_host": "zakon.rada.gov.ua",
+      "retrieved_utc": "2026-11-29T11:33:08.982892+00:00",
+      "normative_approval": false,
+      "curl_exit": 56,
+      "status": "FETCH_UNAVAILABLE",
+      "error": "curl: (56) The requested URL returned error: 429\n"
+    }
+  ],
+  "approved_mappings": 0,
+  "review_status": "Originals require provision and effective-period review; no independent approval"
+}

@@ -1,0 +1,43 @@
+{
+  "review_date": "2026-11-29",
+  "status": "VERIFIED_CANDIDATE_PENDING_APPROVAL",
+  "source": "docs/normative_evidence/2026_11_29_completion/leave_insurance_alternatives/insurance_law_ogd.html",
+  "source_url": "https://data.rada.gov.ua/ogd/zak/perv/text/d44052.htm",
+  "source_sha256": "278daaa4805380e43b929fc76c8253e2fc404f141a39b2af1562296bdf17b66a",
+  "provision": {
+    "article": "17(1)(5)",
+    "anchor": "n1349",
+    "text": "5) 100 відсотків середньої заробітної плати (доходу) - застрахованим особам, віднесеним до 1-3 категорій осіб, які постраждали внаслідок Чорнобильської катастрофи; одному з батьків або особі, яка їх замінює, які доглядають хвору дитину віком до 14 років, яка постраждала внаслідок Чорнобильської катастрофи; ветеранам війни, постраждалим учасникам Революції Гідності та членам сімей загиблих (померлих) ветеранів війни, членам сімей загиблих (померлих) Захисників і Захисниць України; особам, віднесеним до жертв нацистських переслідувань відповідно до Закону України \"Про жертви нацистських переслідувань\"; донорам, які мають право на пільгу, передбачену статтею 20 Закону України \"Про безпеку та якість донорської крові та компонентів крові\"; особам, реабілітованим відповідно до Закону України \"Про реабілітацію жертв репресій комуністичного тоталітарного режиму 1917-1991 років\", із числа тих, яких було піддано репресіям у формі (формах) позбавлення волі (ув’язнення) або обмеження волі чи примусового безпідставного поміщення здорової людини до психіатричного закладу за рішенням позасудового або іншого репресивного органу;"
+  },
+  "scope": "Documented full-rate entitlement for ordinary incapacity; preserve reviewed case evidence and existing low-service limits.",
+  "new_categories": {
+    "maidan_victim": "Постраждалий учасник Революції Гідності",
+    "fallen_veteran_defender_family": "Член сім’ї загиблого (померлого) ветерана війни або Захисника/Захисниці України за документованою підставою",
+    "nazi_persecution_victim": "Жертва нацистських переслідувань за відповідним законом",
+    "eligible_blood_donor": "Донор із чинним правом на пільгу за статтею 20 закону про донорську кров"
+  },
+  "not_generalized": [
+    "Caregiver of a Chornobyl-affected child: separate medical case and payer allocation, not an ordinary-incapacity category.",
+    "Diia City and quarantine-specific rates: separate statutory bases, not inferred from these categories.",
+    "External secondary employment remains blocked without verified other-employer earnings."
+  ],
+  "evidence_requirements": [
+    "Case-specific entitlement_reference required in API and DB",
+    "Insurance evidence starts pending",
+    "Creator cannot approve own evidence",
+    "Only independently verified evidence reaches automatic calculation"
+  ],
+  "tests": [
+    "tests/hr/test_payroll_insurance_rules.py",
+    "tests/hr/test_payroll_insurance_evidence.py",
+    "tests/hr/test_payroll_insurance_entitlements_migration_postgresql.py"
+  ],
+  "reviewer": null,
+  "independent_approval": false,
+  "approved_mappings": 0,
+  "acquisition_notes": [
+    "Original print endpoints returned HTTP 429; original bytes obtained from official data.rada.gov.ua OGD.",
+    "The failed acquisition filename insurance_amendment4928_print.html was only a provisional retrieval label: law 4928-IX concerns martial-law extension, NOT an insurance-law amendment; it is not used as insurance eligibility authority.",
+    "Full originals of leave law and martial labour law were not obtained in these attempts; stored earlier labour/average sources are not represented as substitutes for those originals."
+  ]
+}

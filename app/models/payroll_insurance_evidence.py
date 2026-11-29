@@ -15,7 +15,7 @@ class PayrollInsuranceEvidence(Base):
                              name='fk_payroll_insurance_evidence_employee', ondelete='RESTRICT'),
         CheckConstraint('total_service_months >= 0 AND service_days BETWEEN 0 AND 29', name='ck_payroll_insurance_service'),
         CheckConstraint('recent_service_months >= 0 AND recent_service_months <= 12 AND recent_service_months <= total_service_months + service_days / 30.0', name='ck_payroll_insurance_recent_service'),
-        CheckConstraint("entitlement IN ('standard','chornobyl_1_3','veteran','rehabilitated')", name='ck_payroll_insurance_entitlement'),
+        CheckConstraint("entitlement IN ('standard','chornobyl_1_3','veteran','rehabilitated','maidan_victim','fallen_veteran_defender_family','nazi_persecution_victim','eligible_blood_donor')", name='ck_payroll_insurance_entitlement'),
         CheckConstraint("entitlement = 'standard' OR (entitlement_reference IS NOT NULL AND length(trim(entitlement_reference)) > 0)", name='ck_payroll_insurance_entitlement_ref'),
         CheckConstraint("length(trim(document_reference)) > 0 AND length(trim(request_key)) > 0", name='ck_payroll_insurance_reference'),
         CheckConstraint("status IN ('pending','verified','rejected')", name='ck_payroll_insurance_status'),
