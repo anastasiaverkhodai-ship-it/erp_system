@@ -1,0 +1,210 @@
+[
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_order_independent_aggregate_identity_and_hash",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[foreign_company]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[foreign_period]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[cross_contract]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[cross_employee]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[missing_row]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[duplicate_row]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[missing_pair]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[duplicate_pair]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[cross_pair]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[bad_seal]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[mapping_approved]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[history_missing]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[baseline_wrong]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot::test_unsafe_membership_rejected[revision_gap]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_committed_history_retry_isolation_and_immutability[False-8800-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_committed_history_retry_isolation_and_immutability[False-8800-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_committed_history_retry_isolation_and_immutability[False-11000-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_committed_history_retry_isolation_and_immutability[False-11000-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_committed_history_retry_isolation_and_immutability[True-8800-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_committed_history_retry_isolation_and_immutability[True-8800-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_committed_history_retry_isolation_and_immutability[True-11000-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_committed_history_retry_isolation_and_immutability[True-11000-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_incomplete_member_prevents_entire_aggregate[False-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_incomplete_member_prevents_entire_aggregate[False-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_incomplete_member_prevents_entire_aggregate[True-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_incomplete_member_prevents_entire_aggregate[True-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[False-first_insert-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[False-first_insert-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[False-reader_first-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[False-reader_first-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[False-writer_first-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[False-writer_first-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[False-incomplete_writer-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[False-incomplete_writer-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[True-first_insert-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[True-first_insert-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[True-reader_first-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[True-reader_first-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[True-writer_first-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[True-writer_first-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[True-incomplete_writer-d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_aggregate_server_observed_interleavings[True-incomplete_writer-4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_mixed_snapshot_transaction_rollback[d1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_snapshot_postgresql::test_mixed_snapshot_transaction_rollback[4df]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_unchanged::test_unchanged_amounts_cancel_without_fake_predecessor",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_unchanged::test_unverified_unchanged_membership_rejected[membership0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_unchanged::test_unverified_unchanged_membership_rejected[membership1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_unchanged::test_unverified_unchanged_membership_rejected[membership2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_unchanged::test_unverified_unchanged_membership_rejected[membership3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_unchanged::test_unverified_unchanged_membership_rejected[membership4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_aggregate_unchanged::test_unchanged_missing_source_blocks",
+    "status": "PASS"
+  }
+]

@@ -278,3 +278,5 @@ from app.models.payroll_d6_evidence import PayrollD6Evidence, PayrollD6EvidenceR
 
 from app.models.payroll_paid_income import PayrollPaidIncome
 from app.models.payroll_bank_batch import PayrollBankBatch, PayrollBankBatchAllocation
+
+from app.models.payroll_regulatory_aggregate_snapshot import PayrollRegulatoryAggregateSnapshot
