@@ -1,0 +1,58 @@
+{
+  "status": "VERIFIED_CANDIDATE_PENDING_INDEPENDENT_APPROVAL",
+  "scope": "External secondary employment; Diia City and gig contracts excluded by user",
+  "sources": [
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF",
+      "anchors": [
+        "n26",
+        "n30",
+        "n72",
+        "n73",
+        "n77",
+        "n129",
+        "n130"
+      ],
+      "original": "docs/normative_evidence/2026_11_28_completion/official_sources/insurance1266.html"
+    },
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/533-2026-%D0%BF",
+      "effective_from": "2026-05-01",
+      "original": "docs/normative_evidence/2026_11_30_completion/child_care_sources/amendment533_print.html"
+    },
+    {
+      "url": "https://data.rada.gov.ua/ogd/zak/perv/text/d44052.htm",
+      "articles": [
+        "22",
+        "23"
+      ],
+      "original": "docs/normative_evidence/2026_11_29_completion/leave_insurance_alternatives/insurance_law_ogd.html"
+    }
+  ],
+  "implemented": [
+    "case/employee/contract-scoped other-employer documents",
+    "complete employer roster with exactly one primary employer and certificates for additional jobs",
+    "reviewed paper-copy certification and electronic certificate references",
+    "PFU registry alternative dated from 2026-05-01",
+    "separate own earnings/calendar-day average; monthly remaining contribution-base ceiling",
+    "preserved original documents/basis on continuation and append-only correction previews",
+    "first-day actual contractual salary / 30.44 with documented other-job case averages"
+  ],
+  "conservative_guard": {
+    "scope": "first-day replacement with no own reference months",
+    "condition": "Combined documented daily averages must stay below both daily and 31-day monthly ceilings.",
+    "meaning": "Engineering fail-closed sufficient condition, NOT a newly invented statutory limit. Upper-band interpretation requires independent normative review; no speculative payment is produced."
+  },
+  "remaining_technical": [
+    "actual earnings for employment before completion of the first full reference month",
+    "full expanded-scope reporting and correction acceptance"
+  ],
+  "remaining_external": [
+    "independent normative approval",
+    "authentic employee/employer medical and wage documents for real cases"
+  ],
+  "test_evidence": "All test documents and issuers are synthetic; no real approval or certificate was fabricated.",
+  "approved_mappings": 0,
+  "official_generation": "BLOCKED",
+  "phase13": "OPEN"
+}

@@ -248,8 +248,8 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         EmploymentContract.id==leave.employment_contract_id))
     if contract is None or contract.employee_id != evidence.employee_id:
         raise PayrollInsuranceEvidenceError('Insurance evidence belongs to another employee')
-    if contract.employment_kind not in (
-        'primary', 'internal_secondary'
+    if contract.employment_kind not in ('primary','internal_secondary','external_secondary') or (
+        contract.employment_kind=='external_secondary' and evidence.external_employment is None
     ):
         raise PayrollSickLeaveDerivationError(
             'External secondary employment requires verified other-employer insurance earnings'
@@ -363,6 +363,21 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
                 db, company_id=company_id, contract=contract, basis=basis
             )
 
+    external_assessment = None
+    if contract.employment_kind == 'external_secondary':
+        from app.services.payroll_external_insurance_service import validate_external_packet, external_monthly_basis
+        packet=await validate_external_packet(db,company_id=company_id,employee_id=evidence.employee_id,
+            case_start=evidence.case_start,packet=evidence.external_employment)
+        if packet.employment_contract_id != contract.id:
+            raise PayrollInsuranceEvidenceError('External wage evidence belongs to another contract')
+        if prior:
+            external_assessment=(prior[0][0].insurance_assessment or {}).get('external_employment')
+            if not external_assessment or external_assessment.get('packet') != packet.model_dump(mode='json'):
+                raise PayrollSickLeaveDerivationError('Continuation lacks the original reviewed external basis')
+        else:
+            external_assessment=dict(packet=packet.model_dump(mode='json'),
+                monthly_basis=external_monthly_basis(basis,packet))
+
     version = prior[0][0].rule_version if prior else (FIRST_DAY_VERSION if basis.get('basis_method') == 'first_day_monthly_salary' else RULE_VERSION)
     if version == RULE_VERSION and not prior:
         # Imported sick earnings are explicitly attributed contribution-bearing
@@ -460,6 +475,8 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         sources=['https://zakon.rada.gov.ua/laws/show/1105-14',
                  'https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF'])
     row.insurance_assessment.update(certificate_dates=dict(start=leave.start_date.isoformat(),end=leave.end_date.isoformat()),calendar_request_id=_calendar_request_id)
+    if external_assessment is not None:
+        row.insurance_assessment['external_employment']=external_assessment
     if care is not None:
         row.insurance_assessment.update(child_care=care.model_dump(mode='json'), care_rule_version='1105-art15-17-2026')
     if secondary_joint_months is not None:

@@ -22,6 +22,8 @@ async def test_insurance_schema_roundtrip_and_history_guard(employee_engine):
     replacement=importlib.util.module_from_spec(replacement_spec);replacement_spec.loader.exec_module(replacement)
     care_spec=importlib.util.spec_from_file_location('care_migration',Path('alembic/versions/p13care261129_child_care_evidence.py'))
     care=importlib.util.module_from_spec(care_spec);care_spec.loader.exec_module(care)
+    external_spec=importlib.util.spec_from_file_location('external_migration',Path('alembic/versions/p13ext261130_external_insurance_evidence.py'))
+    external=importlib.util.module_from_spec(external_spec);external_spec.loader.exec_module(external)
     async with employee_engine.begin() as connection:
         def roundtrip(sync):
             with Operations.context(MigrationContext.configure(sync)):
@@ -30,7 +32,7 @@ async def test_insurance_schema_roundtrip_and_history_guard(employee_engine):
                 later_fk=next(c for c in Base.metadata.tables['payroll_sick_corrections'].foreign_key_constraints
                               if c.name=='fk_sick_correction_evidence')
                 sync.execute(DropConstraint(later_fk,isolate_from_table=False))
-                replacement.downgrade();migration.downgrade();migration.upgrade();replacement.upgrade();care.upgrade()
+                replacement.downgrade();migration.downgrade();migration.upgrade();replacement.upgrade();care.upgrade();external.upgrade()
                 sync.execute(AddConstraint(later_fk,isolate_from_table=False))
             assert compare_metadata(MigrationContext.configure(sync),Base.metadata)==[]
         await connection.run_sync(roundtrip)

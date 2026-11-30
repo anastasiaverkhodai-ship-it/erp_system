@@ -21,13 +21,17 @@ from app.services.payroll_accounting_service import (
 pytestmark=[pytest.mark.asyncio,pytest.mark.skipif(os.getenv('RUN_POSTGRES_E2E')!='1',reason='PostgreSQL required')]
 
 
-async def sick_accounting_setup(db, *, child_care=False):
+async def sick_accounting_setup(db, *, child_care=False, external=False):
     care=None
     if child_care:
         from test_payroll_sick_child_care import care_payload
         care=care_payload()
         care.update(care_start='2026-09-01',care_end='2026-09-10')
-    company,user,contract,leave,reviewer,_,evidence=await insurance_setup(db,child_care=care)
+    if external:
+        from test_payroll_external_insurance_postgresql import external_setup
+        company,user,contract,leave,reviewer,_,evidence=await external_setup(db,child=child_care,start=date(2026,9,1),end=date(2026,9,10))
+    else:
+        company,user,contract,leave,reviewer,_,evidence=await insurance_setup(db,child_care=care)
     leave.start_date=evidence.case_start=date(2026,9,1)
     leave.end_date=date(2026,9,10)
     await review_insurance_evidence(db,company_id=company.id,evidence_id=evidence.id,

@@ -3,6 +3,7 @@ from decimal import Decimal
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from app.schemas.payroll_sick_care_evidence import SickChildCareEvidence
+from app.schemas.payroll_external_insurance_evidence import ExternalInsuranceEvidence
 
 
 class InsuranceEvidenceCreate(BaseModel):
@@ -18,6 +19,7 @@ class InsuranceEvidenceCreate(BaseModel):
     issued_on: date
     request_key: str = Field(min_length=1, max_length=200)
     child_care: SickChildCareEvidence | None = None
+    external_employment: ExternalInsuranceEvidence | None = None
 
     @model_validator(mode='after')
     def validate_service(self):
@@ -32,6 +34,17 @@ class InsuranceEvidenceCreate(BaseModel):
                 document = getattr(self.child_care, name)
                 if hasattr(document, 'issued_on') and document.issued_on > self.issued_on:
                     raise ValueError('Supporting document was issued after this evidence packet')
+        if self.external_employment:
+            packet=self.external_employment
+            if packet.case_start != self.case_start:
+                raise ValueError('External employment evidence must identify the same case')
+            documents=[packet.medical_certificate,packet.employer_roster_document,
+                       packet.primary_employer_certification,*[c.document for c in packet.certificates],
+                       *[c.case_average_document for c in packet.certificates]]
+            if any(document and document.issued_on>self.issued_on for document in documents):
+                raise ValueError('Other-employer document was issued after the evidence packet')
+            if self.child_care and packet.medical_case_reference!=self.child_care.medical_case_reference:
+                raise ValueError('Care and external employment must identify the same medical case')
         return self
 
 
