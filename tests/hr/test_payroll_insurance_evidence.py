@@ -19,16 +19,19 @@ from app.services.payroll_sick_leave_service import PayrollSickLeaveConflictErro
 pytestmark=[pytest.mark.asyncio,pytest.mark.skipif(os.getenv('RUN_POSTGRES_E2E')!='1',reason='PostgreSQL required')]
 
 
-async def insurance_setup(db,recent=D(12),total=120, *, entitlement="standard"):
+async def insurance_setup(db,recent=D(12),total=120, *, entitlement="standard", child_care=None):
     company,user,contract,leave,_=await seed(db)
     leave.leave_type='sick'
+    if child_care is not None:
+        leave.start_date=date.fromisoformat(child_care['care_start'])
+        leave.end_date=date.fromisoformat(child_care['care_end'])
     reviewer=User(email=f'insurance-reviewer-{uuid4().hex}@example.test',password_hash='test-only',
         first_name='Insurance',last_name='Reviewer',is_active=True)
     db.add(reviewer);await db.flush()
     data=InsuranceEvidenceCreate(employee_id=contract.employee_id,case_start=leave.start_date,
         total_service_months=total,recent_service_months=recent,issued_on=date(2026,9,28),
         document_reference='Verified insurance-service statement',request_key='case-evidence',
-        entitlement=entitlement, entitlement_reference=None if entitlement=='standard' else 'Case-specific qualifying entitlement document')
+        child_care=child_care, entitlement=entitlement, entitlement_reference=None if entitlement=='standard' else 'Case-specific qualifying entitlement document')
     evidence=await create_insurance_evidence(db,company_id=company.id,data=data,created_by=user.id)
     return company,user,contract,leave,reviewer,data,evidence
 

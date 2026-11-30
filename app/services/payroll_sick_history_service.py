@@ -256,6 +256,16 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         )
     if not date(2026,1,1) <= evidence.case_start <= leave.start_date <= leave.end_date <= date(2026,12,31):
         raise PayrollSickLeaveDerivationError('Insurance case requires a verified 2026 rule window')
+    from app.services.payroll_sick_child_care_service import validate_child_care, CHILD_CARE_CASE_CODES
+    care = await validate_child_care(db, company_id=company_id, evidence=evidence, leave=leave)
+    benefit_case = CHILD_CARE_CASE_CODES[care.category] if care else 'ORDINARY_TEMPORARY_INCAPACITY'
+    if _preview_replacement_of is not None:
+        previous_care = previous_evidence.child_care
+        if bool(previous_care) != bool(care) or (care and (
+            previous_care['medical_case_reference'] != care.medical_case_reference
+            or previous_care['child_identity_reference'] != care.child_identity_reference
+        )):
+            raise PayrollSickLeaveConflictError('Correction must preserve the documented child and medical case')
     prior = (await db.execute(select(PayrollSickLeaveCalculation,LeaveRequest)
         .join(LeaveRequest,(LeaveRequest.company_id==PayrollSickLeaveCalculation.company_id)&
                           (LeaveRequest.id==PayrollSickLeaveCalculation.leave_request_id))
@@ -274,6 +284,7 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
     for old, certificate in prior:
         if (certificate.start_date != cursor or certificate.end_date >= leave.start_date
             or certificate.status != 'approved' or old.insurance_evidence_id != evidence.id
+            or old.benefit_case_code != benefit_case
             or old.rule_code != RULE_CODE or old.rule_version not in {*DATED_ALLOCATION_VERSIONS, LEGACY_RULE_VERSION}
             or old.rule_version != prior[0][0].rule_version):
             raise PayrollSickLeaveConflictError('Continuation requires contiguous approved certificates with the same evidence')
@@ -363,9 +374,13 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
                 source['source_reference'] = ('USC maximum applied; ' + (source.get('source_reference') or ''))[:255]
         basis['eligible_earnings'] = sum((D(s['earnings_amount']) for s in basis['sources']), D(0))
     percent = service_percentage(evidence.total_service_months,evidence.service_days,evidence.entitlement)
+    if care and care.chornobyl_child_document:
+        percent = D(100)
     limited = evidence.recent_service_months < 6
     days = (leave.end_date-leave.start_date).days+1
     employer_days = max(0,(min(leave.end_date,evidence.case_start+timedelta(days=4))-leave.start_date).days+1)
+    if care:
+        employer_days = 0
     insurer_days = days-employer_days
     # High-income cases require monthly ceiling allocation across certificates
     # and jobs. Do not silently apply a daily ceiling to the wrong month.
@@ -405,7 +420,7 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
             # already allocated benefit still consumes the employee's shared
             # monthly ceiling; overlapping days within one contract cannot.
 
-            if previous.benefit_case_code != 'ORDINARY_TEMPORARY_INCAPACITY':
+            if previous.benefit_case_code not in {'ORDINARY_TEMPORARY_INCAPACITY', *CHILD_CARE_CASE_CODES.values()}:
                 raise PayrollSickLeaveConflictError('Other benefit cases require a combined monthly allocation')
             month = leave.start_date.replace(day=1)
             while month <= leave.end_date:
@@ -415,11 +430,11 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
                 spent[key] = spent.get(key, D(0)) + used
                 month = next_month
         allocation = allocate_sick_days(start=leave.start_date, end=leave.end_date,
-            case_start=evidence.case_start, daily=daily, maximum=maximum_reference_base, previous=spent)
+            case_start=evidence.case_start, daily=daily, maximum=maximum_reference_base, previous=spent, employer_paid_days=0 if care else 5)
     sources = list(basis['sources'])+[dict(source_type='insurance_service_evidence',source_id=evidence.id,
         source_reference=evidence.document_reference[:255],earnings_amount=D(0),eligible_days=D(0))]
     row = await calculate_sick_leave_pay(db,company_id=company_id,leave_request_id=leave.id,
-        benefit_case_code='ORDINARY_TEMPORARY_INCAPACITY',reference_period_start=basis['reference_period_start'],
+        benefit_case_code=benefit_case,reference_period_start=basis['reference_period_start'],
         reference_period_end=basis['reference_period_end'],eligible_earnings=basis['eligible_earnings'],
         eligible_days=basis['eligible_days'],insurance_service_months=evidence.total_service_months,
         benefit_percent=percent,limited_service_rule_applied=limited,employer_days=D(employer_days),
@@ -445,6 +460,8 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         sources=['https://zakon.rada.gov.ua/laws/show/1105-14',
                  'https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF'])
     row.insurance_assessment.update(certificate_dates=dict(start=leave.start_date.isoformat(),end=leave.end_date.isoformat()),calendar_request_id=_calendar_request_id)
+    if care is not None:
+        row.insurance_assessment.update(child_care=care.model_dump(mode='json'), care_rule_version='1105-art15-17-2026')
     if secondary_joint_months is not None:
         row.insurance_assessment.update(
             combined_insurance_months=secondary_joint_months,

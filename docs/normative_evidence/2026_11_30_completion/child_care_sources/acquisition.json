@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://zakon.rada.gov.ua/laws/show/796-12/print",
+    "retrieved_at": "2026-11-30T00:14:08.800490+00:00",
+    "status": 200,
+    "final_url": "https://zakon.rada.gov.ua/laws/show/796-12/print",
+    "file": "chornobyl_law_print.html",
+    "bytes": 393503,
+    "sha256": "7386cb0af073d28bb40609deebcf35f3f2c40abc24be2c26f12bfaad5c609068"
+  },
+  {
+    "url": "https://www.pfu.gov.ua/vn/416559-osoblyvosti-nadannya-dopomogy-po-tymchasovij-nepratsezdatnosti-po-doglyadu-2/",
+    "retrieved_at": "2026-11-30T00:14:11.597724+00:00",
+    "status": 200,
+    "final_url": "https://www.pfu.gov.ua/vn/416559-osoblyvosti-nadannya-dopomogy-po-tymchasovij-nepratsezdatnosti-po-doglyadu-2/",
+    "file": "pfu_care_explanation.html",
+    "bytes": 99131,
+    "sha256": "5dd2c8095bf73b29bbbfa5aba6ef274b0dcf4bca744ca44c12d33c93a30a9903"
+  },
+  {
+    "url": "https://ukc.gov.ua/knowdledge/sotsialnyj-zahyst-garantiyi-ta-pilgy-dityam-yaki-nalezhat-do-poterpilyh-vid-chornobylskoyi-katastrofy/",
+    "retrieved_at": "2026-11-30T00:14:13.712374+00:00",
+    "status": 200,
+    "final_url": "https://ukc.gov.ua/knowdledge/sotsialnyj-zahyst-garantiyi-ta-pilgy-dityam-yaki-nalezhat-do-poterpilyh-vid-chornobylskoyi-katastrofy/",
+    "file": "government_chornobyl_guarantees.html",
+    "bytes": 131205,
+    "sha256": "91b45bdc81349bc36f4f32ccba781b44f0d3691da3116aba48eb013e6fc79493"
+  },
+  {
+    "url": "https://www.pfu.gov.ua/vn/416967-vneseno-zmino-do-poryadku-obchyslennya-serednoyi-zarobitnoyi-platy/",
+    "retrieved_at": "2026-11-30T00:14:15.308870+00:00",
+    "status": 200,
+    "final_url": "https://www.pfu.gov.ua/vn/416967-vneseno-zmino-do-poryadku-obchyslennya-serednoyi-zarobitnoyi-platy/",
+    "file": "pfu_secondary_amendment_effective.html",
+    "bytes": 92479,
+    "sha256": "67bcbd0ca04ee17e2e427d6658aa6deb410f645ce580399fc4b06624314ba858"
+  },
+  {
+    "url": "https://zakon.rada.gov.ua/laws/show/533-2026-%D0%BF/print",
+    "retrieved_at": "2026-11-30T00:14:16.099034+00:00",
+    "status": 200,
+    "final_url": "https://zakon.rada.gov.ua/laws/show/533-2026-%D0%BF/print",
+    "file": "amendment533_print.html",
+    "bytes": 22330,
+    "sha256": "fa3e2b02475c1980a0ce4e41b88194389ba1d700757c6ec71a4417fbb37ce33e"
+  }
+]

@@ -29,7 +29,9 @@ async def get_insurance_evidence(db, *, company_id, evidence_id, lock=False):
 
 @serialized_payroll_mutation(PayrollInsuranceEvidenceError)
 async def create_insurance_evidence(db, *, company_id, data, created_by):
-    fingerprint = hashlib.sha256(data.model_dump_json().encode()).hexdigest()
+    # Keep pre-extension request fingerprints byte-for-byte stable.
+    excluded = {'child_care'} if data.child_care is None else set()
+    fingerprint = hashlib.sha256(data.model_dump_json(exclude=excluded).encode()).hexdigest()
     previous = await db.scalar(select(PayrollInsuranceEvidence).where(
         PayrollInsuranceEvidence.company_id == company_id, PayrollInsuranceEvidence.request_key == data.request_key))
     if previous:
@@ -41,7 +43,10 @@ async def create_insurance_evidence(db, *, company_id, data, created_by):
     today = datetime.now(ZoneInfo('Europe/Kyiv')).date()
     if data.case_start > today or data.issued_on > today:
         raise PayrollInsuranceEvidenceError('Insurance case and evidence issue date cannot be in the future')
-    row = PayrollInsuranceEvidence(company_id=company_id, **data.model_dump(),
+    values = data.model_dump()
+    if data.child_care is not None:
+        values['child_care'] = data.child_care.model_dump(mode='json')
+    row = PayrollInsuranceEvidence(company_id=company_id, **values,
         request_fingerprint=fingerprint, created_by=created_by, status='pending')
     db.add(row)
     await db.flush()
@@ -55,6 +60,11 @@ async def review_insurance_evidence(db, *, company_id, evidence_id, reviewed_by,
         raise PayrollInsuranceEvidenceError('Insurance evidence has already been reviewed')
     if reviewed_by == row.created_by:
         raise PayrollInsuranceEvidenceError('Insurance evidence requires an independent reviewer')
+    if approved and row.child_care is not None:
+        from app.schemas.payroll_insurance_evidence import InsuranceEvidenceCreate
+        InsuranceEvidenceCreate.model_validate({
+            name: getattr(row, name) for name in InsuranceEvidenceCreate.model_fields
+        })
     row.status = 'verified' if approved else 'rejected'
     row.reviewed_by = reviewed_by
     row.reviewed_at = datetime.now(timezone.utc)

@@ -2,6 +2,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+from app.schemas.payroll_sick_care_evidence import SickChildCareEvidence
 
 
 class InsuranceEvidenceCreate(BaseModel):
@@ -16,6 +17,7 @@ class InsuranceEvidenceCreate(BaseModel):
     document_reference: str = Field(min_length=1, max_length=500)
     issued_on: date
     request_key: str = Field(min_length=1, max_length=200)
+    child_care: SickChildCareEvidence | None = None
 
     @model_validator(mode='after')
     def validate_service(self):
@@ -23,6 +25,13 @@ class InsuranceEvidenceCreate(BaseModel):
             raise ValueError('Recent insurance service cannot exceed total service')
         if self.entitlement != 'standard' and not self.entitlement_reference:
             raise ValueError('A full-rate entitlement requires supporting evidence')
+        if self.child_care:
+            if self.case_start != self.child_care.care_start:
+                raise ValueError('Child-care evidence must identify the same case start')
+            for name in type(self.child_care).model_fields:
+                document = getattr(self.child_care, name)
+                if hasattr(document, 'issued_on') and document.issued_on > self.issued_on:
+                    raise ValueError('Supporting document was issued after this evidence packet')
         return self
 
 

@@ -3,12 +3,14 @@ from datetime import date, datetime
 from decimal import Decimal
 from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, ForeignKeyConstraint, Integer, Numeric, String, UniqueConstraint, func
 from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.dialects.postgresql import JSONB
 from app.core.database import Base
 
 
 class PayrollInsuranceEvidence(Base):
     __tablename__ = 'payroll_insurance_evidence'
     __table_args__ = (
+        CheckConstraint("child_care IS NULL OR jsonb_typeof(child_care) = 'object'", name='ck_payroll_insurance_child_care'),
         UniqueConstraint('company_id', 'id', name='uq_payroll_insurance_evidence_company'),
         UniqueConstraint('company_id', 'request_key', name='uq_payroll_insurance_evidence_request'),
         ForeignKeyConstraint(['company_id', 'employee_id'], ['employees.company_id', 'employees.id'],
@@ -21,6 +23,7 @@ class PayrollInsuranceEvidence(Base):
         CheckConstraint("status IN ('pending','verified','rejected')", name='ck_payroll_insurance_status'),
         CheckConstraint("(status = 'pending' AND reviewed_by IS NULL AND reviewed_at IS NULL) OR (status IN ('verified','rejected') AND reviewed_by IS NOT NULL AND reviewed_at IS NOT NULL AND reviewed_by <> created_by)", name='ck_payroll_insurance_review'),
     )
+    child_care: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), nullable=True)
     id: Mapped[int] = mapped_column(primary_key=True)
     company_id: Mapped[int] = mapped_column(Integer, nullable=False)
     employee_id: Mapped[int] = mapped_column(Integer, nullable=False)

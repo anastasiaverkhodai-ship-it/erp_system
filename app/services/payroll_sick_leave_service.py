@@ -299,7 +299,8 @@ async def calculate_sick_leave_pay(
         if not date(2026, 1, 1) <= leave_request.start_date <= date(2026, 12, 31):
             raise PayrollSickLeaveDerivationError(
                 'Limited-service benefit requires a verified dated minimum wage')
-        if benefit_case_code.strip() != 'ORDINARY_TEMPORARY_INCAPACITY':
+        from app.services.payroll_sick_child_care_service import CHILD_CARE_CASE_CODES
+        if benefit_case_code.strip() not in {'ORDINARY_TEMPORARY_INCAPACITY', *CHILD_CARE_CASE_CODES.values()}:
             raise PayrollSickLeaveDerivationError(
                 'Limited-service cap requires a supported benefit case')
         daily_ceiling = _money(Decimal('8647') / Decimal('30.44'))

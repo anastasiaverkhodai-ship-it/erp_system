@@ -34,7 +34,7 @@ def daily_benefit(*, earnings, days, percent, reference_end, limited):
     return daily, maximum
 
 
-def allocate_sick_days(*, start, end, case_start, daily, maximum, previous=None):
+def allocate_sick_days(*, start, end, case_start, daily, maximum, previous=None, employer_paid_days=5):
     """Consume each calendar month's remaining ceiling in date order.
 
     Earlier certificates remain unchanged. All money is assigned to a date,
@@ -42,6 +42,8 @@ def allocate_sick_days(*, start, end, case_start, daily, maximum, previous=None)
     """
     if not case_start <= start <= end or daily < 0 or maximum <= 0:
         raise ValueError('Invalid sick-pay allocation interval or limit')
+    if type(employer_paid_days) is not int or employer_paid_days not in (0, 5):
+        raise ValueError('Unsupported employer financing interval')
     spent = {key: D(value) for key, value in (previous or {}).items()}
     if any(not value.is_finite() or value < 0 for value in spent.values()):
         raise ValueError('Invalid prior monthly sick-pay consumption')
@@ -52,7 +54,7 @@ def allocate_sick_days(*, start, end, case_start, daily, maximum, previous=None)
         amount = min(money(daily), max(ZERO, maximum - spent.get(key, ZERO)))
         spent[key] = spent.get(key, ZERO) + amount
         result.append(dict(date=current.isoformat(),
-            payer='employer' if current < case_start + timedelta(days=5) else 'insurer',
+            payer='employer' if current < case_start + timedelta(days=employer_paid_days) else 'insurer',
             amount=str(money(amount))))
         current += timedelta(days=1)
     return result

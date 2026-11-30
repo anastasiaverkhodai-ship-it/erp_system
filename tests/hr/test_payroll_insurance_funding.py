@@ -22,8 +22,8 @@ from app.services.payroll_insurance_funding_service import (
 pytestmark=[pytest.mark.asyncio,pytest.mark.skipif(os.getenv('RUN_POSTGRES_E2E')!='1',reason='PostgreSQL required')]
 
 
-async def setup(db):
-    company,user,contract,calc,_,_,accounts=await sick_accounting_setup(db)
+async def setup(db, *, child_care=False):
+    company,user,contract,calc,_,_,accounts=await sick_accounting_setup(db,child_care=child_care)
     accrual=await generate_and_post_payroll_journal_entry(db,company_id=company.id,payroll_calculation_id=calc.id,created_by=user.id)
     account=Account(company_id=company.id,code='313',name='Insurance special account',account_type=AccountType.ASSET,
         normal_balance=AccountNormalBalance.DEBIT,is_postable=True,is_system=True,is_active=True)
@@ -175,3 +175,22 @@ async def test_unattributed_receipt_uses_company_lock_before_reversal(employee_e
                 task.cancel()
                 await asyncio.gather(task,return_exceptions=True)
             await reversal.rollback()
+
+
+async def test_child_care_receivable_funding_and_real_payroll_payment(employee_engine):
+    from app.models.employee import Employee
+    from app.services.payroll_disbursement_service import create_payroll_disbursement,generate_and_post_payroll_disbursement_journal
+    async with AsyncSession(employee_engine,expire_on_commit=False) as db:
+        company,user,contract,calc,accrual,accounts,bank=await setup(db,child_care=True)
+        assert sum(line.debit for line in accrual.lines if line.account_id==accounts['378'])==800
+        assert sum(line.debit for line in accrual.lines if line.account_id==accounts['94'])==0
+        journal=await receipt(db,company,user,accounts,bank,D(800))
+        evidence=await register_insurance_funding(db,company_id=company.id,data=request(journal,bank,calc,D(800),'child-care-funded'),created_by=user.id)
+        employee=await db.get(Employee,contract.employee_id)
+        employee.payment_iban='UA213223130000026007233566001';await db.flush()
+        payout=await create_payroll_disbursement(db,company_id=company.id,payroll_calculation_id=calc.id,
+            bank_account_id=bank.id,payment_date=date(2026,9,30),created_by=user.id,amount=D(100),request_key='child-care-partial')
+        paid=await generate_and_post_payroll_disbursement_journal(db,company_id=company.id,payroll_disbursement_id=payout.id,created_by=user.id)
+        assert sum(line.debit for line in paid.lines)==sum(line.credit for line in paid.lines)==100
+        with pytest.raises(AccountingReversalError,match='dependent payroll payouts'):
+            await reverse_journal_entry(db,company.id,journal.id,date(2026,9,30),user.id)

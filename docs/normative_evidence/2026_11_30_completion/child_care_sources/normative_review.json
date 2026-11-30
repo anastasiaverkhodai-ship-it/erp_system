@@ -1,0 +1,55 @@
+{
+  "status": "VERIFIED_CANDIDATE_PENDING_INDEPENDENT_APPROVAL",
+  "review_date": "2026-11-30",
+  "scope": {
+    "included": [
+      "child-care sick leave",
+      "external secondary employment"
+    ],
+    "excluded": [
+      "Diia City special regime",
+      "gig contracts"
+    ],
+    "authority": "Explicit user scope clarification; exclusions must not delay current Block 13"
+  },
+  "rules": [
+    {
+      "source": "https://data.rada.gov.ua/ogd/zak/perv/text/d44052.htm",
+      "anchors": [
+        "n1323",
+        "n1324",
+        "n1325",
+        "n1326",
+        "n1327",
+        "n1331",
+        "n1349"
+      ],
+      "application": "Law 1105 art.15(3-6,10), art.17(1)(5): case-specific care eligibility, insurer from first day, limits and exclusions; documented entitlement"
+    },
+    {
+      "source": "https://zakon.rada.gov.ua/laws/show/796-12#n339",
+      "original": "chornobyl_law_print.html",
+      "application": "Law 796 art.30(1)(2): qualifying sick child under 14, parent/substitute and medical care opinion; 100 percent and whole illness including sanatorium treatment",
+      "effective_basis": "Current official print as of 2026-11-30; anchor n340 records amendments 230/96 and 429-IV (2003), applicable throughout 2026"
+    },
+    {
+      "source": "https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF#n77",
+      "anchors": [
+        "n77",
+        "n129",
+        "n130",
+        "n148"
+      ],
+      "application": "Separate job averages and periods; documented other-employer monthly wages and combined contribution-base ceiling"
+    },
+    {
+      "source": "https://zakon.rada.gov.ua/laws/show/533-2026-%D0%BF",
+      "original": "amendment533_print.html",
+      "effective_from": "2026-05-01",
+      "effective_basis": "Official print publication: Uriadovyi Kurier 2026-05-01 no.92; confirmed by PFU explanation captured with SHA256",
+      "application": "PFU individual insured-person wage data is an alternative to the primary-employer certificate under amended p30; do not apply this alternative retrospectively before effective date"
+    }
+  ],
+  "evidence_policy": "References/digests identify documents retained by the employer. A supplied digest does not authenticate a document. Independent review is required; test issuers and documents are explicitly synthetic. No real certificates, signatures or approvals were created.",
+  "remaining": "External secondary implementation and full combined financial/reporting acceptance remain open. Existing report dated 2026-11-29 describes earlier bounded ordinary-incapacity scope, not completion of the expanded user scope."
+}
