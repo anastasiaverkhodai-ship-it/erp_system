@@ -4,6 +4,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from app.schemas.payroll_sick_care_evidence import SickChildCareEvidence
 from app.schemas.payroll_external_insurance_evidence import ExternalInsuranceEvidence
+from app.schemas.payroll_short_insurance_earnings import ShortInsuranceEarnings
 
 
 class InsuranceEvidenceCreate(BaseModel):
@@ -20,6 +21,7 @@ class InsuranceEvidenceCreate(BaseModel):
     request_key: str = Field(min_length=1, max_length=200)
     child_care: SickChildCareEvidence | None = None
     external_employment: ExternalInsuranceEvidence | None = None
+    short_earnings: ShortInsuranceEarnings | None = None
 
     @model_validator(mode='after')
     def validate_service(self):
@@ -45,6 +47,11 @@ class InsuranceEvidenceCreate(BaseModel):
                 raise ValueError('Other-employer document was issued after the evidence packet')
             if self.child_care and packet.medical_case_reference!=self.child_care.medical_case_reference:
                 raise ValueError('Care and external employment must identify the same medical case')
+        if self.short_earnings:
+            if self.short_earnings.periods[-1].end >= self.case_start:
+                raise ValueError('Actual earnings must precede the insurance case')
+            if any(item.document.issued_on > self.issued_on for item in [*self.short_earnings.periods,*self.short_earnings.exclusions]):
+                raise ValueError('Short earnings document was issued after the evidence packet')
         return self
 
 

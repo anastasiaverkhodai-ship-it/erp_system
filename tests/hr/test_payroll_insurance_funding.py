@@ -22,8 +22,8 @@ from app.services.payroll_insurance_funding_service import (
 pytestmark=[pytest.mark.asyncio,pytest.mark.skipif(os.getenv('RUN_POSTGRES_E2E')!='1',reason='PostgreSQL required')]
 
 
-async def setup(db, *, child_care=False, external=False):
-    company,user,contract,calc,_,_,accounts=await sick_accounting_setup(db,child_care=child_care,external=external)
+async def setup(db, *, child_care=False, external=False, short_period=False):
+    company,user,contract,calc,_,_,accounts=await sick_accounting_setup(db,child_care=child_care,external=external,short_period=short_period)
     accrual=await generate_and_post_payroll_journal_entry(db,company_id=company.id,payroll_calculation_id=calc.id,created_by=user.id)
     account=Account(company_id=company.id,code='313',name='Insurance special account',account_type=AccountType.ASSET,
         normal_balance=AccountNormalBalance.DEBIT,is_postable=True,is_system=True,is_active=True)
@@ -76,11 +76,12 @@ async def test_partial_receipts_limits_retry_reversal_and_source_guard(employee_
         await reverse_journal_entry(db,company.id,accrual.id,date(2026,9,30),user.id)
 
 
-async def test_receipt_cannot_be_reversed_while_payroll_is_paid(employee_engine):
+@pytest.mark.parametrize('short_period',[False,True])
+async def test_receipt_cannot_be_reversed_while_payroll_is_paid(employee_engine,short_period):
     from app.models.employee import Employee
     from app.services.payroll_disbursement_service import create_payroll_disbursement,generate_and_post_payroll_disbursement_journal
     async with AsyncSession(employee_engine,expire_on_commit=False) as db:
-        company,user,contract,calc,accrual,accounts,bank=await setup(db)
+        company,user,contract,calc,accrual,accounts,bank=await setup(db,short_period=short_period)
         journal=await receipt(db,company,user,accounts,bank,D(400))
         await register_insurance_funding(db,company_id=company.id,data=request(journal,bank,calc,D(400),'funded'),created_by=user.id)
         employee=await db.get(Employee,contract.employee_id)

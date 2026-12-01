@@ -361,6 +361,7 @@ async def calculate_sick_leave_pay(
             "payroll_calculation",
             "insurance_service_evidence",
             "replacement_salary_rate",
+            "short_insurance_earnings",
         }:
             raise PayrollSickLeaveDerivationError(
                 "Unsupported sick leave source type"

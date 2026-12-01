@@ -1,4 +1,4 @@
-"""Replacement monthly salary when ordinary incapacity starts on the hire date."""
+"""Documented monthly salary substitution under Procedure 1266 p5/p28."""
 from datetime import timedelta
 from decimal import Decimal as D
 from sqlalchemy import select, or_
@@ -7,10 +7,14 @@ from app.services.employment_event_service import employment_state_on
 from app.services.payroll_sick_leave_service import PayrollSickLeaveDerivationError
 
 
-async def first_day_salary_basis(db, *, company_id, contract, case_start, limited):
+async def first_day_salary_basis(db, *, company_id, contract, case_start, limited, _documented_empty_reference=None):
     state = await employment_state_on(db, company_id=company_id, contract_id=contract.id, on_date=case_start)
-    if not state['employed'] or state['terms']['start_date'] != case_start.isoformat():
+    if not state['employed'] or (_documented_empty_reference is None and state['terms']['start_date'] != case_start.isoformat()):
         raise PayrollSickLeaveDerivationError('Replacement salary requires incapacity on the employment start date')
+    if _documented_empty_reference is not None:
+        start,end=_documented_empty_reference
+        if start!=contract.start_date or state['terms']['start_date']!=start.isoformat() or end!=case_start-timedelta(days=1) or start>end:
+            raise PayrollSickLeaveDerivationError('Replacement salary requires the documented excluded employment interval')
     arrangement = state['terms']['work_arrangement']
     if arrangement not in {'full_time', 'part_time'}:
         raise PayrollSickLeaveDerivationError('A known contractual work arrangement is required')
@@ -28,13 +32,14 @@ async def first_day_salary_basis(db, *, company_id, contract, case_start, limite
     # January crosses the known 2025/2026 maximum-base boundary. Until that
     # no-reference-period edge is verified, accept only amounts for which
     # either maximum gives exactly the same daily and monthly result.
-    if case_start.month == 1 and not limited and rate.amount / D('30.44') * 31 > D('160000'):
+    if _documented_empty_reference is None and case_start.month == 1 and not limited and rate.amount / D('30.44') * 31 > D('160000'):
         raise PayrollSickLeaveDerivationError('High first-day January benefit requires verified maximum-base treatment')
-    limit_reference_end = case_start.replace(day=1) - timedelta(days=1)
-    return dict(reference_period_start=None, reference_period_end=None,
+    limit_reference_end = _documented_empty_reference[1] if _documented_empty_reference else case_start.replace(day=1) - timedelta(days=1)
+    return dict(reference_period_start=_documented_empty_reference[0] if _documented_empty_reference else None,
+        reference_period_end=_documented_empty_reference[1] if _documented_empty_reference else None,
         limit_reference_end=limit_reference_end,
         eligible_earnings=rate.amount, eligible_days=D('30.44'),
-        basis_method='first_day_monthly_salary',
+        basis_method='documented_no_earnings_monthly_salary' if _documented_empty_reference else 'first_day_monthly_salary',
         sources=[dict(source_type='replacement_salary_rate', source_id=rate.id,
             source_period_start=None, source_period_end=None,
             earnings_amount=rate.amount, eligible_days=D('30.44'),

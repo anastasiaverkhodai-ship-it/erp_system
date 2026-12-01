@@ -2,19 +2,29 @@
 from datetime import date
 from decimal import Decimal
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator, model_serializer
 from app.schemas.payroll_sick_care_evidence import CareDocument
 
 
 class ExternalInsuranceMonth(BaseModel):
     model_config=ConfigDict(extra='forbid')
     month: date
+    covered_through: date | None = None
     contribution_bearing_earnings: Decimal = Field(ge=0,max_digits=18,decimal_places=2)
+
+    @model_serializer(mode='wrap')
+    def preserve_existing_month_payload(self, handler):
+        result=handler(self)
+        if self.covered_through is None:
+            result.pop('covered_through',None)
+        return result
 
     @model_validator(mode='after')
     def month_start(self):
         if self.month.day != 1:
             raise ValueError('Other-employer earnings must identify a calendar month')
+        if self.covered_through is not None and self.covered_through.replace(day=1)!=self.month:
+            raise ValueError('Partial wage evidence must end in its stated month')
         return self
 
 
@@ -67,8 +77,8 @@ class ExternalInsuranceEvidence(BaseModel):
         if sum(c.employment_kind=='primary' for c in self.certificates)!=1:
             raise ValueError('Exactly one primary employer is required')
         for certificate in self.certificates:
-            if any(month.month >= self.case_start.replace(day=1) for month in certificate.months):
-                raise ValueError('Other-employer reference earnings must precede the case month')
+            if any(month.month > self.case_start.replace(day=1) or (month.month == self.case_start.replace(day=1) and (month.covered_through is None or month.covered_through >= self.case_start)) for month in certificate.months):
+                raise ValueError('Other-employer earnings must be documented before the case, including any partial current month')
             if certificate.insured_tax_number != self.insured_tax_number:
                 raise ValueError('Other-employer certificate belongs to another insured person')
             if certificate.employed_from>self.case_start or (certificate.employed_until and certificate.employed_until<self.case_start):

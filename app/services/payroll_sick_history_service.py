@@ -53,12 +53,17 @@ def _validate_joint_imported_sick_months(
 
     target = {}
     for item in target_sources:
-        if item["source_type"] != "earnings_history":
+        if item["source_type"] not in {"earnings_history", "short_insurance_earnings"}:
             raise PayrollSickLeaveDerivationError(
                 "Internal secondary requires fully imported attributed earnings"
             )
-        month = item["source_period_start"]
-        if month in target or month.day != 1:
+        raw_start = item["source_period_start"]
+        month = raw_start.replace(day=1)
+        if item["source_type"] == "short_insurance_earnings" and (
+                item.get("source_period_end") is None or item["source_period_end"] < raw_start
+                or item["source_period_end"].replace(day=1) != month):
+            raise PayrollSickLeaveDerivationError("Invalid documented short insurance month")
+        if month in target or (item["source_type"] == "earnings_history" and raw_start.day != 1):
             raise PayrollSickLeaveDerivationError(
                 "Duplicate or invalid target insurance month"
             )
@@ -191,7 +196,7 @@ async def _verified_internal_secondary_basis(
         select(PayrollEarningsHistory).where(
             PayrollEarningsHistory.company_id == company_id,
             PayrollEarningsHistory.employment_contract_id.in_(ids),
-            PayrollEarningsHistory.month >= start,
+            PayrollEarningsHistory.month >= start.replace(day=1),
             PayrollEarningsHistory.month <= end,
         )
     )).all())
@@ -303,6 +308,9 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
                 if s.source_type != 'insurance_service_evidence'])
         basis['basis_method'] = (first.insurance_assessment or {}).get('basis_method', 'actual_history')
         basis['limit_reference_end'] = first.reference_period_end or date.fromisoformat(first.insurance_assessment['limit_reference_end'])
+    elif evidence.short_earnings is not None:
+        from app.services.payroll_short_insurance_earnings_service import short_earnings_basis
+        basis = await short_earnings_basis(db,evidence=evidence,contract=contract)
     elif evidence.case_start == contract.start_date:
         from app.services.payroll_sick_first_day_service import first_day_salary_basis
         basis = await first_day_salary_basis(db, company_id=company_id, contract=contract,
@@ -378,7 +386,7 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
             external_assessment=dict(packet=packet.model_dump(mode='json'),
                 monthly_basis=external_monthly_basis(basis,packet))
 
-    version = prior[0][0].rule_version if prior else (FIRST_DAY_VERSION if basis.get('basis_method') == 'first_day_monthly_salary' else RULE_VERSION)
+    version = prior[0][0].rule_version if prior else (FIRST_DAY_VERSION if basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary'} else RULE_VERSION)
     if version == RULE_VERSION and not prior:
         # Imported sick earnings are explicitly attributed contribution-bearing
         # earnings. Enforce each month's statutory base before averaging.
@@ -475,6 +483,8 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         sources=['https://zakon.rada.gov.ua/laws/show/1105-14',
                  'https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF'])
     row.insurance_assessment.update(certificate_dates=dict(start=leave.start_date.isoformat(),end=leave.end_date.isoformat()),calendar_request_id=_calendar_request_id)
+    if evidence.short_earnings is not None:
+        row.insurance_assessment['short_earnings']=evidence.short_earnings
     if external_assessment is not None:
         row.insurance_assessment['external_employment']=external_assessment
     if care is not None:
