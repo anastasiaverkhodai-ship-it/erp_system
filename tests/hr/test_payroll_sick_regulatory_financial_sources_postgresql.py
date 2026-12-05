@@ -31,6 +31,8 @@ SCENARIOS = [
     pytest.param({'external': True}, id='external-secondary'),
     pytest.param({'child_care': True, 'external': True}, id='external-child-care'),
     pytest.param({'short_period': True}, id='short-reference'),
+    pytest.param({'excluded_reference': True}, id='excluded-reference'),
+    pytest.param({'excluded_reference': True, 'child_care': True, 'external': True}, id='excluded-external-child-care'),
 ]
 
 

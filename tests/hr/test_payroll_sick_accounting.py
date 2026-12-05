@@ -21,13 +21,28 @@ from app.services.payroll_accounting_service import (
 pytestmark=[pytest.mark.asyncio,pytest.mark.skipif(os.getenv('RUN_POSTGRES_E2E')!='1',reason='PostgreSQL required')]
 
 
-async def sick_accounting_setup(db, *, child_care=False, external=False, short_period=False):
+async def sick_accounting_setup(db, *, child_care=False, external=False, short_period=False, excluded_reference=False):
     care=None
     if child_care:
         from test_payroll_sick_child_care import care_payload
         care=care_payload()
         care.update(care_start='2026-09-01',care_end='2026-09-10')
-    if short_period:
+    if excluded_reference:
+        from test_payroll_excluded_insurance_reference_postgresql import excluded_setup
+        from app.models.employee_salary_rate import EmployeeSalaryRate
+        from app.schemas.payroll_insurance_evidence import InsuranceEvidenceCreate
+        from app.services.payroll_insurance_evidence_service import create_insurance_evidence
+        company,user,contract,leave,reviewer,values,_=await excluded_setup(db,external=external,child=child_care)
+        rate=await db.scalar(select(EmployeeSalaryRate).where(EmployeeSalaryRate.employment_contract_id==contract.id))
+        rate.amount=D('2435.20')  # Synthetic contractual salary / 30.44 = 80.
+        values['case_start']=date(2026,9,1)
+        if child_care:
+            values['child_care']=care
+        if external:
+            values['external_employment']['case_start']='2026-09-01'
+        await db.flush()
+        evidence=await create_insurance_evidence(db,company_id=company.id,data=InsuranceEvidenceCreate(**values),created_by=user.id)
+    elif short_period:
         from types import SimpleNamespace
         from test_payroll_short_insurance_earnings_postgresql import short_setup
         company,user,contract,leave,reviewer_id,_,evidence=await short_setup(db,
