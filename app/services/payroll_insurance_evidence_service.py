@@ -30,7 +30,7 @@ async def get_insurance_evidence(db, *, company_id, evidence_id, lock=False):
 @serialized_payroll_mutation(PayrollInsuranceEvidenceError)
 async def create_insurance_evidence(db, *, company_id, data, created_by):
     # Keep pre-extension request fingerprints byte-for-byte stable.
-    excluded = {name for name in ('child_care','external_employment','short_earnings') if getattr(data,name) is None}
+    excluded = {name for name in ('child_care','external_employment','short_earnings','excluded_reference') if getattr(data,name) is None}
     fingerprint = hashlib.sha256(data.model_dump_json(exclude=excluded).encode()).hexdigest()
     previous = await db.scalar(select(PayrollInsuranceEvidence).where(
         PayrollInsuranceEvidence.company_id == company_id, PayrollInsuranceEvidence.request_key == data.request_key))
@@ -51,7 +51,13 @@ async def create_insurance_evidence(db, *, company_id, data, created_by):
         from app.services.payroll_short_insurance_earnings_service import validate_short_packet
         await validate_short_packet(db,company_id=company_id,employee_id=data.employee_id,
             case_start=data.case_start,packet=data.short_earnings)
+    if data.excluded_reference is not None:
+        from app.services.payroll_excluded_insurance_reference_service import validate_excluded_reference
+        await validate_excluded_reference(db,company_id=company_id,employee_id=data.employee_id,
+            case_start=data.case_start,packet=data.excluded_reference)
     values = data.model_dump()
+    if data.excluded_reference is not None:
+        values['excluded_reference'] = data.excluded_reference.model_dump(mode='json')
     if data.child_care is not None:
         values['child_care'] = data.child_care.model_dump(mode='json')
     if data.external_employment is not None:
@@ -75,7 +81,7 @@ async def review_insurance_evidence(db, *, company_id, evidence_id, reviewed_by,
         raise PayrollInsuranceEvidenceError('Insurance evidence has already been reviewed')
     if reviewed_by == row.created_by:
         raise PayrollInsuranceEvidenceError('Insurance evidence requires an independent reviewer')
-    if approved and (row.child_care is not None or row.external_employment is not None or row.short_earnings is not None):
+    if approved and (row.child_care is not None or row.external_employment is not None or row.short_earnings is not None or row.excluded_reference is not None):
         from app.schemas.payroll_insurance_evidence import InsuranceEvidenceCreate
         InsuranceEvidenceCreate.model_validate({
             name: getattr(row, name) for name in InsuranceEvidenceCreate.model_fields
@@ -87,6 +93,10 @@ async def review_insurance_evidence(db, *, company_id, evidence_id, reviewed_by,
     if approved and row.short_earnings is not None:
         from app.services.payroll_short_insurance_earnings_service import verified_short_rows
         await verified_short_rows(db,evidence=row)
+    if approved and row.excluded_reference is not None:
+        from app.services.payroll_excluded_insurance_reference_service import validate_excluded_reference
+        await validate_excluded_reference(db,company_id=company_id,employee_id=row.employee_id,
+            case_start=row.case_start,packet=row.excluded_reference)
     row.status = 'verified' if approved else 'rejected'
     row.reviewed_by = reviewed_by
     row.reviewed_at = datetime.now(timezone.utc)

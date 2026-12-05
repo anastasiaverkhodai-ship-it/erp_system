@@ -1,0 +1,30 @@
+{
+  "status": "VERIFIED_CANDIDATE_PENDING_INDEPENDENT_APPROVAL",
+  "retrieved_at": "2026-12-05T20:39:48.006728+00:00",
+  "official_source": {
+    "url": "https://www.pfu.gov.ua/km/374318-pro-rozrahunok-serednoyi-zarobitnoyi-platy-dlya-obchyslennya-vyplat-po-tymchasovij-nepratsezdatnosti/",
+    "publisher": "ПФУ, ГУ в Хмельницькій області",
+    "publication_date": "2026-10-13",
+    "sha256": "52265e627ec2ac259e0d1f90b28d13ec54fe595f010dfa5f39040ed0db7d92b6",
+    "scope": "reference period, documented excluded days, separate employment averages"
+  },
+  "governing_source": {
+    "path": "docs/normative_evidence/2026_11_28_completion/official_sources/insurance1266.html",
+    "sha256": "b8e78e2973dac5274992d7614517327aa07e54fc2b965dee5806ae6d7bbc210f",
+    "url": "https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF",
+    "paragraphs": {
+      "3": "n26",
+      "5": "n30",
+      "25": "n70",
+      "26": "n71",
+      "28": "n73"
+    },
+    "verification": "Existing acquired full official original reused; direct web open unavailable 2026-12-05; no claim of newly acquired Rada edition"
+  },
+  "acquisition_attempts": [
+    "PFU default urllib User-Agent: HTTP 403",
+    "PFU Mozilla/5.0 User-Agent: HTTP 200"
+  ],
+  "implementation_scope": "Completed ordinary reference months: complete dated absence proof plus independently reloaded zero eligible earnings/days; actual effective contractual salary divided by 30.44; no invented fallback salary",
+  "independent_approval": null
+}

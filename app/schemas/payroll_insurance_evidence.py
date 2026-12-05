@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from app.schemas.payroll_sick_care_evidence import SickChildCareEvidence
 from app.schemas.payroll_external_insurance_evidence import ExternalInsuranceEvidence
 from app.schemas.payroll_short_insurance_earnings import ShortInsuranceEarnings
+from app.schemas.payroll_excluded_insurance_reference import ExcludedInsuranceReference
 
 
 class InsuranceEvidenceCreate(BaseModel):
@@ -22,6 +23,7 @@ class InsuranceEvidenceCreate(BaseModel):
     child_care: SickChildCareEvidence | None = None
     external_employment: ExternalInsuranceEvidence | None = None
     short_earnings: ShortInsuranceEarnings | None = None
+    excluded_reference: ExcludedInsuranceReference | None = None
 
     @model_validator(mode='after')
     def validate_service(self):
@@ -52,6 +54,11 @@ class InsuranceEvidenceCreate(BaseModel):
                 raise ValueError('Actual earnings must precede the insurance case')
             if any(item.document.issued_on > self.issued_on for item in [*self.short_earnings.periods,*self.short_earnings.exclusions]):
                 raise ValueError('Short earnings document was issued after the evidence packet')
+        if self.excluded_reference:
+            if self.short_earnings or self.excluded_reference.end >= self.case_start:
+                raise ValueError('Choose a single applicable earnings reference period')
+            if any(item.document.issued_on > self.issued_on for item in self.excluded_reference.exclusions):
+                raise ValueError('Absence confirmation was issued after the evidence packet')
         return self
 
 

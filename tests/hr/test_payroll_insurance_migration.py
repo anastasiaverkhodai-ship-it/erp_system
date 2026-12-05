@@ -45,6 +45,8 @@ async def test_insurance_schema_roundtrip_and_history_guard(employee_engine):
                 op.create_check_constraint('ck_payroll_insurance_short_earnings','payroll_insurance_evidence',"short_earnings IS NULL OR jsonb_typeof(short_earnings) = 'object'")
                 op.drop_constraint('ck_payroll_sick_leave_source_type','payroll_sick_leave_calculation_sources',type_='check')
                 op.create_check_constraint('ck_payroll_sick_leave_source_type','payroll_sick_leave_calculation_sources',short.NEW)
+                op.add_column('payroll_insurance_evidence',Column('excluded_reference',JSONB(none_as_null=True),nullable=True))
+                op.create_check_constraint('ck_payroll_insurance_excluded_reference','payroll_insurance_evidence',"excluded_reference IS NULL OR jsonb_typeof(excluded_reference)='object'")
                 sync.execute(AddConstraint(short_fk,isolate_from_table=False))
                 sync.execute(AddConstraint(later_fk,isolate_from_table=False))
             assert compare_metadata(MigrationContext.configure(sync),Base.metadata)==[]

@@ -41,7 +41,7 @@ def next_month(day):
 
 
 async def derive_leave_average_history(db, *, company_id, leave_request_id,
-                                      reference_period_start=None, reference_period_end=None, salary_substitution=None, _leave_override=None):
+                                      reference_period_start=None, reference_period_end=None, salary_substitution=None, _leave_override=None, _allow_empty_sick=False):
     leave = await db.scalar(select(LeaveRequest).where(
         LeaveRequest.company_id == company_id, LeaveRequest.id == leave_request_id))
     if leave is None:
@@ -147,14 +147,15 @@ async def derive_leave_average_history(db, *, company_id, leave_request_id,
         if purpose == 'vacation':
             return await _vacation_salary_basis(db, company_id=company_id, contract=contract, leave=leave,
                 earliest=earliest, last=last, context=salary_substitution, evidence=sources)
-        raise PayrollAverageHistoryError('No positive historical basis; a statutory replacement-salary calculation is required')
+        if not (_allow_empty_sick and purpose == 'sick' and days == 0 and earnings == 0):
+            raise PayrollAverageHistoryError('No positive historical basis; a statutory replacement-salary calculation is required')
     if salary_substitution is not None:
         raise PayrollAverageHistoryError('Salary substitution cannot replace positive actual earnings')
     return dict(company_id=company_id, leave_request_id=leave.id,
         employment_contract_id=contract.id, purpose=purpose,
         reference_period_start=start, reference_period_end=end,
         eligible_earnings=earnings, eligible_days=days, currency_code='UAH',
-        average_daily_amount=(earnings / days).quantize(Decimal('.000001'), rounding=ROUND_HALF_UP),
+        average_daily_amount=(earnings / days).quantize(Decimal('.000001'), rounding=ROUND_HALF_UP) if days else Decimal(0),
         sources=sources)
 
 

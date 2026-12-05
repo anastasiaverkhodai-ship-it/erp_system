@@ -308,6 +308,9 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
                 if s.source_type != 'insurance_service_evidence'])
         basis['basis_method'] = (first.insurance_assessment or {}).get('basis_method', 'actual_history')
         basis['limit_reference_end'] = first.reference_period_end or date.fromisoformat(first.insurance_assessment['limit_reference_end'])
+    elif evidence.excluded_reference is not None:
+        from app.services.payroll_excluded_insurance_reference_service import excluded_reference_basis
+        basis=await excluded_reference_basis(db,evidence=evidence,contract=contract,leave=leave)
     elif evidence.short_earnings is not None:
         from app.services.payroll_short_insurance_earnings_service import short_earnings_basis
         basis = await short_earnings_basis(db,evidence=evidence,contract=contract)
@@ -483,6 +486,8 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         sources=['https://zakon.rada.gov.ua/laws/show/1105-14',
                  'https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF'])
     row.insurance_assessment.update(certificate_dates=dict(start=leave.start_date.isoformat(),end=leave.end_date.isoformat()),calendar_request_id=_calendar_request_id)
+    if evidence.excluded_reference is not None:
+        row.insurance_assessment['excluded_reference']=evidence.excluded_reference
     if evidence.short_earnings is not None:
         row.insurance_assessment['short_earnings']=evidence.short_earnings
     if external_assessment is not None:

@@ -7,13 +7,18 @@ from app.services.employment_event_service import employment_state_on
 from app.services.payroll_sick_leave_service import PayrollSickLeaveDerivationError
 
 
-async def first_day_salary_basis(db, *, company_id, contract, case_start, limited, _documented_empty_reference=None):
+async def first_day_salary_basis(db, *, company_id, contract, case_start, limited, _documented_empty_reference=None, _completed_reference=False):
     state = await employment_state_on(db, company_id=company_id, contract_id=contract.id, on_date=case_start)
     if not state['employed'] or (_documented_empty_reference is None and state['terms']['start_date'] != case_start.isoformat()):
         raise PayrollSickLeaveDerivationError('Replacement salary requires incapacity on the employment start date')
     if _documented_empty_reference is not None:
         start,end=_documented_empty_reference
-        if start!=contract.start_date or state['terms']['start_date']!=start.isoformat() or end!=case_start-timedelta(days=1) or start>end:
+        if _completed_reference:
+            from app.services.payroll_excluded_insurance_reference_service import reference_window
+            valid=(start,end)==reference_window(contract,case_start) and state['terms']['start_date']==contract.start_date.isoformat()
+        else:
+            valid=start==contract.start_date and state['terms']['start_date']==start.isoformat() and end==case_start-timedelta(days=1)
+        if not valid or start>end:
             raise PayrollSickLeaveDerivationError('Replacement salary requires the documented excluded employment interval')
     arrangement = state['terms']['work_arrangement']
     if arrangement not in {'full_time', 'part_time'}:
