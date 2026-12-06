@@ -25,15 +25,30 @@ def validate_internal_salary_snapshot(snapshot, *, basis, contract_id, case_star
         if not isinstance(rows,list) or not rows:
             raise ValueError()
         for row in rows:
-            for key in ('contract_id','calculation_id','revision','insurance_evidence_id'):
+            if not isinstance(row,dict):
+                raise ValueError()
+            kind=row.get('source_kind','calculated_case')
+            if kind=='calculated_case':
+                keys=('contract_id','calculation_id','revision','insurance_evidence_id')
+                source=('calculation',row.get('calculation_id'))
+            elif kind=='first_day_salary_rate':
+                keys=('contract_id','salary_rate_id','leave_request_id','approved_by')
+                source=('salary_rate',row.get('salary_rate_id'))
+                if row.get('effective_on')!=case_start.isoformat() or D(row['eligible_days'])!=D('30.44') or D(row['eligible_earnings'])<=0:
+                    raise ValueError()
+            else:
+                raise ValueError()
+            for key in keys:
                 if type(row[key]) is not int or row[key]<=0:
                     raise ValueError()
-            if row['contract_id']==contract_id or row['contract_id'] in seen or row['calculation_id'] in sources:
+            if row['contract_id']==contract_id or row['contract_id'] in seen or source in sources:
+                raise ValueError()
+            if any(isinstance(row[k],bool) for k in ('eligible_earnings','eligible_days')):
                 raise ValueError()
             average=D(row['eligible_earnings'])/D(row['eligible_days'])
             if not average.is_finite() or average<0 or D(row['eligible_days'])<=0:
                 raise ValueError()
-            seen.add(row['contract_id']);sources.add(row['calculation_id']);other+=average
+            seen.add(row['contract_id']);sources.add(source);other+=average
         if D(snapshot['combined_average'])!=own+other or (own+other)*31>maximum:
             raise ValueError()
     except (KeyError,TypeError,ValueError,ArithmeticError):
@@ -60,16 +75,52 @@ async def internal_salary_basis(db, *, company_id, contract, basis, case_start, 
             PayrollInsuranceEvidence.employee_id==contract.employee_id,PayrollInsuranceEvidence.case_start==case_start,
             PayrollInsuranceEvidence.status=='verified',LeaveRequest.status=='approved',LeaveRequest.start_date==case_start)
         .order_by(PayrollSickLeaveCalculation.employment_contract_id))).all()
-    if len(records)!=len(peers) or {c.employment_contract_id for c,_,_ in records}!=peer_ids:
-        raise PayrollSickLeaveDerivationError('Each other internal job requires its calculated reviewed initial case')
+    found={c.employment_contract_id for c,_,_ in records}
+    if len(found)!=len(records) or not found.issubset(peer_ids):
+        raise PayrollSickLeaveDerivationError('Ambiguous internal initial-case calculation')
     rows=[]
     for calc,evidence,leave in records:
         if calc.rule_code!=rule_code or calc.benefit_case_code!=benefit_case or not calc.insurance_assessment:
             raise PayrollSickLeaveDerivationError('Other internal job has incompatible insurance-case evidence')
         if calc.eligible_days<=0 or calc.eligible_earnings<0:
             raise PayrollSickLeaveDerivationError('Other internal job has invalid average basis')
+        linked=(calc.insurance_assessment.get('internal_salary_basis') or {}).get('other_jobs',[])
+        references=[x for x in linked if x.get('contract_id')==contract.id and x.get('source_kind')=='first_day_salary_rate']
+        if len(references)>1:
+            raise PayrollSickLeaveDerivationError('Ambiguous frozen first-day peer basis')
+        if references and (D(references[0]['eligible_earnings'])!=D(basis['eligible_earnings']) or D(references[0]['eligible_days'])!=D(basis['eligible_days'])):
+            raise PayrollSickLeaveDerivationError('Salary changed after a dependent internal calculation; coordinated correction required')
         rows.append(dict(contract_id=calc.employment_contract_id,calculation_id=calc.id,revision=calc.revision,
             insurance_evidence_id=evidence.id,eligible_earnings=str(calc.eligible_earnings),eligible_days=str(calc.eligible_days)))
+    # First-day contracts can have their own approved certificate and real
+    # salary basis before another payable calculation is created. This avoids
+    # a circular requirement between simultaneous new internal jobs.
+    for peer in sorted(peers,key=lambda p:p.id):
+        if peer.id in found:
+            continue
+        certificates=list((await db.scalars(select(LeaveRequest).where(
+            LeaveRequest.company_id==company_id,LeaveRequest.employment_contract_id==peer.id,
+            LeaveRequest.leave_type=='sick',LeaveRequest.status=='approved',
+            LeaveRequest.start_date==case_start))).all())
+        if peer.start_date!=case_start or len(certificates)!=1:
+            raise PayrollSickLeaveDerivationError('Each other internal job requires its calculated reviewed initial case or documented first-day basis')
+        certificate=certificates[0]
+        if not certificate.approved_by or not certificate.approved_at:
+            raise PayrollSickLeaveDerivationError('Other first-day job requires an approved certificate')
+        existing=await db.scalar(select(PayrollSickLeaveCalculation.id).where(
+            PayrollSickLeaveCalculation.company_id==company_id,
+            PayrollSickLeaveCalculation.leave_request_id==certificate.id,current_sick_calculation_filter()))
+        if existing is not None:
+            raise PayrollSickLeaveDerivationError('An unverified existing peer calculation cannot be replaced by salary evidence')
+        from app.services.payroll_sick_first_day_service import first_day_salary_basis
+        peer_basis=await first_day_salary_basis(db,company_id=company_id,contract=peer,case_start=case_start,limited=False)
+        rates=[x for x in peer_basis['sources'] if x['source_type']=='replacement_salary_rate']
+        if len(rates)!=1:
+            raise PayrollSickLeaveDerivationError('Other first-day job requires one documented salary rate')
+        rows.append(dict(source_kind='first_day_salary_rate',contract_id=peer.id,salary_rate_id=rates[0]['source_id'],
+            leave_request_id=certificate.id,approved_by=certificate.approved_by,effective_on=case_start.isoformat(),
+            eligible_earnings=str(peer_basis['eligible_earnings']),eligible_days=str(peer_basis['eligible_days'])))
+    rows.sort(key=lambda row:row['contract_id'])
     own=D(basis['eligible_earnings'])/D(basis['eligible_days'])
     snapshot=dict(scope='same_company_reviewed_case_averages',contract_id=contract.id,case_start=case_start.isoformat(),
         own_average=str(own),combined_average=str(own+sum((D(x['eligible_earnings'])/D(x['eligible_days']) for x in rows),D(0))),

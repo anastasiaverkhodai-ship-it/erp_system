@@ -99,11 +99,96 @@ async def test_internal_salary_snapshot_rejects_missing_or_tampered_frozen_sourc
         row=await calculate_sick_from_history(db,**args)
         basis=dict(eligible_earnings=row.eligible_earnings,eligible_days=row.eligible_days,limit_reference_end=date(2026,8,31))
         original=row.insurance_assessment['internal_salary_basis']
-        for defect in ('missing','amount','duplicate','wrong_contract'):
+        for defect in ('missing','amount','duplicate','wrong_contract','malformed_row'):
             snapshot=deepcopy(original)
             if defect=='missing':snapshot=None
+            if defect=='malformed_row':snapshot['other_jobs']=[None]
             if defect=='amount':snapshot['other_jobs'][0]['eligible_earnings']='1'
             if defect=='duplicate':snapshot['other_jobs'].append(deepcopy(snapshot['other_jobs'][0]))
             if defect=='wrong_contract':snapshot['contract_id']=primary.id
             with pytest.raises(PayrollSickLeaveDerivationError):
                 validate_internal_salary_snapshot(snapshot,basis=basis,contract_id=secondary.id,case_start=leave.start_date)
+
+async def additional_first_day_job(db, company, user, primary, leave):
+    contract=EmploymentContract(company_id=company.id,employee_id=primary.employee_id,contract_number='SYNTHETIC second internal',
+        contract_type='standard',work_arrangement='part_time',employment_kind='internal_secondary',
+        start_date=leave.start_date,status='active',created_by=user.id)
+    db.add(contract);await db.flush()
+    rate=EmployeeSalaryRate(company_id=company.id,employment_contract_id=contract.id,rate_type='monthly',amount=D('9132'),
+        currency_code='UAH',effective_from=contract.start_date,created_by=user.id)
+    certificate=LeaveRequest(company_id=company.id,employment_contract_id=contract.id,leave_type='sick',
+        start_date=leave.start_date,end_date=leave.end_date,status='approved',requested_by=user.id,
+        approved_by=user.id,approved_at=datetime.now(UTC))
+    db.add_all([rate,certificate]);await db.flush()
+    return contract,rate,certificate
+
+@pytest.mark.parametrize('reverse',[False,True])
+async def test_multiple_first_day_internal_jobs_are_independent_of_calculation_order(employee_engine,reverse):
+    async with AsyncSession(employee_engine,expire_on_commit=False) as db:
+        company,user,primary,a,rate,leave,peer,args=await internal_setup(db)
+        b,other_rate,certificate=await additional_first_day_job(db,company,user,primary,leave)
+        requests=[args,dict(args,leave_request_id=certificate.id)]
+        if reverse:requests.reverse()
+        first=await calculate_sick_from_history(db,**requests[0])
+        second=await calculate_sick_from_history(db,**requests[1])
+        results={row.employment_contract_id:row for row in (first,second)}
+        assert results[a.id].sick_pay_amount==3500 and results[b.id].sick_pay_amount==2100
+        for row in results.values():
+            snapshot=row.insurance_assessment['internal_salary_basis']
+            assert D(snapshot['combined_average'])==880
+            assert len(snapshot['other_jobs'])==2
+        assert any(x.get('source_kind')=='first_day_salary_rate' for x in first.insurance_assessment['internal_salary_basis']['other_jobs'])
+        assert all(x.get('source_kind','calculated_case')=='calculated_case' for x in second.insurance_assessment['internal_salary_basis']['other_jobs'])
+        assert (await calculate_sick_from_history(db,**requests[0])).id==first.id
+
+@pytest.mark.parametrize('problem',['missing_rate','missing_certificate','wrong_currency','changed_linked_salary'])
+async def test_first_day_peer_basis_cannot_guess_or_change_documents(employee_engine,problem):
+    async with AsyncSession(employee_engine,expire_on_commit=False) as db:
+        company,user,primary,a,rate,leave,peer,args=await internal_setup(db)
+        b,other_rate,certificate=await additional_first_day_job(db,company,user,primary,leave)
+        if problem=='missing_rate':await db.delete(other_rate)
+        if problem=='missing_certificate':await db.delete(certificate)
+        if problem=='wrong_currency':other_rate.currency_code='EUR'
+        if problem=='changed_linked_salary':
+            await calculate_sick_from_history(db,**args)
+            other_rate.amount=12176
+            args=dict(args,leave_request_id=certificate.id)
+        await db.flush()
+        with pytest.raises(PayrollSickLeaveDerivationError):
+            await calculate_sick_from_history(db,**args)
+
+async def test_multiple_first_day_jobs_concurrent_retry_preserves_one_result_per_job(employee_engine):
+    import asyncio
+    from sqlalchemy.ext.asyncio import async_sessionmaker
+    sessions=async_sessionmaker(employee_engine,expire_on_commit=False)
+    async with sessions() as db:
+        company,user,primary,a,rate,leave,peer,args=await internal_setup(db)
+        b,other_rate,certificate=await additional_first_day_job(db,company,user,primary,leave)
+        second_args=dict(args,leave_request_id=certificate.id)
+        await db.commit()
+    async def calculate(request):
+        async with sessions() as db:
+            row=await calculate_sick_from_history(db,**request)
+            result=(row.id,row.employment_contract_id,row.sick_pay_amount)
+            await db.commit()
+            return result
+    first,second,retry=await asyncio.wait_for(asyncio.gather(calculate(args),calculate(second_args),calculate(args)),timeout=30)
+    assert first==retry
+    assert first[0]!=second[0] and first[2]==3500 and second[2]==2100
+
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
+
+@pytest.mark.parametrize('migrated_evidence_engine',['short_insurance'],indirect=True)
+async def test_first_day_peer_rate_on_real_migrated_runtime_schema(migrated_evidence_engine):
+    from sqlalchemy import text
+    async with AsyncSession(migrated_evidence_engine,expire_on_commit=False) as db:
+        assert await db.scalar(text('SELECT current_user'))=='erp_user'
+        company,user,primary,a,rate,leave,peer,args=await internal_setup(db)
+        company_id=company.id
+        b,other_rate,certificate=await additional_first_day_job(db,company,user,primary,leave)
+        first=await calculate_sick_from_history(db,**args)
+        second=await calculate_sick_from_history(db,**dict(args,leave_request_id=certificate.id))
+        assert first.sick_pay_amount==3500 and second.sick_pay_amount==2100
+        assert any(x.get('source_kind')=='first_day_salary_rate' for x in first.insurance_assessment['internal_salary_basis']['other_jobs'])
+        await db.rollback()
+        assert await db.scalar(text('SELECT count(*) FROM companies WHERE id=:id'),{'id':company_id})==0
