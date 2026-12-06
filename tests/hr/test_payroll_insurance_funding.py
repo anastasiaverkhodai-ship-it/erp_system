@@ -22,8 +22,8 @@ from app.services.payroll_insurance_funding_service import (
 pytestmark=[pytest.mark.asyncio,pytest.mark.skipif(os.getenv('RUN_POSTGRES_E2E')!='1',reason='PostgreSQL required')]
 
 
-async def setup(db, *, child_care=False, external=False, short_period=False, excluded_reference=False):
-    company,user,contract,calc,_,_,accounts=await sick_accounting_setup(db,child_care=child_care,external=external,short_period=short_period,excluded_reference=excluded_reference)
+async def setup(db, *, child_care=False, external=False, short_period=False, excluded_reference=False, minimum_salary=False):
+    company,user,contract,calc,_,_,accounts=await sick_accounting_setup(db,child_care=child_care,external=external,short_period=short_period,excluded_reference=excluded_reference,minimum_salary=minimum_salary)
     accrual=await generate_and_post_payroll_journal_entry(db,company_id=company.id,payroll_calculation_id=calc.id,created_by=user.id)
     account=Account(company_id=company.id,code='313',name='Insurance special account',account_type=AccountType.ASSET,
         normal_balance=AccountNormalBalance.DEBIT,is_postable=True,is_system=True,is_active=True)

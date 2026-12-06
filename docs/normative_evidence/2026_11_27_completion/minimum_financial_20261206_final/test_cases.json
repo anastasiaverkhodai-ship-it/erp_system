@@ -1,0 +1,222 @@
+[
+  {
+    "id": "tests.hr.test_payroll_minimum_insurance_financial_postgresql::test_minimum_basis_accounting_funding_payment_and_financial_sources[False-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_insurance_financial_postgresql::test_minimum_basis_accounting_funding_payment_and_financial_sources[False-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_insurance_financial_postgresql::test_minimum_basis_accounting_funding_payment_and_financial_sources[True-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_insurance_financial_postgresql::test_minimum_basis_accounting_funding_payment_and_financial_sources[True-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_accounting::test_sick_funding_posts_receivable_and_expense_and_reverses",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_insurance_funding::test_partial_receipts_limits_retry_reversal_and_source_guard",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_insurance_funding::test_receipt_cannot_be_reversed_while_payroll_is_paid[False-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_insurance_funding::test_receipt_cannot_be_reversed_while_payroll_is_paid[True-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_insurance_funding::test_receipt_cannot_be_reversed_while_payroll_is_paid[False-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_insurance_funding::test_later_reversal_does_not_release_past_funding_capacity",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_insurance_funding::test_funding_http_permissions_and_no_duplicate_posting",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_insurance_funding::test_unattributed_receipt_uses_company_lock_before_reversal",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_insurance_funding::test_child_care_receivable_funding_and_real_payroll_payment[False-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_insurance_funding::test_child_care_receivable_funding_and_real_payroll_payment[False-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_insurance_funding::test_child_care_receivable_funding_and_real_payroll_payment[True-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_insurance_funding::test_child_care_receivable_funding_and_real_payroll_payment[True-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_care_financed_by_insurer_from_first_day[child_outpatient]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_care_financed_by_insurer_from_first_day[child_inpatient]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_care_financed_by_insurer_from_first_day[child_family]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_care_financed_by_insurer_from_first_day[usual_carer_ill]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_care_financed_by_insurer_from_first_day[child_rehabilitation]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_care_continuation_consumes_same_documented_interval",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_excluded_or_unclassified_overlapping_leave_blocks_payment[annual]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_excluded_or_unclassified_overlapping_leave_blocks_payment[additional]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_excluded_or_unclassified_overlapping_leave_blocks_payment[unpaid]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_excluded_or_unclassified_overlapping_leave_blocks_payment[other]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_documented_chornobyl_child_full_rate_without_general_entitlement",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_care_correction_retains_original_and_rejects_another_child",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_care_on_current_migrated_schema_and_runtime_role[payroll]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_documented_chornobyl_care_longer_than_fourteen_days[child_outpatient]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_documented_chornobyl_care_longer_than_fourteen_days[child_sanatorium]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_child_care_postgresql::test_concurrent_care_review_and_calculation_have_one_result",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_reviewed_external_documents_preserve_separate_average[False-employer_certificate]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_reviewed_external_documents_preserve_separate_average[True-employer_certificate]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_reviewed_external_documents_preserve_separate_average[False-pfu_individual_registry]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_bad_external_documents_cannot_produce_payable_calculation[missing_month]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_bad_external_documents_cannot_produce_payable_calculation[wrong_identity]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_bad_external_documents_cannot_produce_payable_calculation[wrong_contract]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_bad_external_documents_cannot_produce_payable_calculation[future_document]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_bad_external_documents_cannot_produce_payable_calculation[predated_document]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_external_cap_and_corrected_documents_preserve_original",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_external_on_current_schema_with_runtime_role_and_rollback[external_insurance]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_external_continuation_freezes_original_certificates",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_external_first_day_uses_real_salary_and_documented_other_job_average[other_average0-paid]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_external_first_day_uses_real_salary_and_documented_other_job_average[None-missing]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_external_first_day_uses_real_salary_and_documented_other_job_average[other_average2-blocked]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_multiple_employers_use_all_certificates_and_never_exceed_remaining_base[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_external_insurance_postgresql::test_multiple_employers_use_all_certificates_and_never_exceed_remaining_base[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_regulatory_financial_sources_postgresql::test_expanded_sick_sources_reconcile_d1_and_4df_financial_review[ordinary]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_regulatory_financial_sources_postgresql::test_expanded_sick_sources_reconcile_d1_and_4df_financial_review[child-care]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_regulatory_financial_sources_postgresql::test_expanded_sick_sources_reconcile_d1_and_4df_financial_review[external-secondary]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_regulatory_financial_sources_postgresql::test_expanded_sick_sources_reconcile_d1_and_4df_financial_review[external-child-care]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_regulatory_financial_sources_postgresql::test_expanded_sick_sources_reconcile_d1_and_4df_financial_review[short-reference]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_regulatory_financial_sources_postgresql::test_expanded_sick_sources_reconcile_d1_and_4df_financial_review[excluded-reference]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_regulatory_financial_sources_postgresql::test_expanded_sick_sources_reconcile_d1_and_4df_financial_review[excluded-external-child-care]",
+    "status": "PASS"
+  }
+]

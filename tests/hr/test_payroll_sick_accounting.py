@@ -21,13 +21,13 @@ from app.services.payroll_accounting_service import (
 pytestmark=[pytest.mark.asyncio,pytest.mark.skipif(os.getenv('RUN_POSTGRES_E2E')!='1',reason='PostgreSQL required')]
 
 
-async def sick_accounting_setup(db, *, child_care=False, external=False, short_period=False, excluded_reference=False):
+async def sick_accounting_setup(db, *, child_care=False, external=False, short_period=False, excluded_reference=False, minimum_salary=False):
     care=None
     if child_care:
         from test_payroll_sick_child_care import care_payload
         care=care_payload()
         care.update(care_start='2026-09-01',care_end='2026-09-10')
-    if excluded_reference:
+    if excluded_reference or minimum_salary:
         from test_payroll_excluded_insurance_reference_postgresql import excluded_setup
         from app.models.employee_salary_rate import EmployeeSalaryRate
         from app.schemas.payroll_insurance_evidence import InsuranceEvidenceCreate
@@ -35,6 +35,12 @@ async def sick_accounting_setup(db, *, child_care=False, external=False, short_p
         company,user,contract,leave,reviewer,values,_=await excluded_setup(db,external=external,child=child_care)
         rate=await db.scalar(select(EmployeeSalaryRate).where(EmployeeSalaryRate.employment_contract_id==contract.id))
         rate.amount=D('2435.20')  # Synthetic contractual salary / 30.44 = 80.
+        if minimum_salary:
+            from test_payroll_short_insurance_earnings_postgresql import document
+            await db.delete(rate)
+            values['minimum_salary']=dict(employment_contract_id=contract.id,
+                reason='salary_rate_not_established',effective_from=contract.start_date.isoformat(),work_fraction='1',
+                salary_policy_document=document(date(2026,9,1)),work_fraction_document=document(date(2026,9,1)))
         values['case_start']=date(2026,9,1)
         if child_care:
             values['child_care']=care
@@ -59,12 +65,22 @@ async def sick_accounting_setup(db, *, child_care=False, external=False, short_p
         reviewed_by=reviewer.id,approved=True)
     sick=await calculate_sick_from_history(db,company_id=company.id,leave_request_id=leave.id,
         insurance_evidence_id=evidence.id,calculated_by=user.id)
-    assert (sick.employer_amount,sick.insurer_amount)==((0,800) if child_care else (400,400))
-    _,calc=await month(db,company,user,contract,3900)
+    expected_daily=D('284.07') if minimum_salary else D('80')
+    expected_total=expected_daily*10
+    assert (sick.employer_amount,sick.insurer_amount)==((0,expected_total) if child_care else (expected_total/2,expected_total/2))
+    salary_amount=D('10000') if minimum_salary else D('3100')
+    _,calc=await month(db,company,user,contract,salary_amount+expected_total)
+    if minimum_salary:
+        # Keep this source-integration scenario above the monthly USC floor;
+        # dated minimum-base rules have their own statutory acceptance tests.
+        salary_line=await db.scalar(select(PayrollCalculationLine).where(
+            PayrollCalculationLine.payroll_calculation_id==calc.id,PayrollCalculationLine.line_type=='salary'))
+        salary_line.amount=salary_amount;salary_line.rate=salary_amount
+        await db.flush()
     period=await db.get(PayrollPeriod,calc.payroll_period_id)
     period.month=9;period.start_date=date(2026,9,1);period.end_date=date(2026,9,30)
     line=PayrollCalculationLine(company_id=company.id,payroll_calculation_id=calc.id,line_no=2,
-        line_type='sick_pay',quantity=10,rate=80,amount=800,currency_code='UAH',
+        line_type='sick_pay',quantity=10,rate=expected_daily,amount=expected_total,currency_code='UAH',
         source_sick_leave_calculation_id=sick.id)
     db.add(line);await db.flush()
     for component,rate in [(Component.PERSONAL_INCOME_TAX,D('.18')),(Component.MILITARY_LEVY,D('.05')),
