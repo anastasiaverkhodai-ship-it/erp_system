@@ -6,6 +6,7 @@ from app.schemas.payroll_sick_care_evidence import SickChildCareEvidence
 from app.schemas.payroll_external_insurance_evidence import ExternalInsuranceEvidence
 from app.schemas.payroll_short_insurance_earnings import ShortInsuranceEarnings
 from app.schemas.payroll_excluded_insurance_reference import ExcludedInsuranceReference
+from app.schemas.payroll_minimum_insurance_salary import MinimumInsuranceSalary
 
 
 class InsuranceEvidenceCreate(BaseModel):
@@ -24,6 +25,7 @@ class InsuranceEvidenceCreate(BaseModel):
     external_employment: ExternalInsuranceEvidence | None = None
     short_earnings: ShortInsuranceEarnings | None = None
     excluded_reference: ExcludedInsuranceReference | None = None
+    minimum_salary: MinimumInsuranceSalary | None = None
 
     @model_validator(mode='after')
     def validate_service(self):
@@ -59,6 +61,9 @@ class InsuranceEvidenceCreate(BaseModel):
                 raise ValueError('Choose a single applicable earnings reference period')
             if any(item.document.issued_on > self.issued_on for item in self.excluded_reference.exclusions):
                 raise ValueError('Absence confirmation was issued after the evidence packet')
+        if self.minimum_salary:
+            if any(doc.issued_on>self.issued_on for doc in (self.minimum_salary.salary_policy_document,self.minimum_salary.work_fraction_document)):
+                raise ValueError('Salary-policy proof was issued after the evidence packet')
         return self
 
 

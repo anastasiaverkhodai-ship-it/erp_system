@@ -47,6 +47,10 @@ async def test_insurance_schema_roundtrip_and_history_guard(employee_engine):
                 op.create_check_constraint('ck_payroll_sick_leave_source_type','payroll_sick_leave_calculation_sources',short.NEW)
                 op.add_column('payroll_insurance_evidence',Column('excluded_reference',JSONB(none_as_null=True),nullable=True))
                 op.create_check_constraint('ck_payroll_insurance_excluded_reference','payroll_insurance_evidence',"excluded_reference IS NULL OR jsonb_typeof(excluded_reference)='object'")
+                op.add_column('payroll_insurance_evidence',Column('minimum_salary',JSONB(none_as_null=True),nullable=True))
+                op.create_check_constraint('ck_payroll_insurance_minimum_salary','payroll_insurance_evidence',"minimum_salary IS NULL OR jsonb_typeof(minimum_salary)='object'")
+                op.drop_constraint('ck_payroll_sick_leave_source_type','payroll_sick_leave_calculation_sources',type_='check')
+                op.create_check_constraint('ck_payroll_sick_leave_source_type','payroll_sick_leave_calculation_sources',short.NEW[:-1]+",'replacement_minimum_wage_evidence')")
                 sync.execute(AddConstraint(short_fk,isolate_from_table=False))
                 sync.execute(AddConstraint(later_fk,isolate_from_table=False))
             assert compare_metadata(MigrationContext.configure(sync),Base.metadata)==[]

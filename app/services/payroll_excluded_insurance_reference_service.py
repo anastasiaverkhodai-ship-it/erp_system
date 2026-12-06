@@ -48,6 +48,7 @@ async def excluded_reference_basis(db, *, evidence, contract, leave):
     from app.services.payroll_sick_first_day_service import first_day_salary_basis
     basis=await first_day_salary_basis(db,company_id=evidence.company_id,contract=contract,
         case_start=evidence.case_start,limited=evidence.recent_service_months<6,
-        _documented_empty_reference=(packet.start,packet.end),_completed_reference=True)
+        _documented_empty_reference=(packet.start,packet.end),_completed_reference=True,
+        _minimum_wage_evidence=evidence if evidence.minimum_salary is not None else None)
     basis['sources'].extend(history['sources'])
     return basis

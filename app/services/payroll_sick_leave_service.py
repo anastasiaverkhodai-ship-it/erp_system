@@ -145,6 +145,7 @@ async def calculate_sick_leave_pay(
     calculated_by: int,
     sources: list[dict] | None = None,
     _preview: bool = False,
+    _defer_insert: bool = False,
     _leave_override=None,
 ) -> PayrollSickLeaveCalculation:
     existing = None if _preview else await get_sick_leave_calculation_for_leave(
@@ -348,7 +349,7 @@ async def calculate_sick_leave_pay(
         calculated_by=calculated_by,
     )
 
-    if not _preview:
+    if not _preview and not _defer_insert:
         db.add(calculation)
         await db.flush()
 
@@ -361,6 +362,7 @@ async def calculate_sick_leave_pay(
             "payroll_calculation",
             "insurance_service_evidence",
             "replacement_salary_rate",
+            "replacement_minimum_wage_evidence",
             "short_insurance_earnings",
         }:
             raise PayrollSickLeaveDerivationError(
@@ -412,7 +414,7 @@ async def calculate_sick_leave_pay(
             )
         )
 
-    if _preview:
+    if _preview or _defer_insert:
         return calculation, source_rows
     db.add_all(source_rows)
     await db.flush()

@@ -84,7 +84,8 @@ async def short_earnings_basis(db, *, evidence, contract):
         from app.services.payroll_sick_first_day_service import first_day_salary_basis
         return await first_day_salary_basis(db,company_id=evidence.company_id,contract=contract,
             case_start=evidence.case_start,limited=evidence.recent_service_months<6,
-            _documented_empty_reference=(rows[0].period_start,rows[-1].period_end))
+            _documented_empty_reference=(rows[0].period_start,rows[-1].period_end),
+            _minimum_wage_evidence=evidence if evidence.minimum_salary is not None else None)
     if days<=0 or earnings<=0:
         raise PayrollInsuranceEvidenceError('Zero earnings without fully documented excluded days cannot substitute salary')
     return dict(reference_period_start=rows[0].period_start,reference_period_end=rows[-1].period_end,

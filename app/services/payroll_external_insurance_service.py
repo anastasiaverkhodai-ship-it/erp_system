@@ -35,7 +35,7 @@ def external_monthly_basis(basis, packet):
     or invented other-employer wages is permitted.
     """
     from app.services.payroll_sick_leave_service import PayrollSickLeaveDerivationError
-    if basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary'}:
+    if basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary','first_day_minimum_wage','documented_no_earnings_minimum_wage'}:
         if any(c.case_average_daily is None for c in packet.certificates):
             raise PayrollSickLeaveDerivationError('External first-day replacement requires documented other-job case averages')
         own=D(basis['eligible_earnings'])/D(basis['eligible_days'])
@@ -46,7 +46,7 @@ def external_monthly_basis(basis, packet):
         # daily and 31-day monthly ceilings; contested high cases stay blocked.
         if (own+others)*31 > maximum:
             raise PayrollSickLeaveDerivationError('Combined first-day maximum-base treatment requires independent normative review')
-        return [dict(scope='first_day_documented_separate_averages' if basis['basis_method']=='first_day_monthly_salary' else 'documented_no_earnings_separate_averages',
+        return [dict(scope='first_day_documented_separate_averages' if basis['reference_period_start'] is None else 'documented_no_earnings_separate_averages',
             own_monthly_salary=str(basis['eligible_earnings']),own_daily_average=str(own),
             other_job_daily_averages=str(others),maximum=str(maximum),
             limit_reference_end=basis['limit_reference_end'].isoformat())]

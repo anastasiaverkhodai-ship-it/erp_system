@@ -1,0 +1,36 @@
+{
+  "review_date": "2026-12-06",
+  "status": "VERIFIED_CANDIDATE / PENDING_APPROVAL",
+  "sources": [
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF",
+      "original": "docs/normative_evidence/2026_11_28_completion/official_sources/insurance1266.html",
+      "sha256": "b8e78e2973dac5274992d7614517327aa07e54fc2b965dee5806ae6d7bbc210f",
+      "anchors": [
+        "n30",
+        "n73"
+      ],
+      "rule": "1266 paragraphs 5 and 28: documented absence of established salary; proportional monthly minimum / 30.44"
+    },
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/4695-20/print",
+      "original": "docs/normative_evidence/2026_11_28_completion/budget_sources/budget2026_print.html",
+      "sha256": "3d8297b85da5be014d7b61d995f679ce81d6da2f18bf36e0651bd0dc0623839d",
+      "anchors": [
+        "n33",
+        "n34",
+        "n35"
+      ],
+      "rule": "Budget 2026 article 8: monthly minimum 8647 from 2026-01-01"
+    }
+  ],
+  "source_limit": "Originals retained from 2026-11-28 acquisition; this review does not certify a newly retrieved consolidated edition.",
+  "effective_scope": "2026 insurance cases only; no Diia City or gig contracts",
+  "company_evidence": [
+    "salary policy establishing that salary rate is not set",
+    "applicable work fraction document",
+    "independent in-application review of the submitted insurance packet"
+  ],
+  "guard": "Missing ERP salary data alone never authorizes minimum-wage substitution",
+  "independent_normative_approval": null
+}

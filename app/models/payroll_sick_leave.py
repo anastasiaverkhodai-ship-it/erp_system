@@ -301,7 +301,7 @@ class PayrollSickLeaveCalculationSource(Base):
         CheckConstraint(
             "source_type IN "
             "('earnings_history','payroll_calculation',"
-            "'insurance_service_evidence','replacement_salary_rate','short_insurance_earnings')",
+            "'insurance_service_evidence','replacement_salary_rate','short_insurance_earnings','replacement_minimum_wage_evidence')",
             name="ck_payroll_sick_leave_source_type",
         ),
         CheckConstraint(

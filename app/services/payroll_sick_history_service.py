@@ -317,12 +317,13 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
     elif evidence.case_start == contract.start_date:
         from app.services.payroll_sick_first_day_service import first_day_salary_basis
         basis = await first_day_salary_basis(db, company_id=company_id, contract=contract,
-            case_start=evidence.case_start, limited=limited)
+            case_start=evidence.case_start, limited=limited,
+            _minimum_wage_evidence=evidence if evidence.minimum_salary is not None else None)
     else:
         basis = await derive_leave_average_history(db,company_id=company_id,leave_request_id=leave.id,_leave_override=leave)
     secondary_joint_months = None
     secondary_salary_snapshot = None
-    if contract.employment_kind == 'internal_secondary' and basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary'}:
+    if contract.employment_kind == 'internal_secondary' and basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary','first_day_minimum_wage','documented_no_earnings_minimum_wage'}:
         from app.services.payroll_internal_sick_salary_service import internal_salary_basis, validate_internal_salary_snapshot
         if prior:
             secondary_salary_snapshot=validate_internal_salary_snapshot(
@@ -399,7 +400,7 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
             external_assessment=dict(packet=packet.model_dump(mode='json'),
                 monthly_basis=external_monthly_basis(basis,packet))
 
-    version = prior[0][0].rule_version if prior else (FIRST_DAY_VERSION if basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary'} else RULE_VERSION)
+    version = prior[0][0].rule_version if prior else (FIRST_DAY_VERSION if basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary','first_day_minimum_wage','documented_no_earnings_minimum_wage'} else RULE_VERSION)
     if version == RULE_VERSION and not prior:
         # Imported sick earnings are explicitly attributed contribution-bearing
         # earnings. Enforce each month's statutory base before averaging.
@@ -469,15 +470,13 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
             case_start=evidence.case_start, daily=daily, maximum=maximum_reference_base, previous=spent, employer_paid_days=0 if care else 5)
     sources = list(basis['sources'])+[dict(source_type='insurance_service_evidence',source_id=evidence.id,
         source_reference=evidence.document_reference[:255],earnings_amount=D(0),eligible_days=D(0))]
-    row = await calculate_sick_leave_pay(db,company_id=company_id,leave_request_id=leave.id,
+    row, preview_sources = await calculate_sick_leave_pay(db,company_id=company_id,leave_request_id=leave.id,
         benefit_case_code=benefit_case,reference_period_start=basis['reference_period_start'],
         reference_period_end=basis['reference_period_end'],eligible_earnings=basis['eligible_earnings'],
         eligible_days=basis['eligible_days'],insurance_service_months=evidence.total_service_months,
         benefit_percent=percent,limited_service_rule_applied=limited,employer_days=D(employer_days),
-        insurer_days=D(insurer_days),rule_code=RULE_CODE,rule_version=version,calculated_by=calculated_by,sources=sources, _preview=_preview_replacement_of is not None,
+        insurer_days=D(insurer_days),rule_code=RULE_CODE,rule_version=version,calculated_by=calculated_by,sources=sources, _preview=_preview_replacement_of is not None, _defer_insert=True,
         _leave_override=leave if _preview_replacement_of is not None else None)
-    if _preview_replacement_of is not None:
-        row, preview_sources = row
     if allocation is not None:
         row.daily_benefit_amount = daily
         row.employer_amount = sum((D(e['amount']) for e in allocation if e['payer'] == 'employer'), D(0))
@@ -496,6 +495,8 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         sources=['https://zakon.rada.gov.ua/laws/show/1105-14',
                  'https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF'])
     row.insurance_assessment.update(certificate_dates=dict(start=leave.start_date.isoformat(),end=leave.end_date.isoformat()),calendar_request_id=_calendar_request_id)
+    if evidence.minimum_salary is not None:
+        row.insurance_assessment['minimum_salary']=evidence.minimum_salary
     if evidence.excluded_reference is not None:
         row.insurance_assessment['excluded_reference']=evidence.excluded_reference
     if evidence.short_earnings is not None:
@@ -515,5 +516,14 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         row.insurance_assessment.update(daily_allocation=allocation, monthly_maximum=str(maximum_reference_base))
     if _preview_replacement_of is not None:
         return row, preview_sources
+    # Persist final allocated amounts once; immutable financial columns never
+    # require UPDATE privileges merely to create a calculation.
+    db.add(row)
+    await db.flush()
+    if not prior:
+        row.insurance_assessment = dict(row.insurance_assessment, initial_calculation_id=row.id)
+    for source in preview_sources:
+        source.sick_leave_calculation_id = row.id
+    db.add_all(preview_sources)
     await db.flush()
     return row
