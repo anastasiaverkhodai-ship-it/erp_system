@@ -321,7 +321,17 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
     else:
         basis = await derive_leave_average_history(db,company_id=company_id,leave_request_id=leave.id,_leave_override=leave)
     secondary_joint_months = None
-    if contract.employment_kind == 'internal_secondary':
+    secondary_salary_snapshot = None
+    if contract.employment_kind == 'internal_secondary' and basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary'}:
+        from app.services.payroll_internal_sick_salary_service import internal_salary_basis, validate_internal_salary_snapshot
+        if prior:
+            secondary_salary_snapshot=validate_internal_salary_snapshot(
+                (prior[0][0].insurance_assessment or {}).get('internal_salary_basis'),
+                basis=basis,contract_id=contract.id,case_start=evidence.case_start)
+        else:
+            secondary_salary_snapshot=await internal_salary_basis(db,company_id=company_id,contract=contract,
+                basis=basis,case_start=evidence.case_start,benefit_case=benefit_case,rule_code=RULE_CODE)
+    elif contract.employment_kind == 'internal_secondary':
         if prior:
             initial = prior[0][0]
             assessment = initial.insurance_assessment or {}
@@ -494,6 +504,8 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         row.insurance_assessment['external_employment']=external_assessment
     if care is not None:
         row.insurance_assessment.update(child_care=care.model_dump(mode='json'), care_rule_version='1105-art15-17-2026')
+    if secondary_salary_snapshot is not None:
+        row.insurance_assessment['internal_salary_basis']=secondary_salary_snapshot
     if secondary_joint_months is not None:
         row.insurance_assessment.update(
             combined_insurance_months=secondary_joint_months,
