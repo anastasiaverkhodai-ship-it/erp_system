@@ -31,10 +31,12 @@ def validate_internal_salary_snapshot(snapshot, *, basis, contract_id, case_star
             if kind=='calculated_case':
                 keys=('contract_id','calculation_id','revision','insurance_evidence_id')
                 source=('calculation',row.get('calculation_id'))
-            elif kind=='reviewed_correction_basis':
+            elif kind in {'reviewed_correction_basis','first_day_minimum_wage'}:
                 from app.services.idempotency_fingerprint_service import generate_request_fingerprint
-                keys=('contract_id','original_calculation_id','insurance_evidence_id','leave_request_id','reviewed_by')
-                source=('reviewed_basis',row.get('original_calculation_id'))
+                keys=('contract_id','insurance_evidence_id','leave_request_id','reviewed_by')
+                if kind=='reviewed_correction_basis':keys+=('original_calculation_id',)
+                else:keys+=('approved_by',)
+                source=(kind,row.get('original_calculation_id') if kind=='reviewed_correction_basis' else row.get('insurance_evidence_id'))
                 frozen=row['basis']
                 if (row.get('effective_on')!=case_start.isoformat() or not isinstance(frozen,dict)
                     or generate_request_fingerprint(frozen)!=row['basis_sha256']
@@ -42,6 +44,11 @@ def validate_internal_salary_snapshot(snapshot, *, basis, contract_id, case_star
                     or D(frozen['eligible_days'])!=D(row['eligible_days'])
                     or not isinstance(frozen['sources'],list) or not frozen['sources']):
                     raise ValueError()
+                if kind=='first_day_minimum_wage':
+                    minimum_sources=[x for x in frozen['sources'] if x.get('source_type')=='replacement_minimum_wage_evidence']
+                    if (frozen.get('basis_method')!='first_day_minimum_wage' or D(row['eligible_days'])!=D('30.44')
+                        or len(minimum_sources)!=1 or minimum_sources[0]['source_id']!=row['insurance_evidence_id']):
+                        raise ValueError()
             elif kind=='first_day_salary_rate':
                 keys=('contract_id','salary_rate_id','leave_request_id','approved_by')
                 source=('salary_rate',row.get('salary_rate_id'))
@@ -67,7 +74,7 @@ def validate_internal_salary_snapshot(snapshot, *, basis, contract_id, case_star
     return snapshot
 
 
-async def internal_salary_basis(db, *, company_id, contract, basis, case_start, benefit_case, rule_code, correction_source_ids=(), correction_evidence_ids=None):
+async def internal_salary_basis(db, *, company_id, contract, basis, case_start, benefit_case, rule_code, correction_source_ids=(), correction_evidence_ids=None, own_evidence_id=None):
     peers=list((await db.scalars(select(EmploymentContract).where(
         EmploymentContract.company_id==company_id,EmploymentContract.employee_id==contract.employee_id,
         EmploymentContract.id!=contract.id,EmploymentContract.status!='cancelled',
@@ -128,11 +135,13 @@ async def internal_salary_basis(db, *, company_id, contract, basis, case_start, 
                 eligible_earnings=str(rebuilt['eligible_earnings']),eligible_days=str(rebuilt['eligible_days'])))
             continue
         linked=(calc.insurance_assessment.get('internal_salary_basis') or {}).get('other_jobs',[])
-        references=[x for x in linked if x.get('contract_id')==contract.id and x.get('source_kind')=='first_day_salary_rate']
+        references=[x for x in linked if x.get('contract_id')==contract.id and x.get('source_kind') in {'first_day_salary_rate','first_day_minimum_wage'}]
         if len(references)>1:
             raise PayrollSickLeaveDerivationError('Ambiguous frozen first-day peer basis')
         if references and (D(references[0]['eligible_earnings'])!=D(basis['eligible_earnings']) or D(references[0]['eligible_days'])!=D(basis['eligible_days'])):
             raise PayrollSickLeaveDerivationError('Salary changed after a dependent internal calculation; coordinated correction required')
+        if references and references[0].get('source_kind')=='first_day_minimum_wage' and references[0]['insurance_evidence_id']!=own_evidence_id:
+            raise PayrollSickLeaveDerivationError('Minimum salary proof changed after a dependent calculation; coordinated correction required')
         rows.append(dict(contract_id=calc.employment_contract_id,calculation_id=calc.id,revision=calc.revision,
             insurance_evidence_id=evidence.id,eligible_earnings=str(calc.eligible_earnings),eligible_days=str(calc.eligible_days)))
     # First-day contracts can have their own approved certificate and real
@@ -157,7 +166,26 @@ async def internal_salary_basis(db, *, company_id, contract, basis, case_start, 
         if existing is not None:
             raise PayrollSickLeaveDerivationError('An unverified existing peer calculation cannot be replaced by salary evidence')
         from app.services.payroll_sick_first_day_service import first_day_salary_basis
-        peer_basis=await first_day_salary_basis(db,company_id=company_id,contract=peer,case_start=case_start,limited=False)
+        candidates=list((await db.scalars(select(PayrollInsuranceEvidence).where(
+            PayrollInsuranceEvidence.company_id==company_id,PayrollInsuranceEvidence.employee_id==contract.employee_id,
+            PayrollInsuranceEvidence.case_start==case_start,PayrollInsuranceEvidence.status=='verified',
+            PayrollInsuranceEvidence.minimum_salary.is_not(None)))).all())
+        candidates=[proof for proof in candidates if proof.minimum_salary.get('employment_contract_id')==peer.id]
+        if len(candidates)>1:
+            raise PayrollSickLeaveDerivationError('Ambiguous reviewed minimum salary proof for first-day peer')
+        minimum_proof=candidates[0] if candidates else None
+        peer_basis=await first_day_salary_basis(db,company_id=company_id,contract=peer,case_start=case_start,limited=False,
+            _minimum_wage_evidence=minimum_proof)
+        if minimum_proof is not None:
+            from app.services.idempotency_fingerprint_service import generate_request_fingerprint
+            import json
+            frozen=json.loads(json.dumps(peer_basis,default=str))
+            rows.append(dict(source_kind='first_day_minimum_wage',contract_id=peer.id,
+                insurance_evidence_id=minimum_proof.id,reviewed_by=minimum_proof.reviewed_by,
+                leave_request_id=certificate.id,approved_by=certificate.approved_by,effective_on=case_start.isoformat(),
+                basis=frozen,basis_sha256=generate_request_fingerprint(frozen),
+                eligible_earnings=str(peer_basis['eligible_earnings']),eligible_days=str(peer_basis['eligible_days'])))
+            continue
         rates=[x for x in peer_basis['sources'] if x['source_type']=='replacement_salary_rate']
         if len(rates)!=1:
             raise PayrollSickLeaveDerivationError('Other first-day job requires one documented salary rate')

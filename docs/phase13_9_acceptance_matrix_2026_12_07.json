@@ -2,7 +2,7 @@
   "date": "2026-12-07",
   "phase13_9": "OPEN",
   "scope": "Звичайна непрацездатність, погоджені сценарії догляду за дитиною, внутрішнє та зовнішнє сумісництво; Дія Сіті/гіг виключені користувачем.",
-  "gate": "internal_reviewed_basis_20261207_final2",
+  "gate": "internal_minimum_initial_20261207_final",
   "criteria": [
     {
       "id": "insurance",
@@ -75,14 +75,16 @@
         "test_payroll_secondary_sick_postgresql",
         "test_payroll_internal_sick_salary_postgresql",
         "test_payroll_internal_sick_coordinated_postgresql",
-        "test_payroll_internal_reviewed_basis_postgresql"
+        "test_payroll_internal_reviewed_basis_postgresql",
+        "test_payroll_internal_minimum_initial_postgresql"
       ],
       "status": "PASS_FOR_LISTED_SCENARIOS",
       "verified_cases": {
         "test_payroll_secondary_sick_postgresql": 2,
         "test_payroll_internal_sick_salary_postgresql": 15,
         "test_payroll_internal_sick_coordinated_postgresql": 6,
-        "test_payroll_internal_reviewed_basis_postgresql": 5
+        "test_payroll_internal_reviewed_basis_postgresql": 5,
+        "test_payroll_internal_minimum_initial_postgresql": 8
       }
     },
     {
@@ -148,15 +150,9 @@
   ],
   "remaining": [
     {
-      "id": "initial_multiple_minimum_jobs",
-      "status": "OPEN_TECHNICAL",
-      "detail": "Початковий розрахунок кількох внутрішніх договорів першого дня без установлених окладів: fallback непорахованого peer наразі вимагає actual salary rate і не приймає його окремий погоджений minimum_salary пакет. Координовані виправлення вже використовують відповідний погоджений пакет.",
-      "code": "app/services/payroll_internal_sick_salary_service.py: fallback first_day_salary_basis без _minimum_wage_evidence"
-    },
-    {
       "id": "upper_replacement_range",
       "status": "OPEN_NORMATIVE_DECISION_AND_IMPLEMENTATION",
-      "detail": "Січневий перехід без розрахункового періоду; повний верхній діапазон кількох замінних середніх. Поточна консервативна межа не є нормативною формулою.",
+      "detail": "Нормативний алгоритм для змішаних фактичних/замінних баз і кількох замінних окладів, включно з нижнім діапазоном; максимум першого дня січня без reference period. combined_average*31 не доводить місячну відповідність п.30. Потрібні нормативне рішення та реалізація підтвердженого алгоритму.",
       "evidence_request": "docs/normative_evidence/2026_12_07_completion/salary_boundaries/review_request.md"
     },
     {
@@ -172,11 +168,19 @@
   ],
   "completion_rule": "Не присвоювати CLOSED за самим числом PASS. Всі remaining мають бути закриті доказами; після реалізації верхнього діапазону потрібна нова регресія.",
   "counts": {
-    "PASS": 412,
+    "PASS": 420,
     "FAIL": 0,
     "ERROR": 0,
     "SKIP": 0
   },
-  "gate_head": "d12ef346f20c09e2b95ab30e6fcd30708bc43435",
-  "gate_orchestration": "docs/normative_evidence/2026_11_27_completion/internal_reviewed_basis_20261207_final2/orchestration.json"
+  "gate_head": "c254b9d424160d24dd3db7f32e253420ddfa49c4",
+  "gate_orchestration": "docs/normative_evidence/2026_11_27_completion/internal_minimum_initial_20261207_final/orchestration.json",
+  "closed_requirements": [
+    {
+      "id": "initial_multiple_minimum_jobs",
+      "status": "PASS",
+      "detail": "Початковий розрахунок кількох внутрішніх minimum_salary договорів: обидва порядки, незалежні докази, відмови, конкуренція, runtime роль і rollback підтверджені.",
+      "test_module": "test_payroll_internal_minimum_initial_postgresql"
+    }
+  ]
 }

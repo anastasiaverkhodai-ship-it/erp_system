@@ -1,0 +1,17 @@
+{
+  "url": "https://pd.dsp.gov.ua/news/na-khersonshchyni-hovoryly-pro-narakhuvannia-ta-oplatu-likarnianykh-u-2024-rotsi/",
+  "authority": "Держпраці",
+  "publication_date": "2024-10-24",
+  "retrieved_at": "2026-12-07T21:43:44.948047+00:00",
+  "status": "PENDING_NORMATIVE_REVIEW",
+  "use_limit": "Допоміжне пояснення відсутності reference period у first-day; не рішення про максимум січня 2026.",
+  "http_status": 200,
+  "file": "dsp_first_day_2024.html",
+  "sha256": "2ce07c16629050f2295369e2e2928fd0513a473c498479616f9d4342ed789aab",
+  "bytes": 66662,
+  "findings": [
+    "p2 monthly payment cap, p4 daily maximum, p5/p28 replacement basis and p30 monthly earnings constraint are distinct.",
+    "combined_average*31<=maximum does not establish p30 compliance for mixed actual-history and replacement bases, including amounts below that guard.",
+    "No explicit official allocation rule for mixed or multiple replacement bases established; an AI code review is not independent normative approval."
+  ]
+}
