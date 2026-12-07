@@ -208,7 +208,7 @@ async def _verified_internal_secondary_basis(
 
 @serialized_payroll_mutation(PayrollSickLeaveConflictError)
 async def calculate_sick_from_history(db, *, company_id, leave_request_id, insurance_evidence_id, calculated_by,
-                                      _preview_replacement_of=None, _correction_excluded_ids=(), _calendar_change=None, _calendar_request_id=None):
+                                      _preview_replacement_of=None, _correction_excluded_ids=(), _calendar_change=None, _calendar_request_id=None, _correction_evidence_ids=None):
     if (_calendar_change is not None or _calendar_request_id is not None) and _preview_replacement_of is None:
         raise PayrollSickLeaveConflictError('Sick-calendar change requires an atomic payroll correction')
     if _correction_excluded_ids and _preview_replacement_of is None:
@@ -311,28 +311,9 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
                 if s.source_type != 'insurance_service_evidence'])
         basis['basis_method'] = (first.insurance_assessment or {}).get('basis_method', 'actual_history')
         basis['limit_reference_end'] = first.reference_period_end or date.fromisoformat(first.insurance_assessment['limit_reference_end'])
-    elif evidence.excluded_reference is not None:
-        from app.services.payroll_excluded_insurance_reference_service import excluded_reference_basis
-        basis=await excluded_reference_basis(db,evidence=evidence,contract=contract,leave=leave)
-    elif evidence.short_earnings is not None:
-        from app.services.payroll_short_insurance_earnings_service import short_earnings_basis
-        basis = await short_earnings_basis(db,evidence=evidence,contract=contract)
-    elif evidence.case_start == contract.start_date:
-        from app.services.payroll_sick_first_day_service import first_day_salary_basis
-        basis = await first_day_salary_basis(db, company_id=company_id, contract=contract,
-            case_start=evidence.case_start, limited=limited,
-            _minimum_wage_evidence=evidence if evidence.minimum_salary is not None else None)
     else:
-        exclusions=()
-        if evidence.reference_absences is not None:
-            from app.services.payroll_insurance_reference_absences_service import validate_reference_absences
-            packet=await validate_reference_absences(db,company_id=company_id,employee_id=evidence.employee_id,
-                case_start=evidence.case_start,packet=evidence.reference_absences)
-            if packet.employment_contract_id!=contract.id:
-                raise PayrollInsuranceEvidenceError('Reference absences belong to another calculation contract')
-            exclusions=packet.exclusions
-        basis = await derive_leave_average_history(db,company_id=company_id,leave_request_id=leave.id,_leave_override=leave,
-            _insurance_exclusions=exclusions)
+        from app.services.payroll_sick_initial_basis import initial_sick_basis
+        basis=await initial_sick_basis(db,company_id=company_id,contract=contract,leave=leave,evidence=evidence)
     secondary_joint_months = None
     secondary_salary_snapshot = None
     if contract.employment_kind == 'internal_secondary' and basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary','first_day_minimum_wage','documented_no_earnings_minimum_wage'}:
@@ -344,7 +325,7 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         else:
             secondary_salary_snapshot=await internal_salary_basis(db,company_id=company_id,contract=contract,
                 basis=basis,case_start=evidence.case_start,benefit_case=benefit_case,rule_code=RULE_CODE,
-                correction_source_ids=_correction_excluded_ids)
+                correction_source_ids=_correction_excluded_ids,correction_evidence_ids=_correction_evidence_ids)
     elif contract.employment_kind == 'internal_secondary':
         if prior:
             initial = prior[0][0]
@@ -415,14 +396,8 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
 
     version = prior[0][0].rule_version if prior else (FIRST_DAY_VERSION if basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary','first_day_minimum_wage','documented_no_earnings_minimum_wage'} else RULE_VERSION)
     if version == RULE_VERSION and not prior:
-        # Imported sick earnings are explicitly attributed contribution-bearing
-        # earnings. Enforce each month's statutory base before averaging.
-        for source in basis['sources']:
-            maximum = maximum_contribution_base(source['source_period_end'])
-            if D(source['earnings_amount']) > maximum:
-                source['earnings_amount'] = maximum
-                source['source_reference'] = ('USC maximum applied; ' + (source.get('source_reference') or ''))[:255]
-        basis['eligible_earnings'] = sum((D(s['earnings_amount']) for s in basis['sources']), D(0))
+        from app.services.payroll_sick_initial_basis import cap_sick_reference_basis
+        cap_sick_reference_basis(basis)
     percent = service_percentage(evidence.total_service_months,evidence.service_days,evidence.entitlement)
     if care and care.chornobyl_child_document:
         percent = D(100)

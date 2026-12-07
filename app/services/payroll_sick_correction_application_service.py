@@ -130,7 +130,7 @@ async def apply_sick_correction(db, *, company_id, original_sick_id, insurance_e
             replacement = await materialize_sick_replacement(db, company_id=company_id,
                 original_calculation_id=source.id,
                 insurance_evidence_id=expected_evidence[source.id],
-                calculated_by=actor_id, excluded_source_ids=source_ids,
+                calculated_by=actor_id, excluded_source_ids=source_ids,correction_evidence_ids=expected_evidence,
                 calendar_change=calendar_change if source.id==original_sick_id else None,
                 calendar_request_id=calendar_request_id if evidence.case_start==corrected_case_start else None)
             source_pairs.append((source,replacement))
@@ -238,7 +238,7 @@ async def apply_unlinked_sick_correction(db, *, company_id, correction_id, corre
             new=await materialize_sick_replacement(db,company_id=company_id,
                 original_calculation_id=source.id,
                 insurance_evidence_id=expected_evidence[source.id],
-                calculated_by=reviewed_by,excluded_source_ids=ids)
+                calculated_by=reviewed_by,excluded_source_ids=ids,correction_evidence_ids=expected_evidence)
             replacements[str(source.id)]=new.id
         app=PayrollSickCorrectionApplication(company_id=company_id,original_sick_id=original.id,
             replacement_sick_id=replacements[str(original.id)],request_key=f'unlinked:{request.id}',

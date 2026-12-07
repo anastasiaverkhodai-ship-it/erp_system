@@ -1,0 +1,94 @@
+........................................................................ [ 17%]
+........................................................................ [ 34%]
+........................................................................ [ 52%]
+........................................................................ [ 69%]
+........................................................................ [ 87%]
+....................................................                     [100%]
+=============================== warnings summary ===============================
+tests/hr/test_payroll_sick_accounting.py: 12 warnings
+tests/hr/test_payroll_sick_application_postgresql.py: 190 warnings
+tests/hr/test_payroll_sick_calendar_postgresql.py: 71 warnings
+tests/hr/test_payroll_sick_child_care_postgresql.py: 48 warnings
+tests/hr/test_payroll_sick_corrected_evidence_postgresql.py: 6 warnings
+tests/hr/test_payroll_sick_correction_application_postgresql.py: 6 warnings
+tests/hr/test_payroll_sick_correction_financial_guard_postgresql.py: 6 warnings
+tests/hr/test_payroll_sick_correction_financial_integration_postgresql.py: 16 warnings
+tests/hr/test_payroll_sick_correction_preview_postgresql.py: 18 warnings
+tests/hr/test_payroll_sick_correction_registry_postgresql.py: 6 warnings
+tests/hr/test_payroll_sick_erp_history.py: 2 warnings
+tests/hr/test_payroll_sick_first_day.py: 22 warnings
+tests/hr/test_payroll_sick_leave_postgresql.py: 6 warnings
+tests/hr/test_payroll_sick_payroll_revision_postgresql.py: 6 warnings
+tests/hr/test_payroll_sick_payroll_revision_writer_postgresql.py: 3 warnings
+tests/hr/test_payroll_sick_regulatory_financial_sources_postgresql.py: 70 warnings
+tests/hr/test_payroll_sick_service_limit.py: 10 warnings
+tests/hr/test_payroll_insurance_entitlements_migration_postgresql.py: 2 warnings
+tests/hr/test_payroll_insurance_evidence.py: 44 warnings
+tests/hr/test_payroll_insurance_funding.py: 161 warnings
+tests/hr/test_payroll_insurance_funding_migration.py: 13 warnings
+tests/hr/test_payroll_insurance_migration.py: 3 warnings
+tests/hr/test_payroll_child_care_migration_postgresql.py: 2 warnings
+tests/hr/test_payroll_secondary_sick_continuation_postgresql.py: 6 warnings
+tests/hr/test_payroll_secondary_sick_monthly_limit_postgresql.py: 3 warnings
+tests/hr/test_payroll_secondary_sick_postgresql.py: 6 warnings
+tests/hr/test_payroll_secondary_sick_replay_postgresql.py: 6 warnings
+tests/hr/test_payroll_multiline_sick_history_postgresql.py: 2 warnings
+tests/hr/test_payroll_external_insurance_migration_postgresql.py: 2 warnings
+tests/hr/test_payroll_external_insurance_postgresql.py: 48 warnings
+tests/hr/test_payroll_short_insurance_earnings_postgresql.py: 48 warnings
+tests/hr/test_payroll_short_insurance_migration_postgresql.py: 3 warnings
+tests/hr/test_payroll_excluded_insurance_reference_postgresql.py: 39 warnings
+tests/hr/test_payroll_excluded_reference_migration_postgresql.py: 2 warnings
+tests/hr/test_payroll_internal_sick_salary_postgresql.py: 45 warnings
+tests/hr/test_payroll_minimum_insurance_postgresql.py: 45 warnings
+tests/hr/test_payroll_minimum_insurance_migration_postgresql.py: 2 warnings
+tests/hr/test_payroll_minimum_insurance_financial_postgresql.py: 64 warnings
+tests/hr/test_payroll_insurance_absence_classification_postgresql.py: 63 warnings
+tests/hr/test_payroll_insurance_reference_absences_postgresql.py: 33 warnings
+tests/hr/test_payroll_insurance_reference_absences_migration_postgresql.py: 2 warnings
+tests/hr/test_payroll_average_classification.py: 8 warnings
+tests/hr/test_payroll_average_history.py: 9 warnings
+tests/hr/test_payroll_vacation_hire_calendar.py: 6 warnings
+tests/hr/test_payroll_vacation_postgresql.py: 18 warnings
+tests/hr/test_payroll_vacation_salary_basis.py: 16 warnings
+tests/hr/test_payroll_sick_contract_evidence_correction_postgresql.py: 60 warnings
+tests/hr/test_payroll_sick_calendar_contract_evidence_postgresql.py: 97 warnings
+tests/hr/test_payroll_attendance_correction_postgresql.py: 31 warnings
+tests/hr/test_payroll_attendance_premiums_postgresql.py: 16 warnings
+tests/hr/test_payroll_attendance_finalization_state_race_postgresql.py: 10 warnings
+tests/hr/test_payroll_attendance_finalization_concurrency_postgresql.py: 4 warnings
+tests/hr/test_payroll_internal_sick_coordinated_postgresql.py: 46 warnings
+tests/hr/test_payroll_internal_reviewed_basis_postgresql.py: 43 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_payroll_sick_accounting.py: 1 warning
+tests/hr/test_payroll_sick_application_postgresql.py: 45 warnings
+tests/hr/test_payroll_sick_calendar_postgresql.py: 11 warnings
+tests/hr/test_payroll_sick_correction_financial_integration_postgresql.py: 1 warning
+tests/hr/test_payroll_insurance_funding.py: 32 warnings
+tests/hr/test_payroll_insurance_funding_migration.py: 2 warnings
+tests/hr/test_payroll_minimum_insurance_financial_postgresql.py: 16 warnings
+tests/hr/test_payroll_sick_contract_evidence_correction_postgresql.py: 7 warnings
+tests/hr/test_payroll_sick_calendar_contract_evidence_postgresql.py: 20 warnings
+tests/hr/test_payroll_attendance_correction_postgresql.py: 7 warnings
+tests/hr/test_payroll_attendance_premiums_postgresql.py: 4 warnings
+tests/hr/test_payroll_internal_sick_coordinated_postgresql.py: 12 warnings
+tests/hr/test_payroll_internal_reviewed_basis_postgresql.py: 12 warnings
+  /Users/anastasia/Projects/erp_system/app/services/accounting_posting.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    journal_entry.posted_at = datetime.utcnow()
+
+tests/hr/test_payroll_sick_accounting.py: 1 warning
+tests/hr/test_payroll_insurance_funding.py: 6 warnings
+tests/hr/test_payroll_minimum_insurance_financial_postgresql.py: 4 warnings
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:955: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    posted_at=datetime.utcnow(),
+
+tests/hr/test_payroll_sick_accounting.py: 1 warning
+tests/hr/test_payroll_insurance_funding.py: 6 warnings
+tests/hr/test_payroll_minimum_insurance_financial_postgresql.py: 4 warnings
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:977: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    original_entry.reversed_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+412 passed, 1698 warnings in 465.56s (0:07:45)

@@ -1,0 +1,32 @@
+{
+  "sources": [
+    {
+      "url": "https://www.pfu.gov.ua/vl/227604-likarnyanyj-za-sumisnytstvom-poryadok-oplaty/",
+      "authority": "Пенсійний фонд України",
+      "retrieved_at": "2026-12-07T21:21:41.456160+00:00",
+      "status": 200,
+      "final_url": "https://www.pfu.gov.ua/vl/227604-likarnyanyj-za-sumisnytstvom-poryadok-oplaty/",
+      "file": "pfu_separate_jobs_2025.html",
+      "sha256": "4ecb3fbbf8c4a8e57909c1cddd5f09c1faa47eddb04888144afa18b76e8a88c6",
+      "bytes": 92638
+    },
+    {
+      "url": "https://www.pfu.gov.ua/vn/416967-vneseno-zmino-do-poryadku-obchyslennya-serednoyi-zarobitnoyi-platy/",
+      "authority": "Пенсійний фонд України",
+      "retrieved_at": "2026-12-07T21:21:41.456825+00:00",
+      "status": 200,
+      "final_url": "https://www.pfu.gov.ua/vn/416967-vneseno-zmino-do-poryadku-obchyslennya-serednoyi-zarobitnoyi-platy/",
+      "file": "pfu_2026_amendment.html",
+      "sha256": "2d7b684a35654513b3014978c192e9f42ff059661ca86e089727c930d20570e5",
+      "bytes": 92476
+    }
+  ],
+  "rada_print_attempt": {
+    "url": "https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF/print",
+    "date": "2026-12-07",
+    "mechanism": "web.open",
+    "result": "Internal Error; no fresh consolidated original obtained"
+  },
+  "approval": "PENDING_INDEPENDENT_REVIEW",
+  "use_limit": "2025 PFU page is supplementary for p4/p30, not current authority for 2026 document alternatives."
+}

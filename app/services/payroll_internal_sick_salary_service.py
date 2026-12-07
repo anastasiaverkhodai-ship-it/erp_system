@@ -31,6 +31,17 @@ def validate_internal_salary_snapshot(snapshot, *, basis, contract_id, case_star
             if kind=='calculated_case':
                 keys=('contract_id','calculation_id','revision','insurance_evidence_id')
                 source=('calculation',row.get('calculation_id'))
+            elif kind=='reviewed_correction_basis':
+                from app.services.idempotency_fingerprint_service import generate_request_fingerprint
+                keys=('contract_id','original_calculation_id','insurance_evidence_id','leave_request_id','reviewed_by')
+                source=('reviewed_basis',row.get('original_calculation_id'))
+                frozen=row['basis']
+                if (row.get('effective_on')!=case_start.isoformat() or not isinstance(frozen,dict)
+                    or generate_request_fingerprint(frozen)!=row['basis_sha256']
+                    or D(frozen['eligible_earnings'])!=D(row['eligible_earnings'])
+                    or D(frozen['eligible_days'])!=D(row['eligible_days'])
+                    or not isinstance(frozen['sources'],list) or not frozen['sources']):
+                    raise ValueError()
             elif kind=='first_day_salary_rate':
                 keys=('contract_id','salary_rate_id','leave_request_id','approved_by')
                 source=('salary_rate',row.get('salary_rate_id'))
@@ -56,7 +67,7 @@ def validate_internal_salary_snapshot(snapshot, *, basis, contract_id, case_star
     return snapshot
 
 
-async def internal_salary_basis(db, *, company_id, contract, basis, case_start, benefit_case, rule_code, correction_source_ids=()):
+async def internal_salary_basis(db, *, company_id, contract, basis, case_start, benefit_case, rule_code, correction_source_ids=(), correction_evidence_ids=None):
     peers=list((await db.scalars(select(EmploymentContract).where(
         EmploymentContract.company_id==company_id,EmploymentContract.employee_id==contract.employee_id,
         EmploymentContract.id!=contract.id,EmploymentContract.status!='cancelled',
@@ -80,7 +91,7 @@ async def internal_salary_basis(db, *, company_id, contract, basis, case_start, 
     # remain unchanged; their stale rates must not enter the new snapshot.
     first_day_ids={p.id for p in peers if p.start_date==case_start}
     replaced_first_day_ids={c.id for c,_,_ in records
-        if c.id in correction_source_ids and c.employment_contract_id in first_day_ids}
+        if correction_evidence_ids is None and c.id in correction_source_ids and c.employment_contract_id in first_day_ids}
     records=[row for row in records if row[0].id not in replaced_first_day_ids]
     found={c.employment_contract_id for c,_,_ in records}
     if len(found)!=len(records) or not found.issubset(peer_ids):
@@ -91,6 +102,31 @@ async def internal_salary_basis(db, *, company_id, contract, basis, case_start, 
             raise PayrollSickLeaveDerivationError('Other internal job has incompatible insurance-case evidence')
         if calc.eligible_days<=0 or calc.eligible_earnings<0:
             raise PayrollSickLeaveDerivationError('Other internal job has invalid average basis')
+        if correction_evidence_ids is not None and calc.id in correction_source_ids:
+            from app.services.payroll_sick_initial_basis import initial_sick_basis
+            from app.services.payroll_insurance_evidence_service import get_insurance_evidence
+            from app.services.payroll_sick_allocation import effective_sick_leave
+            from app.services.idempotency_fingerprint_service import generate_request_fingerprint
+            import json
+            identifier=correction_evidence_ids.get(calc.id)
+            if type(identifier) is not int or identifier<=0:
+                raise PayrollSickLeaveDerivationError('Coordinated peer requires its reviewed evidence')
+            proof=await get_insurance_evidence(db,company_id=company_id,evidence_id=identifier,lock=True)
+            if proof.status!='verified' or proof.employee_id!=contract.employee_id or proof.case_start!=case_start:
+                raise PayrollSickLeaveDerivationError('Coordinated peer proof does not match the insurance case')
+            peer=next(p for p in peers if p.id==calc.employment_contract_id)
+            rebuilt=await initial_sick_basis(db,company_id=company_id,contract=peer,
+                leave=effective_sick_leave(calc,leave),evidence=proof)
+            if rebuilt.get('basis_method') not in {'first_day_monthly_salary','documented_no_earnings_monthly_salary','first_day_minimum_wage','documented_no_earnings_minimum_wage'}:
+                from app.services.payroll_sick_initial_basis import cap_sick_reference_basis
+                cap_sick_reference_basis(rebuilt)
+            frozen=json.loads(json.dumps(rebuilt,default=str))
+            rows.append(dict(source_kind='reviewed_correction_basis',contract_id=peer.id,
+                original_calculation_id=calc.id,insurance_evidence_id=proof.id,
+                leave_request_id=leave.id,reviewed_by=proof.reviewed_by,
+                effective_on=case_start.isoformat(),basis=frozen,basis_sha256=generate_request_fingerprint(frozen),
+                eligible_earnings=str(rebuilt['eligible_earnings']),eligible_days=str(rebuilt['eligible_days'])))
+            continue
         linked=(calc.insurance_assessment.get('internal_salary_basis') or {}).get('other_jobs',[])
         references=[x for x in linked if x.get('contract_id')==contract.id and x.get('source_kind')=='first_day_salary_rate']
         if len(references)>1:

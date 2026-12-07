@@ -1,0 +1,182 @@
+{
+  "date": "2026-12-07",
+  "phase13_9": "OPEN",
+  "scope": "Звичайна непрацездатність, погоджені сценарії догляду за дитиною, внутрішнє та зовнішнє сумісництво; Дія Сіті/гіг виключені користувачем.",
+  "gate": "internal_reviewed_basis_20261207_final2",
+  "criteria": [
+    {
+      "id": "insurance",
+      "criterion": "Стаж, відсотки та пільгові страхові підстави",
+      "test_modules": [
+        "test_payroll_insurance_evidence",
+        "test_payroll_insurance_rules",
+        "test_payroll_insurance_entitlements_migration_postgresql"
+      ],
+      "status": "PASS_FOR_LISTED_SCENARIOS",
+      "verified_cases": {
+        "test_payroll_insurance_evidence": 14,
+        "test_payroll_insurance_rules": 21,
+        "test_payroll_insurance_entitlements_migration_postgresql": 1
+      }
+    },
+    {
+      "id": "child_care",
+      "criterion": "Погоджена сфера догляду за дитиною: документи, дні, продовження, незалежне погодження",
+      "test_modules": [
+        "test_payroll_sick_child_care",
+        "test_payroll_sick_child_care_postgresql",
+        "test_payroll_child_care_migration_postgresql"
+      ],
+      "status": "PASS_FOR_LISTED_SCENARIOS",
+      "verified_cases": {
+        "test_payroll_sick_child_care": 20,
+        "test_payroll_sick_child_care_postgresql": 16,
+        "test_payroll_child_care_migration_postgresql": 1
+      }
+    },
+    {
+      "id": "external",
+      "criterion": "Зовнішнє сумісництво: довідки/реєстр, кілька роботодавців, відмови за відсутніх доказів",
+      "test_modules": [
+        "test_payroll_external_insurance",
+        "test_payroll_external_insurance_postgresql",
+        "test_payroll_external_insurance_migration_postgresql"
+      ],
+      "status": "PASS_FOR_LISTED_SCENARIOS",
+      "verified_cases": {
+        "test_payroll_external_insurance": 11,
+        "test_payroll_external_insurance_postgresql": 16,
+        "test_payroll_external_insurance_migration_postgresql": 1
+      }
+    },
+    {
+      "id": "history",
+      "criterion": "Коротка/повна історія, виключені дні, відсутній заробіток, документована мінімальна зарплата",
+      "test_modules": [
+        "test_payroll_short_insurance_earnings_postgresql",
+        "test_payroll_excluded_insurance_reference_postgresql",
+        "test_payroll_minimum_insurance_postgresql",
+        "test_payroll_insurance_reference_absences_postgresql",
+        "test_payroll_insurance_absence_classification_postgresql"
+      ],
+      "status": "PASS_FOR_LISTED_SCENARIOS",
+      "verified_cases": {
+        "test_payroll_short_insurance_earnings_postgresql": 16,
+        "test_payroll_excluded_insurance_reference_postgresql": 13,
+        "test_payroll_minimum_insurance_postgresql": 15,
+        "test_payroll_insurance_reference_absences_postgresql": 11,
+        "test_payroll_insurance_absence_classification_postgresql": 22
+      }
+    },
+    {
+      "id": "internal",
+      "criterion": "Внутрішнє сумісництво, продовження і узгоджене коригування фактичних договірних підстав",
+      "test_modules": [
+        "test_payroll_secondary_sick_postgresql",
+        "test_payroll_internal_sick_salary_postgresql",
+        "test_payroll_internal_sick_coordinated_postgresql",
+        "test_payroll_internal_reviewed_basis_postgresql"
+      ],
+      "status": "PASS_FOR_LISTED_SCENARIOS",
+      "verified_cases": {
+        "test_payroll_secondary_sick_postgresql": 2,
+        "test_payroll_internal_sick_salary_postgresql": 15,
+        "test_payroll_internal_sick_coordinated_postgresql": 6,
+        "test_payroll_internal_reviewed_basis_postgresql": 5
+      }
+    },
+    {
+      "id": "corrections",
+      "criterion": "Атомарні фінансові коригування, календар, історія, повтор і відкладені SQL guards",
+      "test_modules": [
+        "test_payroll_sick_correction_application_postgresql",
+        "test_payroll_sick_correction_financial_integration_postgresql",
+        "test_payroll_sick_contract_evidence_correction_postgresql",
+        "test_payroll_sick_calendar_contract_evidence_postgresql"
+      ],
+      "status": "PASS_FOR_LISTED_SCENARIOS",
+      "verified_cases": {
+        "test_payroll_sick_correction_application_postgresql": 2,
+        "test_payroll_sick_correction_financial_integration_postgresql": 2,
+        "test_payroll_sick_contract_evidence_correction_postgresql": 13,
+        "test_payroll_sick_calendar_contract_evidence_postgresql": 8
+      }
+    },
+    {
+      "id": "funding",
+      "criterion": "Проведені нарахування, реальне надходження, часткова виплата, обмеження сторнування",
+      "test_modules": [
+        "test_payroll_insurance_funding",
+        "test_payroll_minimum_insurance_financial_postgresql"
+      ],
+      "status": "PASS_FOR_LISTED_SCENARIOS",
+      "verified_cases": {
+        "test_payroll_insurance_funding": 11,
+        "test_payroll_minimum_insurance_financial_postgresql": 4
+      }
+    },
+    {
+      "id": "reporting_sources",
+      "criterion": "Внутрішні джерела Д1/4ДФ і фінансова звірка; НЕ офіційна генерація",
+      "test_modules": [
+        "test_payroll_sick_regulatory_financial_sources_postgresql"
+      ],
+      "status": "PASS_FOR_LISTED_SCENARIOS",
+      "verified_cases": {
+        "test_payroll_sick_regulatory_financial_sources_postgresql": 7
+      }
+    },
+    {
+      "id": "migration",
+      "criterion": "Upgrade/schema check, міграції доказів, захист заповненого downgrade, ізольована прикладна роль",
+      "test_modules": [
+        "test_payroll_insurance_migration",
+        "test_payroll_insurance_entitlements_migration_postgresql",
+        "test_payroll_external_insurance_migration_postgresql",
+        "test_payroll_minimum_insurance_migration_postgresql",
+        "test_payroll_sick_calendar_contract_evidence_postgresql"
+      ],
+      "status": "PASS_FOR_LISTED_SCENARIOS",
+      "verified_cases": {
+        "test_payroll_insurance_migration": 1,
+        "test_payroll_insurance_entitlements_migration_postgresql": 1,
+        "test_payroll_external_insurance_migration_postgresql": 1,
+        "test_payroll_minimum_insurance_migration_postgresql": 1,
+        "test_payroll_sick_calendar_contract_evidence_postgresql": 8
+      }
+    }
+  ],
+  "remaining": [
+    {
+      "id": "initial_multiple_minimum_jobs",
+      "status": "OPEN_TECHNICAL",
+      "detail": "Початковий розрахунок кількох внутрішніх договорів першого дня без установлених окладів: fallback непорахованого peer наразі вимагає actual salary rate і не приймає його окремий погоджений minimum_salary пакет. Координовані виправлення вже використовують відповідний погоджений пакет.",
+      "code": "app/services/payroll_internal_sick_salary_service.py: fallback first_day_salary_basis без _minimum_wage_evidence"
+    },
+    {
+      "id": "upper_replacement_range",
+      "status": "OPEN_NORMATIVE_DECISION_AND_IMPLEMENTATION",
+      "detail": "Січневий перехід без розрахункового періоду; повний верхній діапазон кількох замінних середніх. Поточна консервативна межа не є нормативною формулою.",
+      "evidence_request": "docs/normative_evidence/2026_12_07_completion/salary_boundaries/review_request.md"
+    },
+    {
+      "id": "independent_rules_review",
+      "status": "PENDING_EXTERNAL_REVIEW",
+      "detail": "Незалежне погодження нормативних правил і приймальної сфери не надано."
+    },
+    {
+      "id": "official_reporting",
+      "status": "BLOCKED_PHASE13_14_DEPENDENCY",
+      "detail": "Внутрішня звірка джерел не закриває 205 mappings, офіційні форми, незалежні погодження та R12-H."
+    }
+  ],
+  "completion_rule": "Не присвоювати CLOSED за самим числом PASS. Всі remaining мають бути закриті доказами; після реалізації верхнього діапазону потрібна нова регресія.",
+  "counts": {
+    "PASS": 412,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "gate_head": "d12ef346f20c09e2b95ab30e6fcd30708bc43435",
+  "gate_orchestration": "docs/normative_evidence/2026_11_27_completion/internal_reviewed_basis_20261207_final2/orchestration.json"
+}
