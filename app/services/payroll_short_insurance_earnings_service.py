@@ -27,26 +27,9 @@ async def validate_short_packet(db, *, company_id, employee_id, case_start, pack
     if packet.periods[0].start!=contract.start_date or packet.periods[-1].end!=case_start-timedelta(days=1):
         raise PayrollInsuranceEvidenceError('Actual earnings must cover employment start through the day before the case')
     excluded=packet.excluded_dates()
-    leaves=list((await db.scalars(select(LeaveRequest).where(LeaveRequest.company_id==company_id,
-        LeaveRequest.employment_contract_id==contract.id,LeaveRequest.status=='approved',
-        LeaveRequest.start_date<case_start,LeaveRequest.end_date>=contract.start_date))).all())
-    for leave in leaves:
-        if leave.leave_type in {'social','other'}:
-            raise PayrollInsuranceEvidenceError('Short reference period has an unclassified approved absence')
-        if leave.leave_type not in {'sick','unpaid'}:
-            continue
-        reason='temporary_incapacity' if leave.leave_type=='sick' else 'unpaid_leave'
-        matching=set()
-        for item in packet.exclusions:
-            if item.reason==reason:
-                day=item.start
-                while day<=item.end:
-                    matching.add(day);day+=timedelta(days=1)
-        day=max(leave.start_date,contract.start_date)
-        while day<=min(leave.end_date,case_start-timedelta(days=1)):
-            if day not in matching:
-                raise PayrollInsuranceEvidenceError('Approved absence is missing from documented short-period exclusions')
-            day+=timedelta(days=1)
+    from app.services.payroll_insurance_absence_validation import validate_documented_absences
+    await validate_documented_absences(db,company_id=company_id,contract_id=contract.id,
+        start=contract.start_date,end=case_start-timedelta(days=1),exclusions=packet.exclusions)
     normalized=[]
     for period in packet.periods:
         days=(period.end-period.start).days+1-sum(period.start<=day<=period.end for day in excluded)

@@ -2,7 +2,7 @@
 from datetime import date, timedelta
 from decimal import Decimal
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator, model_serializer
 from app.schemas.payroll_sick_care_evidence import CareDocument
 
 
@@ -13,6 +13,14 @@ class ShortInsuranceExclusion(BaseModel):
     reason: Literal['temporary_incapacity','maternity_leave','childcare_leave_under3_or_medical_under6',
                     'unpaid_leave','employment_suspension_martial_law','military_service_without_average_pay']
     document: CareDocument
+    leave_request_id: int | None = Field(default=None,gt=0,strict=True)
+
+    @model_serializer(mode='wrap')
+    def preserve_legacy_packet(self,handler):
+        values=handler(self)
+        if self.leave_request_id is None:
+            values.pop('leave_request_id',None)
+        return values
 
     @model_validator(mode='after')
     def interval(self):

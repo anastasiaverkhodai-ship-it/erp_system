@@ -21,18 +21,9 @@ async def validate_excluded_reference(db, *, company_id, employee_id, case_start
         raise PayrollInsuranceEvidenceError('Excluded reference belongs to another or inactive employment')
     if (packet.start,packet.end)!=reference_window(contract,case_start):
         raise PayrollInsuranceEvidenceError('Excluded reference must cover all applicable completed months')
-    leaves=list((await db.scalars(select(LeaveRequest).where(LeaveRequest.company_id==company_id,
-        LeaveRequest.employment_contract_id==contract.id,LeaveRequest.status=='approved',
-        LeaveRequest.start_date<=packet.end,LeaveRequest.end_date>=packet.start))).all())
-    for leave in leaves:
-        reason={'sick':'temporary_incapacity','unpaid':'unpaid_leave'}.get(leave.leave_type)
-        if reason is None:
-            raise PayrollInsuranceEvidenceError('Approved absence conflicts with the documented excluded reference')
-        day=max(packet.start,leave.start_date)
-        while day<=min(packet.end,leave.end_date):
-            if not any(item.reason==reason and item.start<=day<=item.end for item in packet.exclusions):
-                raise PayrollInsuranceEvidenceError('Approved absence reason differs from the reference documents')
-            day+=timedelta(days=1)
+    from app.services.payroll_insurance_absence_validation import validate_documented_absences
+    await validate_documented_absences(db,company_id=company_id,contract_id=contract.id,
+        start=packet.start,end=packet.end,exclusions=packet.exclusions,fully_excluded=True)
     return packet
 
 async def excluded_reference_basis(db, *, evidence, contract, leave):
