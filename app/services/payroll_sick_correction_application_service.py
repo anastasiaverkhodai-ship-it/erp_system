@@ -21,6 +21,7 @@ from app.services.payroll_accounting_service import get_payroll_accounting_journ
 from app.services.accounting_posting import post_journal_entry
 from app.services.accounting_period_service import ensure_period_open
 from app.services.idempotency_fingerprint_service import generate_request_fingerprint
+from app.services.payroll_sick_correction_evidence import normalize_contract_evidence, correction_evidence_by_source
 
 
 class SickCorrectionApplicationError(ValueError):
@@ -33,7 +34,7 @@ def snapshot_json(snapshot):
 
 @serialized_payroll_mutation(SickCorrectionApplicationError)
 async def apply_sick_correction(db, *, company_id, original_sick_id, insurance_evidence_id,
-                                correction_date, request_key, reason, actor_id, calendar_change=None, calendar_request_id=None, attendance_by_calculation=None):
+                                correction_date, request_key, reason, actor_id, calendar_change=None, calendar_request_id=None, attendance_by_calculation=None, insurance_evidence_by_contract=None):
     if (not isinstance(request_key, str) or not request_key.strip() or len(request_key) > 100
             or not isinstance(reason, str) or len(reason.strip()) < 10
             or not isinstance(correction_date, date)):
@@ -42,6 +43,9 @@ async def apply_sick_correction(db, *, company_id, original_sick_id, insurance_e
         correction_date=correction_date.isoformat(), reason=reason.strip())
     if calendar_change is not None:
         payload.update(calendar_change=calendar_change,calendar_request_id=calendar_request_id)
+    insurance_evidence_by_contract=normalize_contract_evidence(insurance_evidence_by_contract)
+    if insurance_evidence_by_contract is not None:
+        payload['insurance_evidence_by_contract']={str(k):v for k,v in insurance_evidence_by_contract.items()}
     fingerprint = generate_request_fingerprint(payload)
     existing = await db.scalar(select(PayrollSickCorrectionApplication).where(
         PayrollSickCorrectionApplication.company_id == company_id,
@@ -101,8 +105,9 @@ async def apply_sick_correction(db, *, company_id, original_sick_id, insurance_e
     pending_requests = list((await db.scalars(select(PayrollSickCorrection).where(
         PayrollSickCorrection.company_id == company_id,
         PayrollSickCorrection.original_calculation_id.in_(source_ids)))).all())
-    expected_evidence = {source.id: insurance_evidence_id if evidence.case_start==corrected_case_start else evidence.id
-                         for source, _, evidence in sources}
+    expected_evidence = await correction_evidence_by_source(db,company_id=company_id,original=original_sick,
+        case_start=corrected_case_start,sources=sources,insurance_evidence_id=insurance_evidence_id,
+        mapping=insurance_evidence_by_contract,allow_case_change=calendar_change is not None and calendar_request_id is not None)
     for pending in pending_requests:
         if pending.status != 'pending_review' or pending.insurance_evidence_id != expected_evidence[pending.original_calculation_id]:
             raise SickCorrectionApplicationError('Pending request uses different insurance evidence or is already applied')
@@ -124,7 +129,7 @@ async def apply_sick_correction(db, *, company_id, original_sick_id, insurance_e
         for source, leave, evidence in sources:
             replacement = await materialize_sick_replacement(db, company_id=company_id,
                 original_calculation_id=source.id,
-                insurance_evidence_id=insurance_evidence_id if evidence.case_start==corrected_case_start else evidence.id,
+                insurance_evidence_id=expected_evidence[source.id],
                 calculated_by=actor_id, excluded_source_ids=source_ids,
                 calendar_change=calendar_change if source.id==original_sick_id else None,
                 calendar_request_id=calendar_request_id if evidence.case_start==corrected_case_start else None)
@@ -174,8 +179,15 @@ async def apply_sick_correction(db, *, company_id, original_sick_id, insurance_e
 
 
 @serialized_payroll_mutation(SickCorrectionApplicationError)
-async def apply_unlinked_sick_correction(db, *, company_id, correction_id, correction_date, reviewed_by):
+async def apply_unlinked_sick_correction(db, *, company_id, correction_id, correction_date, reviewed_by, insurance_evidence_by_contract=None):
     """Apply a reviewed source-only request before any payroll consumes its case."""
+    insurance_evidence_by_contract=normalize_contract_evidence(insurance_evidence_by_contract)
+    if not isinstance(correction_date,date):
+        raise SickCorrectionApplicationError('A correction date is required')
+    fingerprint_payload=dict(request_id=correction_id,correction_date=correction_date.isoformat(),reviewed_by=reviewed_by)
+    if insurance_evidence_by_contract is not None:
+        fingerprint_payload['insurance_evidence_by_contract']={str(k):v for k,v in insurance_evidence_by_contract.items()}
+    fingerprint=generate_request_fingerprint(fingerprint_payload)
     from app.models.payroll_sick_correction import PayrollSickCorrection
     from app.models.payroll_insurance_evidence import PayrollInsuranceEvidence
     from app.services.payroll_sick_leave_service import PayrollSickLeaveConflictError
@@ -197,6 +209,8 @@ async def apply_unlinked_sick_correction(db, *, company_id, correction_id, corre
     if existing is not None:
         if existing.correction_date!=correction_date:
             raise PayrollSickLeaveConflictError('Applied correction date differs')
+        if existing.request_fingerprint!=fingerprint:
+            raise PayrollSickLeaveConflictError('Applied correction evidence map differs')
         return existing
     original = await db.scalar(select(PayrollSickLeaveCalculation).where(
         PayrollSickLeaveCalculation.company_id==company_id,
@@ -206,8 +220,8 @@ async def apply_unlinked_sick_correction(db, *, company_id, correction_id, corre
     pending_requests=list((await db.scalars(select(PayrollSickCorrection).where(
         PayrollSickCorrection.company_id==company_id,
         PayrollSickCorrection.original_calculation_id.in_(ids)))).all())
-    expected_evidence={source.id: evidence.id if old.case_start==case_start else old.id
-                       for source,_,old in sources}
+    expected_evidence=await correction_evidence_by_source(db,company_id=company_id,original=original,
+        case_start=case_start,sources=sources,insurance_evidence_id=evidence.id,mapping=insurance_evidence_by_contract)
     if any(row.status!='pending_review' or row.insurance_evidence_id!=expected_evidence[row.original_calculation_id]
            for row in pending_requests):
         raise PayrollSickLeaveConflictError('Conflicting correction request in the affected sick case')
@@ -223,13 +237,12 @@ async def apply_unlinked_sick_correction(db, *, company_id, correction_id, corre
         for source,_,old_evidence in sources:
             new=await materialize_sick_replacement(db,company_id=company_id,
                 original_calculation_id=source.id,
-                insurance_evidence_id=evidence.id if old_evidence.case_start==case_start else old_evidence.id,
+                insurance_evidence_id=expected_evidence[source.id],
                 calculated_by=reviewed_by,excluded_source_ids=ids)
             replacements[str(source.id)]=new.id
         app=PayrollSickCorrectionApplication(company_id=company_id,original_sick_id=original.id,
             replacement_sick_id=replacements[str(original.id)],request_key=f'unlinked:{request.id}',
-            request_fingerprint=generate_request_fingerprint(dict(request_id=request.id,
-                correction_date=correction_date.isoformat(),reviewed_by=reviewed_by)),
+            request_fingerprint=fingerprint,
             reason=request.reason,correction_date=correction_date,created_by=reviewed_by,
             payroll_calculation_ids=[],source_replacements=replacements)
         db.add(app)
