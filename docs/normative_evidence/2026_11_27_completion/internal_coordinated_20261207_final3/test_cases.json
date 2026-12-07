@@ -1,0 +1,226 @@
+[
+  {
+    "id": "tests.hr.test_payroll_internal_sick_coordinated_postgresql::test_coordinated_salary_correction_preserves_old_peer_history[False-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_coordinated_postgresql::test_coordinated_salary_correction_preserves_old_peer_history[False-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_coordinated_postgresql::test_coordinated_salary_correction_preserves_old_peer_history[True-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_coordinated_postgresql::test_coordinated_salary_correction_preserves_old_peer_history[True-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_coordinated_postgresql::test_coordinated_salary_correction_cannot_invent_missing_peer_rate",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_coordinated_postgresql::test_coordinated_salary_correction_with_real_runtime_role[coordinated_insurance]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_internal_salary_uses_separate_actual_peer_average[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_internal_salary_uses_separate_actual_peer_average[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_internal_salary_requires_complete_compatible_peer_evidence[missing_peer]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_internal_salary_requires_complete_compatible_peer_evidence[high_average]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_internal_salary_requires_complete_compatible_peer_evidence[incompatible_case]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_internal_salary_requires_complete_compatible_peer_evidence[untracked_external_job]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_internal_salary_snapshot_rejects_missing_or_tampered_frozen_sources",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_multiple_first_day_internal_jobs_are_independent_of_calculation_order[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_multiple_first_day_internal_jobs_are_independent_of_calculation_order[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_first_day_peer_basis_cannot_guess_or_change_documents[missing_rate]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_first_day_peer_basis_cannot_guess_or_change_documents[missing_certificate]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_first_day_peer_basis_cannot_guess_or_change_documents[wrong_currency]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_first_day_peer_basis_cannot_guess_or_change_documents[changed_linked_salary]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_multiple_first_day_jobs_concurrent_retry_preserves_one_result_per_job",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_internal_sick_salary_postgresql::test_first_day_peer_rate_on_real_migrated_runtime_schema[short_insurance]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_contract_evidence_correction_postgresql::test_unlinked_contract_proofs_are_preserved_atomically",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_contract_evidence_correction_postgresql::test_invalid_contract_proofs_leave_all_sources_unchanged[missing]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_contract_evidence_correction_postgresql::test_invalid_contract_proofs_leave_all_sources_unchanged[extra]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_contract_evidence_correction_postgresql::test_invalid_contract_proofs_leave_all_sources_unchanged[wrong_target]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_contract_evidence_correction_postgresql::test_invalid_contract_proofs_leave_all_sources_unchanged[swapped]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_contract_evidence_correction_postgresql::test_invalid_contract_proofs_leave_all_sources_unchanged[unreviewed]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_contract_evidence_correction_postgresql::test_invalid_contract_proofs_leave_all_sources_unchanged[wrong_case]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_contract_evidence_correction_postgresql::test_invalid_contract_proofs_leave_all_sources_unchanged[bool_id]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_contract_evidence_correction_postgresql::test_invalid_contract_proofs_leave_all_sources_unchanged[no_map]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_contract_evidence_correction_postgresql::test_financial_correction_uses_each_reviewed_contract_packet",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_contract_evidence_correction_postgresql::test_failure_after_first_replacement_rolls_back_whole_case",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_contract_evidence_correction_postgresql::test_http_contract_map_accepts_json_keys_but_not_boolean_evidence",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_contract_evidence_correction_postgresql::test_contract_correction_runs_with_real_runtime_role[contract_insurance_correction]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_calendar_contract_evidence_postgresql::test_calendar_correction_preserves_per_contract_proofs_and_old_orders",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_calendar_contract_evidence_postgresql::test_calendar_request_rejects_mismatched_map_before_review[missing]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_calendar_contract_evidence_postgresql::test_calendar_request_rejects_mismatched_map_before_review[swapped]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_calendar_contract_evidence_postgresql::test_calendar_request_rejects_mismatched_map_before_review[target]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_calendar_contract_evidence_postgresql::test_sql_review_guard_rejects_wrong_contract_proof_after_service_validation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_calendar_contract_evidence_postgresql::test_legacy_calendar_payload_remains_byte_compatible",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_calendar_contract_evidence_postgresql::test_calendar_contract_review_with_real_runtime_role[calendar_contract_insurance]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_calendar_contract_evidence_postgresql::test_calendar_contract_migration_roundtrip_preserves_review",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_application_postgresql::test_atomic_replacement_and_idempotency",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_application_postgresql::test_requester_cannot_approve_own_correction",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_financial_integration_postgresql::test_posted_payroll_can_register_request_without_destructive_replacement",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_financial_integration_postgresql::test_unlinked_calculation_can_register_correction",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_financial_guard_postgresql::test_unlinked_original_can_enter_financial_preflight",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_financial_guard_postgresql::test_missing_original_refused",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_preview_postgresql::test_preview_recalculates_but_preserves_source_and_membership",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_preview_postgresql::test_preview_refuses_another_original",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_preview_postgresql::test_preview_requires_verified_evidence",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_preview_postgresql::test_new_version_preserves_old_source_and_selects_current",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_preview_postgresql::test_database_preserves_both_versions_and_rejects_mutation",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_preview_postgresql::test_source_materialization_rolls_back_with_outer_financial_failure",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_registry_postgresql::test_request_idempotent_and_original_unchanged",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_sick_correction_registry_postgresql::test_conflicting_request_refused_without_mutation",
+    "status": "PASS"
+  }
+]

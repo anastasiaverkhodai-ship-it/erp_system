@@ -343,7 +343,8 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
                 basis=basis,contract_id=contract.id,case_start=evidence.case_start)
         else:
             secondary_salary_snapshot=await internal_salary_basis(db,company_id=company_id,contract=contract,
-                basis=basis,case_start=evidence.case_start,benefit_case=benefit_case,rule_code=RULE_CODE)
+                basis=basis,case_start=evidence.case_start,benefit_case=benefit_case,rule_code=RULE_CODE,
+                correction_source_ids=_correction_excluded_ids)
     elif contract.employment_kind == 'internal_secondary':
         if prior:
             initial = prior[0][0]

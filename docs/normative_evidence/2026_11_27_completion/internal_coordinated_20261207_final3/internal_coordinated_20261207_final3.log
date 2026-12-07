@@ -1,0 +1,23 @@
+........................................................                 [100%]
+=============================== warnings summary ===============================
+tests/hr/test_payroll_internal_sick_coordinated_postgresql.py: 46 warnings
+tests/hr/test_payroll_internal_sick_salary_postgresql.py: 45 warnings
+tests/hr/test_payroll_sick_contract_evidence_correction_postgresql.py: 60 warnings
+tests/hr/test_payroll_sick_calendar_contract_evidence_postgresql.py: 97 warnings
+tests/hr/test_payroll_sick_correction_application_postgresql.py: 6 warnings
+tests/hr/test_payroll_sick_correction_financial_integration_postgresql.py: 16 warnings
+tests/hr/test_payroll_sick_correction_financial_guard_postgresql.py: 6 warnings
+tests/hr/test_payroll_sick_correction_preview_postgresql.py: 18 warnings
+tests/hr/test_payroll_sick_correction_registry_postgresql.py: 6 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_payroll_internal_sick_coordinated_postgresql.py: 12 warnings
+tests/hr/test_payroll_sick_contract_evidence_correction_postgresql.py: 7 warnings
+tests/hr/test_payroll_sick_calendar_contract_evidence_postgresql.py: 20 warnings
+tests/hr/test_payroll_sick_correction_financial_integration_postgresql.py: 1 warning
+  /Users/anastasia/Projects/erp_system/app/services/accounting_posting.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    journal_entry.posted_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+56 passed, 340 warnings in 90.25s (0:01:30)

@@ -56,7 +56,7 @@ def validate_internal_salary_snapshot(snapshot, *, basis, contract_id, case_star
     return snapshot
 
 
-async def internal_salary_basis(db, *, company_id, contract, basis, case_start, benefit_case, rule_code):
+async def internal_salary_basis(db, *, company_id, contract, basis, case_start, benefit_case, rule_code, correction_source_ids=()):
     peers=list((await db.scalars(select(EmploymentContract).where(
         EmploymentContract.company_id==company_id,EmploymentContract.employee_id==contract.employee_id,
         EmploymentContract.id!=contract.id,EmploymentContract.status!='cancelled',
@@ -75,6 +75,13 @@ async def internal_salary_basis(db, *, company_id, contract, basis, case_start, 
             PayrollInsuranceEvidence.employee_id==contract.employee_id,PayrollInsuranceEvidence.case_start==case_start,
             PayrollInsuranceEvidence.status=='verified',LeaveRequest.status=='approved',LeaveRequest.start_date==case_start)
         .order_by(PayrollSickLeaveCalculation.employment_contract_id))).all()
+    # A coordinated replacement may rederive a first-day peer from its
+    # actual salary rate and approved certificate. Historical calculations
+    # remain unchanged; their stale rates must not enter the new snapshot.
+    first_day_ids={p.id for p in peers if p.start_date==case_start}
+    replaced_first_day_ids={c.id for c,_,_ in records
+        if c.id in correction_source_ids and c.employment_contract_id in first_day_ids}
+    records=[row for row in records if row[0].id not in replaced_first_day_ids]
     found={c.employment_contract_id for c,_,_ in records}
     if len(found)!=len(records) or not found.issubset(peer_ids):
         raise PayrollSickLeaveDerivationError('Ambiguous internal initial-case calculation')
@@ -109,7 +116,8 @@ async def internal_salary_basis(db, *, company_id, contract, basis, case_start, 
             raise PayrollSickLeaveDerivationError('Other first-day job requires an approved certificate')
         existing=await db.scalar(select(PayrollSickLeaveCalculation.id).where(
             PayrollSickLeaveCalculation.company_id==company_id,
-            PayrollSickLeaveCalculation.leave_request_id==certificate.id,current_sick_calculation_filter()))
+            PayrollSickLeaveCalculation.leave_request_id==certificate.id,current_sick_calculation_filter(),
+            PayrollSickLeaveCalculation.id.not_in(replaced_first_day_ids)))
         if existing is not None:
             raise PayrollSickLeaveDerivationError('An unverified existing peer calculation cannot be replaced by salary evidence')
         from app.services.payroll_sick_first_day_service import first_day_salary_basis

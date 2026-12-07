@@ -147,16 +147,18 @@ async def migrated_evidence_context(profile="payroll", audit_label=None):
      'payroll_regulatory_report_rows': ['payroll_calculation_id', 'payload_json'],
      'payroll_regulatory_reports': ['id'],
      'payroll_sick_leave_calculations': ['insurance_evidence_id', 'insurance_assessment']}
-    if profile in {"short_insurance", "reference_insurance", "contract_insurance_correction", "calendar_contract_insurance"}:
+    if profile in {"short_insurance", "reference_insurance", "contract_insurance_correction", "calendar_contract_insurance", "coordinated_insurance"}:
         tables=(*tables,"payroll_short_insurance_earnings","employee_salary_rates")
         inserts.update({"payroll_short_insurance_earnings","employee_salary_rates"})
         column_updates["employment_contracts"].extend(["employment_kind","work_arrangement"])
         column_updates["payroll_short_insurance_earnings"]=["earnings"]
-    if profile in {"contract_insurance_correction", "calendar_contract_insurance"}:
+    if profile in {"contract_insurance_correction", "calendar_contract_insurance", "coordinated_insurance"}:
         # Atomic case correction reads and transitions its own request registry.
         tables=(*tables,"payroll_sick_corrections")
         inserts.update({"payroll_sick_corrections","payroll_sick_correction_applications","payroll_sick_payroll_revisions"})
         column_updates["payroll_sick_corrections"]=["status"]
+    if profile == "coordinated_insurance":
+        column_updates["employee_salary_rates"]=["amount","updated_at"]
     if profile == "calendar_contract_insurance":
         inserts.update({"payroll_attendance_correction_requests", "payroll_attendance_corrections", "payroll_corrections"})
     if profile in {"reference_insurance", "calendar_contract_insurance"}:
