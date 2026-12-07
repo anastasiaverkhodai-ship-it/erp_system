@@ -33,7 +33,7 @@ async def excluded_reference_basis(db, *, evidence, contract, leave):
         raise PayrollInsuranceEvidenceError('Excluded reference belongs to another calculation contract')
     from app.services.payroll_average_history_service import derive_leave_average_history
     history=await derive_leave_average_history(db,company_id=evidence.company_id,leave_request_id=leave.id,
-        _leave_override=leave,_allow_empty_sick=True)
+        _leave_override=leave,_allow_empty_sick=True,_insurance_exclusions=packet.exclusions)
     if (history['reference_period_start'],history['reference_period_end'])!=(packet.start,packet.end) or history['eligible_days']!=0 or history['eligible_earnings']!=0:
         raise PayrollInsuranceEvidenceError('Documented exclusions conflict with actual earnings or eligible days')
     from app.services.payroll_sick_first_day_service import first_day_salary_basis

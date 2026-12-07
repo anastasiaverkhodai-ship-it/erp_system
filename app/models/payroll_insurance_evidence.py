@@ -10,6 +10,7 @@ from app.core.database import Base
 class PayrollInsuranceEvidence(Base):
     __tablename__ = 'payroll_insurance_evidence'
     __table_args__ = (
+        CheckConstraint("reference_absences IS NULL OR jsonb_typeof(reference_absences)='object'", name='ck_payroll_insurance_reference_absences'),
         CheckConstraint("minimum_salary IS NULL OR jsonb_typeof(minimum_salary)='object'", name='ck_payroll_insurance_minimum_salary'),
         CheckConstraint("excluded_reference IS NULL OR jsonb_typeof(excluded_reference) = 'object'", name='ck_payroll_insurance_excluded_reference'),
         CheckConstraint("short_earnings IS NULL OR jsonb_typeof(short_earnings) = 'object'", name='ck_payroll_insurance_short_earnings'),
@@ -27,6 +28,7 @@ class PayrollInsuranceEvidence(Base):
         CheckConstraint("status IN ('pending','verified','rejected')", name='ck_payroll_insurance_status'),
         CheckConstraint("(status = 'pending' AND reviewed_by IS NULL AND reviewed_at IS NULL) OR (status IN ('verified','rejected') AND reviewed_by IS NOT NULL AND reviewed_at IS NOT NULL AND reviewed_by <> created_by)", name='ck_payroll_insurance_review'),
     )
+    reference_absences: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), nullable=True)
     minimum_salary: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), nullable=True)
     excluded_reference: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), nullable=True)
     short_earnings: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True), nullable=True)

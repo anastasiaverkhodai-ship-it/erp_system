@@ -320,7 +320,16 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
             case_start=evidence.case_start, limited=limited,
             _minimum_wage_evidence=evidence if evidence.minimum_salary is not None else None)
     else:
-        basis = await derive_leave_average_history(db,company_id=company_id,leave_request_id=leave.id,_leave_override=leave)
+        exclusions=()
+        if evidence.reference_absences is not None:
+            from app.services.payroll_insurance_reference_absences_service import validate_reference_absences
+            packet=await validate_reference_absences(db,company_id=company_id,employee_id=evidence.employee_id,
+                case_start=evidence.case_start,packet=evidence.reference_absences)
+            if packet.employment_contract_id!=contract.id:
+                raise PayrollInsuranceEvidenceError('Reference absences belong to another calculation contract')
+            exclusions=packet.exclusions
+        basis = await derive_leave_average_history(db,company_id=company_id,leave_request_id=leave.id,_leave_override=leave,
+            _insurance_exclusions=exclusions)
     secondary_joint_months = None
     secondary_salary_snapshot = None
     if contract.employment_kind == 'internal_secondary' and basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary','first_day_minimum_wage','documented_no_earnings_minimum_wage'}:
@@ -495,6 +504,8 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         sources=['https://zakon.rada.gov.ua/laws/show/1105-14',
                  'https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF'])
     row.insurance_assessment.update(certificate_dates=dict(start=leave.start_date.isoformat(),end=leave.end_date.isoformat()),calendar_request_id=_calendar_request_id)
+    if evidence.reference_absences is not None:
+        row.insurance_assessment['reference_absences']=evidence.reference_absences
     if evidence.minimum_salary is not None:
         row.insurance_assessment['minimum_salary']=evidence.minimum_salary
     if evidence.excluded_reference is not None:

@@ -47,6 +47,8 @@ async def test_insurance_schema_roundtrip_and_history_guard(employee_engine):
                 op.create_check_constraint('ck_payroll_sick_leave_source_type','payroll_sick_leave_calculation_sources',short.NEW)
                 op.add_column('payroll_insurance_evidence',Column('excluded_reference',JSONB(none_as_null=True),nullable=True))
                 op.create_check_constraint('ck_payroll_insurance_excluded_reference','payroll_insurance_evidence',"excluded_reference IS NULL OR jsonb_typeof(excluded_reference)='object'")
+                op.add_column('payroll_insurance_evidence',Column('reference_absences',JSONB(none_as_null=True),nullable=True))
+                op.create_check_constraint('ck_payroll_insurance_reference_absences','payroll_insurance_evidence',"reference_absences IS NULL OR jsonb_typeof(reference_absences)='object'")
                 op.add_column('payroll_insurance_evidence',Column('minimum_salary',JSONB(none_as_null=True),nullable=True))
                 op.create_check_constraint('ck_payroll_insurance_minimum_salary','payroll_insurance_evidence',"minimum_salary IS NULL OR jsonb_typeof(minimum_salary)='object'")
                 op.drop_constraint('ck_payroll_sick_leave_source_type','payroll_sick_leave_calculation_sources',type_='check')

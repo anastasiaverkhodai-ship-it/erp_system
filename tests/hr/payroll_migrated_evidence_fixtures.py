@@ -147,11 +147,15 @@ async def migrated_evidence_context(profile="payroll", audit_label=None):
      'payroll_regulatory_report_rows': ['payroll_calculation_id', 'payload_json'],
      'payroll_regulatory_reports': ['id'],
      'payroll_sick_leave_calculations': ['insurance_evidence_id', 'insurance_assessment']}
-    if profile == "short_insurance":
+    if profile in {"short_insurance", "reference_insurance"}:
         tables=(*tables,"payroll_short_insurance_earnings","employee_salary_rates")
         inserts.update({"payroll_short_insurance_earnings","employee_salary_rates"})
         column_updates["employment_contracts"].extend(["employment_kind","work_arrangement"])
         column_updates["payroll_short_insurance_earnings"]=["earnings"]
+    if profile == "reference_insurance":
+        # Completed ERP history reads attendance to reject unexplained absence.
+        # SELECT only; the common fixture audits and restores the original ACL.
+        tables=(*tables,"attendance_records")
     if profile == "external_insurance":
         column_updates["employment_contracts"].append("employment_kind")
     column_updates["payroll_calculations"] = ["id"]  # FOR UPDATE; history trigger still rejects mutation.

@@ -41,7 +41,7 @@ def next_month(day):
 
 
 async def derive_leave_average_history(db, *, company_id, leave_request_id,
-                                      reference_period_start=None, reference_period_end=None, salary_substitution=None, _leave_override=None, _allow_empty_sick=False):
+                                      reference_period_start=None, reference_period_end=None, salary_substitution=None, _leave_override=None, _allow_empty_sick=False, _insurance_exclusions=()):
     leave = await db.scalar(select(LeaveRequest).where(
         LeaveRequest.company_id == company_id, LeaveRequest.id == leave_request_id))
     if leave is None:
@@ -106,6 +106,12 @@ async def derive_leave_average_history(db, *, company_id, leave_request_id,
     if len({row.cutover_date for row in histories}) > 1:
         raise PayrollAverageHistoryError('Historical months have inconsistent cutover dates')
     purpose = 'vacation' if leave.leave_type in PAID_VACATION_TYPES else 'sick'
+    if _insurance_exclusions:
+        if purpose!='sick':
+            raise PayrollAverageHistoryError('Insurance absence classifications cannot change vacation history')
+        from app.services.payroll_insurance_absence_validation import validate_documented_absences
+        await validate_documented_absences(db,company_id=company_id,contract_id=contract.id,
+            start=start,end=end,exclusions=_insurance_exclusions)
     imported = {row.month: row for row in histories}
     sources = []
     for month in months:
@@ -124,8 +130,10 @@ async def derive_leave_average_history(db, *, company_id, leave_request_id,
                 raise PayrollAverageHistoryError('ERP earnings precede the historical cutover date')
             sources.append(await _erp_vacation_source(db, company_id=company_id,
                 contract_id=contract.id, calculation=calculation, period=period,
-                month=month, month_end=month_end, purpose=purpose))
+                month=month, month_end=month_end, purpose=purpose, _insurance_exclusions=_insurance_exclusions))
             continue
+        if _insurance_exclusions and not _allow_empty_sick and any(item.start<=month_end and item.end>=month for item in _insurance_exclusions):
+            raise PayrollAverageHistoryError('ERP absence classifications cannot override imported history')
         earnings = Decimal(getattr(row, purpose + '_earnings'))
         days = Decimal(getattr(row, purpose + '_days'))
         if month_end >= row.cutover_date or not row.source_reference or not row.source_reference.strip():
@@ -195,7 +203,7 @@ async def calculate_vacation_from_history(db, *, company_id, leave_request_id,
         sources=basis['sources'])
 
 
-async def _erp_vacation_source(db, *, company_id, contract_id, calculation, period, month, month_end, purpose="vacation"):
+async def _erp_vacation_source(db, *, company_id, contract_id, calculation, period, month, month_end, purpose="vacation", _insurance_exclusions=()):
     """Classify dated earnings and verify paid leave against its saved source."""
     if period.status != 'finalized' or period.start_date != month or period.end_date != month_end:
         raise PayrollAverageHistoryError('ERP source requires a finalized complete payroll month')
@@ -230,10 +238,12 @@ async def _erp_vacation_source(db, *, company_id, contract_id, calculation, peri
             leave.frozen_sick_source_id=source.id
         if leave.start_date<=month_end and leave.end_date>=month:projected.append(leave)
     leaves=projected
-    if any(leave.leave_type not in PAID_VACATION_TYPES | {LeaveType.UNPAID, LeaveType.SICK} for leave in leaves):
+    classified_ids={item.leave_request_id for item in _insurance_exclusions if item.leave_request_id is not None}
+    if any(leave.id not in classified_ids and leave.leave_type not in PAID_VACATION_TYPES | {LeaveType.UNPAID, LeaveType.SICK} for leave in leaves):
         raise PayrollAverageHistoryError('ERP other absences require an explicit average-pay classification')
     await _verify_paid_leave_lines(db, company_id=company_id, contract_id=contract_id,
-        leaves=leaves, lines=lines, month=month, month_end=month_end, calculation_id=calculation.id)
+        leaves=leaves, lines=lines, month=month, month_end=month_end, calculation_id=calculation.id,
+        _unpaid_classified_ids={leave.id for leave in leaves if leave.id in classified_ids and leave.leave_type in {LeaveType.SOCIAL,LeaveType.OTHER}})
     excluded_earnings = await _excluded_supplement_earnings(db, company_id=company_id,
         calculation=calculation, lines=lines, month=month, month_end=month_end, purpose=purpose)
     from app.models.payroll_leave_compensation import PayrollLeaveCompensationLine, PayrollLeaveCompensation
@@ -315,7 +325,7 @@ async def _erp_vacation_source(db, *, company_id, contract_id, calculation, peri
         raise PayrollAverageHistoryError('Unclassified absence in ERP reference month')
     excluded = set()
     for leave in leaves:
-        if leave.leave_type not in ({LeaveType.UNPAID, LeaveType.SICK} if purpose == 'sick' else {LeaveType.UNPAID}):
+        if leave.id not in classified_ids and leave.leave_type not in ({LeaveType.UNPAID, LeaveType.SICK} if purpose == 'sick' else {LeaveType.UNPAID}):
             continue
         day = max(month, leave.start_date)
         while day <= min(month_end, leave.end_date):
@@ -371,7 +381,7 @@ async def _excluded_supplement_earnings(db, *, company_id, calculation, lines, m
     return excluded
 
 
-async def _verify_paid_leave_lines(db, *, company_id, contract_id, leaves, lines, month, month_end, calculation_id=None):
+async def _verify_paid_leave_lines(db, *, company_id, contract_id, leaves, lines, month, month_end, calculation_id=None, _unpaid_classified_ids=frozenset()):
     from app.models.payroll_vacation import PayrollVacationCalculation
     from app.models.payroll_sick_leave import PayrollSickLeaveCalculation
     from app.services.payroll_leave_allocation import allocate_leave_amount
@@ -380,7 +390,7 @@ async def _verify_paid_leave_lines(db, *, company_id, contract_id, leaves, lines
     for leave in leaves:
         lower,upper=max(month,leave.start_date),min(month_end,leave.end_date)
         covered={lower+timedelta(days=i) for i in range((upper-lower).days+1)}
-        if leave.leave_type == LeaveType.UNPAID:
+        if leave.leave_type == LeaveType.UNPAID or leave.id in _unpaid_classified_ids:
             if covered&occupied:raise PayrollAverageHistoryError('Overlapping approved absences in reference month')
             occupied.update(covered)
             continue

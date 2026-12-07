@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "status": "VERIFIED_CANDIDATE / PENDING_APPROVAL",
+  "sources": [
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF#n26",
+      "original": "docs/normative_evidence/2026_11_28_completion/official_sources/insurance1266.html",
+      "sha256": "b8e78e2973dac5274992d7614517327aa07e54fc2b965dee5806ae6d7bbc210f",
+      "provisions": [
+        "paragraph 3",
+        "paragraph 28"
+      ],
+      "acquisition": "Retained original from 2026-11-28; direct current web open failed 2026-12-06"
+    },
+    {
+      "url": "https://www.pfu.gov.ua/km/374318-pro-rozrahunok-serednoyi-zarobitnoyi-platy-dlya-obchyslennya-vyplat-po-tymchasovij-nepratsezdatnosti/",
+      "original": "docs/normative_evidence/2026_12_05_completion/pfu_reference_period.html",
+      "sha256": "52265e627ec2ac259e0d1f90b28d13ec54fe595f010dfa5f39040ed0db7d92b6",
+      "published": "2026-10-13",
+      "web_recheck": "2026-12-06: available, list of valid exclusions confirmed",
+      "scope": "Official explanation, not a substitute consolidated legal text"
+    }
+  ],
+  "implementation": "Reviewed reference_absences extends actual ERP payroll history; classifications affect calendar days, never supply invented earnings. Payroll amounts and assessed USC are independently reconciled.",
+  "rules": [
+    "maternity_leave",
+    "childcare_leave_under3_or_medical_under6",
+    "employment_suspension_martial_law",
+    "military_service_without_average_pay"
+  ],
+  "scope": "Completed ERP reference months and continuation snapshots; imported history cannot be overwritten by this ERP-specific packet. Existing dated-calendar limits remain enforced.",
+  "evidence_responsibility": "Company supplies actual applicable order and supporting evidence; independent insurance reviewer verifies the stated statutory reason. No real employer documents or signatures are synthesized.",
+  "independent_normative_approval": null,
+  "prior_review": "docs/normative_evidence/2026_12_06_completion/absence_classification_review.json",
+  "prior_review_sha256": "62599dfbbb24797ded9d70fd2e2410e7beecf3982762eb5ecb38bda45a21e34a"
+}

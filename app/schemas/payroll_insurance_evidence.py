@@ -9,6 +9,9 @@ from app.schemas.payroll_excluded_insurance_reference import ExcludedInsuranceRe
 from app.schemas.payroll_minimum_insurance_salary import MinimumInsuranceSalary
 
 
+from app.schemas.payroll_insurance_reference_absences import InsuranceReferenceAbsences
+
+
 class InsuranceEvidenceCreate(BaseModel):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
     employee_id: int = Field(gt=0)
@@ -26,6 +29,7 @@ class InsuranceEvidenceCreate(BaseModel):
     short_earnings: ShortInsuranceEarnings | None = None
     excluded_reference: ExcludedInsuranceReference | None = None
     minimum_salary: MinimumInsuranceSalary | None = None
+    reference_absences: InsuranceReferenceAbsences | None = None
 
     @model_validator(mode='after')
     def validate_service(self):
@@ -61,6 +65,11 @@ class InsuranceEvidenceCreate(BaseModel):
                 raise ValueError('Choose a single applicable earnings reference period')
             if any(item.document.issued_on > self.issued_on for item in self.excluded_reference.exclusions):
                 raise ValueError('Absence confirmation was issued after the evidence packet')
+        if self.reference_absences:
+            if self.short_earnings or self.excluded_reference or self.reference_absences.end>=self.case_start:
+                raise ValueError('Reference classifications require a single applicable completed reference')
+            if any(item.document.issued_on>self.issued_on for item in self.reference_absences.exclusions):
+                raise ValueError('Reference absence document postdates its evidence packet')
         if self.minimum_salary:
             if any(doc.issued_on>self.issued_on for doc in (self.minimum_salary.salary_policy_document,self.minimum_salary.work_fraction_document)):
                 raise ValueError('Salary-policy proof was issued after the evidence packet')
