@@ -1,0 +1,52 @@
+........................................................................ [ 32%]
+........................................................................ [ 65%]
+........................................................................ [ 98%]
+....                                                                     [100%]
+=============================== warnings summary ===============================
+tests/hr/test_payroll_dated_component_verified_postgresql.py: 16 warnings
+tests/hr/test_payroll_dated_employee_statutory_postgresql.py: 19 warnings
+tests/hr/test_payroll_dated_income_source_postgresql.py: 16 warnings
+tests/hr/test_payroll_dated_two_rate_postgresql.py: 14 warnings
+tests/hr/test_payroll_statutory_api.py: 7 warnings
+tests/hr/test_payroll_statutory_postgresql.py: 2 warnings
+tests/hr/test_payroll_statutory_provenance_postgresql.py: 346 warnings
+tests/hr/test_payroll_tax_balance.py: 29 warnings
+tests/hr/test_payroll_tax_cross_service_concurrency_postgresql.py: 17 warnings
+tests/hr/test_payroll_tax_policy_api.py: 4 warnings
+tests/hr/test_payroll_tax_remittance.py: 113 warnings
+tests/hr/test_payroll_tax_remittance_migration.py: 13 warnings
+tests/hr/test_payroll_tax_rules_postgresql.py: 4 warnings
+tests/hr/test_payroll_taxpayer_identity_immutability_postgresql.py: 18 warnings
+tests/hr/test_payroll_taxpayer_identity_review_postgresql.py: 34 warnings
+tests/hr/test_payroll_employee_tax_base.py: 44 warnings
+tests/hr/test_payroll_usc_partial_month.py: 16 warnings
+tests/hr/test_payroll_successive_primary_usc_postgresql.py: 43 warnings
+tests/hr/test_payroll_dated_usc_floor_provenance_postgresql.py: 3 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_payroll_dated_component_verified_postgresql.py: 2 warnings
+tests/hr/test_payroll_dated_income_source_postgresql.py: 2 warnings
+tests/hr/test_payroll_dated_two_rate_postgresql.py: 3 warnings
+tests/hr/test_payroll_statutory_provenance_postgresql.py: 26 warnings
+tests/hr/test_payroll_tax_balance.py: 4 warnings
+tests/hr/test_payroll_tax_cross_service_concurrency_postgresql.py: 3 warnings
+tests/hr/test_payroll_tax_remittance.py: 21 warnings
+tests/hr/test_payroll_tax_remittance_migration.py: 2 warnings
+tests/hr/test_payroll_taxpayer_identity_immutability_postgresql.py: 1 warning
+tests/hr/test_payroll_taxpayer_identity_review_postgresql.py: 2 warnings
+  /Users/anastasia/Projects/erp_system/app/services/accounting_posting.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    journal_entry.posted_at = datetime.utcnow()
+
+tests/hr/test_payroll_tax_balance.py: 2 warnings
+tests/hr/test_payroll_tax_remittance.py: 11 warnings
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:955: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    posted_at=datetime.utcnow(),
+
+tests/hr/test_payroll_tax_balance.py: 2 warnings
+tests/hr/test_payroll_tax_remittance.py: 11 warnings
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:977: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    original_entry.reversed_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+220 passed, 850 warnings in 189.29s (0:03:09)

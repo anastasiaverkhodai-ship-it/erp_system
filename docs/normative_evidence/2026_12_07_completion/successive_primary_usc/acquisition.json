@@ -1,0 +1,122 @@
+{
+  "sources": [
+    {
+      "file": "zir39145.html",
+      "url": "https://zir.tax.gov.ua/main/bz/view/?id=39145&src=ques",
+      "retrieved_utc": "2026-12-07T21:54:55.369773+00:00",
+      "normative_approval": false,
+      "http_status": 200,
+      "final_url": "https://zir.tax.gov.ua/main/bz/view/?id=39145&src=ques",
+      "bytes": 150285,
+      "sha256": "e3be4a352d7c85121e8c34f5ef8248e6d7a70c02f83f24d5aed04e1d22d31726",
+      "status": "ACQUIRED_CONTENT_MATCHED",
+      "publication_date": null,
+      "effective_date": null,
+      "date_evidence": "Page displayed no publication or edition/effective date in question/answer/metadata; retrieval date is not effective date.",
+      "paragraphs_file": "zir39145.paragraphs.json"
+    },
+    {
+      "file": "zir39147.html",
+      "url": "https://zir.tax.gov.ua/main/bz/view/?id=39147&src=ques",
+      "retrieved_utc": "2026-12-07T21:54:55.370281+00:00",
+      "normative_approval": false,
+      "http_status": 200,
+      "final_url": "https://zir.tax.gov.ua/main/bz/view/?id=39147&src=ques",
+      "bytes": 160685,
+      "sha256": "a2344bf09f681bfeb0be998e8d158f64dfeb6e69cbe2ca000a65eae1dc586767",
+      "status": "ACQUIRED_CONTENT_MATCHED",
+      "publication_date": null,
+      "effective_date": null,
+      "date_evidence": "Page displayed no publication or edition/effective date in question/answer/metadata; retrieval date is not effective date.",
+      "paragraphs_file": "zir39147.paragraphs.json"
+    },
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/2464-17/print",
+      "retrieved_utc": "2026-12-07T21:54:55.370444+00:00",
+      "normative_approval": false,
+      "status": "FETCH_FAILED",
+      "error": "HTTPError: HTTP Error 405: Not Allowed"
+    },
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/z0508-15/print",
+      "retrieved_utc": "2026-12-07T21:54:55.370528+00:00",
+      "normative_approval": false,
+      "status": "FETCH_FAILED",
+      "error": "HTTPError: HTTP Error 405: Not Allowed"
+    },
+    {
+      "url": "https://tax.gov.ua/zakonodavstvo/ediniy-vnesok-na-zagalnoobovyazkove-/-nakazi/63752.html",
+      "retrieved_utc": "2026-12-07T21:57:25.420103+00:00",
+      "normative_approval": false,
+      "status": "FETCH_FAILED",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://tax.gov.ua/data/normativ/000/001/63752/INSTRUKTSIYA_449.doc",
+      "retrieved_utc": "2026-12-07T21:57:25.420736+00:00",
+      "normative_approval": false,
+      "status": "FETCH_FAILED",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://od.tax.gov.ua/media-ark/news-ark/print-746349.html",
+      "retrieved_utc": "2026-12-07T21:57:25.420825+00:00",
+      "normative_approval": false,
+      "status": "FETCH_FAILED",
+      "error": "HTTPError: HTTP Error 403: Forbidden"
+    },
+    {
+      "file": "usc_law_retained_20261128.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/2464-17/print",
+      "original_retrieved_utc": "2026-11-28T11:42:00.318227+00:00",
+      "copied_and_reviewed_utc": "2026-12-07T21:57:25.591384+00:00",
+      "provenance_from": "/Users/anastasia/Projects/erp_system/docs/normative_evidence/2026_11_28_completion/official_alternatives/usc_law_print.html",
+      "status": "RETAINED_OFFICIAL_ORIGINAL_CONTENT_MATCHED",
+      "bytes": 658721,
+      "sha256": "1e7af76ec704213149a7b77bc9bc26095bb21c2d2c39a8defaa84e215e90902b",
+      "normative_approval": false,
+      "limitation": "Not freshly acquired on 2026-12-07; fresh Rada fetch returned HTTP 405.",
+      "document_date": "2010-07-08",
+      "displayed_edition_date": "2026-01-26",
+      "edition_basis": "4697-IX",
+      "general_commencement_date": "2011-01-01",
+      "publication_date": null,
+      "selected_paragraphs_file": "usc_law.selected_paragraphs.json",
+      "date_evidence": "Original footer displays Редакція від 26.01.2026, підстава 4697-IX; Section VIII item1 states general commencement 01.01.2011 with specific deferred exceptions. No new 07.12.2026 consolidated text acquisition."
+    },
+    {
+      "url": "https://www.tax.gov.ua/zakonodavstvo/ediniy-vnesok-na-zagalnoobovyazkove-/-nakazi/print-63752.html",
+      "retrieved_utc": "2026-12-07T21:57:56.803560+00:00",
+      "normative_approval": false,
+      "status": "FETCH_FAILED",
+      "error": "curl: (56) The requested URL returned error: 403\n",
+      "curl_exit": 56
+    },
+    {
+      "url": "https://www.tax.gov.ua/data/normativ/000/001/63752/INSTRUKTSIYA_449.doc",
+      "retrieved_utc": "2026-12-07T21:57:56.803912+00:00",
+      "normative_approval": false,
+      "status": "FETCH_FAILED",
+      "error": "curl: (56) The requested URL returned error: 403\n",
+      "curl_exit": 56
+    },
+    {
+      "url": "https://od.tax.gov.ua/media-ark/news-ark/746349.html",
+      "retrieved_utc": "2026-12-07T21:57:56.805300+00:00",
+      "normative_approval": false,
+      "status": "FETCH_FAILED",
+      "error": "curl: (56) The requested URL returned error: 403\n",
+      "curl_exit": 56
+    },
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/z0508-15/print",
+      "retrieved_utc": "2026-12-07T21:57:56.806684+00:00",
+      "normative_approval": false,
+      "status": "FETCH_FAILED",
+      "error": "curl: (56) The requested URL returned error: 405\n",
+      "curl_exit": 56
+    }
+  ],
+  "scope": "Ordinary 22% primary-employment USC minimum. Calendar-month employment / all scheduled workdays; successive primary segments at one employer are an interpretation candidate, not independent normative approval.",
+  "reviewed_utc": "2026-12-07T22:00:00.153456+00:00"
+}

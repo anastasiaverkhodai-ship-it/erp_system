@@ -1,0 +1,129 @@
+{
+  "status": "VERIFIED_CANDIDATE",
+  "normative_approval": false,
+  "independent_reviewer": null,
+  "independent_approval_evidence": null,
+  "reviewed_utc": "2026-12-07T22:00:00.153456+00:00",
+  "scope": "13.10: мінімальна база ЄСВ для звичайної ставки 22%, основне місце роботи, включно з кандидатом об’єднання послідовних трудових інтервалів однієї особи в одного роботодавця.",
+  "sources": [
+    {
+      "id": "law2464",
+      "file": "usc_law_retained_20261128.html",
+      "authority": "Верховна Рада України",
+      "refs": [
+        "ч.5 ст.8, абз.1 / #n201",
+        "ч.5 ст.8, абз.2 / #n202",
+        "ч.5 ст.8, абз.3 / #n203",
+        "ч.5 ст.8, абз.4 / #n1422"
+      ],
+      "role": "Full retained primary statute, displayed edition 2026-01-26; fresh retrieval unavailable."
+    },
+    {
+      "id": "zir39145",
+      "file": "zir39145.html",
+      "authority": "ДПС, ЗІР",
+      "refs": [
+        "full_answer.p1",
+        "full_answer.p2",
+        "full_answer.p3",
+        "full_answer.p4"
+      ],
+      "role": "Full live official explanation of partial-month hire/dismissal; not direct rehire-minimum ruling."
+    },
+    {
+      "id": "zir39147",
+      "file": "zir39147.html",
+      "authority": "ДПС, ЗІР",
+      "refs": [
+        "full_answer.p3",
+        "full_answer.p4",
+        "full_answer.p5"
+      ],
+      "role": "Full live official explanation quotes Instruction449 subsection6 item2 sectionIII paragraph2; full current Instruction449 was not acquired."
+    }
+  ],
+  "directly_supported_rules": [
+    {
+      "rule": "Загальна ставка 22% застосовується до бази ст.7. За застосовності мінімуму, коли місячна база не перевищує мінімальну зарплату, місячний ЄСВ = мінімальна зарплата × ставка.",
+      "evidence": [
+        "law2464:#n201",
+        "law2464:#n202",
+        "zir39147:full_answer.p3"
+      ]
+    },
+    {
+      "rule": "Умова за Інструкцією449: трудові відносини повний календарний місяць АБО відпрацьовані всі робочі дні звітного місяця за внутрішніми правилами та графіками змінності.",
+      "evidence": [
+        "zir39147:full_answer.p4"
+      ],
+      "normative_locator": "абз.2 пп.6 п.2 розд.III Інструкції449",
+      "caveat": "Verified official quotation; not independent full current Instruction449 original."
+    },
+    {
+      "rule": "Доходи з джерел не за основним місцем роботи та договори з нефіксованим робочим часом мають виняток: фактична база незалежно від розміру.",
+      "evidence": [
+        "law2464:#n203",
+        "law2464:#n1422",
+        "zir39145:full_answer.p3",
+        "zir39147:full_answer.p5"
+      ]
+    },
+    {
+      "rule": "ЗІР39145 для питання неповного місяця та звільнення вказує фактичну зарплату при прийнятті/звільненні протягом місяця; ця відповідь не аналізує два послідовні основні трудові інтервали.",
+      "evidence": [
+        "zir39145:full_answer.p4"
+      ]
+    }
+  ],
+  "inference": {
+    "status": "VERIFIED_CANDIDATE",
+    "not_direct_rehire_ruling": true,
+    "statement": "Перевіряти повний календарний місяць як об’єднання послідовних основних трудових інтервалів однієї особи в того самого роботодавця; оцінювати мінімум один раз на особу/роботодавця/місяць. Це інтерпретація загальних місячних норм, не дослівний висновок ЗІР про повторне прийняття.",
+    "conditions": [
+      "Не об’єднувати різних роботодавців/юридичні особи.",
+      "Не трактувати межу договору як автоматичне звільнення від мінімуму, але незалежно перевірити це тлумачення.",
+      "Повне календарне покриття і всі відпрацьовані робочі дні — різні докази.",
+      "Для другого критерію потрібні перевірені графік і фактичне відпрацювання; недостатньо шаблону понеділок–п’ятниця чи лише дати договору.",
+      "Не переносити це правило без окремого аналізу на 8,41%, нефіксований час, зовнішнє сумісництво, зміни статусу, нульову базу чи інші спеціальні режими."
+    ],
+    "review_questions": [
+      "Чи достатньо об’єднання послідовних основних трудових інтервалів для поняття повного календарного місяця при звільненні та повторному прийнятті?",
+      "Чи застосовується друга гілка всіх відпрацьованих робочих днів до повторного прийняття з календарною перервою лише в неробочі дні, за повного документального підтвердження графіка та табеля?"
+    ]
+  },
+  "web_observed_supplement": [
+    {
+      "url": "https://od.tax.gov.ua/media-ark/news-ark/print-746349.html",
+      "publication_datetime_local": "2024-01-16 14:30",
+      "title": "До якої суми доходу застосовується максимальна величина бази нарахування єдиного внеску роботодавцем, який протягом місяця звільнив та прийняв найманого працівника на роботу?",
+      "observed_via": "web browser extraction on 2026-12-07; original HTTP acquisition 403",
+      "conclusion": "Прямо підтверджує об’єднання місячного доходу повторно найнятого працівника для МАКСИМУМУ ЄСВ. Не підтверджує мінімум ЄСВ при повторному найманні.",
+      "local_full_original": null
+    },
+    {
+      "url": "https://tax.gov.ua/zakonodavstvo/ediniy-vnesok-na-zagalnoobovyazkove-/-nakazi/63752.html",
+      "publication_datetime_local": "2015-06-08 10:28",
+      "document_date": "2015-04-20",
+      "registration_date": "2015-05-07",
+      "registration_number": "508/26953",
+      "effective_date": null,
+      "effective_condition": "Пункт4 наказу: з дня офіційного опублікування. Дату вебпублікації не підмінено датою чинності.",
+      "attachment_url": "https://tax.gov.ua/data/normativ/000/001/63752/INSTRUKTSIYA_449.doc",
+      "observed_via": "web browser extraction on 2026-12-07; original HTTP acquisition 403",
+      "limitation": "Historical 2015 order page, not proof of current consolidated 2026 Instruction449; attachment not acquired."
+    }
+  ],
+  "remaining": [
+    "Незалежне погодження описаного successive-primary тлумачення.",
+    "Отримати повний чинний оригінал Інструкції449 та звірити історію змін для застосовного періоду; поточний доказ точного пункту — цитата ДПС у ЗІР39147.",
+    "Свіже отримання консолідованого Закону2464 на дату закриття, якщо потрібно довести відсутність змін після retained acquisition 28.11.2026."
+  ],
+  "closure_effect": "Source package does not change approvals, mappings, official generation or Phase13 CLOSED status.",
+  "original_instruction449_status": "MISSING_ACQUISITION_FAILED",
+  "original_instruction449_search": {
+    "checked_utc": "2026-12-07T22:00:35.196603+00:00",
+    "repository_search": "Full docs/normative_evidence search for z0508-15, INSTRUKTSIYA_449, 508/26953 and instruction/order449 phrases found no retained full original outside this new package.",
+    "official_search": "Rada current print fails405; official DPS2015 order/attachment fails403. Ministry of Finance search returned later amendments/drafts, not a verified full consolidated original; these were not substituted for the current text.",
+    "fallback": "Full original ZIR39147 with exact quoted subsection6 item2 sectionIII paragraph2."
+  }
+}

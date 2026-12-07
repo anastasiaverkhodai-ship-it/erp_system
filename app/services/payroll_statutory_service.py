@@ -761,7 +761,7 @@ async def calculate_payroll_statutory_result(
         boundaries.extend(await tax_policy_boundaries(session, company_id=company_id, contract_id=peer.id,
             start=max(payroll_period.start_date, peer.start_date),
             end=min(payroll_period.end_date, peer.end_date or payroll_period.end_date)))
-    if boundaries:
+    if boundaries or sum(peer.employment_kind=='primary' for peer in peer_contracts)>1:
         from app.services.payroll_dated_employee_statutory import write_dated_employee_statutory_result
         try:
             return await write_dated_employee_statutory_result(session, company_id=company_id,

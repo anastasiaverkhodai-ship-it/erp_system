@@ -28,6 +28,8 @@ async def dated_employee_plan(db, *, company_id, calculation):
         EmploymentContract.start_date<=period.end_date,
         or_(EmploymentContract.end_date.is_(None),EmploymentContract.end_date>=period.start_date))
         .order_by(EmploymentContract.id))).all())
+    if any(contract.employment_kind not in {'primary','internal_secondary','external_secondary'} for contract in contracts):
+        raise Error('Classify all employee contracts before aggregate monthly taxation')
     calculations=list((await db.scalars(select(PayrollCalculation).where(PayrollCalculation.company_id==company_id,
         PayrollCalculation.payroll_period_id==period.id,PayrollCalculation.employment_contract_id.in_([c.id for c in contracts]),
         current_calculation_filter()))).all())
@@ -35,6 +37,11 @@ async def dated_employee_plan(db, *, company_id, calculation):
     if len(by_contract)!=len(contracts) or len(calculations)!=len(contracts):
         raise Error('Calculate all employee contracts before dated allocation')
     ordered=sorted(contracts,key=lambda c:(c.employment_kind!='primary',c.id))
+    primary=[c for c in ordered if c.employment_kind=='primary']
+    if len(primary)>1:
+        from app.services.payroll_usc_eligibility_service import validate_primary_month_scope
+        await validate_primary_month_scope(db,company_id=company_id,period=period,
+            contracts=primary,calculations_by_contract=by_contract)
     groups=[];ordinary_total=D(0);total_gross=D(0)
     for employment in ordered:
         calc=by_contract[employment.id]
@@ -113,19 +120,23 @@ async def dated_employee_plan(db, *, company_id, calculation):
     maxima={D(g['rule'].maximum_base_amount) for g in usc if g['rule'] and g['rule'].maximum_base_amount is not None}
     if len(maxima)>1:raise Error('Conflicting employee monthly USC ceilings')
     ceiling=next(iter(maxima),None)
-    from app.services.payroll_usc_eligibility_service import qualifies_for_monthly_usc_floor
-    primary=[c for c in ordered if c.employment_kind=='primary']
-    # No whole-month 22% minimum is manufactured for a month containing an
-    # individual reduced rate. Keep the actual bases on both sides of its date.
-    if len(primary)==1 and usc and all(g['rate'].rate==D('.22') for g in usc):
-        floors={D(g['rule'].minimum_base_amount) for g in usc if g['contract'].id==primary[0].id
-            and g['rule'] and g['rule'].minimum_base_amount is not None}
+    from app.services.payroll_usc_eligibility_service import qualifies_for_employee_monthly_usc_floor
+    # The employee/month floor is consumed once across consecutive primary
+    # contracts. Reduced-rate months retain their actual contribution bases.
+    if primary and usc and all(g['rate'].rate==D('.22') for g in usc):
+        primary_ids={contract.id for contract in primary}
+        primary_usc=[g for g in usc if g['contract'].id in primary_ids]
+        floors={D(g['rule'].minimum_base_amount) for g in primary_usc
+            if g['rule'] and g['rule'].minimum_base_amount is not None}
         if len(floors)>1:raise Error('Conflicting monthly USC floors')
         floor=next(iter(floors),D(0))
-        if floor and await qualifies_for_monthly_usc_floor(db,company_id=company_id,period=period,contract=primary[0],calculation=by_contract[primary[0].id]):
+        if floor and await qualifies_for_employee_monthly_usc_floor(db,company_id=company_id,
+            period=period,contracts=primary,calculations_by_contract=by_contract):
             if ceiling is not None and floor>ceiling:raise Error('USC minimum exceeds maximum')
             total=sum((g['base'] for g in usc),D(0))
-            target=next(g for g in usc if g['contract'].id==primary[0].id)
+            target=min((g for g in primary_usc if g['rule'] and g['rule'].minimum_base_amount is not None
+                and D(g['rule'].minimum_base_amount)==floor),
+                key=lambda g:(g['contract'].start_date,g['contract'].id,g['start'],g['source'].id))
             if 0<total<floor:target['base']+=floor-total;target['floor']=floor
     remaining=ceiling
     for g in usc:
