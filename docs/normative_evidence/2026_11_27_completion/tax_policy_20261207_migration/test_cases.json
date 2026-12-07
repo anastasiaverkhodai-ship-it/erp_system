@@ -1,0 +1,10 @@
+[
+  {
+    "id": "tests.hr.test_payroll_tax_policy_correction_migration_postgresql::test_empty_tax_policy_migration_roundtrip_preserves_schema_guards_acl_and_head",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_tax_policy_correction_migration_postgresql::test_full_migrated_owner_paid_tax_policy_correction_and_second_standard_commit",
+    "status": "PASS"
+  }
+]

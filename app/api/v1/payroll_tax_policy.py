@@ -29,7 +29,7 @@ async def post_profile(company_id:int,data:TaxProfileCreate,db:AsyncSession=Depe
 async def get_profiles(company_id:int,db:AsyncSession=Depends(get_db),
     actor:User=Depends(require_company_permission('employees.read'))):
     return list((await db.scalars(select(PayrollEmployeeTaxProfile).where(
-        PayrollEmployeeTaxProfile.company_id==company_id).order_by(PayrollEmployeeTaxProfile.id))).all())
+        PayrollEmployeeTaxProfile.company_id==company_id,PayrollEmployeeTaxProfile.correction_scope_id.is_(None)).order_by(PayrollEmployeeTaxProfile.id))).all())
 
 @router.post('/payroll-statutory-base-rules',response_model=TaxBaseRuleRead,status_code=201)
 async def post_rule(company_id:int,data:TaxBaseRuleCreate,db:AsyncSession=Depends(get_db),
@@ -40,7 +40,7 @@ async def post_rule(company_id:int,data:TaxBaseRuleCreate,db:AsyncSession=Depend
 async def get_rules(company_id:int,db:AsyncSession=Depends(get_db),
     actor:User=Depends(require_company_permission('employees.read'))):
     return list((await db.scalars(select(PayrollStatutoryBaseRule).where(
-        PayrollStatutoryBaseRule.company_id==company_id).order_by(PayrollStatutoryBaseRule.id))).all())
+        PayrollStatutoryBaseRule.company_id==company_id,PayrollStatutoryBaseRule.correction_scope_id.is_(None)).order_by(PayrollStatutoryBaseRule.id))).all())
 
 
 from app.schemas.payroll_tax_policy import TaxPolicyEnd

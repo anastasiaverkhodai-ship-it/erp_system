@@ -13,7 +13,7 @@ from app.services.payroll_sick_payroll_replay import replay_sick_payroll, SickPa
 
 
 async def build_sick_payroll_revision(db, *, company_id, original, original_sick,
-                                      replacement_sick, request_key, reason, actor_id, source_pairs=None, leave_replacements=None, attendance_changes=None, severance_replacement=None):
+                                      replacement_sick, request_key, reason, actor_id, source_pairs=None, leave_replacements=None, attendance_changes=None, severance_replacement=None, inherit_tax_policy=True):
     await require_current_calculation(db, calculation=original, error_type=SickPayrollReplayError)
     if original.company_id != company_id:
         raise SickPayrollReplayError('Payroll calculation belongs to another company')
@@ -121,6 +121,10 @@ async def build_sick_payroll_revision(db, *, company_id, original, original_sick
         request_key=request_key, reason=reason, created_by=actor_id))
     await db.flush()
     await db.refresh(replacement)
+    if inherit_tax_policy:
+        from app.services.payroll_tax_policy_correction_context import inherit_calculation_tax_policy_binding
+        await inherit_calculation_tax_policy_binding(db, company_id=company_id,
+            original_calculation_id=original.id, replacement_calculation_id=replacement.id)
     if severance_lines:
         from app.services.payroll_severance_trusted_classification import persist_trusted_severance_snapshot
         await persist_trusted_severance_snapshot(db, company_id=company_id, payroll_calculation_id=replacement.id)

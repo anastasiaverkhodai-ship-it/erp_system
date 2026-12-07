@@ -34,6 +34,8 @@ class PayrollStatutoryBaseMode(str, enum.Enum):
 
 
 class PayrollEmployeeTaxProfile(Base):
+    correction_scope_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    supersedes_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     benefit_amount_override: Mapped[Decimal | None] = mapped_column(Numeric(18, 2), nullable=True)
     benefit_income_limit_override: Mapped[Decimal | None] = mapped_column(Numeric(18, 2), nullable=True)
     __tablename__ = "payroll_employee_tax_profiles"
@@ -94,6 +96,9 @@ class PayrollEmployeeTaxProfile(Base):
     tax_evidence_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     __table_args__ = (
+        ForeignKeyConstraint(['company_id', 'correction_scope_id'], ['payroll_tax_policy_correction_requests.company_id', 'payroll_tax_policy_correction_requests.id'], name='fk_tax_profile_correction_scope'),
+        ForeignKeyConstraint(['company_id', 'supersedes_id'], ['payroll_employee_tax_profiles.company_id', 'payroll_employee_tax_profiles.id'], name='fk_tax_profile_supersedes'),
+        CheckConstraint('supersedes_id IS NULL OR (correction_scope_id IS NOT NULL AND supersedes_id <> id)', name='ck_tax_profile_supersedes'),
         ForeignKeyConstraint(
             ["company_id", "tax_evidence_id"],
             ["payroll_employee_tax_evidence.company_id", "payroll_employee_tax_evidence.id"],
@@ -161,6 +166,8 @@ class PayrollEmployeeTaxProfile(Base):
 
 
 class PayrollStatutoryBaseRule(Base):
+    correction_scope_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    supersedes_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     __tablename__ = "payroll_statutory_base_rules"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -253,6 +260,9 @@ class PayrollStatutoryBaseRule(Base):
     )
 
     __table_args__ = (
+        ForeignKeyConstraint(['company_id', 'correction_scope_id'], ['payroll_tax_policy_correction_requests.company_id', 'payroll_tax_policy_correction_requests.id'], name='fk_tax_base_rule_correction_scope'),
+        ForeignKeyConstraint(['company_id', 'supersedes_id'], ['payroll_statutory_base_rules.company_id', 'payroll_statutory_base_rules.id'], name='fk_tax_base_rule_supersedes'),
+        CheckConstraint('supersedes_id IS NULL OR (correction_scope_id IS NOT NULL AND supersedes_id <> id)', name='ck_tax_base_rule_supersedes'),
         CheckConstraint("benefit_income_limit IS NULL OR benefit_income_limit > 0", name="ck_payroll_rule_benefit_income_limit"),
         ForeignKeyConstraint(
             ["company_id"],

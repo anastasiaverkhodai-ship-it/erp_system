@@ -282,3 +282,8 @@ from app.models.payroll_bank_batch import PayrollBankBatch, PayrollBankBatchAllo
 from app.models.payroll_regulatory_aggregate_snapshot import PayrollRegulatoryAggregateSnapshot
 
 from app.models.payroll_short_insurance_earnings import PayrollShortInsuranceEarnings
+
+from app.models.payroll_tax_policy_correction import (
+    PayrollTaxPolicyCorrectionRequest, PayrollTaxPolicyCorrectionReview,
+    PayrollCalculationTaxPolicyBinding,
+)

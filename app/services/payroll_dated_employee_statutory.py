@@ -70,10 +70,11 @@ async def dated_employee_plan(db, *, company_id, calculation):
                     rate=await resolve_statutory_rate(db,company_id=company_id,component=component,
                         employee_id=contract.employee_id,effective_date=day)
                     profile=await resolve_payroll_employee_tax_profile(db,company_id=company_id,
-                        employee_id=contract.employee_id,employment_contract_id=employment.id,effective_date=day)
+                        employee_id=contract.employee_id,employment_contract_id=employment.id,effective_date=day,
+                        payroll_calculation_id=calc.id)
                     rule=await resolve_payroll_statutory_base_rule(db,company_id=company_id,component=component,
                         employment_kind=employment.employment_kind,tax_profile_category=profile.category if profile else None,
-                        effective_date=day)
+                        effective_date=day,payroll_calculation_id=calc.id)
                     severance=line.line_type=='severance'
                     exempt=bool(profile and profile.category=='exempt' and rule and rule.exemption_applies)
                     if profile and profile.category=='exempt' and rule is None:
@@ -183,9 +184,10 @@ async def income_policy_pieces(db, *, company_id, period, employment, calc, line
     while day<=end:
         rate=await resolve_statutory_rate(db,company_id=company_id,component=component,employee_id=employment.employee_id,effective_date=day)
         profile=await resolve_payroll_employee_tax_profile(db,company_id=company_id,employee_id=employment.employee_id,
-            employment_contract_id=employment.id,effective_date=day)
+            employment_contract_id=employment.id,effective_date=day,payroll_calculation_id=calc.id)
         rule=await resolve_payroll_statutory_base_rule(db,company_id=company_id,component=component,
-            employment_kind=employment.employment_kind,tax_profile_category=profile.category if profile else None,effective_date=day)
+            employment_kind=employment.employment_kind,tax_profile_category=profile.category if profile else None,effective_date=day,
+            payroll_calculation_id=calc.id)
         ids=(rate.id,profile.id if profile else None,rule.id if rule else None)
         if last is not None and ids!=last:windows.append((window,day-timedelta(days=1)));window=day
         last=ids;day+=timedelta(days=1)

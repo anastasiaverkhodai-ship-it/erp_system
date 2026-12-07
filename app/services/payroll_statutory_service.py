@@ -287,6 +287,7 @@ async def resolve_payroll_employee_tax_profile(
     employee_id: int,
     employment_contract_id: int,
     effective_date: date,
+    payroll_calculation_id: int | None = None,
 ) -> PayrollEmployeeTaxProfile | None:
     rows = list(
         (
@@ -294,6 +295,7 @@ async def resolve_payroll_employee_tax_profile(
                 select(PayrollEmployeeTaxProfile)
                 .where(
                     PayrollEmployeeTaxProfile.company_id == company_id,
+                    PayrollEmployeeTaxProfile.correction_scope_id.is_(None),
                     PayrollEmployeeTaxProfile.employee_id == employee_id,
                     PayrollEmployeeTaxProfile.employment_contract_id
                     == employment_contract_id,
@@ -319,6 +321,13 @@ async def resolve_payroll_employee_tax_profile(
         )
 
     selected = rows[0] if rows else None
+    if payroll_calculation_id is not None:
+        from app.services.payroll_tax_policy_correction_context import scoped_tax_profile
+        scoped = await scoped_tax_profile(session, company_id=company_id,
+            calculation_id=payroll_calculation_id, employee_id=employee_id,
+            employment_contract_id=employment_contract_id, effective_date=effective_date)
+        if scoped is not None:
+            selected = scoped
 
     if selected is None:
         return None
@@ -371,6 +380,7 @@ async def resolve_payroll_statutory_base_rule(
     employment_kind: str,
     tax_profile_category: str | None,
     effective_date: date,
+    payroll_calculation_id: int | None = None,
 ) -> PayrollStatutoryBaseRule | None:
     rows = list(
         (
@@ -378,6 +388,7 @@ async def resolve_payroll_statutory_base_rule(
                 select(PayrollStatutoryBaseRule)
                 .where(
                     PayrollStatutoryBaseRule.company_id == company_id,
+                    PayrollStatutoryBaseRule.correction_scope_id.is_(None),
                     PayrollStatutoryBaseRule.component
                     == component.value,
                     PayrollStatutoryBaseRule.effective_from
@@ -402,6 +413,15 @@ async def resolve_payroll_statutory_base_rule(
         ).all()
     )
 
+    if payroll_calculation_id is not None:
+        from app.services.payroll_tax_policy_correction_context import scoped_tax_base_rules
+        scoped = await scoped_tax_base_rules(session, company_id=company_id,
+            calculation_id=payroll_calculation_id, component=component,
+            employment_kind=employment_kind, tax_profile_category=tax_profile_category,
+            effective_date=effective_date)
+        selectors = {(row.component, row.employment_kind, row.tax_profile_category) for row in scoped}
+        rows = [row for row in rows if (row.component, row.employment_kind, row.tax_profile_category)
+                not in selectors] + scoped
     if not rows:
         return None
 
@@ -761,7 +781,16 @@ async def calculate_payroll_statutory_result(
         boundaries.extend(await tax_policy_boundaries(session, company_id=company_id, contract_id=peer.id,
             start=max(payroll_period.start_date, peer.start_date),
             end=min(payroll_period.end_date, peer.end_date or payroll_period.end_date)))
-    if boundaries or sum(peer.employment_kind=='primary' for peer in peer_contracts)>1:
+    from app.models.payroll_tax_policy_correction import PayrollCalculationTaxPolicyBinding
+    from app.services.payroll_revision_service import current_calculation_filter
+    scoped_peer = await session.scalar(select(PayrollCalculationTaxPolicyBinding.id)
+        .join(PayrollCalculation, (PayrollCalculation.company_id==PayrollCalculationTaxPolicyBinding.company_id) &
+            (PayrollCalculation.id==PayrollCalculationTaxPolicyBinding.calculation_id))
+        .where(PayrollCalculation.company_id==company_id,
+            PayrollCalculation.payroll_period_id==payroll_period.id,
+            PayrollCalculation.employment_contract_id.in_([peer.id for peer in peer_contracts]),
+            current_calculation_filter()).limit(1))
+    if boundaries or scoped_peer is not None or sum(peer.employment_kind=='primary' for peer in peer_contracts)>1:
         from app.services.payroll_dated_employee_statutory import write_dated_employee_statutory_result
         try:
             return await write_dated_employee_statutory_result(session, company_id=company_id,

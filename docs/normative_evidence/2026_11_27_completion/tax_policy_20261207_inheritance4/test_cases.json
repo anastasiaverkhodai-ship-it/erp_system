@@ -1,0 +1,10 @@
+[
+  {
+    "id": "tests.hr.test_payroll_tax_policy_scope_inheritance_postgresql::test_public_minimum_wage_revision_inherits_reviewed_tax_policy_after_legal_reversal",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_tax_policy_scope_inheritance_postgresql::test_reviewed_attendance_revision_inherits_tax_policy_and_preserves_paid_history",
+    "status": "PASS"
+  }
+]

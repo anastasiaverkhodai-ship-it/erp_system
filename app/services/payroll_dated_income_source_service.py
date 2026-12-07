@@ -179,6 +179,7 @@ async def load_verified_dated_salary_allocation(
             employee_id=contract.employee_id,
             employment_contract_id=contract.id,
             effective_date=current,
+            payroll_calculation_id=calculation.id,
         )
 
         rule = await resolve_payroll_statutory_base_rule(
@@ -190,6 +191,7 @@ async def load_verified_dated_salary_allocation(
                 profile.category if profile is not None else None
             ),
             effective_date=current,
+            payroll_calculation_id=calculation.id,
         )
 
         ids = (

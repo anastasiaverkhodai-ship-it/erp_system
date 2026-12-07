@@ -20,6 +20,7 @@ async def require_uniform_base_policy(db, *, company_id, period, contract, compo
     end = min(period.end_date, contract.end_date or period.end_date)
     profiles = list((await db.scalars(select(PayrollEmployeeTaxProfile).where(
         PayrollEmployeeTaxProfile.company_id == company_id,
+        PayrollEmployeeTaxProfile.correction_scope_id.is_(None),
         PayrollEmployeeTaxProfile.employee_id == contract.employee_id,
         PayrollEmployeeTaxProfile.employment_contract_id == contract.id,
         PayrollEmployeeTaxProfile.effective_from <= end,
@@ -27,6 +28,7 @@ async def require_uniform_base_policy(db, *, company_id, period, contract, compo
     ))).all())
     rules = list((await db.scalars(select(PayrollStatutoryBaseRule).where(
         PayrollStatutoryBaseRule.company_id == company_id,
+        PayrollStatutoryBaseRule.correction_scope_id.is_(None),
         PayrollStatutoryBaseRule.component == component.value,
         or_(PayrollStatutoryBaseRule.employment_kind.is_(None), PayrollStatutoryBaseRule.employment_kind == contract.employment_kind),
         PayrollStatutoryBaseRule.effective_from <= end,

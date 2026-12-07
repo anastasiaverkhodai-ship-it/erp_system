@@ -29,7 +29,7 @@ async def create_tax_profile(db,*,company_id,data,created_by):
     if contract is None:
         raise Error('Employment contract not found in this company')
     rows=list((await db.scalars(select(PayrollEmployeeTaxProfile).where(
-        PayrollEmployeeTaxProfile.company_id==company_id,PayrollEmployeeTaxProfile.employment_contract_id==contract.id,
+        PayrollEmployeeTaxProfile.company_id==company_id,PayrollEmployeeTaxProfile.correction_scope_id.is_(None),PayrollEmployeeTaxProfile.employment_contract_id==contract.id,
         PayrollEmployeeTaxProfile.effective_from<=(data.effective_to or date.max),
         or_(PayrollEmployeeTaxProfile.effective_to.is_(None),PayrollEmployeeTaxProfile.effective_to>=data.effective_from)))).all())
     values=data.model_dump()
@@ -86,7 +86,7 @@ async def create_tax_profile(db,*,company_id,data,created_by):
 @serialized_payroll_mutation(Error)
 async def create_tax_base_rule(db,*,company_id,data,created_by):
     rows=list((await db.scalars(select(PayrollStatutoryBaseRule).where(
-        PayrollStatutoryBaseRule.company_id==company_id,PayrollStatutoryBaseRule.component==data.component,
+        PayrollStatutoryBaseRule.company_id==company_id,PayrollStatutoryBaseRule.correction_scope_id.is_(None),PayrollStatutoryBaseRule.component==data.component,
         PayrollStatutoryBaseRule.employment_kind==data.employment_kind,
         PayrollStatutoryBaseRule.tax_profile_category==data.tax_profile_category,
         PayrollStatutoryBaseRule.effective_from<=(data.effective_to or date.max),
@@ -112,6 +112,8 @@ async def end_tax_policy(db, *, company_id, policy_id, effective_to, profile):
     ).with_for_update().execution_options(populate_existing=True))
     if row is None:
         raise Error('Tax policy not found in this company')
+    if row.correction_scope_id is not None:
+        raise Error('Corrected tax policies are immutable; use a new reviewed correction')
     if row.effective_to == effective_to:
         return row
     previous_end = row.effective_to or date.max

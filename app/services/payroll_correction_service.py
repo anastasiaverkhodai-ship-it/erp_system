@@ -145,6 +145,10 @@ async def create_payroll_correction_link(
 
     db.add(correction)
     await db.flush()
+    from app.services.payroll_tax_policy_correction_context import inherit_calculation_tax_policy_binding
+    await inherit_calculation_tax_policy_binding(db, company_id=company_id,
+        original_calculation_id=original_payroll_calculation_id,
+        replacement_calculation_id=replacement_payroll_calculation_id)
     return correction
 
 

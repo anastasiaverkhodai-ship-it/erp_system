@@ -1,0 +1,24 @@
+..                                                                       [100%]
+=============================== warnings summary ===============================
+tests/hr/test_payroll_tax_policy_scope_inheritance_postgresql.py: 32 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_payroll_tax_policy_scope_inheritance_postgresql.py::test_public_minimum_wage_revision_inherits_reviewed_tax_policy_after_legal_reversal
+tests/hr/test_payroll_tax_policy_scope_inheritance_postgresql.py::test_reviewed_attendance_revision_inherits_tax_policy_and_preserves_paid_history
+tests/hr/test_payroll_tax_policy_scope_inheritance_postgresql.py::test_reviewed_attendance_revision_inherits_tax_policy_and_preserves_paid_history
+tests/hr/test_payroll_tax_policy_scope_inheritance_postgresql.py::test_reviewed_attendance_revision_inherits_tax_policy_and_preserves_paid_history
+tests/hr/test_payroll_tax_policy_scope_inheritance_postgresql.py::test_reviewed_attendance_revision_inherits_tax_policy_and_preserves_paid_history
+  /Users/anastasia/Projects/erp_system/app/services/accounting_posting.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    journal_entry.posted_at = datetime.utcnow()
+
+tests/hr/test_payroll_tax_policy_scope_inheritance_postgresql.py::test_public_minimum_wage_revision_inherits_reviewed_tax_policy_after_legal_reversal
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:955: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    posted_at=datetime.utcnow(),
+
+tests/hr/test_payroll_tax_policy_scope_inheritance_postgresql.py::test_public_minimum_wage_revision_inherits_reviewed_tax_policy_after_legal_reversal
+  /Users/anastasia/Projects/erp_system/app/services/accounting_reversal.py:977: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    original_entry.reversed_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 39 warnings in 10.91s
