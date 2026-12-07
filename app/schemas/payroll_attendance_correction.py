@@ -1,7 +1,7 @@
 from datetime import date, datetime, timezone
-from typing import Literal
+from typing import Literal, Annotated
 from decimal import Decimal
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator, model_serializer, PositiveInt, StrictInt
 
 
 class CorrectedTimePremium(BaseModel):
@@ -44,9 +44,17 @@ class CorrectedSickCalendar(BaseModel):
     model_config = ConfigDict(extra='forbid',str_strip_whitespace=True)
     original_sick_id: int = Field(gt=0)
     insurance_evidence_id: int = Field(gt=0)
+    insurance_evidence_by_contract: dict[PositiveInt, Annotated[StrictInt, Field(gt=0)]] | None = None
     start_date: date
     end_date: date
     medical_document_reference: str = Field(min_length=10,max_length=1000)
+
+    @model_serializer(mode='wrap')
+    def preserve_legacy_calendar(self,handler):
+        values=handler(self)
+        if self.insurance_evidence_by_contract is None:
+            values.pop('insurance_evidence_by_contract',None)
+        return values
 
     @model_validator(mode='after')
     def ordered(self):

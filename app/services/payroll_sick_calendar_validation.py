@@ -20,6 +20,13 @@ async def validate_calendar(db, *, company_id, calculation, data):
         PayrollInsuranceEvidence.company_id==company_id,PayrollInsuranceEvidence.id==change.insurance_evidence_id))
     if evidence is None or evidence.status!='verified':
         raise AttendanceCorrectionError('Reviewed insurance evidence is required for corrected medical dates')
+    if change.insurance_evidence_by_contract is not None:
+        from app.services.payroll_sick_correction_scope import correction_source_scope
+        from app.services.payroll_sick_correction_evidence import correction_evidence_by_source
+        _,case_start,sources=await correction_source_scope(db,company_id=company_id,original=source,through=change.end_date)
+        await correction_evidence_by_source(db,company_id=company_id,original=source,case_start=case_start,
+            sources=sources,insurance_evidence_id=change.insurance_evidence_id,
+            mapping=change.insurance_evidence_by_contract,allow_case_change=True)
     if change.end_date>data.correction_date:
         raise AttendanceCorrectionError('Medical correction date precedes the certificate end')
     from app.services.payroll_leave_correction_sources import leave_read_view

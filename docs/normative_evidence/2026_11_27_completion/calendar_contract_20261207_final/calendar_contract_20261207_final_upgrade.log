@@ -1,0 +1,277 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 570696ec2a9e, create users table
+INFO  [alembic.runtime.migration] Running upgrade 570696ec2a9e -> 6a11a4ab04cc, add roles and permissions
+INFO  [alembic.runtime.migration] Running upgrade 6a11a4ab04cc -> 5bc2dd2b47e6, add audit logs
+INFO  [alembic.runtime.migration] Running upgrade 5bc2dd2b47e6 -> 8fc38dfabae1, initial ERP schema
+INFO  [alembic.runtime.migration] Running upgrade 8fc38dfabae1 -> eb59c29374ea, add user company access
+INFO  [alembic.runtime.migration] Running upgrade eb59c29374ea -> 7c32753f2e1b, add user company roles
+INFO  [alembic.runtime.migration] Running upgrade 7c32753f2e1b -> 4c1907cbee12, add user company role fields
+INFO  [alembic.runtime.migration] Running upgrade 4c1907cbee12 -> 86024dc29319, add accounting periods
+INFO  [alembic.runtime.migration] Running upgrade 86024dc29319 -> 2beb07811e15, add chart of accounts
+INFO  [alembic.runtime.migration] Running upgrade 2beb07811e15 -> f914fcaf6a2c, add warehouse document posting foundation
+INFO  [alembic.runtime.migration] Running upgrade f914fcaf6a2c -> 6c54ca4e0755, add stock balances
+INFO  [alembic.runtime.migration] Running upgrade 6c54ca4e0755 -> 591d804de977, add document reversal fields
+INFO  [alembic.runtime.migration] Running upgrade 591d804de977 -> 6a3480215744, add journal entries
+INFO  [alembic.runtime.migration] Running upgrade 6a3480215744 -> dac3ce15642a, add accounting rules
+INFO  [alembic.runtime.migration] Running upgrade dac3ce15642a -> 9ac7557673fb, add unique original journal entry per document
+INFO  [alembic.runtime.migration] Running upgrade 9ac7557673fb -> a270e5ffcd87, add accounting rule to journal entries
+INFO  [alembic.runtime.migration] Running upgrade a270e5ffcd87 -> 852d43704794, add accounting rule to documents
+INFO  [alembic.runtime.migration] Running upgrade 852d43704794 -> 35e427fb5c59, add fifo stock lots
+INFO  [alembic.runtime.migration] Running upgrade 35e427fb5c59 -> fa75caf97ad2, add inventory valuation method to companies
+INFO  [alembic.runtime.migration] Running upgrade fa75caf97ad2 -> eb070f26955f, add inventory cost entries
+INFO  [alembic.runtime.migration] Running upgrade eb070f26955f -> 6ea25f081a83, add moving average balance and increase inventory cost precision
+INFO  [alembic.runtime.migration] Running upgrade 6ea25f081a83 -> 88fb870cf382, add valuation amount to inventory cost entries
+INFO  [alembic.runtime.migration] Running upgrade 88fb870cf382 -> 5302a1c21aa7, add moving average movements
+INFO  [alembic.runtime.migration] Running upgrade 5302a1c21aa7 -> a4ca480338f2, add idempotency records
+INFO  [alembic.runtime.migration] Running upgrade a4ca480338f2 -> 5aa20880b132, add idempotency results
+INFO  [alembic.runtime.migration] Running upgrade 5aa20880b132 -> 964b751ba788, add outbox tables
+INFO  [alembic.runtime.migration] Running upgrade 964b751ba788 -> 19892558ab56, add outbox lease fields
+INFO  [alembic.runtime.migration] Running upgrade 19892558ab56 -> d970587f9d31, add recalculation requests
+INFO  [alembic.runtime.migration] Running upgrade d970587f9d31 -> 61b4a1c94429, add recalculation lease fields
+INFO  [alembic.runtime.migration] Running upgrade 61b4a1c94429 -> 727a8ac46f9d, extend accounts for ukrainian chart
+INFO  [alembic.runtime.migration] Running upgrade 727a8ac46f9d -> 701c01bcb132, protect account hierarchy by company
+INFO  [alembic.runtime.migration] Running upgrade 701c01bcb132 -> b8d4e2a1c6f0, add company chart of accounts template
+INFO  [alembic.runtime.migration] Running upgrade b8d4e2a1c6f0 -> 0dbf6ecffcd6, create counterparties
+INFO  [alembic.runtime.migration] Running upgrade 0dbf6ecffcd6 -> 13783d5f542a, create contracts
+INFO  [alembic.runtime.migration] Running upgrade 13783d5f542a -> 1ed0e8211fc7, create trade documents
+INFO  [alembic.runtime.migration] Running upgrade 1ed0e8211fc7 -> aff9cb99d26a, add persistent reservation movements
+INFO  [alembic.runtime.migration] Running upgrade aff9cb99d26a -> 152e2100aa38, add persistent trade fulfillment
+INFO  [alembic.runtime.migration] Running upgrade 152e2100aa38 -> 7f4c2a91d8e3, allow receipt trade fulfillments
+INFO  [alembic.runtime.migration] Running upgrade 7f4c2a91d8e3 -> e4a8c1d2f9b6, add counterparty open items
+INFO  [alembic.runtime.migration] Running upgrade e4a8c1d2f9b6 -> b0a3b206bd82, add invoice fulfillment allocations
+INFO  [alembic.runtime.migration] Running upgrade b0a3b206bd82 -> 84019bf78180, add payments and settlement allocations
+INFO  [alembic.runtime.migration] Running upgrade 84019bf78180 -> 9098606a8126, add payment accounting sources to journal entries
+INFO  [alembic.runtime.migration] Running upgrade 9098606a8126 -> 041c0168af79, add persistent tax calculations
+INFO  [alembic.runtime.migration] Running upgrade 041c0168af79 -> ec24630a3445, add persistent tax recognition events
+INFO  [alembic.runtime.migration] Running upgrade ec24630a3445 -> f4a88520bed5, add trade line vat configuration
+INFO  [alembic.runtime.migration] Running upgrade f4a88520bed5 -> ea89bcd571ae, add trade line tax price mode
+INFO  [alembic.runtime.migration] Running upgrade ea89bcd571ae -> a09dad8c4dea, allow tax recognition source adjustments
+INFO  [alembic.runtime.migration] Running upgrade a09dad8c4dea -> 769e783aca5b, add tax recognition journal entry source
+INFO  [alembic.runtime.migration] Running upgrade 769e783aca5b -> c3f5a71b9d20, seed inventory-only sales fulfillment accounting rule
+INFO  [alembic.runtime.migration] Running upgrade c3f5a71b9d20 -> b664d727d446, add sales recognition events
+INFO  [alembic.runtime.migration] Running upgrade b664d727d446 -> d54e8c2a71f3, add sales recognition journal entry source
+INFO  [alembic.runtime.migration] Running upgrade d54e8c2a71f3 -> dc753d0ca487, add vat advance bridge events
+INFO  [alembic.runtime.migration] Running upgrade dc753d0ca487 -> 009c26582643, add vat advance bridge journal entry source
+INFO  [alembic.runtime.migration] Running upgrade 009c26582643 -> 147c44d3f4f1, add tax credit evidence
+INFO  [alembic.runtime.migration] Running upgrade 147c44d3f4f1 -> b8cad71d9a7e, add tax credit evidence effective date
+INFO  [alembic.runtime.migration] Running upgrade b8cad71d9a7e -> 2dd0eaff8351, link tax recognition to tax credit evidence
+INFO  [alembic.runtime.migration] Running upgrade 2dd0eaff8351 -> badc72a56036, add input vat fulfillment bridge event
+INFO  [alembic.runtime.migration] Running upgrade badc72a56036 -> c1f3a8d42e71, add INPUT VAT fulfillment bridge journal source
+INFO  [alembic.runtime.migration] Running upgrade c1f3a8d42e71 -> d6b8a4c2e913, add supplier advance clearing event
+INFO  [alembic.runtime.migration] Running upgrade d6b8a4c2e913 -> e7c9f1a5b204, add supplier advance clearing journal source
+INFO  [alembic.runtime.migration] Running upgrade e7c9f1a5b204 -> f4c2a9e7d118, add customer advance clearing event
+INFO  [alembic.runtime.migration] Running upgrade f4c2a9e7d118 -> b7d4e2c9a631, add customer advance clearing journal source
+INFO  [alembic.runtime.migration] Running upgrade b7d4e2c9a631 -> e3f7c9a1b624, add trade return correction events
+INFO  [alembic.runtime.migration] Running upgrade e3f7c9a1b624 -> a61d8c3e5f90, add sales return recognition events
+INFO  [alembic.runtime.migration] Running upgrade a61d8c3e5f90 -> c8e5d2a7f419, add sales return recognition journal source
+INFO  [alembic.runtime.migration] Running upgrade c8e5d2a7f419 -> d4f7a9b2c601, add sales return cost restoration events
+INFO  [alembic.runtime.migration] Running upgrade d4f7a9b2c601 -> f2c6a8d1e704, add sales return cost restoration journal source
+INFO  [alembic.runtime.migration] Running upgrade f2c6a8d1e704 -> a9c4e7b2d615, add purchase return recognition events
+INFO  [alembic.runtime.migration] Running upgrade a9c4e7b2d615 -> b74d9e2c6a31, add purchase return recognition journal source
+INFO  [alembic.runtime.migration] Running upgrade b74d9e2c6a31 -> 9c7ffc7a2182, add purchase return vat adjustment events
+INFO  [alembic.runtime.migration] Running upgrade 9c7ffc7a2182 -> 3e637bacc962, add purchase return vat adjustment journal source
+INFO  [alembic.runtime.migration] Running upgrade 3e637bacc962 -> afb3ab4c5db3, add purchase return input vat credit correction event
+INFO  [alembic.runtime.migration] Running upgrade afb3ab4c5db3 -> bfbfb3452765, add purchase return input vat credit correction journal source
+INFO  [alembic.runtime.migration] Running upgrade bfbfb3452765 -> c0f1a7e9d432, add purchase value correction allocation events
+INFO  [alembic.runtime.migration] Running upgrade c0f1a7e9d432 -> e48e53066ae3, add purchase value correction fifo impact events
+INFO  [alembic.runtime.migration] Running upgrade e48e53066ae3 -> f7a4c2d19b63, add PVC FIFO impact journal source
+INFO  [alembic.runtime.migration] Running upgrade f7a4c2d19b63 -> a91c4f2e7d10, add pvc moving average replay events
+INFO  [alembic.runtime.migration] Running upgrade a91c4f2e7d10 -> c3d8e7f41a62, add PVC moving-average replay journal source
+INFO  [alembic.runtime.migration] Running upgrade c3d8e7f41a62 -> d91f6a2c4e70, add PVC VAT and RK lifecycle
+INFO  [alembic.runtime.migration] Running upgrade d91f6a2c4e70 -> f4c2a91b7e63, add warehouse transfer and inventory count
+INFO  [alembic.runtime.migration] Running upgrade f4c2a91b7e63 -> b7a1c4e2d903, add bank accounts
+INFO  [alembic.runtime.migration] Running upgrade b7a1c4e2d903 -> c8d2e5f4a701, add bank statements
+INFO  [alembic.runtime.migration] Running upgrade c8d2e5f4a701 -> d4f6a8b2c913, add bank statement reconciliations
+INFO  [alembic.runtime.migration] Running upgrade d4f6a8b2c913 -> e5b7c9d1a024, immutable bank reconciliation reversals
+INFO  [alembic.runtime.migration] Running upgrade e5b7c9d1a024 -> f6c8d0e2b135, add payment bank account source
+INFO  [alembic.runtime.migration] Running upgrade f6c8d0e2b135 -> a7d9e1f3c246, add cash desks
+INFO  [alembic.runtime.migration] Running upgrade a7d9e1f3c246 -> b8e0f2a4d357, add cash documents and payment cash source
+INFO  [alembic.runtime.migration] Running upgrade b8e0f2a4d357 -> c9e1f4a6b802, add persistent pricing master
+INFO  [alembic.runtime.migration] Running upgrade c9e1f4a6b802 -> d4f2a7c9e613, add product base uom
+INFO  [alembic.runtime.migration] Running upgrade d4f2a7c9e613 -> e6a3c8f1b724, add sales price provenance
+INFO  [alembic.runtime.migration] Running upgrade e6a3c8f1b724 -> f7b4d9e2c835, add sales line discount snapshot
+INFO  [alembic.runtime.migration] Running upgrade f7b4d9e2c835 -> a8c5e1d4f902, add sales commercial policy
+INFO  [alembic.runtime.migration] Running upgrade a8c5e1d4f902 -> b9d6f2a4c713, add purchase landed cost foundation
+INFO  [alembic.runtime.migration] Running upgrade b9d6f2a4c713 -> c0e7a3b5d824, Add expense-source linkage and immutable landed-cost valuation.
+INFO  [alembic.runtime.migration] Running upgrade c0e7a3b5d824 -> d1f8b4c6e935, Add immutable supplier quotation terms for purchase comparison.
+INFO  [alembic.runtime.migration] Running upgrade d1f8b4c6e935 -> e2a9c5d7f046, add effective dated VAT settings and line legal basis
+INFO  [alembic.runtime.migration] Running upgrade e2a9c5d7f046 -> f3bac6e8a157, add order linked VAT advances and transfer history
+INFO  [alembic.runtime.migration] Running upgrade f3bac6e8a157 -> a4cbd7f9b268, add attested input VAT credit claims
+INFO  [alembic.runtime.migration] Running upgrade a4cbd7f9b268 -> c7e1f3a9b604, add tax invoice foundation
+INFO  [alembic.runtime.migration] Running upgrade c7e1f3a9b604 -> e6b4a9c2d731, add canonical tax invoice corrections
+INFO  [alembic.runtime.migration] Running upgrade e6b4a9c2d731 -> a1d8e9f0b253, Complete RK metadata, registration party and OUTPUT tax posting contract.
+INFO  [alembic.runtime.migration] Running upgrade e6b4a9c2d731 -> f7c8d9e0a142, add VAT declaration foundation
+INFO  [alembic.runtime.migration] Running upgrade f7c8d9e0a142, a1d8e9f0b253 -> b2e9f0a1c364, Merge local declaration work with independently published VAT controls.
+INFO  [alembic.runtime.migration] Running upgrade b2e9f0a1c364 -> c3f0a1b2d475, Allow signed period corrections and enforce declaration reconciliation.
+INFO  [alembic.runtime.migration] Running upgrade c3f0a1b2d475 -> d4a1b2c3e586, Add immutable VAT declaration export artifacts.
+INFO  [alembic.runtime.migration] Running upgrade d4a1b2c3e586 -> 230ce697c07a, harden accounting period state consistency
+INFO  [alembic.runtime.migration] Running upgrade 230ce697c07a -> af229fa18ec8, add opening balance provenance
+INFO  [alembic.runtime.migration] Running upgrade af229fa18ec8 -> bf330ab29fd9, Harden opening balance request identity and tenant-scoped journal provenance.
+INFO  [alembic.runtime.migration] Running upgrade bf330ab29fd9 -> c0441bc30ae0, Year-end lifecycle and journal provenance.
+INFO  [alembic.runtime.migration] Running upgrade c0441bc30ae0 -> d1552cd41bf1, Opening stock/debt provenance without duplicate GL.
+INFO  [alembic.runtime.migration] Running upgrade d1552cd41bf1 -> 0a3d68a376e7, add fixed asset foundation
+INFO  [alembic.runtime.migration] Running upgrade 0a3d68a376e7 -> e50a0439ab4c, add fixed asset directories and card history
+INFO  [alembic.runtime.migration] Running upgrade e50a0439ab4c -> 2f44d7201efe, add fixed asset acquisition costs
+INFO  [alembic.runtime.migration] Running upgrade 2f44d7201efe -> 760e17482bce, add fixed asset commissioning lifecycle
+INFO  [alembic.runtime.migration] Running upgrade 760e17482bce -> 8e124c09a671, Make commissioning journals exclusive of every other business source.
+INFO  [alembic.runtime.migration] Running upgrade 8e124c09a671 -> 2b49ee3de82f, add fixed asset opening balances
+INFO  [alembic.runtime.migration] Running upgrade 2b49ee3de82f -> 31458c806d54, add fixed asset depreciation
+INFO  [alembic.runtime.migration] Running upgrade 31458c806d54 -> ef9ed0b6e75b, add fixed asset movement status history
+INFO  [alembic.runtime.migration] Running upgrade ef9ed0b6e75b -> b0ea2ffa2b41, add fixed asset repair improvement lifecycle
+INFO  [alembic.runtime.migration] Running upgrade b0ea2ffa2b41 -> a33efad6aeaa, add fixed asset revaluation impairment lifecycle
+INFO  [alembic.runtime.migration] Running upgrade a33efad6aeaa -> 739f64c150c1, add fixed asset disposal lifecycle
+INFO  [alembic.runtime.migration] Running upgrade 739f64c150c1 -> 8fa12510c001, Allow depreciation reversals without allowing duplicate reversal events.
+INFO  [alembic.runtime.migration] Running upgrade 8fa12510c001 -> 8fa12510c002, Persist planned and actual output for monthly production depreciation.
+INFO  [alembic.runtime.migration] Running upgrade 8fa12510c002 -> 8fa12510c003, Record partial disposals and existing posted sale sources.
+INFO  [alembic.runtime.migration] Running upgrade 8fa12510c003 -> 8fa12510c004, Persist prospective useful-life changes on improvements.
+INFO  [alembic.runtime.migration] Running upgrade 8fa12510c004 -> 8fa12512c001, Preserve commissioning source allocations for historical FA reports.
+INFO  [alembic.runtime.migration] Running upgrade 8fa12512c001 -> d7de4f261aa2, add employee foundation
+INFO  [alembic.runtime.migration] Running upgrade d7de4f261aa2 -> d9dbfdb5fb99, add employment structure
+INFO  [alembic.runtime.migration] Running upgrade d9dbfdb5fb99 -> 1bace2452a82, repair employment contract
+INFO  [alembic.runtime.migration] Running upgrade 1bace2452a82 -> 13c2a7e9b001, Complete HR directories: source history, payment details and scoped access.
+INFO  [alembic.runtime.migration] Running upgrade 13c2a7e9b001 -> 7f3c91d42e10, add employee salary rates
+INFO  [alembic.runtime.migration] Running upgrade 7f3c91d42e10 -> 942689c3ff90, add time attendance foundation
+INFO  [alembic.runtime.migration] Running upgrade 942689c3ff90 -> 3ff0ec5e17e5, add leave request foundation
+INFO  [alembic.runtime.migration] Running upgrade 3ff0ec5e17e5 -> cbc034fccab3, repair leave request hr history constraint
+INFO  [alembic.runtime.migration] Running upgrade cbc034fccab3 -> 3fa9354d7a92, add payroll period input foundation
+INFO  [alembic.runtime.migration] Running upgrade 3fa9354d7a92 -> ba5bf40a8bc7, add payroll calculation foundation
+INFO  [alembic.runtime.migration] Running upgrade ba5bf40a8bc7 -> 36e215ca4492, add payroll salary slice time snapshots
+INFO  [alembic.runtime.migration] Running upgrade 36e215ca4492 -> 864b767fc1c7, add payroll statutory foundation
+INFO  [alembic.runtime.migration] Running upgrade 864b767fc1c7 -> 4b9db9df2485, add payroll payslip foundation
+INFO  [alembic.runtime.migration] Running upgrade 4b9db9df2485 -> 6c9f7e2a41bd, repair signed payroll adjustment rate
+INFO  [alembic.runtime.migration] Running upgrade 6c9f7e2a41bd -> 2895fbd3b558, add payroll accounting journal provenance
+INFO  [alembic.runtime.migration] Running upgrade 2895fbd3b558 -> 080a2cca7057, add payroll journal source exclusivity
+INFO  [alembic.runtime.migration] Running upgrade 080a2cca7057 -> ae1b3f877577, add payroll disbursement foundation
+INFO  [alembic.runtime.migration] Running upgrade ae1b3f877577 -> 13d4a7b8c001, Preserve the contractual full-month payroll denominator.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c001 -> 13d4a7b8c002, Distinguish primary and secondary employment.
+Revision ID: 13d4a7b8c002
+Revises: 13d4a7b8c001
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c002 -> 13d4a7b8c003, Idempotent partial payroll disbursements without rewriting existing amounts.
+Revision ID: 13d4a7b8c003
+Revises: 13d4a7b8c002
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c003 -> 13d4a7b8c004, Use the existing bank reconciliation ledger for payroll payouts.
+Revision ID: 13d4a7b8c004
+Revises: 13d4a7b8c003
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c004 -> 13d4a7b8c005, Preserve independent payroll payout recognition and reversal dates.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c005 -> 13d4a7b8c006, Documented employment events; no invented historical orders.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c006 -> 13d4a7b8c007, payroll opening inputs
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c007 -> 13d4a7b8c008, payroll earning supplements
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c008 -> b082b6582130, add payroll advance foundation
+INFO  [alembic.runtime.migration] Running upgrade b082b6582130 -> 83d21036fabe, repair payroll advance journal exclusivity
+INFO  [alembic.runtime.migration] Running upgrade 83d21036fabe -> d134d84efd5f, add payroll deduction instruction foundation
+INFO  [alembic.runtime.migration] Running upgrade d134d84efd5f -> 6d09b64d5f35, add payroll deduction result and payslip integration
+INFO  [alembic.runtime.migration] Running upgrade 6d09b64d5f35 -> 383a1d9fd6a6, add payroll deduction accounting provenance
+INFO  [alembic.runtime.migration] Running upgrade 383a1d9fd6a6 -> cc1d6654ac2b, repair payroll deduction result contract
+INFO  [alembic.runtime.migration] Running upgrade cc1d6654ac2b -> 45ebd7f03997, add payroll vacation financial foundation
+INFO  [alembic.runtime.migration] Running upgrade 45ebd7f03997 -> 3ac48a42b2b7, add vacation payroll line provenance
+INFO  [alembic.runtime.migration] Running upgrade 3ac48a42b2b7 -> 6a86a7979e8e, add payroll sick leave financial foundation
+INFO  [alembic.runtime.migration] Running upgrade 6a86a7979e8e -> 521ef6b24c56, add sick leave payroll line provenance
+INFO  [alembic.runtime.migration] Running upgrade 521ef6b24c56 -> ce93fa6854e9, align sick leave payroll line checks
+INFO  [alembic.runtime.migration] Running upgrade ce93fa6854e9 -> 02ea1abea587, align payroll manual adjustment checks
+INFO  [alembic.runtime.migration] Running upgrade 02ea1abea587 -> 840d5bc18de3, allow signed manual adjustment rate
+INFO  [alembic.runtime.migration] Running upgrade 840d5bc18de3 -> 5a4dbbc494b5, align payroll calculation line base checks
+INFO  [alembic.runtime.migration] Running upgrade 5a4dbbc494b5 -> 5b3e69885978, add payroll tax profile and statutory base rules
+INFO  [alembic.runtime.migration] Running upgrade 5b3e69885978 -> 66dbc02f1c35, add payroll statutory base provenance
+INFO  [alembic.runtime.migration] Running upgrade 66dbc02f1c35 -> e69c41b1db42, add payroll correction revision foundation
+INFO  [alembic.runtime.migration] Running upgrade e69c41b1db42 -> bb0425a7fbd6, add payroll regulatory reporting foundation
+INFO  [alembic.runtime.migration] Running upgrade bb0425a7fbd6 -> 13d4a7b8c009, Link advance payments to statement lines without losing reconciliation history.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c009 -> 13d4a7b8c010, Preserve advance calculation sources and dated individual statutory rates.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c010 -> 13d4a7b8c011, Snapshot monthly employee income and explicit social-benefit eligibility.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c011 -> 13d4a7b8c012, Add employee tax documentary evidence foundation.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c012 -> 13d4a7b8c013, Record reviewer and decision time for rejected tax evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c013 -> 13d4a7b8c014, Bind payroll tax policies to verified evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c014 -> 13d4a7b8c015, Store minimum-wage assessment and a separate guarantee earning.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c015 -> 13d4a7b8c016, Reviewed insurance service and attributed sick-pay assessment.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c016 -> 13d4a7b8c017, Attribute insurance receipts to recognized payroll receivables.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c017 -> 13d4a7b8c018, Allow existing disbursement lifecycle to settle opening net payroll debt.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c018 -> 13d4a7b8c019, Explicit no-history basis for first-day incapacity.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c019 -> 13d4a7b8c020, Attribute posted bank tax payments to recognized payroll liabilities.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c020 -> 13d4a7b8c021, Add payroll deduction legal evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c021 -> 13d4a7b8c022, Add payroll deduction legal-rule approval records.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c022 -> 13d4a7b8c023, Add immutable technical payroll deduction remainder ledger.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c023 -> 13d4a7b8c024, Phase 13 C4-B2 technical remittance schema.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c024 -> 13d4a7b8c025, Protect payroll deduction remittance history from TRUNCATE.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c025 -> 13d4a7b8c026, Protect referenced historical payroll sources.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c026 -> 13d4a7b8c027, Serialize salary-slice membership and seal calculation lines at commit.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c027 -> 13d4a7b8c028, Seal new correction bases; never attest pre-existing calculations.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c028 -> 13d4a7b8c029, Version and independently verify deduction recipient details.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c029 -> 13d4a7b8c030, Persist actual per-payment deductions and confirmed recipient remittances.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c030 -> 13d4a7b8c031, Preserve dated corrections of unused deduction assessments.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c031 -> 13d4a7b8c032, Recognize additional annual and parental social paid leave separately.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c032 -> 13d4a7b8c033, Add documented leave entitlement accounts and immutable day ledger.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c033 -> 13d4a7b8c034, Bind leave compensation to termination and payroll provenance.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c034 -> 13d4a7b8c035, Preserve compensation reversals and allow a corrected draft calculation.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c035 -> 13d4a7b8c036, Preserve documented salary substitution for vacation averages.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c036 -> 13d4a7b8c037, Document and preserve performance-bonus average allocation.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c037 -> 13d4a7b8c038, Preserve documented authorization for annual leave taken in advance.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c038 -> 13d4a7b8c039, Preserve the legal exemption from recovering unearned annual leave.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c039 -> 13d4a7b8c040, Immutable documented severance source, additive foundation.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c040 -> 13d4a7b8c041, Bind documented severance to immutable payroll calculation lines.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c041 -> 13d4a7b8c042, Immutable payroll severance statutory snapshots.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c042 -> 13d4a7b8c043, Advance tax remittance evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c043 -> 13d4a7b8c044, Dated statutory result-to-payroll income provenance.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c044 -> 13d4a7b8c045, Protect linked dated statutory evidence from mutation.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c045 -> 13d4a7b8c046, Seal linked dated statutory evidence against late inserts.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c046 -> 13d4a7b8c047, Add documented professional evidence for D5 preparation.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c047 -> 13d4a7b8c048, Enforce append-only professional evidence in PostgreSQL.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c048 -> 13d4a7b8c049, Add mutually exclusive bank or cash source to payroll disbursements.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c049 -> 13d4a7b8c050, Immutable payroll cash accounting account snapshot.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c050 -> 13d4a7b8c051, Payroll-specific cash document evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c051 -> 13d4a7b8c052, Evidence for per-desk physical cash opening declarations.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c052 -> 13d4a7b8c053, Independent review evidence for physical cash openings.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c053 -> 13d4a7b8c054, Historical cash account snapshot for ordinary Payment.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c054 -> 13d4a7b8c055, Reject unauthorised physical cash GL status transitions.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c055 -> 13d4a7b8c056, Protect posted journal creation and immutable GL lines.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c056 -> 13d4a7b8c057, Deferred reversal integrity for posted journal records.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c057 -> 13d4a7b8c058, Seal reversal journal lines at the transaction boundary.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c058 -> 13d4a7b8c059, Enforce immutable finalized journal headers.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c059 -> 13d4a7b8c060, Sick correction pending-review registry.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c060 -> 13d4a7b8c061, Append-only versions of corrected sick-pay sources.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c061 -> 13d4a7b8c062, Sick correction application and signed payroll revision ledger.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c062 -> 13d4a7b8c063, Confirmed sick-correction returns; no automatic employee recovery.
+Revision ID: 13d4a7b8c063
+Revises: 13d4a7b8c062
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c063 -> 13d4a7b8c064, Extend the shared financial correction ledger with immutable leave evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c064 -> 13d4a7b8c065, Support USC advance remittances and preserve their settlement evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c065 -> 13d4a7b8c066, Reviewed immutable attendance corrections and financial revision evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c066 -> 13d4a7b8c067, Independent earning-date evidence for signed manual payroll adjustments.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c067 -> 13d4a7b8c068, Versioned time-premium sources created by reviewed attendance corrections.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c068 -> 13d4a7b8c069, Reviewed medical calendars preserve original orders and require atomic evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c069 -> 13d4a7b8c070, Independent reviewed taxpayer identity for regulatory reporting.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c070 -> a2b29a729369, Persist immutable D5/D6 internal HR review snapshots.
+INFO  [alembic.runtime.migration] Running upgrade a2b29a729369 -> p13rpt261102a, Immutable internal D1/4DF correction snapshots.
+INFO  [alembic.runtime.migration] Running upgrade p13rpt261102a -> p13sev261103a, Persist documented postpayment severance correction cases.
+INFO  [alembic.runtime.migration] Running upgrade p13sev261103a -> p13sev261103b, Immutable severance financial correction proposals.
+INFO  [alembic.runtime.migration] Running upgrade p13sev261103b -> p13sev261103c, Source-bound draft severance adjustment journals.
+INFO  [alembic.runtime.migration] Running upgrade p13sev261103c -> p13sev261103d, Immutable independent severance review attestations.
+INFO  [alembic.runtime.migration] Running upgrade p13sev261103d -> p13exec261103, Require independently reviewed, fully posted postpayment severance revisions.
+INFO  [alembic.runtime.migration] Running upgrade p13exec261103 -> p13d6ev261104, Immutable reviewed D6 factual evidence, without normative mapping approval.
+INFO  [alembic.runtime.migration] Running upgrade p13d6ev261104 -> p13regint261105, Append-only internal four-form reconciliation snapshots.
+INFO  [alembic.runtime.migration] Running upgrade p13regint261105 -> p13own261105, Protect ownership of internal regulatory snapshots.
+INFO  [alembic.runtime.migration] Running upgrade p13own261105 -> p13d6grant261105, Allow runtime to read persisted D6 evidence.
+INFO  [alembic.runtime.migration] Running upgrade p13d6grant261105 -> p13wtalloc261107, Persist review-only payroll payment tax allocation candidates.
+INFO  [alembic.runtime.migration] Running upgrade p13wtalloc261107 -> p13wtrev261107, Append-only review and revocation events for payment-tax drafts.
+INFO  [alembic.runtime.migration] Running upgrade p13wtrev261107 -> p13wtcorr261107, Source-bound, append-only draft allocation corrections.
+INFO  [alembic.runtime.migration] Running upgrade p13wtcorr261107 -> p13wtevid261107, Persist immutable, unverified payment tax evidence references.
+INFO  [alembic.runtime.migration] Running upgrade p13wtevid261107 -> p13wtint261107, Immutable document-hash verification and independent review history.
+INFO  [alembic.runtime.migration] Running upgrade p13wtint261107 -> p13wtcust261107, Encrypted immutable payroll tax evidence custody.
+INFO  [alembic.runtime.migration] Running upgrade p13wtcust261107 -> p13custrole261108, Protect encrypted payroll tax custody with independent ownership.
+INFO  [alembic.runtime.migration] Running upgrade p13custrole261108 -> p13receipt261108, Append-only globally unique external payroll receipt registry.
+INFO  [alembic.runtime.migration] Running upgrade p13receipt261108 -> p13receiptbind261108, Bind external receipts to effective payroll evidence at insertion.
+INFO  [alembic.runtime.migration] Running upgrade p13receiptbind261108 -> p13receiptlife261109, Derive review-only external receipt lifecycle status.
+INFO  [alembic.runtime.migration] Running upgrade p13receiptlife261109 -> p13receiptacl261109, Restrict application receipt reads to the RETURNING id column.
+INFO  [alembic.runtime.migration] Running upgrade p13receiptacl261109 -> p13receiptlock261109, Allow protected receipt validation to lock source rows.
+INFO  [alembic.runtime.migration] Running upgrade p13receiptlock261109 -> p13receiptread261109, Review-only tenant receipt reader under an isolated DB role.
+INFO  [alembic.runtime.migration] Running upgrade p13receiptread261109 -> p13paidincome261115, Persist prospective payroll paid-income attribution without changing legacy data.
+INFO  [alembic.runtime.migration] Running upgrade p13paidincome261115 -> p13paidacl261116, Grant application access to immutable paid-income snapshots.
+INFO  [alembic.runtime.migration] Running upgrade p13paidacl261116 -> p13bankbatch261116, Persistent payroll bank batches and immutable allocations.
+INFO  [alembic.runtime.migration] Running upgrade p13bankbatch261116 -> p13agg261119, Immutable multi-contract internal correction snapshots.
+INFO  [alembic.runtime.migration] Running upgrade p13agg261119 -> p13ins261129, Additional documented ordinary-incapacity entitlements, Law 1105 art.17(1)(5).
+INFO  [alembic.runtime.migration] Running upgrade p13ins261129 -> p13care261129, Retain independently reviewed child-care medical evidence.
+INFO  [alembic.runtime.migration] Running upgrade p13care261129 -> p13ext261130, Retain independently reviewed external-employment medical evidence.
+INFO  [alembic.runtime.migration] Running upgrade p13ext261130 -> p13short261130, Reviewed actual earnings for employment without a completed reference month.
+INFO  [alembic.runtime.migration] Running upgrade p13short261130 -> p13empty261205, Retain reviewed absence proof for completed insurance reference months.
+INFO  [alembic.runtime.migration] Running upgrade p13empty261205 -> p13min261206, Retain reviewed proof for a minimum-wage insurance salary basis.
+INFO  [alembic.runtime.migration] Running upgrade p13min261206 -> p13ref261207, Preserve reviewed classifications for completed insurance reference months.
+INFO  [alembic.runtime.migration] Running upgrade p13ref261207 -> p13cal261207, Enforce per-contract medical review evidence without changing historical requests.

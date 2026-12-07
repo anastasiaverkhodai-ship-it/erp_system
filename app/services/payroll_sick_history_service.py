@@ -240,7 +240,10 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         request=await db.scalar(select(PayrollAttendanceCorrectionRequest).where(
             PayrollAttendanceCorrectionRequest.company_id==company_id,PayrollAttendanceCorrectionRequest.id==_calendar_request_id))
         calendar=request.payload.get('sick_calendar') if request else None
-        if (not calendar or request.created_by==calculated_by or calendar['insurance_evidence_id']!=insurance_evidence_id):
+        evidence_map=calendar.get('insurance_evidence_by_contract') if calendar else None
+        expected_evidence=(evidence_map.get(str(leave.employment_contract_id)) if evidence_map is not None
+            else calendar.get('insurance_evidence_id') if calendar else None)
+        if (not calendar or request.created_by==calculated_by or expected_evidence!=insurance_evidence_id):
             raise PayrollSickLeaveConflictError('Sick-calendar change requires matching independent review')
         if _calendar_change is not None:
             if calendar['original_sick_id']!=saved.id or _calendar_change!=calendar:

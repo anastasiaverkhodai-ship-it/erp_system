@@ -147,17 +147,19 @@ async def migrated_evidence_context(profile="payroll", audit_label=None):
      'payroll_regulatory_report_rows': ['payroll_calculation_id', 'payload_json'],
      'payroll_regulatory_reports': ['id'],
      'payroll_sick_leave_calculations': ['insurance_evidence_id', 'insurance_assessment']}
-    if profile in {"short_insurance", "reference_insurance", "contract_insurance_correction"}:
+    if profile in {"short_insurance", "reference_insurance", "contract_insurance_correction", "calendar_contract_insurance"}:
         tables=(*tables,"payroll_short_insurance_earnings","employee_salary_rates")
         inserts.update({"payroll_short_insurance_earnings","employee_salary_rates"})
         column_updates["employment_contracts"].extend(["employment_kind","work_arrangement"])
         column_updates["payroll_short_insurance_earnings"]=["earnings"]
-    if profile == "contract_insurance_correction":
+    if profile in {"contract_insurance_correction", "calendar_contract_insurance"}:
         # Atomic case correction reads and transitions its own request registry.
         tables=(*tables,"payroll_sick_corrections")
         inserts.update({"payroll_sick_corrections","payroll_sick_correction_applications","payroll_sick_payroll_revisions"})
         column_updates["payroll_sick_corrections"]=["status"]
-    if profile == "reference_insurance":
+    if profile == "calendar_contract_insurance":
+        inserts.update({"payroll_attendance_correction_requests", "payroll_attendance_corrections", "payroll_corrections"})
+    if profile in {"reference_insurance", "calendar_contract_insurance"}:
         # Completed ERP history reads attendance to reject unexplained absence.
         # SELECT only; the common fixture audits and restores the original ACL.
         tables=(*tables,"attendance_records")

@@ -198,6 +198,7 @@ async def apply_attendance_correction(db, *, company_id, request_id, actor_id):
                     request=request,changes=items,actor_id=actor_id)
             medical_application=await apply_sick_correction(db,company_id=company_id,
                 original_sick_id=calendar['original_sick_id'],insurance_evidence_id=calendar['insurance_evidence_id'],
+                insurance_evidence_by_contract=data.sick_calendar.insurance_evidence_by_contract,
                 correction_date=data.correction_date,request_key=f'attendance-calendar:{request.id}',
                 reason=data.reason,actor_id=actor_id,calendar_change=calendar,calendar_request_id=request.id,attendance_by_calculation=by_calculation)
             changes=[]
