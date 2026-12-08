@@ -73,6 +73,12 @@ async def load_approved_psp_claim_context(db, *, company_id, employee_id, income
     proof = select_claim_context(income_month=income_month, approved=approved, pending=pending,
                                  expected_anchor=claim_id)
     proof.update(company_id=company_id, employee_id=employee_id)
+    from app.services.payroll_psp_employment_episodes import load_employment_episode_proof, verified_employment_episode
+    employment = await load_employment_episode_proof(db, company_id=company_id, employee_id=employee_id,
+        income_month=income_month, claim_context=proof,
+        approved_claims={item.id: loaded[item.id][1].model_dump(mode='json') for item in approved})
+    if employment is not None:
+        proof.update(schema='psp-approved-claim-context-v3', employment_episode=employment)
     selected_id = proof['entitlement_claim_id']
     if selected_id is None:
         return PSPApprovedClaimContext(None, proof)
@@ -90,4 +96,5 @@ async def load_approved_psp_claim_context(db, *, company_id, employee_id, income
         events.append(VerifiedEvent(EventKind(event['kind']), day,
             event.get('subject_key', 'employee'), Category(event['category']) if event.get('category') else None,
             f"native-claim:{source_row.id};documents:" + ','.join(map(str, sorted(event['document_ids'])))))
-    return PSPApprovedClaimContext(replace(verified, events=tuple(events)), proof)
+    return PSPApprovedClaimContext(replace(verified, events=tuple(events),
+        employment_episode=verified_employment_episode(employment) if employment else None), proof)

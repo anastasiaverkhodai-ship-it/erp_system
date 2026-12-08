@@ -1,0 +1,29 @@
+{
+  "base": "8a05087acc3c86bf034741d483c6e819942e3bc6",
+  "root": "/tmp/erp_episodes_artifacts_checkpoint_20261208",
+  "files": {
+    "alembic/versions/p13pspepi261208_employment_episodes.py": "fe6bb1b89ea14b91662686e9a374911beb8a96d7b6a22b68ebb23fc92d275fb1",
+    "alembic/versions/p13regxml261208_internal_xml_artifacts.py": "ad10c2595304666e0d7a5107a1aab6e06b2619e390f4338d3a6f6d2c79cac3bf",
+    "app/api/v1/payroll_regulatory_artifacts.py": "4837fee693bc2b5b2bb2402f4a58fc6948395dce44b090ad74920fdbb950bbe0",
+    "app/api/v1/payroll_regulatory_reports.py": "bbf711d888c7c7ae91e0257791584ece9ca27dbd835ca07d2d819262a3607855",
+    "app/models/__init__.py": "87180a4713ed28776d96aff59ad9cb18238655e11ffccfc0c626bd4a18b7fd25",
+    "app/models/payroll_regulatory_artifact.py": "56c01ffcfbc31fb252aa53c28594eae070ebd4b2b382913bab54b2d6a50dcaf2",
+    "app/schemas/payroll_regulatory_artifact.py": "1ce053329759dade70c6d517eac1d257f80c150038cea9d4ed12f11a4dd72dc2",
+    "app/services/payroll_psp_claim_context.py": "834be1868c316e0c226921332452de80ae19b2826c13c3893599f2f2ea68b9e3",
+    "app/services/payroll_psp_employment_episodes.py": "0659e582de232f69b6cabb55dce533d5e55e1b534c3208ce7b74ac73e0989ee3",
+    "app/services/payroll_psp_resolver.py": "686e62151b9db2faefb0f126c80ca547dc455d3cd0060f9c63edd57ed3edfa1d",
+    "app/services/payroll_regulatory_artifact_service.py": "302ef44c88a6812647708af2b41cf1efa53be6a8d9df60929ad33e32a6316953",
+    "app/services/payroll_regulatory_artifact_source.py": "a774c1a98653f4d509ba06423cb41451c7e80e5b520092ffd34e91e8253c1d43",
+    "docs/normative_evidence/2026_12_08_completion/psp_employment_episodes/IMPLEMENTATION_REVIEW.md": "70d2b1d6af071e06a4c73878315c265729e6a9a6c701126949f6c6209faf18c0",
+    "docs/normative_evidence/2026_12_08_completion/psp_employment_episodes/sources.json": "da8c1aead89c44a7bb216f06a5f93faff158b77993ec85112d722ac20fd6c1be",
+    "docs/normative_evidence/2026_12_08_completion/psp_employment_episodes/zir43364_retained_web_extract.txt": "9058f6bacaa87cf65e0f334344509848ecb17268d7fa44c391cebf4bff00447f",
+    "tests/hr/payroll_migrated_evidence_fixtures.py": "1e5892f7cd087daac8f531a33f4ce9f159a8f7a07fc59ed9f266a69a361de574",
+    "tests/hr/test_payroll_psp_cutover_migration_postgresql.py": "a66ecf030f07ee7b8f06d41cc75ea2ddb9f7fdeeff0b4e87bf16c42e6ae4be63",
+    "tests/hr/test_payroll_psp_employment_episodes.py": "452b9254a87c550ed095adda77a82985f16b94a42a2bc2596f0332f86492994a",
+    "tests/hr/test_payroll_psp_employment_episodes_postgresql.py": "3e1a4ecf522139bf4164b32176812f5b515e9028180d12989921038f1d8d2c4f",
+    "tests/hr/test_payroll_regulatory_artifact.py": "a91341a5463d37888fbf68a5767f79449669bcd9f913df6d78fbd0d594f3c478",
+    "tests/hr/test_payroll_regulatory_artifact_api.py": "fd9820129a01cac7e13f3daf340d487970d6d5951959b9c00adb7b803f1e43cb",
+    "tests/hr/test_payroll_regulatory_artifact_cutover_postgresql.py": "65a993c11fb0ce52e1edc89a27d4442565417fa3e4d558b957690304e6228ba3",
+    "tests/hr/test_payroll_regulatory_artifact_postgresql.py": "7be981a2faca40290efc4c9a3d37e56891aa6f5d6aea87be9b3d7a43f35da88d"
+  }
+}

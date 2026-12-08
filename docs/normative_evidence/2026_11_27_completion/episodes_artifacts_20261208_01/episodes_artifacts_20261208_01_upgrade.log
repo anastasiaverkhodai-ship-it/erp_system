@@ -1,0 +1,619 @@
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 570696ec2a9e, create users table
+INFO  [alembic.runtime.migration] Running upgrade 570696ec2a9e -> 6a11a4ab04cc, add roles and permissions
+INFO  [alembic.runtime.migration] Running upgrade 6a11a4ab04cc -> 5bc2dd2b47e6, add audit logs
+INFO  [alembic.runtime.migration] Running upgrade 5bc2dd2b47e6 -> 8fc38dfabae1, initial ERP schema
+INFO  [alembic.runtime.migration] Running upgrade 8fc38dfabae1 -> eb59c29374ea, add user company access
+INFO  [alembic.runtime.migration] Running upgrade eb59c29374ea -> 7c32753f2e1b, add user company roles
+INFO  [alembic.runtime.migration] Running upgrade 7c32753f2e1b -> 4c1907cbee12, add user company role fields
+INFO  [alembic.runtime.migration] Running upgrade 4c1907cbee12 -> 86024dc29319, add accounting periods
+INFO  [alembic.runtime.migration] Running upgrade 86024dc29319 -> 2beb07811e15, add chart of accounts
+INFO  [alembic.runtime.migration] Running upgrade 2beb07811e15 -> f914fcaf6a2c, add warehouse document posting foundation
+INFO  [alembic.runtime.migration] Running upgrade f914fcaf6a2c -> 6c54ca4e0755, add stock balances
+INFO  [alembic.runtime.migration] Running upgrade 6c54ca4e0755 -> 591d804de977, add document reversal fields
+INFO  [alembic.runtime.migration] Running upgrade 591d804de977 -> 6a3480215744, add journal entries
+INFO  [alembic.runtime.migration] Running upgrade 6a3480215744 -> dac3ce15642a, add accounting rules
+INFO  [alembic.runtime.migration] Running upgrade dac3ce15642a -> 9ac7557673fb, add unique original journal entry per document
+INFO  [alembic.runtime.migration] Running upgrade 9ac7557673fb -> a270e5ffcd87, add accounting rule to journal entries
+INFO  [alembic.runtime.migration] Running upgrade a270e5ffcd87 -> 852d43704794, add accounting rule to documents
+INFO  [alembic.runtime.migration] Running upgrade 852d43704794 -> 35e427fb5c59, add fifo stock lots
+INFO  [alembic.runtime.migration] Running upgrade 35e427fb5c59 -> fa75caf97ad2, add inventory valuation method to companies
+INFO  [alembic.runtime.migration] Running upgrade fa75caf97ad2 -> eb070f26955f, add inventory cost entries
+INFO  [alembic.runtime.migration] Running upgrade eb070f26955f -> 6ea25f081a83, add moving average balance and increase inventory cost precision
+INFO  [alembic.runtime.migration] Running upgrade 6ea25f081a83 -> 88fb870cf382, add valuation amount to inventory cost entries
+INFO  [alembic.runtime.migration] Running upgrade 88fb870cf382 -> 5302a1c21aa7, add moving average movements
+INFO  [alembic.runtime.migration] Running upgrade 5302a1c21aa7 -> a4ca480338f2, add idempotency records
+INFO  [alembic.runtime.migration] Running upgrade a4ca480338f2 -> 5aa20880b132, add idempotency results
+INFO  [alembic.runtime.migration] Running upgrade 5aa20880b132 -> 964b751ba788, add outbox tables
+INFO  [alembic.runtime.migration] Running upgrade 964b751ba788 -> 19892558ab56, add outbox lease fields
+INFO  [alembic.runtime.migration] Running upgrade 19892558ab56 -> d970587f9d31, add recalculation requests
+INFO  [alembic.runtime.migration] Running upgrade d970587f9d31 -> 61b4a1c94429, add recalculation lease fields
+INFO  [alembic.runtime.migration] Running upgrade 61b4a1c94429 -> 727a8ac46f9d, extend accounts for ukrainian chart
+INFO  [alembic.runtime.migration] Running upgrade 727a8ac46f9d -> 701c01bcb132, protect account hierarchy by company
+INFO  [alembic.runtime.migration] Running upgrade 701c01bcb132 -> b8d4e2a1c6f0, add company chart of accounts template
+INFO  [alembic.runtime.migration] Running upgrade b8d4e2a1c6f0 -> 0dbf6ecffcd6, create counterparties
+INFO  [alembic.runtime.migration] Running upgrade 0dbf6ecffcd6 -> 13783d5f542a, create contracts
+INFO  [alembic.runtime.migration] Running upgrade 13783d5f542a -> 1ed0e8211fc7, create trade documents
+INFO  [alembic.runtime.migration] Running upgrade 1ed0e8211fc7 -> aff9cb99d26a, add persistent reservation movements
+INFO  [alembic.runtime.migration] Running upgrade aff9cb99d26a -> 152e2100aa38, add persistent trade fulfillment
+INFO  [alembic.runtime.migration] Running upgrade 152e2100aa38 -> 7f4c2a91d8e3, allow receipt trade fulfillments
+INFO  [alembic.runtime.migration] Running upgrade 7f4c2a91d8e3 -> e4a8c1d2f9b6, add counterparty open items
+INFO  [alembic.runtime.migration] Running upgrade e4a8c1d2f9b6 -> b0a3b206bd82, add invoice fulfillment allocations
+INFO  [alembic.runtime.migration] Running upgrade b0a3b206bd82 -> 84019bf78180, add payments and settlement allocations
+INFO  [alembic.runtime.migration] Running upgrade 84019bf78180 -> 9098606a8126, add payment accounting sources to journal entries
+INFO  [alembic.runtime.migration] Running upgrade 9098606a8126 -> 041c0168af79, add persistent tax calculations
+INFO  [alembic.runtime.migration] Running upgrade 041c0168af79 -> ec24630a3445, add persistent tax recognition events
+INFO  [alembic.runtime.migration] Running upgrade ec24630a3445 -> f4a88520bed5, add trade line vat configuration
+INFO  [alembic.runtime.migration] Running upgrade f4a88520bed5 -> ea89bcd571ae, add trade line tax price mode
+INFO  [alembic.runtime.migration] Running upgrade ea89bcd571ae -> a09dad8c4dea, allow tax recognition source adjustments
+INFO  [alembic.runtime.migration] Running upgrade a09dad8c4dea -> 769e783aca5b, add tax recognition journal entry source
+INFO  [alembic.runtime.migration] Running upgrade 769e783aca5b -> c3f5a71b9d20, seed inventory-only sales fulfillment accounting rule
+INFO  [alembic.runtime.migration] Running upgrade c3f5a71b9d20 -> b664d727d446, add sales recognition events
+INFO  [alembic.runtime.migration] Running upgrade b664d727d446 -> d54e8c2a71f3, add sales recognition journal entry source
+INFO  [alembic.runtime.migration] Running upgrade d54e8c2a71f3 -> dc753d0ca487, add vat advance bridge events
+INFO  [alembic.runtime.migration] Running upgrade dc753d0ca487 -> 009c26582643, add vat advance bridge journal entry source
+INFO  [alembic.runtime.migration] Running upgrade 009c26582643 -> 147c44d3f4f1, add tax credit evidence
+INFO  [alembic.runtime.migration] Running upgrade 147c44d3f4f1 -> b8cad71d9a7e, add tax credit evidence effective date
+INFO  [alembic.runtime.migration] Running upgrade b8cad71d9a7e -> 2dd0eaff8351, link tax recognition to tax credit evidence
+INFO  [alembic.runtime.migration] Running upgrade 2dd0eaff8351 -> badc72a56036, add input vat fulfillment bridge event
+INFO  [alembic.runtime.migration] Running upgrade badc72a56036 -> c1f3a8d42e71, add INPUT VAT fulfillment bridge journal source
+INFO  [alembic.runtime.migration] Running upgrade c1f3a8d42e71 -> d6b8a4c2e913, add supplier advance clearing event
+INFO  [alembic.runtime.migration] Running upgrade d6b8a4c2e913 -> e7c9f1a5b204, add supplier advance clearing journal source
+INFO  [alembic.runtime.migration] Running upgrade e7c9f1a5b204 -> f4c2a9e7d118, add customer advance clearing event
+INFO  [alembic.runtime.migration] Running upgrade f4c2a9e7d118 -> b7d4e2c9a631, add customer advance clearing journal source
+INFO  [alembic.runtime.migration] Running upgrade b7d4e2c9a631 -> e3f7c9a1b624, add trade return correction events
+INFO  [alembic.runtime.migration] Running upgrade e3f7c9a1b624 -> a61d8c3e5f90, add sales return recognition events
+INFO  [alembic.runtime.migration] Running upgrade a61d8c3e5f90 -> c8e5d2a7f419, add sales return recognition journal source
+INFO  [alembic.runtime.migration] Running upgrade c8e5d2a7f419 -> d4f7a9b2c601, add sales return cost restoration events
+INFO  [alembic.runtime.migration] Running upgrade d4f7a9b2c601 -> f2c6a8d1e704, add sales return cost restoration journal source
+INFO  [alembic.runtime.migration] Running upgrade f2c6a8d1e704 -> a9c4e7b2d615, add purchase return recognition events
+INFO  [alembic.runtime.migration] Running upgrade a9c4e7b2d615 -> b74d9e2c6a31, add purchase return recognition journal source
+INFO  [alembic.runtime.migration] Running upgrade b74d9e2c6a31 -> 9c7ffc7a2182, add purchase return vat adjustment events
+INFO  [alembic.runtime.migration] Running upgrade 9c7ffc7a2182 -> 3e637bacc962, add purchase return vat adjustment journal source
+INFO  [alembic.runtime.migration] Running upgrade 3e637bacc962 -> afb3ab4c5db3, add purchase return input vat credit correction event
+INFO  [alembic.runtime.migration] Running upgrade afb3ab4c5db3 -> bfbfb3452765, add purchase return input vat credit correction journal source
+INFO  [alembic.runtime.migration] Running upgrade bfbfb3452765 -> c0f1a7e9d432, add purchase value correction allocation events
+INFO  [alembic.runtime.migration] Running upgrade c0f1a7e9d432 -> e48e53066ae3, add purchase value correction fifo impact events
+INFO  [alembic.runtime.migration] Running upgrade e48e53066ae3 -> f7a4c2d19b63, add PVC FIFO impact journal source
+INFO  [alembic.runtime.migration] Running upgrade f7a4c2d19b63 -> a91c4f2e7d10, add pvc moving average replay events
+INFO  [alembic.runtime.migration] Running upgrade a91c4f2e7d10 -> c3d8e7f41a62, add PVC moving-average replay journal source
+INFO  [alembic.runtime.migration] Running upgrade c3d8e7f41a62 -> d91f6a2c4e70, add PVC VAT and RK lifecycle
+INFO  [alembic.runtime.migration] Running upgrade d91f6a2c4e70 -> f4c2a91b7e63, add warehouse transfer and inventory count
+INFO  [alembic.runtime.migration] Running upgrade f4c2a91b7e63 -> b7a1c4e2d903, add bank accounts
+INFO  [alembic.runtime.migration] Running upgrade b7a1c4e2d903 -> c8d2e5f4a701, add bank statements
+INFO  [alembic.runtime.migration] Running upgrade c8d2e5f4a701 -> d4f6a8b2c913, add bank statement reconciliations
+INFO  [alembic.runtime.migration] Running upgrade d4f6a8b2c913 -> e5b7c9d1a024, immutable bank reconciliation reversals
+INFO  [alembic.runtime.migration] Running upgrade e5b7c9d1a024 -> f6c8d0e2b135, add payment bank account source
+INFO  [alembic.runtime.migration] Running upgrade f6c8d0e2b135 -> a7d9e1f3c246, add cash desks
+INFO  [alembic.runtime.migration] Running upgrade a7d9e1f3c246 -> b8e0f2a4d357, add cash documents and payment cash source
+INFO  [alembic.runtime.migration] Running upgrade b8e0f2a4d357 -> c9e1f4a6b802, add persistent pricing master
+INFO  [alembic.runtime.migration] Running upgrade c9e1f4a6b802 -> d4f2a7c9e613, add product base uom
+INFO  [alembic.runtime.migration] Running upgrade d4f2a7c9e613 -> e6a3c8f1b724, add sales price provenance
+INFO  [alembic.runtime.migration] Running upgrade e6a3c8f1b724 -> f7b4d9e2c835, add sales line discount snapshot
+INFO  [alembic.runtime.migration] Running upgrade f7b4d9e2c835 -> a8c5e1d4f902, add sales commercial policy
+INFO  [alembic.runtime.migration] Running upgrade a8c5e1d4f902 -> b9d6f2a4c713, add purchase landed cost foundation
+INFO  [alembic.runtime.migration] Running upgrade b9d6f2a4c713 -> c0e7a3b5d824, Add expense-source linkage and immutable landed-cost valuation.
+INFO  [alembic.runtime.migration] Running upgrade c0e7a3b5d824 -> d1f8b4c6e935, Add immutable supplier quotation terms for purchase comparison.
+INFO  [alembic.runtime.migration] Running upgrade d1f8b4c6e935 -> e2a9c5d7f046, add effective dated VAT settings and line legal basis
+INFO  [alembic.runtime.migration] Running upgrade e2a9c5d7f046 -> f3bac6e8a157, add order linked VAT advances and transfer history
+INFO  [alembic.runtime.migration] Running upgrade f3bac6e8a157 -> a4cbd7f9b268, add attested input VAT credit claims
+INFO  [alembic.runtime.migration] Running upgrade a4cbd7f9b268 -> c7e1f3a9b604, add tax invoice foundation
+INFO  [alembic.runtime.migration] Running upgrade c7e1f3a9b604 -> e6b4a9c2d731, add canonical tax invoice corrections
+INFO  [alembic.runtime.migration] Running upgrade e6b4a9c2d731 -> a1d8e9f0b253, Complete RK metadata, registration party and OUTPUT tax posting contract.
+INFO  [alembic.runtime.migration] Running upgrade e6b4a9c2d731 -> f7c8d9e0a142, add VAT declaration foundation
+INFO  [alembic.runtime.migration] Running upgrade f7c8d9e0a142, a1d8e9f0b253 -> b2e9f0a1c364, Merge local declaration work with independently published VAT controls.
+INFO  [alembic.runtime.migration] Running upgrade b2e9f0a1c364 -> c3f0a1b2d475, Allow signed period corrections and enforce declaration reconciliation.
+INFO  [alembic.runtime.migration] Running upgrade c3f0a1b2d475 -> d4a1b2c3e586, Add immutable VAT declaration export artifacts.
+INFO  [alembic.runtime.migration] Running upgrade d4a1b2c3e586 -> 230ce697c07a, harden accounting period state consistency
+INFO  [alembic.runtime.migration] Running upgrade 230ce697c07a -> af229fa18ec8, add opening balance provenance
+INFO  [alembic.runtime.migration] Running upgrade af229fa18ec8 -> bf330ab29fd9, Harden opening balance request identity and tenant-scoped journal provenance.
+INFO  [alembic.runtime.migration] Running upgrade bf330ab29fd9 -> c0441bc30ae0, Year-end lifecycle and journal provenance.
+INFO  [alembic.runtime.migration] Running upgrade c0441bc30ae0 -> d1552cd41bf1, Opening stock/debt provenance without duplicate GL.
+INFO  [alembic.runtime.migration] Running upgrade d1552cd41bf1 -> 0a3d68a376e7, add fixed asset foundation
+INFO  [alembic.runtime.migration] Running upgrade 0a3d68a376e7 -> e50a0439ab4c, add fixed asset directories and card history
+INFO  [alembic.runtime.migration] Running upgrade e50a0439ab4c -> 2f44d7201efe, add fixed asset acquisition costs
+INFO  [alembic.runtime.migration] Running upgrade 2f44d7201efe -> 760e17482bce, add fixed asset commissioning lifecycle
+INFO  [alembic.runtime.migration] Running upgrade 760e17482bce -> 8e124c09a671, Make commissioning journals exclusive of every other business source.
+INFO  [alembic.runtime.migration] Running upgrade 8e124c09a671 -> 2b49ee3de82f, add fixed asset opening balances
+INFO  [alembic.runtime.migration] Running upgrade 2b49ee3de82f -> 31458c806d54, add fixed asset depreciation
+INFO  [alembic.runtime.migration] Running upgrade 31458c806d54 -> ef9ed0b6e75b, add fixed asset movement status history
+INFO  [alembic.runtime.migration] Running upgrade ef9ed0b6e75b -> b0ea2ffa2b41, add fixed asset repair improvement lifecycle
+INFO  [alembic.runtime.migration] Running upgrade b0ea2ffa2b41 -> a33efad6aeaa, add fixed asset revaluation impairment lifecycle
+INFO  [alembic.runtime.migration] Running upgrade a33efad6aeaa -> 739f64c150c1, add fixed asset disposal lifecycle
+INFO  [alembic.runtime.migration] Running upgrade 739f64c150c1 -> 8fa12510c001, Allow depreciation reversals without allowing duplicate reversal events.
+INFO  [alembic.runtime.migration] Running upgrade 8fa12510c001 -> 8fa12510c002, Persist planned and actual output for monthly production depreciation.
+INFO  [alembic.runtime.migration] Running upgrade 8fa12510c002 -> 8fa12510c003, Record partial disposals and existing posted sale sources.
+INFO  [alembic.runtime.migration] Running upgrade 8fa12510c003 -> 8fa12510c004, Persist prospective useful-life changes on improvements.
+INFO  [alembic.runtime.migration] Running upgrade 8fa12510c004 -> 8fa12512c001, Preserve commissioning source allocations for historical FA reports.
+INFO  [alembic.runtime.migration] Running upgrade 8fa12512c001 -> d7de4f261aa2, add employee foundation
+INFO  [alembic.runtime.migration] Running upgrade d7de4f261aa2 -> d9dbfdb5fb99, add employment structure
+INFO  [alembic.runtime.migration] Running upgrade d9dbfdb5fb99 -> 1bace2452a82, repair employment contract
+INFO  [alembic.runtime.migration] Running upgrade 1bace2452a82 -> 13c2a7e9b001, Complete HR directories: source history, payment details and scoped access.
+INFO  [alembic.runtime.migration] Running upgrade 13c2a7e9b001 -> 7f3c91d42e10, add employee salary rates
+INFO  [alembic.runtime.migration] Running upgrade 7f3c91d42e10 -> 942689c3ff90, add time attendance foundation
+INFO  [alembic.runtime.migration] Running upgrade 942689c3ff90 -> 3ff0ec5e17e5, add leave request foundation
+INFO  [alembic.runtime.migration] Running upgrade 3ff0ec5e17e5 -> cbc034fccab3, repair leave request hr history constraint
+INFO  [alembic.runtime.migration] Running upgrade cbc034fccab3 -> 3fa9354d7a92, add payroll period input foundation
+INFO  [alembic.runtime.migration] Running upgrade 3fa9354d7a92 -> ba5bf40a8bc7, add payroll calculation foundation
+INFO  [alembic.runtime.migration] Running upgrade ba5bf40a8bc7 -> 36e215ca4492, add payroll salary slice time snapshots
+INFO  [alembic.runtime.migration] Running upgrade 36e215ca4492 -> 864b767fc1c7, add payroll statutory foundation
+INFO  [alembic.runtime.migration] Running upgrade 864b767fc1c7 -> 4b9db9df2485, add payroll payslip foundation
+INFO  [alembic.runtime.migration] Running upgrade 4b9db9df2485 -> 6c9f7e2a41bd, repair signed payroll adjustment rate
+INFO  [alembic.runtime.migration] Running upgrade 6c9f7e2a41bd -> 2895fbd3b558, add payroll accounting journal provenance
+INFO  [alembic.runtime.migration] Running upgrade 2895fbd3b558 -> 080a2cca7057, add payroll journal source exclusivity
+INFO  [alembic.runtime.migration] Running upgrade 080a2cca7057 -> ae1b3f877577, add payroll disbursement foundation
+INFO  [alembic.runtime.migration] Running upgrade ae1b3f877577 -> 13d4a7b8c001, Preserve the contractual full-month payroll denominator.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c001 -> 13d4a7b8c002, Distinguish primary and secondary employment.
+Revision ID: 13d4a7b8c002
+Revises: 13d4a7b8c001
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c002 -> 13d4a7b8c003, Idempotent partial payroll disbursements without rewriting existing amounts.
+Revision ID: 13d4a7b8c003
+Revises: 13d4a7b8c002
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c003 -> 13d4a7b8c004, Use the existing bank reconciliation ledger for payroll payouts.
+Revision ID: 13d4a7b8c004
+Revises: 13d4a7b8c003
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c004 -> 13d4a7b8c005, Preserve independent payroll payout recognition and reversal dates.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c005 -> 13d4a7b8c006, Documented employment events; no invented historical orders.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c006 -> 13d4a7b8c007, payroll opening inputs
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c007 -> 13d4a7b8c008, payroll earning supplements
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c008 -> b082b6582130, add payroll advance foundation
+INFO  [alembic.runtime.migration] Running upgrade b082b6582130 -> 83d21036fabe, repair payroll advance journal exclusivity
+INFO  [alembic.runtime.migration] Running upgrade 83d21036fabe -> d134d84efd5f, add payroll deduction instruction foundation
+INFO  [alembic.runtime.migration] Running upgrade d134d84efd5f -> 6d09b64d5f35, add payroll deduction result and payslip integration
+INFO  [alembic.runtime.migration] Running upgrade 6d09b64d5f35 -> 383a1d9fd6a6, add payroll deduction accounting provenance
+INFO  [alembic.runtime.migration] Running upgrade 383a1d9fd6a6 -> cc1d6654ac2b, repair payroll deduction result contract
+INFO  [alembic.runtime.migration] Running upgrade cc1d6654ac2b -> 45ebd7f03997, add payroll vacation financial foundation
+INFO  [alembic.runtime.migration] Running upgrade 45ebd7f03997 -> 3ac48a42b2b7, add vacation payroll line provenance
+INFO  [alembic.runtime.migration] Running upgrade 3ac48a42b2b7 -> 6a86a7979e8e, add payroll sick leave financial foundation
+INFO  [alembic.runtime.migration] Running upgrade 6a86a7979e8e -> 521ef6b24c56, add sick leave payroll line provenance
+INFO  [alembic.runtime.migration] Running upgrade 521ef6b24c56 -> ce93fa6854e9, align sick leave payroll line checks
+INFO  [alembic.runtime.migration] Running upgrade ce93fa6854e9 -> 02ea1abea587, align payroll manual adjustment checks
+INFO  [alembic.runtime.migration] Running upgrade 02ea1abea587 -> 840d5bc18de3, allow signed manual adjustment rate
+INFO  [alembic.runtime.migration] Running upgrade 840d5bc18de3 -> 5a4dbbc494b5, align payroll calculation line base checks
+INFO  [alembic.runtime.migration] Running upgrade 5a4dbbc494b5 -> 5b3e69885978, add payroll tax profile and statutory base rules
+INFO  [alembic.runtime.migration] Running upgrade 5b3e69885978 -> 66dbc02f1c35, add payroll statutory base provenance
+INFO  [alembic.runtime.migration] Running upgrade 66dbc02f1c35 -> e69c41b1db42, add payroll correction revision foundation
+INFO  [alembic.runtime.migration] Running upgrade e69c41b1db42 -> bb0425a7fbd6, add payroll regulatory reporting foundation
+INFO  [alembic.runtime.migration] Running upgrade bb0425a7fbd6 -> 13d4a7b8c009, Link advance payments to statement lines without losing reconciliation history.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c009 -> 13d4a7b8c010, Preserve advance calculation sources and dated individual statutory rates.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c010 -> 13d4a7b8c011, Snapshot monthly employee income and explicit social-benefit eligibility.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c011 -> 13d4a7b8c012, Add employee tax documentary evidence foundation.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c012 -> 13d4a7b8c013, Record reviewer and decision time for rejected tax evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c013 -> 13d4a7b8c014, Bind payroll tax policies to verified evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c014 -> 13d4a7b8c015, Store minimum-wage assessment and a separate guarantee earning.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c015 -> 13d4a7b8c016, Reviewed insurance service and attributed sick-pay assessment.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c016 -> 13d4a7b8c017, Attribute insurance receipts to recognized payroll receivables.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c017 -> 13d4a7b8c018, Allow existing disbursement lifecycle to settle opening net payroll debt.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c018 -> 13d4a7b8c019, Explicit no-history basis for first-day incapacity.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c019 -> 13d4a7b8c020, Attribute posted bank tax payments to recognized payroll liabilities.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c020 -> 13d4a7b8c021, Add payroll deduction legal evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c021 -> 13d4a7b8c022, Add payroll deduction legal-rule approval records.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c022 -> 13d4a7b8c023, Add immutable technical payroll deduction remainder ledger.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c023 -> 13d4a7b8c024, Phase 13 C4-B2 technical remittance schema.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c024 -> 13d4a7b8c025, Protect payroll deduction remittance history from TRUNCATE.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c025 -> 13d4a7b8c026, Protect referenced historical payroll sources.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c026 -> 13d4a7b8c027, Serialize salary-slice membership and seal calculation lines at commit.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c027 -> 13d4a7b8c028, Seal new correction bases; never attest pre-existing calculations.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c028 -> 13d4a7b8c029, Version and independently verify deduction recipient details.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c029 -> 13d4a7b8c030, Persist actual per-payment deductions and confirmed recipient remittances.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c030 -> 13d4a7b8c031, Preserve dated corrections of unused deduction assessments.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c031 -> 13d4a7b8c032, Recognize additional annual and parental social paid leave separately.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c032 -> 13d4a7b8c033, Add documented leave entitlement accounts and immutable day ledger.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c033 -> 13d4a7b8c034, Bind leave compensation to termination and payroll provenance.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c034 -> 13d4a7b8c035, Preserve compensation reversals and allow a corrected draft calculation.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c035 -> 13d4a7b8c036, Preserve documented salary substitution for vacation averages.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c036 -> 13d4a7b8c037, Document and preserve performance-bonus average allocation.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c037 -> 13d4a7b8c038, Preserve documented authorization for annual leave taken in advance.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c038 -> 13d4a7b8c039, Preserve the legal exemption from recovering unearned annual leave.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c039 -> 13d4a7b8c040, Immutable documented severance source, additive foundation.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c040 -> 13d4a7b8c041, Bind documented severance to immutable payroll calculation lines.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c041 -> 13d4a7b8c042, Immutable payroll severance statutory snapshots.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c042 -> 13d4a7b8c043, Advance tax remittance evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c043 -> 13d4a7b8c044, Dated statutory result-to-payroll income provenance.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c044 -> 13d4a7b8c045, Protect linked dated statutory evidence from mutation.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c045 -> 13d4a7b8c046, Seal linked dated statutory evidence against late inserts.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c046 -> 13d4a7b8c047, Add documented professional evidence for D5 preparation.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c047 -> 13d4a7b8c048, Enforce append-only professional evidence in PostgreSQL.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c048 -> 13d4a7b8c049, Add mutually exclusive bank or cash source to payroll disbursements.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c049 -> 13d4a7b8c050, Immutable payroll cash accounting account snapshot.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c050 -> 13d4a7b8c051, Payroll-specific cash document evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c051 -> 13d4a7b8c052, Evidence for per-desk physical cash opening declarations.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c052 -> 13d4a7b8c053, Independent review evidence for physical cash openings.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c053 -> 13d4a7b8c054, Historical cash account snapshot for ordinary Payment.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c054 -> 13d4a7b8c055, Reject unauthorised physical cash GL status transitions.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c055 -> 13d4a7b8c056, Protect posted journal creation and immutable GL lines.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c056 -> 13d4a7b8c057, Deferred reversal integrity for posted journal records.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c057 -> 13d4a7b8c058, Seal reversal journal lines at the transaction boundary.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c058 -> 13d4a7b8c059, Enforce immutable finalized journal headers.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c059 -> 13d4a7b8c060, Sick correction pending-review registry.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c060 -> 13d4a7b8c061, Append-only versions of corrected sick-pay sources.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c061 -> 13d4a7b8c062, Sick correction application and signed payroll revision ledger.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c062 -> 13d4a7b8c063, Confirmed sick-correction returns; no automatic employee recovery.
+Revision ID: 13d4a7b8c063
+Revises: 13d4a7b8c062
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c063 -> 13d4a7b8c064, Extend the shared financial correction ledger with immutable leave evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c064 -> 13d4a7b8c065, Support USC advance remittances and preserve their settlement evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c065 -> 13d4a7b8c066, Reviewed immutable attendance corrections and financial revision evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c066 -> 13d4a7b8c067, Independent earning-date evidence for signed manual payroll adjustments.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c067 -> 13d4a7b8c068, Versioned time-premium sources created by reviewed attendance corrections.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c068 -> 13d4a7b8c069, Reviewed medical calendars preserve original orders and require atomic evidence.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c069 -> 13d4a7b8c070, Independent reviewed taxpayer identity for regulatory reporting.
+INFO  [alembic.runtime.migration] Running upgrade 13d4a7b8c070 -> a2b29a729369, Persist immutable D5/D6 internal HR review snapshots.
+INFO  [alembic.runtime.migration] Running upgrade a2b29a729369 -> p13rpt261102a, Immutable internal D1/4DF correction snapshots.
+INFO  [alembic.runtime.migration] Running upgrade p13rpt261102a -> p13sev261103a, Persist documented postpayment severance correction cases.
+INFO  [alembic.runtime.migration] Running upgrade p13sev261103a -> p13sev261103b, Immutable severance financial correction proposals.
+INFO  [alembic.runtime.migration] Running upgrade p13sev261103b -> p13sev261103c, Source-bound draft severance adjustment journals.
+INFO  [alembic.runtime.migration] Running upgrade p13sev261103c -> p13sev261103d, Immutable independent severance review attestations.
+INFO  [alembic.runtime.migration] Running upgrade p13sev261103d -> p13exec261103, Require independently reviewed, fully posted postpayment severance revisions.
+INFO  [alembic.runtime.migration] Running upgrade p13exec261103 -> p13d6ev261104, Immutable reviewed D6 factual evidence, without normative mapping approval.
+INFO  [alembic.runtime.migration] Running upgrade p13d6ev261104 -> p13regint261105, Append-only internal four-form reconciliation snapshots.
+INFO  [alembic.runtime.migration] Running upgrade p13regint261105 -> p13own261105, Protect ownership of internal regulatory snapshots.
+INFO  [alembic.runtime.migration] Running upgrade p13own261105 -> p13d6grant261105, Allow runtime to read persisted D6 evidence.
+INFO  [alembic.runtime.migration] Running upgrade p13d6grant261105 -> p13wtalloc261107, Persist review-only payroll payment tax allocation candidates.
+INFO  [alembic.runtime.migration] Running upgrade p13wtalloc261107 -> p13wtrev261107, Append-only review and revocation events for payment-tax drafts.
+INFO  [alembic.runtime.migration] Running upgrade p13wtrev261107 -> p13wtcorr261107, Source-bound, append-only draft allocation corrections.
+INFO  [alembic.runtime.migration] Running upgrade p13wtcorr261107 -> p13wtevid261107, Persist immutable, unverified payment tax evidence references.
+INFO  [alembic.runtime.migration] Running upgrade p13wtevid261107 -> p13wtint261107, Immutable document-hash verification and independent review history.
+INFO  [alembic.runtime.migration] Running upgrade p13wtint261107 -> p13wtcust261107, Encrypted immutable payroll tax evidence custody.
+INFO  [alembic.runtime.migration] Running upgrade p13wtcust261107 -> p13custrole261108, Protect encrypted payroll tax custody with independent ownership.
+INFO  [alembic.runtime.migration] Running upgrade p13custrole261108 -> p13receipt261108, Append-only globally unique external payroll receipt registry.
+INFO  [alembic.runtime.migration] Running upgrade p13receipt261108 -> p13receiptbind261108, Bind external receipts to effective payroll evidence at insertion.
+INFO  [alembic.runtime.migration] Running upgrade p13receiptbind261108 -> p13receiptlife261109, Derive review-only external receipt lifecycle status.
+INFO  [alembic.runtime.migration] Running upgrade p13receiptlife261109 -> p13receiptacl261109, Restrict application receipt reads to the RETURNING id column.
+INFO  [alembic.runtime.migration] Running upgrade p13receiptacl261109 -> p13receiptlock261109, Allow protected receipt validation to lock source rows.
+INFO  [alembic.runtime.migration] Running upgrade p13receiptlock261109 -> p13receiptread261109, Review-only tenant receipt reader under an isolated DB role.
+INFO  [alembic.runtime.migration] Running upgrade p13receiptread261109 -> p13paidincome261115, Persist prospective payroll paid-income attribution without changing legacy data.
+INFO  [alembic.runtime.migration] Running upgrade p13paidincome261115 -> p13paidacl261116, Grant application access to immutable paid-income snapshots.
+INFO  [alembic.runtime.migration] Running upgrade p13paidacl261116 -> p13bankbatch261116, Persistent payroll bank batches and immutable allocations.
+INFO  [alembic.runtime.migration] Running upgrade p13bankbatch261116 -> p13agg261119, Immutable multi-contract internal correction snapshots.
+INFO  [alembic.runtime.migration] Running upgrade p13agg261119 -> p13ins261129, Additional documented ordinary-incapacity entitlements, Law 1105 art.17(1)(5).
+INFO  [alembic.runtime.migration] Running upgrade p13ins261129 -> p13care261129, Retain independently reviewed child-care medical evidence.
+INFO  [alembic.runtime.migration] Running upgrade p13care261129 -> p13ext261130, Retain independently reviewed external-employment medical evidence.
+INFO  [alembic.runtime.migration] Running upgrade p13ext261130 -> p13short261130, Reviewed actual earnings for employment without a completed reference month.
+INFO  [alembic.runtime.migration] Running upgrade p13short261130 -> p13empty261205, Retain reviewed absence proof for completed insurance reference months.
+INFO  [alembic.runtime.migration] Running upgrade p13empty261205 -> p13min261206, Retain reviewed proof for a minimum-wage insurance salary basis.
+INFO  [alembic.runtime.migration] Running upgrade p13min261206 -> p13ref261207, Preserve reviewed classifications for completed insurance reference months.
+INFO  [alembic.runtime.migration] Running upgrade p13ref261207 -> p13cal261207, Enforce per-contract medical review evidence without changing historical requests.
+INFO  [alembic.runtime.migration] Running upgrade p13cal261207 -> p13taxpol261207, Append-only, independently reviewed employee-month tax-policy corrections.
+INFO  [alembic.runtime.migration] Running upgrade p13taxpol261207 -> p13psp261208, Authoritative PSP document/claim and employee-month provenance (scratch).
+INFO  [alembic.runtime.migration] Running upgrade p13psp261208 -> p13psprecalc261208, Reviewed PSP lifecycle and complete mandatory recalculation batches.
+INFO  [alembic.runtime.migration] Running upgrade p13psprecalc261208 -> p13minmonth261208, Independent complete employee-month minimum-wage corrections (scratch).
+INFO  [alembic.runtime.migration] Running upgrade p13minmonth261208 -> p13incomecls261208, Reviewed signed ordinary-salary classification, preserving date-only history.
+INFO  [alembic.runtime.migration] Running upgrade p13incomecls261208 -> p13pspepi261208, Native employer episodes for PSP; old source contexts remain retained.
+INFO  [alembic.runtime.migration] Running upgrade p13pspepi261208 -> p13regxml261208, Retain source-bound internal XML without changing normative generation gates.
+Traceback (most recent call last):
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1817, in _execute_context
+    context = constructor(
+              ^^^^^^^^^^^^
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 1417, in _init_compiled
+    compiled.construct_params(
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/compiler.py", line 1970, in construct_params
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.InvalidRequestError: A value is required for bind parameter '1' (Background on this error at: https://sqlalche.me/e/20/cd3x)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/__main__.py", line 4, in <module>
+    main(prog="alembic")
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/config.py", line 1039, in main
+    CommandLine(prog=prog).main(argv=argv)
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/config.py", line 1029, in main
+    self.run_cmd(cfg, options)
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/config.py", line 963, in run_cmd
+    fn(
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/command.py", line 487, in upgrade
+    script.run_env()
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/script/base.py", line 550, in run_env
+    util.load_python_file(self.dir, "env.py")
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/util/pyfiles.py", line 114, in load_python_file
+    module = load_module_py(module_id, path)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/util/pyfiles.py", line 132, in load_module_py
+    spec.loader.exec_module(module)  # type: ignore
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/Users/anastasia/Projects/erp_system/alembic/env.py", line 131, in <module>
+    run_migrations_online()
+  File "/Users/anastasia/Projects/erp_system/alembic/env.py", line 125, in run_migrations_online
+    asyncio.run(run_async_migrations())
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py", line 194, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/base_events.py", line 687, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/Users/anastasia/Projects/erp_system/alembic/env.py", line 117, in run_async_migrations
+    await connection.run_sync(
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/ext/asyncio/engine.py", line 888, in run_sync
+    return await greenlet_spawn(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/util/_concurrency_py3k.py", line 203, in greenlet_spawn
+    result = context.switch(value)
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anastasia/Projects/erp_system/alembic/env.py", line 106, in do_run_migrations
+    context.run_migrations()
+  File "<string>", line 8, in run_migrations
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/runtime/environment.py", line 967, in run_migrations
+    self.get_context().run_migrations(**kw)
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/runtime/migration.py", line 621, in run_migrations
+    step.migration_fn(**kw)
+  File "/Users/anastasia/Projects/erp_system/alembic/versions/p13regxml261208_internal_xml_artifacts.py", line 406, in upgrade
+    op.execute(INSERT_GUARD)
+  File "<string>", line 8, in execute
+  File "<string>", line 3, in execute
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/operations/ops.py", line 2645, in execute
+    return operations.invoke(op)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/operations/base.py", line 448, in invoke
+    return fn(self, operation)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/operations/toimpl.py", line 259, in execute_sql
+    operations.migration_context.impl.execute(
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/ddl/impl.py", line 259, in execute
+    self._exec(sql, execution_options)
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/alembic/ddl/impl.py", line 252, in _exec
+    return conn.execute(construct, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1421, in execute
+    return meth(
+           ^^^^^
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1643, in _execute_clauseelement
+    ret = self._execute_context(
+          ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1823, in _execute_context
+    self._handle_dbapi_exception(
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 2365, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/engine/base.py", line 1817, in _execute_context
+    context = constructor(
+              ^^^^^^^^^^^^
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/engine/default.py", line 1417, in _init_compiled
+    compiled.construct_params(
+  File "/Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/compiler.py", line 1970, in construct_params
+    raise exc.InvalidRequestError(
+sqlalchemy.exc.StatementError: (sqlalchemy.exc.InvalidRequestError) A value is required for bind parameter '1'
+[SQL: 
+CREATE FUNCTION erp_regxml_insert() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE
+ p payroll_periods%ROWTYPE; r payroll_regulatory_reports%ROWTYPE; co companies%ROWTYPE;
+ prior payroll_regulatory_artifacts%ROWTYPE; s jsonb; fullpacket jsonb; packet jsonb; item jsonb; v jsonb;
+ expected_ids jsonb; expected_contracts jsonb; expected_employees jsonb; ids integer[];
+ employee integer; expected numeric; h text; n integer; tag text; key text; doc xml;
+ actualrows jsonb; wantedrows jsonb := '[]'::jsonb; oldrows jsonb; newrows jsonb; x jsonb;
+ tax_component text; expected_count integer; found_count integer; native_decision jsonb; expected_codes jsonb; selected_categories jsonb;
+BEGIN
+ SELECT * INTO STRICT co FROM companies WHERE id=NEW.company_id FOR UPDATE;
+ SELECT * INTO STRICT p FROM payroll_periods WHERE company_id=NEW.company_id AND id=NEW.payroll_period_id FOR UPDATE;
+ SELECT * INTO STRICT r FROM payroll_regulatory_reports WHERE company_id=NEW.company_id AND id=NEW.report_id FOR UPDATE;
+ IF r.report_kind<>'4df' OR r.status<>'draft' OR r.payroll_period_id<>p.id OR NEW.report_kind<>'4df'
+    OR p.status<>'finalized' OR p.start_date<>date_trunc('month',p.start_date)::date
+    OR p.end_date<>(date_trunc('month',p.start_date)+interval '1 month - 1 day')::date
+    OR p.start_date<'2026-07-01' OR p.year<>extract(year FROM p.start_date) OR p.month<>extract(month FROM p.start_date)
+    OR EXISTS(SELECT 1 FROM payroll_regulatory_report_rows WHERE company_id=NEW.company_id AND payroll_regulatory_report_id=r.id) THEN
+   RAISE EXCEPTION 'Internal XML requires exact finalized full-month draft report scope';
+ END IF;
+ SELECT * INTO prior FROM payroll_regulatory_artifacts WHERE company_id=NEW.company_id
+   AND payroll_period_id=p.id AND report_kind=NEW.report_kind ORDER BY version DESC LIMIT 1;
+ IF (prior.id IS NULL AND (NEW.version<>1 OR NEW.previous_artifact_id IS NOT NULL OR NEW.document_type<>'original'))
+    OR (prior.id IS NOT NULL AND (NEW.version<>prior.version+1 OR NEW.previous_artifact_id IS DISTINCT FROM prior.id
+      OR NEW.previous_sha256 IS DISTINCT FROM prior.artifact_sha256 OR NEW.document_type NOT IN ('new','correction'))) THEN
+   RAISE EXCEPTION 'Exact latest internal XML predecessor required';
+ END IF;
+ s:=NEW.source_snapshot; fullpacket:=s->'original_packet'; packet:=NEW.manifest->'emitted_packet';
+ IF NEW.status<>'internal_review_only' OR NEW.request_sha256 IS DISTINCT FROM erp_psp_digest(NEW.request)
+   OR NEW.source_sha256 IS DISTINCT FROM erp_psp_digest(s)
+   OR NEW.artifact_sha256 IS DISTINCT FROM erp_psp_digest(NEW.manifest)
+   OR NEW.xml_sha256 IS DISTINCT FROM encode(sha256(NEW.xml_bytes),'hex')
+   OR NEW.request->>'request_key' IS DISTINCT FROM NEW.request_key
+   OR (NEW.request->>'report_id')::integer IS DISTINCT FROM NEW.report_id
+   OR NEW.request->>'document_type' IS DISTINCT FROM NEW.document_type
+   OR (NEW.request->>'previous_artifact_id')::integer IS DISTINCT FROM NEW.previous_artifact_id
+   OR s->>'schema' IS DISTINCT FROM 'payroll-regulatory-artifact-source-v1'
+   OR s->>'official_generation' IS DISTINCT FROM 'BLOCKED' OR s->'statutory_mapping_approved' IS DISTINCT FROM 'false'::jsonb
+   OR NEW.manifest->>'schema' IS DISTINCT FROM 'payroll-internal-xml-artifact-v1'
+   OR NEW.manifest->>'official_generation' IS DISTINCT FROM 'BLOCKED'
+   OR NEW.manifest->'statutory_mapping_approved' IS DISTINCT FROM 'false'::jsonb
+   OR NEW.manifest->'regulator_accepted' IS DISTINCT FROM 'false'::jsonb THEN
+   RAISE EXCEPTION 'Internal XML integrity or filing guard mismatch';
+ END IF;
+ IF (s->>'company_id')::integer IS DISTINCT FROM NEW.company_id OR (s->>'payroll_period_id')::integer IS DISTINCT FROM p.id
+   OR s->>'report_kind' IS DISTINCT FROM NEW.report_kind OR s->>'reporting_month' IS DISTINCT FROM to_char(p.start_date,'YYYY-MM')
+   OR s#>>'{company,name}' IS DISTINCT FROM co.name OR s#>>'{company,edrpou}' IS DISTINCT FROM co.edrpou
+   OR s#>>'{header,company_name}' IS DISTINCT FROM co.name OR s#>>'{header,company_tax_number}' IS DISTINCT FROM co.edrpou
+   OR (s#>>'{period,start_date}')::date IS DISTINCT FROM p.start_date OR (s#>>'{period,end_date}')::date IS DISTINCT FROM p.end_date
+   OR s#>>'{period,status}' IS DISTINCT FROM 'finalized' THEN
+   RAISE EXCEPTION 'Native company/header/period snapshot mismatch';
+ END IF;
+ FOREACH key IN ARRAY ARRAY['company_id','payroll_period_id','report_id','report_kind','version','document_type',
+     'previous_artifact_id','previous_sha256','request_sha256','source_sha256','xml_sha256'] LOOP
+   IF NEW.manifest->key IS DISTINCT FROM to_jsonb(NEW)->key THEN RAISE EXCEPTION 'Artifact manifest envelope mismatch'; END IF;
+ END LOOP;
+ SELECT coalesce(jsonb_agg(c.id ORDER BY c.id),'[]'::jsonb),array_agg(c.id ORDER BY c.id) INTO expected_ids,ids
+ FROM payroll_calculations c WHERE c.company_id=NEW.company_id AND c.payroll_period_id=p.id
+   AND (c.revision=1 OR EXISTS(SELECT 1 FROM payroll_corrections pc WHERE pc.company_id=c.company_id AND pc.replacement_payroll_calculation_id=c.id))
+   AND NOT EXISTS(SELECT 1 FROM payroll_corrections pc WHERE pc.company_id=c.company_id AND pc.original_payroll_calculation_id=c.id);
+ SELECT coalesce(jsonb_agg(c.id ORDER BY c.id),'[]'::jsonb) INTO expected_contracts
+ FROM employment_contracts c WHERE c.company_id=NEW.company_id AND c.status<>'cancelled'
+   AND c.start_date<=p.end_date AND (c.end_date IS NULL OR c.end_date>=p.start_date);
+ SELECT coalesce(jsonb_agg(e ORDER BY e),'[]'::jsonb) INTO expected_employees FROM (
+   SELECT DISTINCT c.employee_id AS e FROM employment_contracts c WHERE c.company_id=NEW.company_id
+     AND c.id IN (SELECT value::integer FROM jsonb_array_elements_text(expected_contracts))) z;
+ IF expected_ids='[]'::jsonb OR s->'calculation_ids' IS DISTINCT FROM expected_ids
+   OR s->'contract_ids' IS DISTINCT FROM expected_contracts OR s->'employee_ids' IS DISTINCT FROM expected_employees
+   OR jsonb_array_length(expected_ids)<>jsonb_array_length(expected_contracts)
+   OR (SELECT jsonb_agg(c.employment_contract_id ORDER BY c.employment_contract_id) FROM payroll_calculations c WHERE c.id=ANY(ids) AND c.company_id=NEW.company_id) IS DISTINCT FROM expected_contracts
+   OR EXISTS(SELECT 1 FROM employment_contracts c WHERE c.company_id=NEW.company_id
+      AND c.id IN (SELECT value::integer FROM jsonb_array_elements_text(expected_contracts))
+      AND (c.contract_type<>'standard' OR c.employment_kind IS NULL OR c.employment_kind NOT IN ('primary','internal_secondary','external_secondary')))
+   OR (s#>>'{header,employment_count}')::integer IS DISTINCT FROM jsonb_array_length(expected_employees)
+   OR s#>>'{header,civil_contract_count}' IS DISTINCT FROM '0' THEN
+   RAISE EXCEPTION 'Exact complete native company payroll membership required';
+ END IF;
+ IF (SELECT jsonb_agg(identity_key::integer ORDER BY identity_key::integer) FROM jsonb_each(NEW.request->'identity_review_ids') AS identity_map(identity_key,review_id)) IS DISTINCT FROM expected_employees THEN
+   RAISE EXCEPTION 'Exact independently reviewed employee identity membership required';
+ END IF;
+ FOR item IN SELECT value FROM jsonb_array_elements(s->'psp_proofs') LOOP
+   SELECT decision INTO STRICT native_decision FROM payroll_psp_monthly_decisions WHERE company_id=NEW.company_id AND id=(item->>'decision_id')::integer;
+   IF (native_decision#>>'{entitlement,applied}')::numeric=0 THEN expected_codes:='[]'::jsonb;
+   ELSE
+     IF native_decision->>'mode'<>'AUTHORITATIVE_CLAIM' THEN RAISE EXCEPTION 'Classified authoritative PSP source required'; END IF;
+     SELECT value->'categories' INTO STRICT selected_categories FROM jsonb_array_elements(native_decision#>'{entitlement,candidates}')
+       WHERE value->>'key'=native_decision#>>'{entitlement,selected_key}' AND value->'applicable'='true'::jsonb;
+     SELECT jsonb_agg(code ORDER BY code) INTO expected_codes FROM (
+       SELECT DISTINCT CASE value WHEN 'base' THEN '01' WHEN 'children_two_plus' THEN '04'
+         WHEN 'single_parent_child' THEN '02' WHEN 'disabled_child' THEN '02' WHEN 'chornobyl_1_2' THEN '02'
+         WHEN 'student_no_budget_stipend' THEN '02' WHEN 'disability_i_ii' THEN '02'
+         WHEN 'lifelong_human_rights_scholar' THEN '02' WHEN 'combat_abroad' THEN '02'
+         WHEN 'highest_awards' THEN '03' WHEN 'wwii_or_disabled_combat_abroad' THEN '03'
+         WHEN 'nazi_persecution_or_rehabilitated' THEN '03' WHEN 'forced_removal' THEN '03' WHEN 'leningrad_blockade' THEN '03'
+         ELSE NULL END code FROM jsonb_array_elements_text(selected_categories)) codes;
+   END IF;
+   IF item->'candidate_codes' IS DISTINCT FROM expected_codes
+      OR (item->>'benefit_applied')::numeric IS DISTINCT FROM (native_decision#>>'{entitlement,applied}')::numeric THEN
+      RAISE EXCEPTION 'PSP candidate codes disagree with retained native category'; END IF;
+   IF NOT EXISTS(SELECT 1 FROM payroll_psp_monthly_decisions d WHERE d.company_id=NEW.company_id
+     AND d.id=(item->>'decision_id')::integer AND d.employee_id=(item->>'employee_id')::integer AND d.payroll_period_id=p.id
+     AND d.decision_sha256=item->>'decision_sha256' AND d.source_scope_sha256=item->>'source_scope_sha256'
+     AND d.source_snapshot->'calculation_ids'=item->'calculation_ids'
+     AND d.source_scope_sha256=erp_psp_digest(d.source_snapshot) AND d.decision_sha256=erp_psp_digest(d.decision))
+     OR item->>'proof_sha256' IS DISTINCT FROM erp_psp_digest(item-'proof_sha256') THEN
+       RAISE EXCEPTION 'Retained native PSP source fingerprint mismatch';
+   END IF;
+ END LOOP;
+ IF (SELECT jsonb_agg((value->>'employee_id')::integer ORDER BY (value->>'employee_id')::integer) FROM jsonb_array_elements(s->'psp_proofs')) IS DISTINCT FROM expected_employees THEN
+   RAISE EXCEPTION 'Complete unique PSP employee set required';
+ END IF;
+ FOREACH key IN ARRAY ARRAY['original_packet'] LOOP
+   IF fullpacket->>'packet_sha256' IS DISTINCT FROM erp_psp_digest(fullpacket-'packet_sha256')
+      OR fullpacket->>'report_type' IS DISTINCT FROM 'original' OR fullpacket->>'official_generation' IS DISTINCT FROM 'BLOCKED'
+      OR fullpacket->'statutory_mapping_approved' IS DISTINCT FROM 'false'::jsonb
+      OR (fullpacket->>'company_id')::integer IS DISTINCT FROM NEW.company_id
+      OR (fullpacket->>'payroll_period_id')::integer IS DISTINCT FROM p.id
+      OR fullpacket->>'income_month' IS DISTINCT FROM s->>'reporting_month' THEN
+      RAISE EXCEPTION 'Full original source packet integrity mismatch';
+   END IF;
+ END LOOP;
+ SELECT jsonb_agg((value->>'employee_id')::integer ORDER BY (value->>'employee_id')::integer) INTO actualrows
+   FROM jsonb_array_elements(fullpacket->'rows') WHERE value->>'role'='financial';
+ IF actualrows IS DISTINCT FROM expected_employees THEN RAISE EXCEPTION 'Exactly one financial owner per employee required'; END IF;
+ IF jsonb_array_length(fullpacket->'rows')<>(SELECT sum(CASE WHEN value->'candidate_codes'='["02","04"]'::jsonb THEN 2 ELSE 1 END) FROM jsonb_array_elements(s->'psp_proofs')) THEN RAISE EXCEPTION 'Missing or duplicate physical PSP candidate row'; END IF;
+ FOR item IN SELECT value FROM jsonb_array_elements(fullpacket->'rows') LOOP
+   employee:=(item->>'employee_id')::integer; v:=item->'values';
+   SELECT value->'candidate_codes' INTO STRICT expected_codes FROM jsonb_array_elements(s->'psp_proofs') WHERE (value->>'employee_id')::integer=employee;
+   IF (item->>'role'='financial' AND v->>'tax_relief_code' IS DISTINCT FROM expected_codes->>0) OR (item->>'role'='additional_relief_candidate' AND expected_codes<>'["02","04"]'::jsonb) THEN RAISE EXCEPTION 'Physical PSP code differs from native candidate proof'; END IF;
+   IF NOT EXISTS(SELECT 1 FROM payroll_taxpayer_identity_reviews i JOIN employees e ON e.company_id=i.company_id AND e.id=i.employee_id
+      WHERE i.company_id=NEW.company_id AND i.employee_id=employee AND i.id=(NEW.request#>>ARRAY['identity_review_ids',employee::text])::integer
+      AND i.tax_number=v->>'taxpayer_identity' AND i.tax_number=e.tax_number AND i.review_status='verified'
+      AND i.reviewed_by IS NOT NULL AND i.reviewed_at IS NOT NULL AND i.reviewed_by<>i.created_by
+      AND i.valid_from<=p.start_date AND (i.valid_to IS NULL OR i.valid_to>=p.end_date)) THEN
+     RAISE EXCEPTION 'Invalid native independently reviewed taxpayer identity';
+   END IF;
+   IF v->>'income_code' IS DISTINCT FROM '101' THEN RAISE EXCEPTION 'Unsupported internal salary income classification'; END IF;
+   IF item->>'role'='financial' THEN
+     SELECT sum(sr.gross_amount) INTO expected FROM payroll_statutory_results sr
+       JOIN payroll_calculations c ON c.company_id=sr.company_id AND c.id=sr.payroll_calculation_id
+       JOIN employment_contracts ec ON ec.company_id=c.company_id AND ec.id=c.employment_contract_id
+       WHERE sr.company_id=NEW.company_id AND c.id=ANY(ids) AND ec.employee_id=employee;
+     IF (v->>'gross_accrued')::numeric IS DISTINCT FROM expected THEN RAISE EXCEPTION 'Artifact gross differs from statutory sources'; END IF;
+     FOREACH tax_component IN ARRAY ARRAY['personal_income_tax','military_levy'] LOOP
+       SELECT sum(sl.amount) INTO expected FROM payroll_statutory_result_lines sl
+         JOIN payroll_statutory_results sr ON sr.company_id=sl.company_id AND sr.id=sl.payroll_statutory_result_id
+         JOIN payroll_calculations c ON c.company_id=sr.company_id AND c.id=sr.payroll_calculation_id
+         JOIN employment_contracts ec ON ec.company_id=c.company_id AND ec.id=c.employment_contract_id
+         WHERE sl.company_id=NEW.company_id AND c.id=ANY(ids) AND ec.employee_id=employee AND sl.component=tax_component;
+       key:=CASE WHEN tax_component='personal_income_tax' THEN 'pit_accrued' ELSE 'levy_accrued' END;
+       IF (v->>key)::numeric IS DISTINCT FROM expected THEN RAISE EXCEPTION 'Artifact tax differs from native statutory component'; END IF;
+     END LOOP;
+     IF (v->>'gross_paid')::numeric IS DISTINCT FROM (s#>>ARRAY['paid_income','totals',employee::text])::numeric THEN
+       RAISE EXCEPTION 'Artifact gross-paid differs from native payment witness';
+     END IF;
+   ELSIF item->>'role'='additional_relief_candidate' THEN
+     IF v IS DISTINCT FROM jsonb_build_object('taxpayer_identity',v->>'taxpayer_identity','income_code','101','tax_relief_code','04') THEN
+       RAISE EXCEPTION 'Additional PSP candidate must have no duplicated financial cells';
+     END IF;
+   ELSE RAISE EXCEPTION 'Unknown artifact row role'; END IF;
+ END LOOP;
+ IF packet->>'packet_sha256' IS DISTINCT FROM erp_psp_digest(packet-'packet_sha256')
+   OR packet->>'official_generation' IS DISTINCT FROM 'BLOCKED' OR packet->'statutory_mapping_approved' IS DISTINCT FROM 'false'::jsonb
+   OR packet->>'report_type' IS DISTINCT FROM NEW.document_type THEN RAISE EXCEPTION 'Emitted packet integrity mismatch'; END IF;
+ IF prior.id IS NULL THEN
+   IF packet IS DISTINCT FROM fullpacket THEN RAISE EXCEPTION 'Original emitted packet must equal full sources'; END IF;
+ ELSE
+   FOR employee IN SELECT DISTINCT (value->>'employee_id')::integer FROM jsonb_array_elements(
+     (prior.source_snapshot#>'{original_packet,rows}') || (fullpacket->'rows')) ORDER BY 1 LOOP
+     SELECT coalesce(jsonb_agg(value ORDER BY ord),'[]'::jsonb) INTO oldrows FROM jsonb_array_elements(prior.source_snapshot#>'{original_packet,rows}') WITH ORDINALITY t(value,ord) WHERE (value->>'employee_id')::integer=employee;
+     SELECT coalesce(jsonb_agg(value ORDER BY ord),'[]'::jsonb) INTO newrows FROM jsonb_array_elements(fullpacket->'rows') WITH ORDINALITY t(value,ord) WHERE (value->>'employee_id')::integer=employee;
+     IF (SELECT jsonb_agg(value->'values') FROM jsonb_array_elements(oldrows)) IS DISTINCT FROM (SELECT jsonb_agg(value->'values') FROM jsonb_array_elements(newrows)) THEN
+       FOR x IN SELECT value FROM jsonb_array_elements(oldrows) LOOP wantedrows:=wantedrows||jsonb_build_array(jsonb_build_object('employee_id',employee,'role',x->>'role','values',(x->'values')||'{"correction_marker"$1}'::jsonb)); END LOOP;
+       FOR x IN SELECT value FROM jsonb_array_elements(newrows) LOOP wantedrows:=wantedrows||jsonb_build_array(jsonb_build_object('employee_id',employee,'role',x->>'role','values',(x->'values')||'{"correction_marker"$2}'::jsonb)); END LOOP;
+     END IF;
+   END LOOP;
+   SELECT jsonb_agg(jsonb_build_object('employee_id',value->'employee_id','role',value->>'role','values',value->'values') ORDER BY ord) INTO actualrows FROM jsonb_array_elements(packet->'rows') WITH ORDINALITY t(value,ord);
+   IF wantedrows='[]'::jsonb OR actualrows IS DISTINCT FROM wantedrows THEN RAISE EXCEPTION 'Correction must contain exact retained old and current changed rows'; END IF;
+ END IF;
+ PERFORM erp_regxml_financial(s,NEW.company_id,p.id);
+ h:=convert_from(NEW.xml_bytes,'UTF8');
+ IF h ~* '<![[:space:]]*(DOCTYPE|ENTITY)' THEN RAISE EXCEPTION 'Internal XML cannot contain external declarations'; END IF;
+ doc:=xmlparse(document h);
+ IF erp_regxml_cell(doc,'DECLARHEAD','TIN',NULL) IS DISTINCT FROM co.edrpou
+   OR erp_regxml_cell(doc,'DECLARBODY','HTIN',NULL) IS DISTINCT FROM co.edrpou
+   OR erp_regxml_cell(doc,'DECLARHEAD','PERIOD_MONTH',NULL) IS DISTINCT FROM p.month::text
+   OR erp_regxml_cell(doc,'DECLARHEAD','PERIOD_YEAR',NULL) IS DISTINCT FROM p.year::text
+   OR erp_regxml_cell(doc,'DECLARHEAD','C_DOC_SUB',NULL) IS DISTINCT FROM '104'
+   OR erp_regxml_cell(doc,'DECLARHEAD','C_DOC_VER',NULL) IS DISTINCT FROM '11'
+   OR erp_regxml_cell(doc,'DECLARHEAD','C_DOC_STAN',NULL) IS DISTINCT FROM (CASE NEW.document_type WHEN 'original' THEN '1' WHEN 'new' THEN '2' ELSE '3' END) THEN
+   RAISE EXCEPTION 'XML document identity or type differs from source envelope';
+ END IF;
+ FOR key,tag IN SELECT * FROM (VALUES ('company_name','HNAME'),('company_tax_number','HTIN'),('director_identity','HKBOS'),('director_name','HBOS'),('accountant_identity','HKBUH'),('accountant_name','HBUH'),('territorial_code','HKATOTTG'),('employment_count','R00G01I'),('civil_contract_count','R00G02I'),('report_number','HNUM')) q(k,t) LOOP
+   IF erp_regxml_cell(doc,'DECLARBODY',tag,NULL) IS DISTINCT FROM coalesce(s->'header'->>key,'') THEN RAISE EXCEPTION 'XML header differs from retained declaration'; END IF;
+ END LOOP;
+ IF erp_regxml_cell(doc,'DECLARHEAD','C_STI_ORIG',NULL) IS DISTINCT FROM NEW.request->>'tax_office_code'
+  OR erp_regxml_cell(doc,'DECLARBODY','HFILL',NULL) IS DISTINCT FROM to_char((NEW.request#>>'{header,filing_date}')::date,'DDMMYYYY')
+  OR (NEW.request#>>'{header,filing_date}')::date<p.end_date
+  OR NEW.manifest#>>'{render,document_sha256}' IS DISTINCT FROM NEW.xml_sha256 THEN RAISE EXCEPTION 'Retained header/date/document hash mismatch'; END IF;
+ n:=0;
+ FOR item IN SELECT value FROM jsonb_array_elements(packet->'rows') LOOP
+   n:=n+1; v:=item->'values';
+   FOR key,tag IN SELECT * FROM (VALUES
+     ('taxpayer_identity','T1RXXXXG02'),('gross_accrued','T1RXXXXG03A'),('gross_paid','T1RXXXXG03'),
+     ('pit_accrued','T1RXXXXG04A'),('pit_remitted','T1RXXXXG04'),('levy_accrued','T1RXXXXG5A'),('levy_remitted','T1RXXXXG5'),
+     ('income_code','T1RXXXXG05'),('tax_relief_code','T1RXXXXG08'),('correction_marker','T1RXXXXG09')) q(k,t) LOOP
+     h:=erp_regxml_cell(doc,'DECLARBODY',tag,n);
+     IF h IS DISTINCT FROM coalesce(v->>key,'') THEN RAISE EXCEPTION 'XML physical row differs from source projection: %',key; END IF;
+   END LOOP;
+   FOR key,tag IN SELECT * FROM (VALUES ('hire_date','T1RXXXXG06D'),('termination_date','T1RXXXXG07D')) q(k,t) LOOP
+     IF erp_regxml_cell(doc,'DECLARBODY',tag,n) IS DISTINCT FROM coalesce(to_char((v->>key)::date,'DDMMYYYY'),'') THEN RAISE EXCEPTION 'XML employment date differs from native projection'; END IF;
+   END LOOP;
+ END LOOP;
+ IF (xpath('count(/DECLAR/DECLARBODY/T1RXXXXG02)',doc))[1]::text::numeric<>n
+    OR n IS DISTINCT FROM (NEW.manifest#>>'{render,row_count}')::integer THEN RAISE EXCEPTION 'XML row membership mismatch'; END IF;
+ -- Verify emitted physical totals independently from signed correction deltas.
+ FOR key,tag IN SELECT * FROM (VALUES ('gross_accrued','R01G03A'),('gross_paid','R01G03'),
+   ('pit_accrued','R01G04A'),('pit_remitted','R01G04'),('levy_accrued','R01G5A'),('levy_remitted','R01G5')) q(k,t) LOOP
+   SELECT sum((value->'values'->>key)::numeric) INTO expected FROM jsonb_array_elements(packet->'rows');
+   IF (erp_regxml_cell(doc,'DECLARBODY',tag,NULL))::numeric IS DISTINCT FROM expected THEN
+     RAISE EXCEPTION 'XML physical total differs from its emitted rows'; END IF;
+   SELECT sum((value->'values'->>key)::numeric * CASE WHEN value#>>'{values,correction_marker}'='1' THEN -1 ELSE 1 END)
+     INTO expected FROM jsonb_array_elements(packet->'rows');
+   IF (packet->'source_totals'->>key)::numeric IS DISTINCT FROM expected THEN
+     RAISE EXCEPTION 'Signed report correction does not reconcile'; END IF;
+   SELECT sum((value->'values'->>key)::numeric) INTO expected FROM jsonb_array_elements(fullpacket->'rows');
+   IF (fullpacket->'source_totals'->>key)::numeric IS DISTINCT FROM expected THEN
+     RAISE EXCEPTION 'Full original source packet totals do not reconcile'; END IF;
+ END LOOP;
+ RETURN NEW;
+END $$
+]
+[parameters: [immutabledict({})]]
+(Background on this error at: https://sqlalche.me/e/20/cd3x)

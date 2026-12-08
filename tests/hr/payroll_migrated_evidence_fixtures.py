@@ -309,6 +309,15 @@ async def migrated_evidence_context(profile="payroll", audit_label=None):
         column_updates["payroll_statutory_base_rules"] = ["benefit_amount", "rule_code", "updated_at"]
         column_updates["payroll_employee_tax_profiles"] = ["benefit_code", "updated_at"]
         column_updates["payroll_employee_tax_evidence"] = ["verification_status", "verified_by", "verified_at", "updated_at"]
+    if profile == "regulatory_artifact":
+        # Owner seeds only this test's synthetic source in an outer rollback.
+        # The runtime operation only reads legacy sources and locks three rows;
+        # its INSERT/sequence rights on the new artifact table come from the
+        # real migration. No source INSERT, payload UPDATE or broad UPDATE.
+        tables = tuple(sorted(set(tables) | {"payroll_taxpayer_identity_reviews"}))
+        inserts = set()
+        column_updates = {name: ["id"] for name in (
+            "companies", "payroll_periods", "payroll_regulatory_reports")}
     deletes, truncates = set(), set()
     if profile in ("advance_financial", "bank_batch", "payout_bank", "cross_calculation"):
         deletes.add("bank_statement_reconciliation_active_links")

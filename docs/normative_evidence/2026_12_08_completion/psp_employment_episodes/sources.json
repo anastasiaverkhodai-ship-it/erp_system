@@ -1,0 +1,21 @@
+[
+  {
+    "url": "https://if.tax.gov.ua/media-ark/news-ark/print-924644.html",
+    "error": "HTTP Error 403: Forbidden",
+    "status": "FETCH_UNAVAILABLE_NOT_RETAINED"
+  },
+  {
+    "url": "https://zir.tax.gov.ua/main/bz/view/?id=43364&src=ques",
+    "error": "The read operation timed out",
+    "status": "FETCH_UNAVAILABLE_NOT_RETAINED"
+  },
+  {
+    "path": "docs/normative_evidence/2026_12_08_completion/psp_employment_episodes/zir43364_retained_web_extract.txt",
+    "url": "https://zir.tax.gov.ua/main/bz/view/?id=43364&src=ques",
+    "sha256": "9058f6bacaa87cf65e0f334344509848ecb17268d7fa44c391cebf4bff00447f",
+    "bytes": 1431,
+    "acquired_on": "2026-12-08",
+    "acquisition": "web tool text extract with paraphrased full answer; NOT original HTML",
+    "status": "VERIFIED_CANDIDATE"
+  }
+]

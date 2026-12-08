@@ -1,0 +1,266 @@
+[
+  {
+    "git_head": "8a05087acc3c86bf034741d483c6e819942e3bc6",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "episodes_artifacts_20261208_01_upgrade",
+    "stages": [
+      {
+        "stage": "episodes_artifacts_20261208_01_upgrade",
+        "exit": 1
+      }
+    ],
+    "databases": [
+      {
+        "stage": "episodes_artifacts_20261208_01",
+        "name": "erp_r3_copy_5ba30c16f1944a26",
+        "created": true,
+        "cleanup": true
+      }
+    ],
+    "run": "episodes_artifacts_20261208_01"
+  },
+  {
+    "git_head": "8a05087acc3c86bf034741d483c6e819942e3bc6",
+    "status": "PASS",
+    "counts": {
+      "PASS": 169,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "episodes_artifacts_20261208_02_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "episodes_artifacts_20261208_02_schema",
+        "exit": 0
+      },
+      {
+        "stage": "episodes_artifacts_20261208_02",
+        "exit": 0
+      }
+    ],
+    "databases": [
+      {
+        "stage": "episodes_artifacts_20261208_02",
+        "name": "erp_r3_copy_459bf060daef4182",
+        "created": true,
+        "cleanup": true
+      }
+    ],
+    "run": "episodes_artifacts_20261208_02"
+  },
+  {
+    "git_head": "8a05087acc3c86bf034741d483c6e819942e3bc6",
+    "status": "PASS",
+    "counts": {
+      "PASS": 51,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "episodes_artifacts_cutover_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "episodes_artifacts_cutover_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "episodes_artifacts_cutover_20261208_01",
+        "exit": 0
+      }
+    ],
+    "databases": [
+      {
+        "stage": "episodes_artifacts_cutover_20261208_01",
+        "name": "erp_r3_copy_dde4061eaac34bdf",
+        "created": true,
+        "cleanup": true
+      }
+    ],
+    "run": "episodes_artifacts_cutover_20261208_01"
+  },
+  {
+    "git_head": "8a05087acc3c86bf034741d483c6e819942e3bc6",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "artifacts_runtime_cutover_20261208_01",
+    "stages": [
+      {
+        "stage": "artifacts_runtime_cutover_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "artifacts_runtime_cutover_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "artifacts_runtime_cutover_20261208_01",
+        "exit": 1
+      }
+    ],
+    "databases": [
+      {
+        "stage": "artifacts_runtime_cutover_20261208_01",
+        "name": "erp_r3_copy_9e24c739f48042d2",
+        "created": true,
+        "cleanup": true
+      }
+    ],
+    "run": "artifacts_runtime_cutover_20261208_01"
+  },
+  {
+    "git_head": "8a05087acc3c86bf034741d483c6e819942e3bc6",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "artifacts_runtime_cutover_20261208_02",
+    "stages": [
+      {
+        "stage": "artifacts_runtime_cutover_20261208_02_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "artifacts_runtime_cutover_20261208_02_schema",
+        "exit": 0
+      },
+      {
+        "stage": "artifacts_runtime_cutover_20261208_02",
+        "exit": 1
+      }
+    ],
+    "databases": [
+      {
+        "stage": "artifacts_runtime_cutover_20261208_02",
+        "name": "erp_r3_copy_72089c8784b74a58",
+        "created": true,
+        "cleanup": true
+      }
+    ],
+    "run": "artifacts_runtime_cutover_20261208_02"
+  },
+  {
+    "git_head": "8a05087acc3c86bf034741d483c6e819942e3bc6",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "artifacts_runtime_cutover_20261208_03",
+    "stages": [
+      {
+        "stage": "artifacts_runtime_cutover_20261208_03_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "artifacts_runtime_cutover_20261208_03_schema",
+        "exit": 0
+      },
+      {
+        "stage": "artifacts_runtime_cutover_20261208_03",
+        "exit": 1
+      }
+    ],
+    "databases": [
+      {
+        "stage": "artifacts_runtime_cutover_20261208_03",
+        "name": "erp_r3_copy_1289b342c8c74cc5",
+        "created": true,
+        "cleanup": true
+      }
+    ],
+    "run": "artifacts_runtime_cutover_20261208_03"
+  },
+  {
+    "git_head": "8a05087acc3c86bf034741d483c6e819942e3bc6",
+    "status": "PASS",
+    "counts": {
+      "PASS": 1,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "artifacts_runtime_cutover_20261208_04_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "artifacts_runtime_cutover_20261208_04_schema",
+        "exit": 0
+      },
+      {
+        "stage": "artifacts_runtime_cutover_20261208_04",
+        "exit": 0
+      }
+    ],
+    "databases": [
+      {
+        "stage": "artifacts_runtime_cutover_20261208_04",
+        "name": "erp_r3_copy_65abf148ca504a1c",
+        "created": true,
+        "cleanup": true
+      }
+    ],
+    "run": "artifacts_runtime_cutover_20261208_04"
+  },
+  {
+    "git_head": "8a05087acc3c86bf034741d483c6e819942e3bc6",
+    "status": "PASS",
+    "counts": {
+      "PASS": 34,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "episodes_artifacts_clean_candidate_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "episodes_artifacts_clean_candidate_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "episodes_artifacts_clean_candidate_20261208_01",
+        "exit": 0
+      }
+    ],
+    "databases": [
+      {
+        "stage": "episodes_artifacts_clean_candidate_20261208_01",
+        "name": "erp_r3_copy_5eed3cf74f9f47e7",
+        "created": true,
+        "cleanup": true
+      }
+    ],
+    "run": "episodes_artifacts_clean_candidate_20261208_01"
+  }
+]

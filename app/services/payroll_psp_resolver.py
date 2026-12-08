@@ -142,6 +142,13 @@ class VerifiedGround:
 
 
 @dataclass(frozen=True)
+class VerifiedEmploymentEpisode:
+    source_sha256: str
+    superseded_termination_dates: tuple[date, ...] = ()
+    not_applied_reason: str | None = None
+
+
+@dataclass(frozen=True)
 class VerifiedClaim:
     company_id: int
     employee_id: int
@@ -159,6 +166,7 @@ class VerifiedClaim:
     # were actually paid; this date alone is not public authorization input.
     verified_full_violation_repayment_on: date | None = None
     full_repayment_proof_id: str | None = None
+    employment_episode: VerifiedEmploymentEpisode | None = None
 
 
 class IncomeKind(str, Enum):
@@ -517,11 +525,22 @@ def resolve_psp_entitlement(*, income_month: date, company_id: int, employee_id:
         return finish('PROHIBITED_SIMULTANEOUS_BUDGET_INCOME')
     if claim.threshold_multiplier_elected and claim.other_parent_not_using_multiplier is not True:
         raise PSPBlocked('CHILD_THRESHOLD_ELECTION_NOT_PROVEN')
+    episode = claim.employment_episode
+    if episode is not None:
+        if (len(episode.source_sha256) != 64 or any(c not in '0123456789abcdef' for c in episode.source_sha256)
+                or episode.not_applied_reason not in {None, 'AFTER_LAST_ELIGIBLE_EMPLOYEE_MONTH',
+                    'REEMPLOYMENT_REQUIRES_NEW_APPROVED_APPLICATION'}
+                or any(type(day) is not date for day in episode.superseded_termination_dates)):
+            raise PSPBlocked('INVALID_NATIVE_EMPLOYMENT_EPISODE_PROOF')
+        if episode.not_applied_reason:
+            return finish(episode.not_applied_reason)
     for event in claim.events:
         if not isinstance(event.kind, EventKind) or not event.proof_id or type(event.occurred_on) is not date:
             raise PSPBlocked('UNVERIFIED_LIFECYCLE_EVENT')
         if event.kind in {EventKind.TERMINATION, EventKind.EMPLOYEE_DEATH, EventKind.RESIDENCY_LOST}:
-            if _month(event.occurred_on) < month:
+            resumed = (event.kind == EventKind.TERMINATION and episode is not None
+                       and event.occurred_on in episode.superseded_termination_dates)
+            if _month(event.occurred_on) < month and not resumed:
                 return finish('AFTER_LAST_ELIGIBLE_EMPLOYEE_MONTH')
         if event.kind == EventKind.VIOLATION and _month(event.occurred_on) <= month:
             paid = claim.verified_full_violation_repayment_on

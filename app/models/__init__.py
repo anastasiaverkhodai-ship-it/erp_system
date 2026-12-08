@@ -280,6 +280,7 @@ from app.models.payroll_paid_income import PayrollPaidIncome
 from app.models.payroll_bank_batch import PayrollBankBatch, PayrollBankBatchAllocation
 
 from app.models.payroll_regulatory_aggregate_snapshot import PayrollRegulatoryAggregateSnapshot
+from app.models.payroll_regulatory_artifact import PayrollRegulatoryArtifact
 
 from app.models.payroll_short_insurance_earnings import PayrollShortInsuranceEarnings
 

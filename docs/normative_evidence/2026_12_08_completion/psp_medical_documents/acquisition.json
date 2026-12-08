@@ -1,0 +1,26 @@
+[
+  {
+    "name": "dps_psp_disability_20261127.html",
+    "url": "https://ck.tax.gov.ua/media-ark/local-news/1072318.html",
+    "checked_date": "2026-12-08",
+    "purpose": "PSP medical-document boundary research, not independent legal approval",
+    "retrieved": false,
+    "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+    "name": "zir43237_expert_authenticity.html",
+    "url": "https://zir.tax.gov.ua/main/bz/view/?id=43237&src=ques",
+    "checked_date": "2026-12-08",
+    "purpose": "PSP medical-document boundary research, not independent legal approval",
+    "retrieved": false,
+    "error": "TimeoutError: The read operation timed out"
+  },
+  {
+    "name": "cmu1338_current.html",
+    "url": "https://zakon.rada.gov.ua/laws/show/1338-2024-%D0%BF/print",
+    "checked_date": "2026-12-08",
+    "purpose": "PSP medical-document boundary research, not independent legal approval",
+    "retrieved": false,
+    "error": "HTTPError: HTTP Error 405: Not Allowed"
+  }
+]

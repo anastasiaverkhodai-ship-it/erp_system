@@ -1,0 +1,6 @@
+[
+  {
+    "id": "tests.hr.test_payroll_regulatory_artifact_cutover_postgresql::test_migrated_runtime_xml_and_populated_history_downgrade_preservation[regulatory_artifact]",
+    "status": "PASS"
+  }
+]

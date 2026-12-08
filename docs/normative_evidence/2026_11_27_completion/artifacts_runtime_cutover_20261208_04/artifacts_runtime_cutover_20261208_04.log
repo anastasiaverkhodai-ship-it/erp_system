@@ -1,0 +1,15 @@
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/hr/test_payroll_regulatory_artifact_cutover_postgresql.py: 18 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_payroll_regulatory_artifact_cutover_postgresql.py::test_migrated_runtime_xml_and_populated_history_downgrade_preservation[regulatory_artifact]
+tests/hr/test_payroll_regulatory_artifact_cutover_postgresql.py::test_migrated_runtime_xml_and_populated_history_downgrade_preservation[regulatory_artifact]
+tests/hr/test_payroll_regulatory_artifact_cutover_postgresql.py::test_migrated_runtime_xml_and_populated_history_downgrade_preservation[regulatory_artifact]
+tests/hr/test_payroll_regulatory_artifact_cutover_postgresql.py::test_migrated_runtime_xml_and_populated_history_downgrade_preservation[regulatory_artifact]
+  /Users/anastasia/Projects/erp_system/app/services/accounting_posting.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    journal_entry.posted_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 22 warnings in 3.29s

@@ -1,0 +1,29 @@
+...................................................                      [100%]
+=============================== warnings summary ===============================
+tests/hr/test_payroll_psp_cutover_migration_postgresql.py::test_actual_cutover_preserves_paid_history_v1_json_and_applied_idempotence
+tests/hr/test_payroll_psp_cutover_migration_postgresql.py::test_backdated_witness_and_new_v1_requests_denied_without_mutating_old_history
+tests/hr/test_payroll_income_classification_cutover_postgresql.py::test_actual_paid_date_only_history_classification_and_correction_preserve_legacy_records
+tests/hr/test_payroll_tax_policy_correction_migration_postgresql.py::test_full_migrated_owner_paid_tax_policy_correction_and_second_standard_commit
+  /Users/anastasia/Projects/erp_system/tests/hr/test_payroll_psp_cutover_migration_postgresql.py:173: SAWarning: Did not recognize type 'xid8' of column 'history_creation_xid'
+    return [Table(name, metadata, autoload_with=sync, resolve_fks=True)
+
+tests/hr/test_payroll_psp_cutover_migration_postgresql.py: 40 warnings
+tests/hr/test_payroll_income_classification_cutover_postgresql.py: 16 warnings
+tests/hr/test_payroll_tax_policy_correction_migration_postgresql.py: 17 warnings
+tests/hr/test_payroll_psp_claims_postgresql.py: 104 warnings
+tests/hr/test_payroll_psp_monthly_postgresql.py: 20 warnings
+tests/hr/test_payroll_psp_recalculation_postgresql.py: 214 warnings
+tests/hr/test_payroll_psp_financial_integration_postgresql.py: 25 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_payroll_psp_cutover_migration_postgresql.py: 6 warnings
+tests/hr/test_payroll_income_classification_cutover_postgresql.py: 3 warnings
+tests/hr/test_payroll_tax_policy_correction_migration_postgresql.py: 4 warnings
+tests/hr/test_payroll_psp_recalculation_postgresql.py: 56 warnings
+tests/hr/test_payroll_psp_financial_integration_postgresql.py: 8 warnings
+  /Users/anastasia/Projects/erp_system/app/services/accounting_posting.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    journal_entry.posted_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+51 passed, 517 warnings in 160.42s (0:02:40)

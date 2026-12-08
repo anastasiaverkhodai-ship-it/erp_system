@@ -23,6 +23,9 @@ router = APIRouter(
     tags=["Payroll regulatory reporting"],
 )
 
+from app.api.v1.payroll_regulatory_artifacts import router as internal_artifact_router
+router.include_router(internal_artifact_router)
+
 
 @router.post(
     "/payroll-periods/{payroll_period_id}/regulatory-reports/{report_kind}",

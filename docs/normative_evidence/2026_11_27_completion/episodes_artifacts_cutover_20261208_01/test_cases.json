@@ -1,0 +1,206 @@
+[
+  {
+    "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_empty_actual_psp_migration_roundtrip_preserves_all_guards_acl_and_head",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_actual_cutover_preserves_paid_history_v1_json_and_applied_idempotence",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_backdated_witness_and_new_v1_requests_denied_without_mutating_old_history",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_document_only_history_blocks_downgrade_before_any_financial_decision",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_cutover_postgresql::test_actual_paid_date_only_history_classification_and_correction_preserve_legacy_records",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_tax_policy_correction_migration_postgresql::test_empty_tax_policy_migration_roundtrip_preserves_schema_guards_acl_and_head",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_tax_policy_correction_migration_postgresql::test_full_migrated_owner_paid_tax_policy_correction_and_second_standard_commit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_real_native_claim_requires_independent_review_and_remains_valid_later_month",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_document_claim_and_review_are_idempotent_but_conflicting_keys_are_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_paper_archive_has_real_reference_without_fake_number_or_file",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_cross_company_document_and_native_claim_are_not_reusable",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_incomplete_requested_category_does_not_get_approved_as_zero_or_base",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_child_combination_is_derived_from_reviewed_native_documents",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_subject_mismatch_blocks_documentary_review",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_genuine_generic_verified_evidence_reuse_preserves_native_identity_and_dates",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_later_receipt_not_issued_date_controls_monthly_entitlement",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_late_received_violation_affects_historical_month_and_cannot_use_old_anchor",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_native_medical_renewal_keeps_old_month_and_uses_actual_receipt[received0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_native_medical_renewal_keeps_old_month_and_uses_actual_receipt[received1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_new_pending_withdrawal_is_explicitly_blocked_and_not_ignored",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_two_successor_reviews_serialize_to_one_approved_lineage",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_transaction_rollback_does_not_leave_approved_claim_without_its_request",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[update-document]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[update-claim]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[update-review]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[delete-document]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[delete-claim]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[delete-review]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[truncate-document]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[truncate-claim]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[truncate-review]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_claims_postgresql::test_raw_sql_self_review_and_forged_hash_cannot_bypass_service",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_monthly_postgresql::test_psp_once_across_internal_contracts_and_preserves_salary[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_monthly_postgresql::test_psp_once_across_internal_contracts_and_preserves_salary[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_monthly_postgresql::test_no_claim_has_proven_zero_decision_not_a_manual_benefit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_monthly_postgresql::test_pending_claim_prevents_any_financial_or_binding_write",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_monthly_postgresql::test_runtime_cannot_forge_cutover_witness_or_rewrite_decision",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_two_month_claim_recalculation_changes_taxes_without_inventing_policies[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_two_month_claim_recalculation_changes_taxes_without_inventing_policies[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_existing_monthly_apply_cannot_commit_only_part_of_mandatory_batch",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_last_month_failure_rolls_back_first_month_actual_financial_application",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_omitted_earlier_employed_month_and_self_review_are_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_every_mandatory_trigger_uses_native_source_and_all_actual_months[annual]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_every_mandatory_trigger_uses_native_source_and_all_actual_months[employer_change]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_every_mandatory_trigger_uses_native_source_and_all_actual_months[termination]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_direct_sql_cannot_replace_typed_batch_dates_with_null[correction_date]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_direct_sql_cannot_replace_typed_batch_dates_with_null[trigger_date]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_direct_sql_cannot_replace_typed_batch_dates_with_null[through_month]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_concurrent_exact_batch_request_and_review_are_idempotent",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_financial_integration_postgresql::test_paid_native_psp_attendance_rebuilds_every_peer_and_settles_only_real_deltas",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_financial_integration_postgresql::test_partial_generic_revision_cannot_reuse_peer_psp_and_outer_transaction_rolls_back",
+    "status": "PASS"
+  }
+]

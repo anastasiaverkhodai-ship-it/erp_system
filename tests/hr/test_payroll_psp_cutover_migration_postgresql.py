@@ -48,7 +48,8 @@ REVISION = _SCRIPT.get_current_head()
 TABLES = ('payroll_psp_documents', 'payroll_psp_claims', 'payroll_psp_claim_reviews',
           'payroll_psp_monthly_decisions', 'payroll_calculation_psp_bindings',
           'payroll_minimum_wage_correction_requests', 'payroll_minimum_wage_correction_reviews',
-          'payroll_income_classification_requests', 'payroll_income_classification_reviews')
+          'payroll_income_classification_requests', 'payroll_income_classification_reviews',
+          'payroll_regulatory_artifacts')
 FIXTURES = Path(__file__).parent / 'fixtures' / 'psp_pre_cutover_d4cacd4'
 HISTORICAL_COMMIT = 'd4cacd4671b388674b6b8b29392eab045754bc79'
 SERVICES = ('payroll_statutory_service', 'payroll_dated_employee_statutory',
@@ -100,7 +101,7 @@ async def _schema(conn):
              p.prosecdef,p.proconfig,pg_get_functiondef(p.oid)
         FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
        WHERE n.nspname='public' AND (p.proname LIKE 'erp_psp_%' OR p.proname LIKE 'erp_min_wage_%' OR p.proname LIKE 'erp_income_classification_%'
-         OR p.proname='erp_income_date_classification_consistency') ORDER BY 1,2
+         OR p.proname LIKE 'erp_regxml_%' OR p.proname='erp_income_date_classification_consistency') ORDER BY 1,2
     """))).all()]
     result['all_erp_functions'] = [tuple(row) for row in (await conn.execute(text("""
       SELECT p.proname,pg_get_function_identity_arguments(p.oid),pg_get_userbyid(p.proowner),

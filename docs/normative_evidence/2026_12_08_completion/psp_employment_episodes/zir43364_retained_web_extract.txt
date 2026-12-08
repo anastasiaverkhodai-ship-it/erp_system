@@ -1,0 +1,11 @@
+Source URL: https://zir.tax.gov.ua/main/bz/view/?id=43364&src=ques
+Acquired via web tool: 2026-12-08
+Representation: retained tool-rendered text extract, NOT original HTML.
+Original HTTPS retrieval: unavailable (timeout); official page text verified by web tool.
+
+Стислий переказ питання: працівник звільнився й знову працює у того самого роботодавця протягом одного місяця; при звільненні податкову пільгу вже врахували. Після повернення він подав нову заяву. ДПС відповідає, що повторного застосування пільги при прийнятті немає.
+Повна відповідь посилається на ПКУ169.1,169.2.1,169.2.2,169.3.4 і пояснює, що при звільненні та повторному прийнятті тим самим роботодавцем у межах одного звітного місяця повторне застосування вже використаної ПСП неможливе. З наступного місяця ПСП можлива за дотримання її умов.
+
+Cross-check official duplicate: https://if.tax.gov.ua/media-ark/news-ark/print-924644.html
+Publication: 2025-08-19 08:06.
+Status: VERIFIED_CANDIDATE. Independent approval: absent.
