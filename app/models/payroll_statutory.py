@@ -131,6 +131,9 @@ class PayrollStatutoryRate(Base):
 
 class PayrollStatutoryResult(Base):
     __tablename__ = "payroll_statutory_results"
+    # Only migration-existing rows may receive this server-owned witness.
+    psp_legacy_accepted: Mapped[bool] = mapped_column(Boolean, nullable=False,
+        default=False, server_default="false")
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
 
@@ -241,6 +244,7 @@ class PayrollStatutoryResult(Base):
 
 
 class PayrollStatutoryResultLine(Base):
+    source_psp_decision_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
     employee_gross_amount: Mapped[Decimal | None] = mapped_column(Numeric(18, 2), nullable=True)
     benefit_income_limit_applied: Mapped[Decimal | None] = mapped_column(Numeric(18, 2), nullable=True)
     __tablename__ = "payroll_statutory_result_lines"
@@ -357,6 +361,11 @@ class PayrollStatutoryResultLine(Base):
     )
 
     __table_args__ = (
+        ForeignKeyConstraint(["company_id", "source_psp_decision_id"],
+            ["payroll_psp_monthly_decisions.company_id", "payroll_psp_monthly_decisions.id"],
+            name="fk_psrl_psp_decision"),
+        CheckConstraint("source_psp_decision_id IS NULL OR component='personal_income_tax'",
+            name="ck_psrl_psp_component"),
         UniqueConstraint(
             "company_id",
             "id",

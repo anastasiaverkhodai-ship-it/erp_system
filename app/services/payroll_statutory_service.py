@@ -675,7 +675,29 @@ def calculate_component_amount(
 
 
 @serialized_payroll_mutation(PayrollStatutoryValidationError)
-async def calculate_payroll_statutory_result(
+async def calculate_payroll_statutory_result(session: AsyncSession, *, company_id: int,
+        payroll_calculation_id: int, actor_user_id: int) -> PayrollStatutoryResult:
+    """Keep saved results immutable; every fresh result uses native PSP proof."""
+    from app.services.payroll_severance_financial_guard import require_severance_financial_classification
+    await require_severance_financial_classification(session, company_id=company_id,
+        payroll_calculation_id=payroll_calculation_id, error_type=PayrollStatutoryValidationError,
+        consumer='statutory')
+    existing = await get_statutory_result_for_calculation(session, company_id=company_id,
+        payroll_calculation_id=payroll_calculation_id)
+    if existing is not None:
+        return existing
+    from app.services.payroll_dated_employee_statutory import write_dated_employee_statutory_result
+    try:
+        return await write_dated_employee_statutory_result(session, company_id=company_id,
+            payroll_calculation_id=payroll_calculation_id, actor_user_id=actor_user_id)
+    except ValueError as exc:
+        raise PayrollStatutoryValidationError(str(exc)) from exc
+
+
+# Retained pre-cutover implementation for historical comparison. No public
+# writer dispatches here; SQL also forbids unbound fresh PIT results.
+@serialized_payroll_mutation(PayrollStatutoryValidationError)
+async def _calculate_pre_psp_statutory_result(
     session: AsyncSession,
     *,
     company_id: int,

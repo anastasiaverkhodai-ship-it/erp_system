@@ -1,5 +1,5 @@
 import os
-from datetime import date
+from datetime import date, datetime, UTC
 from decimal import Decimal as D
 import pytest
 from sqlalchemy import select
@@ -9,7 +9,7 @@ from test_payroll_insurance_evidence import insurance_setup
 from test_payroll_average_classification import month
 from app.models.account import Account
 from app.models.accounting_period import AccountingPeriod
-from app.models.payroll import PayrollCalculationLine, PayrollPeriod
+from app.models.payroll import PayrollCalculationLine, PayrollPeriod, PayrollInput, PayrollCalculation
 from app.models.payroll_statutory import PayrollStatutoryComponent as Component
 from app.services.account_types import AccountType, AccountNormalBalance
 from app.services.payroll_insurance_evidence_service import review_insurance_evidence
@@ -69,16 +69,36 @@ async def sick_accounting_setup(db, *, child_care=False, external=False, short_p
     expected_total=expected_daily*10
     assert (sick.employer_amount,sick.insurer_amount)==((0,expected_total) if child_care else (expected_total/2,expected_total/2))
     salary_amount=D('10000') if minimum_salary else D('3100')
-    _,calc=await month(db,company,user,contract,salary_amount+expected_total)
-    if minimum_salary:
-        # Keep this source-integration scenario above the monthly USC floor;
-        # dated minimum-base rules have their own statutory acceptance tests.
-        salary_line=await db.scalar(select(PayrollCalculationLine).where(
-            PayrollCalculationLine.payroll_calculation_id==calc.id,PayrollCalculationLine.line_type=='salary'))
-        salary_line.amount=salary_amount;salary_line.rate=salary_amount
-        await db.flush()
-    period=await db.get(PayrollPeriod,calc.payroll_period_id)
-    period.month=9;period.start_date=date(2026,9,1);period.end_date=date(2026,9,30)
+    # Create all dated source facts before the financial snapshot is frozen.
+    # The synthetic rate begins after the insured absence; it does not invent
+    # an established salary on the September 1 no-salary insurance case date.
+    from app.models.employee_salary_rate import EmployeeSalaryRate
+    from app.models.payroll import PayrollInputSalarySlice
+    period=PayrollPeriod(company_id=company.id,year=2026,month=9,
+        start_date=date(2026,9,1),end_date=date(2026,9,30),status='finalized',
+        created_by=user.id,finalized_by=user.id,finalized_at=datetime.now(UTC))
+    db.add(period);await db.flush()
+    payroll_input=PayrollInput(company_id=company.id,payroll_period_id=period.id,
+        employment_contract_id=contract.id,monthly_norm_minutes=10560,
+        scheduled_minutes=4800,worked_minutes=4800,created_by=user.id)
+    db.add(payroll_input);await db.flush()
+    salary_rate=EmployeeSalaryRate(company_id=company.id,employment_contract_id=contract.id,
+        rate_type='monthly',amount=salary_amount*D('2.2'),currency_code='UAH',
+        effective_from=date(2026,9,11),created_by=user.id)
+    db.add(salary_rate);await db.flush()
+    db.add(PayrollInputSalarySlice(company_id=company.id,payroll_input_id=payroll_input.id,
+        salary_rate_id=salary_rate.id,salary_rate_type='monthly',salary_rate_amount=salary_rate.amount,
+        currency_code='UAH',effective_from=date(2026,9,11),effective_to=date(2026,9,30),
+        scheduled_minutes=4800,worked_minutes=4800))
+    await db.flush()
+    calc=PayrollCalculation(company_id=company.id,payroll_period_id=period.id,
+        payroll_input_id=payroll_input.id,employment_contract_id=contract.id,
+        gross_amount=salary_amount+expected_total,currency_code='UAH',calculated_by=user.id)
+    db.add(calc);await db.flush()
+    db.add(PayrollCalculationLine(company_id=company.id,payroll_calculation_id=calc.id,line_no=1,
+        line_type='salary',quantity=1,rate=salary_rate.amount,amount=salary_amount,currency_code='UAH',
+        salary_rate_type='monthly',source_salary_rate_id=salary_rate.id,
+        source_effective_from=date(2026,9,11),source_effective_to=date(2026,9,30)))
     line=PayrollCalculationLine(company_id=company.id,payroll_calculation_id=calc.id,line_no=2,
         line_type='sick_pay',quantity=10,rate=expected_daily,amount=expected_total,currency_code='UAH',
         source_sick_leave_calculation_id=sick.id)

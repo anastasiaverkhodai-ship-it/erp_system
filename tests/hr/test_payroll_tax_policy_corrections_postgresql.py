@@ -17,6 +17,7 @@ from sqlalchemy.exc import DBAPIError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from test_employee_foundation import employee_engine
+from payroll_historical_tax_policy_fixture import historical_tax_engine
 from test_payroll_vacation_postgresql import _seed_identity
 from test_payroll_correction_basis_postgresql import protect
 from test_payroll_sick_correction_preview_postgresql import install_revision_guards
@@ -315,8 +316,8 @@ async def _new_rows(db, application):
     (False, D(0)), (True, D(0)), (True, D(".5")), (True, D(1)),
 ], ids=["unposted", "posted", "part-paid", "fully-paid"])
 async def test_standard_to_benefit_preserves_original_salary_taxes_and_actual_payments(
-        tax_engine, posted, paid_fraction):
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+        historical_tax_engine, posted, paid_fraction):
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         case = await _setup(db, posted=posted, paid_fraction=paid_fraction)
         before = await _rows(db, case.company.id, HISTORY_MODELS)
         request = await _request(db, case)
@@ -357,8 +358,8 @@ async def test_standard_to_benefit_preserves_original_salary_taxes_and_actual_pa
         await _retained(db, case.company.id, before)
 
 
-async def test_second_correction_restores_standard_without_changing_paid_history(tax_engine):
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+async def test_second_correction_restores_standard_without_changing_paid_history(historical_tax_engine):
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         case = await _setup(db, paid_fraction=D(1))
         before = await _rows(db, case.company.id, HISTORY_MODELS)
         first_request = await _request(db, case)
@@ -382,8 +383,8 @@ async def test_second_correction_restores_standard_without_changing_paid_history
         await db.commit()
 
 
-async def test_complete_employee_month_gets_one_benefit_across_primary_and_secondary(tax_engine):
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+async def test_complete_employee_month_gets_one_benefit_across_primary_and_secondary(historical_tax_engine):
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         case = await _setup(db, peers=True, paid_fraction=D(1))
         before = await _rows(db, case.company.id, HISTORY_MODELS)
         request = await _request(db, case)
@@ -410,8 +411,8 @@ async def test_complete_employee_month_gets_one_benefit_across_primary_and_secon
     ("same-money", D("4840"), D(0)),
 ])
 async def test_usc_only_changes_require_signed_journal_even_with_zero_net_delta(
-        tax_engine, mode, expected_usc, delta):
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+        historical_tax_engine, mode, expected_usc, delta):
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         case = await _setup(db, paid_fraction=D(1))
         old = case.usc_rules[0]
         rule = dict(component=USC, employment_kind="primary", base_mode="gross", supersedes_id=old.id,
@@ -439,8 +440,8 @@ async def test_usc_only_changes_require_signed_journal_even_with_zero_net_delta(
 
 @pytest.mark.parametrize("invalid", ["missing-evidence", "wrong-evidence-code", "foreign-contract",
                                      "outside-month", "overlap", "wrong-predecessor", "early-correction"])
-async def test_invalid_request_never_creates_correction_or_changes_history(tax_engine, invalid):
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+async def test_invalid_request_never_creates_correction_or_changes_history(historical_tax_engine, invalid):
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         case = await _setup(db)
         payload = _request_data(case).model_dump(mode="json")
         profile = payload["changes"]["profiles"][0]
@@ -467,8 +468,8 @@ async def test_invalid_request_never_creates_correction_or_changes_history(tax_e
 
 
 @pytest.mark.parametrize("invalid", ["self-review", "missing-predecessor", "changed-financial-state"])
-async def test_invalid_apply_preserves_request_and_rolls_back_all_new_versions(tax_engine, invalid):
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+async def test_invalid_apply_preserves_request_and_rolls_back_all_new_versions(historical_tax_engine, invalid):
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         case = await _setup(db, posted=invalid != "changed-financial-state")
         data = _request_data(case)
         if invalid == "missing-predecessor":
@@ -484,8 +485,8 @@ async def test_invalid_apply_preserves_request_and_rolls_back_all_new_versions(t
         assert await _rows(db, case.company.id, APPLICATION_MODELS + (Request,)) == before
 
 
-async def test_exact_request_replay_and_competing_request_become_stale(tax_engine):
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+async def test_exact_request_replay_and_competing_request_become_stale(historical_tax_engine):
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         case = await _setup(db)
         first = await _request(db, case)
         assert (await _request(db, case)).id == first.id
@@ -502,9 +503,9 @@ async def test_exact_request_replay_and_competing_request_become_stale(tax_engin
         await db.commit()
 
 
-async def test_failure_after_first_peer_financial_write_rolls_back_complete_application(tax_engine, monkeypatch):
+async def test_failure_after_first_peer_financial_write_rolls_back_complete_application(historical_tax_engine, monkeypatch):
     import app.services.payroll_sick_correction_journal as journal_service
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         case = await _setup(db, peers=True, paid_fraction=D(1))
         request = await _request(db, case)
         before = await _rows(db, case.company.id, APPLICATION_MODELS + (Request,))
@@ -531,8 +532,8 @@ async def test_failure_after_first_peer_financial_write_rolls_back_complete_appl
 
 
 @pytest.mark.parametrize("competing", [False, True])
-async def test_concurrent_apply_has_one_complete_employee_month_successor(tax_engine, competing):
-    sessions = async_sessionmaker(tax_engine, expire_on_commit=False)
+async def test_concurrent_apply_has_one_complete_employee_month_successor(historical_tax_engine, competing):
+    sessions = async_sessionmaker(historical_tax_engine, expire_on_commit=False)
     async with sessions() as db:
         case = await _setup(db, peers=True, paid_fraction=D(1))
         first = await _request(db, case)
@@ -579,8 +580,8 @@ async def test_concurrent_apply_has_one_complete_employee_month_successor(tax_en
         await _retained(db, company_id, before)
 
 
-async def test_zero_difference_predecessor_cannot_be_followed_by_an_earlier_correction(tax_engine):
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+async def test_zero_difference_predecessor_cannot_be_followed_by_an_earlier_correction(historical_tax_engine):
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         case = await _setup(db, paid_fraction=D(1))
         db.add(AccountingPeriod(company_id=case.company.id, year=2026, month=11,
                                 start_date=date(2026, 11, 1), end_date=date(2026, 11, 30),
@@ -605,8 +606,8 @@ async def test_zero_difference_predecessor_cannot_be_followed_by_an_earlier_corr
         assert await _rows(db, case.company.id, APPLICATION_MODELS + (Request,)) == before
 
 
-async def test_narrow_midmonth_profile_survives_next_rule_correction_and_reconstruction(tax_engine):
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+async def test_narrow_midmonth_profile_survives_next_rule_correction_and_reconstruction(historical_tax_engine):
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         case = await _setup(db, split_midmonth=True, paid_fraction=D(1))
         before = await _rows(db, case.company.id, HISTORY_MODELS)
         profile = _profile_change(case)
@@ -639,8 +640,8 @@ async def test_narrow_midmonth_profile_survives_next_rule_correction_and_reconst
         await db.commit()
 
 
-async def test_legacy_shared_benefit_with_zero_used_secondary_reconstructs_exact_native_policies(tax_engine):
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+async def test_legacy_shared_benefit_with_zero_used_secondary_reconstructs_exact_native_policies(historical_tax_engine):
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         case = await _setup(db, peers=True, initial_benefit=True, paid_fraction=D(1))
         original_lines = list((await db.scalars(select(Line).where(
             Line.payroll_statutory_result_id.in_([tax.id for tax in case.taxes]), Line.component == PIT,
@@ -662,8 +663,8 @@ async def test_legacy_shared_benefit_with_zero_used_secondary_reconstructs_exact
         await db.commit()
 
 
-async def test_persisted_review_scope_and_tax_sources_reject_sql_changes_and_history_downgrade(tax_engine):
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+async def test_persisted_review_scope_and_tax_sources_reject_sql_changes_and_history_downgrade(historical_tax_engine):
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         case = await _setup(db)
         request = await _request(db, case)
         application = await _apply(db, case, request)

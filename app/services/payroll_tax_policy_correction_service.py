@@ -69,6 +69,8 @@ async def request_tax_policy_correction(db, *, company_id, data, actor_id):
             raise TaxPolicyCorrectionError('Request key contains different tax policy correction')
         return old
     _,period,calculations,snapshot=await capture_tax_policy_correction_source(db,company_id=company_id,data=data)
+    from app.services.payroll_psp_recalculation_service import validate_psp_recalculation_member
+    await validate_psp_recalculation_member(db,company_id=company_id,data=data,snapshot=snapshot)
     await validate_changes(db,company_id=company_id,data=data,period=period,
         employee_id=snapshot['employee_id'],contract_ids={calc.employment_contract_id for calc in calculations})
     row=Request(company_id=company_id,employee_id=snapshot['employee_id'],payroll_period_id=period.id,
@@ -102,6 +104,8 @@ async def apply_tax_policy_correction(db, *, company_id, request_id, actor_id):
         if review.reviewed_by!=actor_id:
             raise TaxPolicyCorrectionError('Correction was already applied by another reviewer')
         return await db.get(Application,review.application_id)
+    if request.source_snapshot.get('schema') != 'payroll-tax-policy-source-v2':
+        raise TaxPolicyCorrectionError('Pending pre-PSP request requires a new request and review with native PSP provenance')
     data=TaxPolicyCorrectionCreate.model_validate(request.payload)
     if source_hash(request.payload)!=request.fingerprint or source_hash(request.source_snapshot)!=request.source_sha256:
         raise TaxPolicyCorrectionError('Tax policy request source fingerprint mismatch')
@@ -111,6 +115,8 @@ async def apply_tax_policy_correction(db, *, company_id, request_id, actor_id):
     if (request.employee_id!=snapshot['employee_id'] or request.payroll_period_id!=period.id
             or request.parent_scope_id!=snapshot['parent_scope_id']):
         raise TaxPolicyCorrectionError('Tax policy request scope mismatch')
+    from app.services.payroll_psp_recalculation_service import validate_psp_recalculation_member
+    await validate_psp_recalculation_member(db,company_id=company_id,data=data,snapshot=snapshot)
     await validate_changes(db,company_id=company_id,data=data,period=period,
         employee_id=request.employee_id,contract_ids={calc.employment_contract_id for calc in originals})
     from app.services.accounting_period_service import ensure_period_open

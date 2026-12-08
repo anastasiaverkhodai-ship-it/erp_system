@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="uk" data-bs-theme="light">
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="color-scheme" content="light dark">
+	<meta name="format-detection" content="telephone=no">
+	
+	<!-- Favicon -->
+	<link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
+	
+	<!-- meta -->
+	<title>Перевірити підпис</title>
+			<meta property="fb:app_id" content="706326319565229"/>
+	<meta property="og:image" content="https://czo.gov.ua/assets/logo/logo.jpg"/>
+	<link title="Центральний засвідчувальний орган. Останні новини" type="application/rss+xml" rel="alternate" href="rss/news.xml"/>
+
+	<script src="/assets/vendor/vue/vue.min.js"></script>
+
+	<link rel="stylesheet" href="/assets/css/style.min.css?v=1787812844">
+	
+	<style>
+		[data-concealable] {
+			position: relative;
+		}
+		[data-conceale] {
+			position: absolute;
+			top: 0;
+			right: 0;
+			font-size: 2rem;
+		}
+
+		/* Приховане, доки не в фокусі */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #000;
+            color: #fff;
+            padding: 8px 16px;
+            text-decoration: none;
+            z-index: 100;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+
+            #app-menu {
+        position: fixed !important;
+        top: 0 !important;
+        width: 100% !important;
+        z-index: 1050 !important;
+        background-color: var(--bs-body-bg) !important;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    body {
+        padding-top: 50px !important; /* Відступ застосується тільки для внутрішніх сторінок */
+    }
+    
+	</style>
+<style>
+    /* ВИПРАВЛЕННЯ: Пункти 1.4.1, 1.5.1, 1.6.2 (Контраст тексту кнопок при наведенні) */
+    a.btn-black.outline:hover,
+    button.btn-black.outline:hover,
+    .btn-black.outline:hover {
+        color: #000000 !important;
+    }
+    [data-bs-theme-dark] a.btn-black.outline:hover,
+    [data-bs-theme-dark] button.btn-black.outline:hover,
+    [data-bs-theme-dark] .btn-black.outline:hover,
+    [data-bs-theme="dark"] a.btn-black.outline:hover,
+    [data-bs-theme="dark"] button.btn-black.outline:hover,
+    [data-bs-theme="dark"] .btn-black.outline:hover {
+        color: #ffffff !important;
+    }
+
+    /* ВИПРАВЛЕННЯ: Пункт 7.1.1 (Механізм "Skip to content") */
+    .skip-to-content {
+        position: absolute;
+        top: -1000px; /* Ховаємо за межі екрана */
+        left: 0;
+        background: #000000;
+        color: #ffffff;
+        padding: 10px 15px;
+        z-index: 999999;
+        font-weight: bold;
+        text-decoration: none;
+        transition: top 0.2s ease;
+    }
+    /* Коли користувач натискає Tab, посилання виїжджає зверху */
+    .skip-to-content:focus {
+        top: 0;
+        outline: 2px solid #4299e1;
+        outline-offset: -2px;
+    }
+/* ВИПРАВЛЕННЯ: Пункт 1.6.4 (Контрастна рамка для вкладок-кнопок у темній темі) */
+    [data-bs-theme-dark] .big-blog-tabs,
+    [data-bs-theme="dark"] .big-blog-tabs {
+        border: 1px solid #8e9bb0 !important; /* Світло-сіра рамка (контраст > 3:1) */
+        background-color: rgba(255, 255, 255, 0.05) !important; /* Легке висвітлення фону */
+    }
+    
+    [data-bs-theme-dark] .big-blog-tabs.active,
+    [data-bs-theme="dark"] .big-blog-tabs.active {
+        box-shadow: inset 0px 0px 0px 2px #ffffff !important; /* Біла внутрішня рамка для активної вкладки */
+    }
+</style>
+</head>
+<body class="">
+
+	<!-- Проскакування до головного контенту сторінки -->
+<a href="#main" class="skip-to-content">Перейти до основного вмісту</a>
+<div class="header-menu" id="app-menu" style="display: none;"> 
+	
+	<header class="container-fluid nonlanding " :class="{ active: isOpen }">
+		<nav class="navbar">
+			<div class="nav-left-menu ">
+								<div class="logo">
+					<a href="/">
+						<img src="/assets/logo/logo-100x100.png" alt="На головну">
+					</a>
+				</div>
+								<div class="mobile">
+					<!-- <button class="navbar-toggler mobile" type="button" v-on:click="isShowMobileMenu = !isShowMobileMenu" title="Показати меню"> -->
+					<button class="navbar-toggler mobile" type="button" @click.prevent="showMobileMenu()" title="Показати меню" aria-label="Показати меню" aria-expanded="false">
+						<span class="line"></span>
+						<span class="line"></span>
+						<span class="line"></span>
+					</button>
+				</div>
+				<div class="no-mobile navigation">
+														<a role="button" aria-expanded="false" href="javascript:void(0)" @click.prevent="showMenu(1)" @keydown="onkeydown" data-menu="1" data-i="1">
+						<span>Довірчі послуги</span>
+						<i></i>
+					</a>
+																			<a href="/development"  @keydown="onkeydown" data-menu="8" data-i="2">
+						<span>Статистика</span>
+					</a>
+																			<a role="button" aria-expanded="false" href="javascript:void(0)" @click.prevent="showMenu(25)" @keydown="onkeydown" data-menu="25" data-i="3">
+						<span>Для КНЕДП</span>
+						<i></i>
+					</a>
+																			<a role="button" aria-expanded="false" href="javascript:void(0)" @click.prevent="showMenu(16)" @keydown="onkeydown" data-menu="16" data-i="4">
+						<span>Документи</span>
+						<i></i>
+					</a>
+																			<a role="button" aria-expanded="false" href="javascript:void(0)" @click.prevent="showMenu(23)" @keydown="onkeydown" data-menu="23" data-i="5">
+						<span>Довідник</span>
+						<i></i>
+					</a>
+																			<a role="button" aria-expanded="false" href="javascript:void(0)" @click.prevent="showMenu(12)" @keydown="onkeydown" data-menu="12" data-i="6">
+						<span>Про ЦЗО</span>
+						<i></i>
+					</a>
+																	</div>
+			</div>
+			<div class="nav-right-menu navigation">
+				<ul>
+                                        <li class="me-2 me-lg-3" style="list-style-type: none; display: inline-flex; align-items: center; justify-content: center; height: 100%; margin: 0; padding: 0;">
+
+    <div id="czo-search-wrap" style="position: relative; width: 260px; height: 38px; display: inline-flex; align-items: center; transition: all 0.3s ease;" data-expanded="false">
+
+        <!-- ДОДАНО: aria-label="Пошук" (Пункт 5.0.1) -->
+        <input type="text" id="czo-search" placeholder="Пошук..." aria-label="Пошук" autocomplete="off"
+               onfocus="this.style.setProperty('box-shadow', '0 0 0 3px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(0,0,0,0.05)', 'important'); this.style.setProperty('border-color', '#4299e1', 'important');"
+               onblur="this.style.setProperty('box-shadow', 'inset 0 2px 4px rgba(0,0,0,0.05)', 'important'); this.style.setProperty('border-color', '#a0aec0', 'important');"
+               style="width: 100% !important; height: 100% !important; padding: 0 35px 0 16px !important; font-size: 13px !important; border: 1px solid #cbd5e0 !important; border-radius: 20px !important; color: #333333 !important; background-color: #ffffff !important; outline: none !important; box-shadow: none !important; box-sizing: border-box !important; margin: 0 !important; appearance: none !important;">
+
+        <!-- ДОДАНО: aria-label="Шукати" (4.0.1), aria-expanded="false" (4.0.4), onfocus/onblur для рамки фокуса (8.0.1). ВИДАЛЕНО: outline: none !important -->
+<style>
+    /* Динамічний колір для іконки пошуку */
+    #czo-search-btn {
+        color: #718096 !important; /* Колір для світлої теми */
+    }
+    /* Якщо включена темна тема */
+    [data-bs-theme-dark] #czo-search-btn,
+    [data-bs-theme="dark"] #czo-search-btn {
+        color: #ffffff !important; /* Колір для темної теми */
+    }
+</style>
+
+<button type="button" id="czo-search-btn" aria-label="Шукати" aria-expanded="false" onclick="openSearchMobile(event)" 
+       onfocus="this.style.setProperty('outline', '2px solid #4299e1', 'important'); this.style.setProperty('outline-offset', '2px', 'important');"
+       onblur="this.style.setProperty('outline', 'none', 'important');"
+       style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: inline-flex; align-items: center; justify-content: center; z-index: 10; cursor: pointer; background: transparent !important; border: none !important; padding: 0 !important; margin: 0 !important; border-radius: 4px;">
+    <svg focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+</button>
+        <div id="czo-search-shield" onclick="openSearchMobile(event)" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 99999; cursor: pointer; display: none; background: transparent;"></div>
+
+        <!-- ДОДАНО: aria-live="polite" та role="status" для озвучування скринридером результатів пошуку (Пункт 16.0.1) -->
+        <ul id="czo-search-results" aria-live="polite" role="status" style="position: absolute !important; top: 100% !important; right: 0 !important; background: #ffffff !important; width: 320px !important; max-height: 300px !important; overflow-y: auto !important; list-style: none !important; padding: 8px 0 !important; margin: 10px 0 0 0 !important; box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important; border-radius: 12px !important; border: 1px solid #edf2f7 !important; display: none; z-index: 99999 !important; text-align: left !important;"></ul>
+    </div>
+
+    <script>
+        window.openSearchMobile = function(e) {
+            const btn = document.getElementById('czo-search-btn');
+            
+            // Якщо це десктоп - виконуємо логіку Пункту 9.0.1 (фокус на перший елемент)
+            if (window.innerWidth > 991) {
+                e.preventDefault();
+                const firstResult = document.querySelector('.czo-hit-link');
+                if (firstResult) {
+                    firstResult.focus();
+                } else {
+                    document.getElementById('czo-search').focus();
+                }
+                return;
+            }
+
+            // Логіка для мобільного
+            e.preventDefault();
+            e.stopPropagation();
+            const wrap = document.getElementById('czo-search-wrap');
+            const eyeIcon = document.querySelector('.ms-2[style*="position: relative"]');
+
+            wrap.dataset.expanded = 'true';
+            if(btn) btn.setAttribute('aria-expanded', 'true'); // Пункт 4.0.4
+            
+            if(eyeIcon) eyeIcon.style.display = 'none';
+
+            forceSearchStyles();
+            setTimeout(() => document.getElementById('czo-search').focus(), 150);
+        };
+
+        function forceSearchStyles() {
+            const wrap = document.getElementById('czo-search-wrap');
+            const input = document.getElementById('czo-search');
+            const btn = document.getElementById('czo-search-btn');
+            const shield = document.getElementById('czo-search-shield');
+            if (!wrap || !input || !btn || !shield) return;
+
+            const isMobile = window.innerWidth <= 991;
+            const isExpanded = wrap.dataset.expanded === 'true';
+
+            if (isMobile) {
+                if (isExpanded) {
+                    wrap.style.setProperty('width', '240px', 'important');
+                    wrap.style.setProperty('position', 'absolute', 'important');
+                    wrap.style.setProperty('right', '0', 'important');
+
+                    input.style.setProperty('background-color', '#ffffff', 'important');
+                    input.style.setProperty('border-color', '#cbd5e0', 'important');
+                    input.style.setProperty('color', '#333333', 'important');
+                    input.style.setProperty('padding', '0 35px 0 16px', 'important');
+                    input.style.setProperty('pointer-events', 'auto', 'important');
+                    input.removeAttribute('tabindex');
+                    input.placeholder = 'Пошук...';
+
+                    btn.style.setProperty('right', '12px', 'important');
+                    btn.style.setProperty('left', 'auto', 'important');
+                    btn.style.setProperty('transform', 'translateY(-50%)', 'important');
+
+                    shield.style.setProperty('display', 'none', 'important');
+                } else {
+                    wrap.style.setProperty('width', '38px', 'important');
+                    wrap.style.setProperty('position', 'relative', 'important');
+                    wrap.style.setProperty('right', 'auto', 'important');
+
+                    input.style.setProperty('background-color', 'transparent', 'important');
+                    input.style.setProperty('border-color', 'transparent', 'important');
+                    input.style.setProperty('color', 'transparent', 'important');
+                    input.style.setProperty('padding', '0', 'important');
+                    input.style.setProperty('pointer-events', 'none', 'important');
+                    input.setAttribute('tabindex', '-1');
+                    input.placeholder = '';
+
+                    btn.style.setProperty('left', '50%', 'important');
+                    btn.style.setProperty('right', 'auto', 'important');
+                    btn.style.setProperty('transform', 'translate(-50%, -50%)', 'important');
+
+                    shield.style.setProperty('display', 'block', 'important');
+                }
+            } else {
+                wrap.style.setProperty('width', '260px', 'important');
+                wrap.style.setProperty('position', 'relative', 'important');
+                wrap.style.setProperty('right', 'auto', 'important');
+
+                input.style.setProperty('background-color', '#ffffff', 'important');
+                input.style.setProperty('border-color', '#cbd5e0', 'important');
+                input.style.setProperty('color', '#333333', 'important');
+                input.style.setProperty('padding', '0 35px 0 16px', 'important');
+                input.style.setProperty('pointer-events', 'auto', 'important');
+                input.removeAttribute('tabindex');
+                input.placeholder = 'Пошук...';
+
+                btn.style.setProperty('right', '12px', 'important');
+                btn.style.setProperty('left', 'auto', 'important');
+                btn.style.setProperty('transform', 'translateY(-50%)', 'important');
+
+                shield.style.setProperty('display', 'none', 'important');
+            }
+        }
+
+        window.addEventListener('resize', forceSearchStyles);
+        document.addEventListener('DOMContentLoaded', forceSearchStyles);
+        forceSearchStyles();
+
+        // === ДОДАНО: ЗАКРИТТЯ ПО КЛАВІШІ ESCAPE (Пункт 4.0.4 / 17.0.2) ===
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const wrap = document.getElementById('czo-search-wrap');
+                const btn = document.getElementById('czo-search-btn');
+                const resultsUl = document.getElementById('czo-search-results');
+                const input = document.getElementById('czo-search');
+
+                if (resultsUl) resultsUl.style.display = 'none';
+
+                if (window.innerWidth <= 991 && wrap && wrap.dataset.expanded === 'true') {
+                    wrap.dataset.expanded = 'false';
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                    const eyeIcon = document.querySelector('.ms-2[style*="position: relative"]');
+                    if (eyeIcon) eyeIcon.style.display = 'inline-flex';
+                    forceSearchStyles();
+                    if (input) input.value = '';
+                    if (btn) btn.focus(); // Повернення фокусу на кнопку
+                } else if (window.innerWidth > 991) {
+                    if (input) input.value = '';
+                    if (btn) btn.focus();
+                }
+            }
+        });
+
+        // Закриття при кліку повз пошук
+        document.addEventListener('click', (e) => {
+            const wrap = document.getElementById('czo-search-wrap');
+            const eyeIcon = document.querySelector('.ms-2[style*="position: relative"]');
+            const resultsUl = document.getElementById('czo-search-results');
+            const btn = document.getElementById('czo-search-btn');
+
+            if (wrap && !wrap.contains(e.target)) {
+                if (resultsUl) resultsUl.style.display = 'none';
+
+                if (window.innerWidth <= 991 && wrap.dataset.expanded === 'true') {
+                    wrap.dataset.expanded = 'false';
+                    if (btn) btn.setAttribute('aria-expanded', 'false');
+                    if(eyeIcon) eyeIcon.style.display = 'inline-flex';
+                    forceSearchStyles();
+                    document.getElementById('czo-search').value = '';
+                }
+            }
+        });
+
+        let searchTimeout = null; 
+
+        document.addEventListener('input', (e) => {
+            if (e.target && e.target.id === 'czo-search') {
+                const input = e.target;
+                const resultsUl = document.getElementById('czo-search-results');
+
+                if (!resultsUl) return;
+
+                const query = input.value;
+
+                if (query.length < 2) {
+                    resultsUl.style.display = 'none';
+                    return;
+                }
+
+                clearTimeout(searchTimeout);
+
+                searchTimeout = setTimeout(async () => {
+                    try {
+                        const res = await fetch(`/search_api.php?q=${encodeURIComponent(query)}`);
+                        const search = await res.json();
+
+                        if (search.hits && search.hits.length > 0) {
+                            resultsUl.innerHTML = search.hits.map(hit => {
+                                let contentType = hit.type ? hit.type : 'Нормативні акти';
+                                const targetUrl = hit.url && hit.url !== '#' ? hit.url : '#';
+                                let badgeBg = '#edf2f7';
+                                let badgeColor = '#4a5568';
+
+                                if (contentType === 'Новини') {
+                                    badgeBg = '#ebf8ff'; badgeColor = '#2b6cb0';
+                                } else if (contentType === 'Сторінки порталу') {
+                                    badgeBg = '#e6fffa'; badgeColor = '#234e52';
+                                } else if (contentType === 'Нормативні акти') {
+                                    badgeBg = '#fefcbf'; badgeColor = '#744210';
+                                }
+
+                                return `
+                                    <li style="padding: 0; margin: 0; display: block;">
+                                        <a href="${targetUrl}" class="czo-hit-link" style="display: block; padding: 12px 20px; text-decoration: none !important; color: #2d3748 !important; font-size: 15px !important; text-align: left !important; font-weight: 500 !important; transition: background 0.15s ease;">
+                                            <span style="display: inline-block; background: ${badgeBg} !important; color: ${badgeColor} !important; font-size: 11px !important; padding: 3px 6px !important; border-radius: 6px !important; margin-bottom: 4px !important; font-weight: 700 !important; text-transform: uppercase; letter-spacing: 0.5px;">${contentType}</span><br>
+                                            <span style="color: #1a0dab !important; line-height: 1.4; display: block;">${hit.title}</span>
+                                        </a>
+                                    </li>
+                                `;
+                            }).join('');
+
+                            document.querySelectorAll('.czo-hit-link').forEach(link => {
+                                link.addEventListener('mouseenter', () => link.style.background = '#f7fafc');
+                                link.addEventListener('mouseleave', () => link.style.background = 'transparent');
+                            });
+
+                            resultsUl.style.top = '100%';
+                            resultsUl.style.bottom = 'auto';
+                            resultsUl.style.display = 'block';
+                        } else {
+                            resultsUl.innerHTML = '<li style="padding: 15px 20px; color: #718096 !important; background: #ffffff !important; text-align: left !important; font-size: 15px !important; font-style: italic;">Нічого не знайдено</li>';
+                            resultsUl.style.top = '100%';
+                            resultsUl.style.bottom = 'auto';
+                            resultsUl.style.display = 'block';
+                        }
+                    } catch (error) {
+                        console.error('Помилка виконання пошуку:', error);
+                    }
+                }, 300); 
+            }
+        });
+    </script>
+</li>
+                                        <li class="ms-2" style="position: relative; list-style-type: none; display: inline-flex; align-items: center; vertical-align: middle; height: 100%;">
+
+    <style>
+        /* Виправлення пункту 1.0.3 (Контрастність іконки PNG) */
+        #btn-toggle-vi-wrapper img {
+            /* У світлій темі затемнюємо іконку для контрасту > 4.5:1 */
+            filter: brightness(0.25);
+            transition: filter 0.3s ease;
+        }
+        /* У темній темі робимо іконку білою (інвертуємо) */
+        [data-bs-theme-dark] #btn-toggle-vi-wrapper img,
+        [data-bs-theme="dark"] #btn-toggle-vi-wrapper img {
+            filter: brightness(0) invert(1);
+        }
+
+        /* Виправлення пункту 8.0.2 (Маркер фокуса клавіатури) */
+        #btn-toggle-vi-wrapper:focus-visible {
+            outline: 2px solid #4299e1 !important;
+            outline-offset: 2px !important;
+            border-radius: 4px;
+        }
+       /* Виправлення пунктів 1.4.1, 1.5.1, 1.6.2 (Контраст тексту кнопок при наведенні) */
+        a.btn-black.outline:hover,
+        button.btn-black.outline:hover,
+        .btn-black.outline:hover {
+            color: #000000 !important;
+        }
+
+        [data-bs-theme-dark] a.btn-black.outline:hover,
+        [data-bs-theme-dark] button.btn-black.outline:hover,
+        [data-bs-theme-dark] .btn-black.outline:hover,
+        [data-bs-theme="dark"] a.btn-black.outline:hover,
+        [data-bs-theme="dark"] button.btn-black.outline:hover,
+        [data-bs-theme="dark"] .btn-black.outline:hover {
+            color: #ffffff !important;
+        }
+    </style>
+
+    <button type="button" class="anchor" id="btn-toggle-vi-wrapper" aria-label="Відкрити меню налаштувань доступності" aria-expanded="false" aria-controls="accessibility-modal" style="background: transparent; border: none; cursor: pointer; padding: 5px; display: inline-flex; align-items: center; height: 100%;">
+        <img src="/assets/img/eye-icon.png" alt="" style="height: 1.2rem; width: auto; object-fit: contain;">
+    </button>
+
+    <div id="accessibility-modal" role="dialog" aria-label="Налаштування доступності" style="position: absolute; top: 100%; right: 0; width: 320px; background: #ffffff !important; box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important; border-radius: 8px !important; border: 1px solid #edf2f7 !important; z-index: 999999 !important; display: none; flex-direction: column; padding: 20px !important; text-align: left !important; color: #333333 !important; font-family: sans-serif !important; max-height: 80vh; overflow-y: auto;">
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #edf2f7; padding-bottom: 10px;">
+            <strong style="font-size: 16px; color: #1a202c;">Доступність сайту</strong>
+            <button type="button" id="close-acc-modal" aria-label="Закрити меню доступності" style="background: none; border: none; cursor: pointer; color: #a0aec0; font-size: 24px; line-height: 1; padding: 0 5px;">&times;</button>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <span style="display: block; font-size: 12px; font-weight: bold; color: #718096; text-transform: uppercase; margin-bottom: 10px;">Розмір шрифту</span>
+            <div style="display: flex; gap: 8px;">
+                <button type="button" onclick="setAccessibilityScale('normal')" aria-label="Стандартний розмір шрифту" style="flex: 1; padding: 10px; background: #fff; border: 1px solid #cbd5e0; border-radius: 6px; cursor: pointer; font-size: 14px; color: #333;">A</button>
+                <button type="button" onclick="setAccessibilityScale('medium')" aria-label="Збільшений розмір шрифту" style="flex: 1; padding: 10px; background: #fff; border: 1px solid #cbd5e0; border-radius: 6px; cursor: pointer; font-size: 16px; font-weight: bold; color: #333;">A+</button>
+                <button type="button" onclick="setAccessibilityScale('large')" aria-label="Максимальний розмір шрифту" style="flex: 1; padding: 10px; background: #fff; border: 1px solid #cbd5e0; border-radius: 6px; cursor: pointer; font-size: 18px; font-weight: bold; color: #333;">A++</button>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <span style="display: block; font-size: 12px; font-weight: bold; color: #718096; text-transform: uppercase; margin-bottom: 10px;">Колірна схема</span>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <button type="button" onclick="setAccessibilityTheme('normal')" style="padding: 10px; background: #fff; border: 1px solid #cbd5e0; border-radius: 6px; cursor: pointer; font-size: 14px; text-align: left; color: #333;">Звичайна версія</button>
+                <button type="button" onclick="setAccessibilityTheme('high')" style="padding: 10px; background: #1a202c; border: 1px solid #1a202c; border-radius: 6px; cursor: pointer; font-size: 14px; text-align: left; color: #fff; font-weight: bold;">Контрастна (Чорно-біла)</button>
+            </div>
+        </div>
+
+        <div>
+            <span style="display: block; font-size: 12px; font-weight: bold; color: #718096; text-transform: uppercase; margin-bottom: 10px;">Покращення читабельності</span>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <button type="button" id="toggle-links" onclick="toggleA11yFeature('links')" aria-pressed="false" style="padding: 10px; background: #fff; border: 1px solid #cbd5e0; border-radius: 6px; cursor: pointer; font-size: 14px; text-align: left; color: #333; display: flex; justify-content: space-between;">
+                    <span>Підсвітити посилання</span>
+                    <strong class="status" style="color: #a0aec0;">Вимк</strong>
+                </button>
+
+                <button type="button" id="toggle-spacing" onclick="toggleA11yFeature('spacing')" aria-pressed="false" style="padding: 10px; background: #fff; border: 1px solid #cbd5e0; border-radius: 6px; cursor: pointer; font-size: 14px; text-align: left; color: #333; display: flex; justify-content: space-between;">
+                    <span>Збільшити інтервали</span>
+                    <strong class="status" style="color: #a0aec0;">Вимк</strong>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function injectA11yStyles() {
+        if (document.getElementById('czo-a11y-dynamic-styles')) return;
+
+        const styles = document.createElement('style');
+        styles.id = 'czo-a11y-dynamic-styles';
+        styles.innerHTML = `
+            body.a11y-links-active a,
+            body.a11y-links-active a * {
+                background-color: #ffeb3b !important;
+                color: #000000 !important;
+                text-decoration: underline !important;
+                text-decoration-thickness: 2px !important;
+            }
+
+            body.a11y-spacing-active p,
+            body.a11y-spacing-active div:not(.nav-right-menu):not(#accessibility-modal),
+            body.a11y-spacing-active span,
+            body.a11y-spacing-active h1,
+            body.a11y-spacing-active h2,
+            body.a11y-spacing-active h3 {
+                line-height: 1.6 !important;
+                letter-spacing: 0.05em !important;
+            }
+
+            @media (max-width: 768px) {
+                #accessibility-modal {
+                    position: fixed !important;
+                    top: 70px !important;
+                    left: 50% !important;
+                    right: auto !important;
+                    transform: translateX(-50%) !important;
+                    width: 90vw !important;
+                    max-width: 350px !important;
+                }
+            }
+        `;
+        document.head.appendChild(styles);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        injectA11yStyles();
+
+        const triggerBtn = document.getElementById('btn-toggle-vi-wrapper');
+        const modal = document.getElementById('accessibility-modal');
+        const closeBtn = document.getElementById('close-acc-modal');
+
+        if (triggerBtn && modal) {
+            triggerBtn.onclick = null;
+            const newBtn = triggerBtn.cloneNode(true);
+            triggerBtn.parentNode.replaceChild(newBtn, triggerBtn);
+
+            newBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const isExpanded = modal.style.display === 'flex';
+                modal.style.display = isExpanded ? 'none' : 'flex';
+                newBtn.setAttribute('aria-expanded', !isExpanded);
+            });
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (modal) {
+                    modal.style.display = 'none';
+                    document.getElementById('btn-toggle-vi-wrapper').setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
+
+        // ДОДАНО: Закриття модального вікна доступності по клавіші Escape
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal && modal.style.display === 'flex') {
+                modal.style.display = 'none';
+                const currentBtn = document.getElementById('btn-toggle-vi-wrapper');
+                if (currentBtn) {
+                    currentBtn.setAttribute('aria-expanded', 'false');
+                    currentBtn.focus(); // Повертаємо фокус назад на кнопку "Око"
+                }
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            const currentBtn = document.getElementById('btn-toggle-vi-wrapper');
+            if (modal && modal.style.display === 'flex') {
+                if (!modal.contains(e.target) && currentBtn && !currentBtn.contains(e.target)) {
+                    modal.style.display = 'none';
+                    currentBtn.setAttribute('aria-expanded', 'false');
+                }
+            }
+        });
+
+        const savedZoom = localStorage.getItem('acc-zoom');
+        const savedContrast = localStorage.getItem('acc-contrast');
+
+        if (savedZoom) window.setAccessibilityScale(savedZoom);
+        if (savedContrast) window.setAccessibilityTheme(savedContrast);
+
+        ['links', 'spacing'].forEach(feature => {
+            if (localStorage.getItem('acc-' + feature) === 'true') {
+                document.body.classList.add('a11y-' + feature + '-active');
+                const btn = document.getElementById('toggle-' + feature);
+                if (btn) {
+                    btn.setAttribute('aria-pressed', 'true');
+                    btn.style.borderColor = '#3182ce';
+                    const statusText = btn.querySelector('.status');
+                    if(statusText) { statusText.innerText = 'Увімк'; statusText.style.color = '#3182ce'; }
+                }
+            }
+        });
+    });
+
+    window.setAccessibilityScale = function(size) {
+        if (size === 'normal') document.body.style.zoom = "1";
+        else if (size === 'medium') document.body.style.zoom = "1.15";
+        else if (size === 'large') document.body.style.zoom = "1.3";
+        localStorage.setItem('acc-zoom', size);
+    };
+
+    window.setAccessibilityTheme = function(theme) {
+        const htmlTag = document.documentElement;
+        if (theme === 'normal') {
+            htmlTag.style.filter = "none";
+        } else if (theme === 'high') {
+            htmlTag.style.filter = "grayscale(1) contrast(1.4)";
+        }
+        localStorage.setItem('acc-contrast', theme);
+    };
+
+    window.toggleA11yFeature = function(feature) {
+        const bodyTag = document.body;
+        const btn = document.getElementById('toggle-' + feature);
+        const statusText = btn.querySelector('.status');
+        const isActive = bodyTag.classList.contains('a11y-' + feature + '-active');
+
+        if (isActive) {
+            bodyTag.classList.remove('a11y-' + feature + '-active');
+            btn.setAttribute('aria-pressed', 'false');
+            btn.style.borderColor = '#cbd5e0';
+            statusText.innerText = 'Вимк';
+            statusText.style.color = '#a0aec0';
+            localStorage.setItem('acc-' + feature, 'false');
+        } else {
+            bodyTag.classList.add('a11y-' + feature + '-active');
+            btn.setAttribute('aria-pressed', 'true');
+            btn.style.borderColor = '#3182ce';
+            statusText.innerText = 'Увімк';
+            statusText.style.color = '#3182ce';
+            localStorage.setItem('acc-' + feature, 'true');
+        }
+    };
+    </script>
+</li>
+										<li class="ms-3">
+						<button class="anchor" id="darkmode-switcher" title="Темна/світла тема">
+							<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-moon-stars-fill" viewBox="0 0 16 16">
+  <path d="M6 .278a.768.768 0 0 1 .08.858 7.208 7.208 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277.527 0 1.04-.055 1.533-.16a.787.787 0 0 1 .81.316.733.733 0 0 1-.031.893A8.349 8.349 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.752.752 0 0 1 6 .278z"/>
+  <path d="M10.794 3.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387a1.734 1.734 0 0 0-1.097 1.097l-.387 1.162a.217.217 0 0 1-.412 0l-.387-1.162A1.734 1.734 0 0 0 9.31 6.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387a1.734 1.734 0 0 0 1.097-1.097l.387-1.162zM13.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.156 1.156 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.156 1.156 0 0 0-.732-.732l-.774-.258a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732L13.863.1z"/>
+</svg>
+						</button>
+					</li>
+					
+										<li class="ms-2">
+						<a href="/en/verify" title="Змінити мову сайту на англійську" aria-label="Змінити мову сайту на англійську">
+							<img src="/assets/img/flags/ua.svg" alt="" style="height: 1rem;">
+						</a>
+					</li>
+									</ul>
+			</div>
+		</nav>
+	</header>
+
+	<!-- Desktop menu -->
+		<transition name="menu">
+		<div class="big-menu no-mobile" :class="{ active: isOpen }" v-if="isMenu==1">
+			<div class="container">
+				<div class="row menu-list" data-submenu>
+										<div class="col-xl">
+																				<a href="/trustedlist" @keydown="onsubmenukeydown" data-upper-id="1"  data-j="0" data-k="0">
+								<span>Довірчий список</span>
+							</a>
+																											<a href="/ca-registry" @keydown="onsubmenukeydown" data-upper-id="1"  data-j="0" data-k="1">
+								<span>Перелік кваліфікованих надавачів</span>
+							</a>
+																											<a href="/crls" @keydown="onsubmenukeydown" data-upper-id="1"  data-j="0" data-k="2">
+								<span>Відкликані сертифікати</span>
+							</a>
+																											<a href="/serviceoffices" @keydown="onsubmenukeydown" data-upper-id="1"  data-j="0" data-k="3">
+								<span>Віддалені пункти реєстрації надавачів довірчих послуг</span>
+							</a>
+																		</div>
+										<div class="col-xl">
+																				<a href="/certificates-search" @keydown="onsubmenukeydown" data-upper-id="1"  data-j="1" data-k="0">
+								<span>Пошук сертифікатів</span>
+							</a>
+																											<a href="/sign" @keydown="onsubmenukeydown" data-upper-id="1"  data-j="1" data-k="1">
+								<span>Підписати документ</span>
+							</a>
+																											<a href="/verify" @keydown="onsubmenukeydown" data-upper-id="1"  data-j="1" data-k="2">
+								<span>Перевірити підпис</span>
+							</a>
+																											<a href="/verify-eu" @keydown="onsubmenukeydown" data-upper-id="1"  data-j="1" data-k="3">
+								<span>Перевірити підпис за стандартом ЄС (повний звіт)</span>
+							</a>
+																		</div>
+										<div class="col-xl"></div>
+					<div class="col-xl"></div>
+				</div>
+			</div>
+		</div>
+	</transition>
+		<transition name="menu">
+		<div class="big-menu no-mobile"  v-if="isMenu==25">
+			<div class="container">
+				<div class="row menu-list" data-submenu>
+										<div class="col-xl">
+																				<a href="/tool" @keydown="onsubmenukeydown" data-upper-id="25"  data-j="0" data-k="0">
+								<span>Про програмний інтерфейс</span>
+							</a>
+																											<a href="/policy" @keydown="onsubmenukeydown" data-upper-id="25"  data-j="0" data-k="1">
+								<span>Обробка персональних даних IKC ЦЗО</span>
+							</a>
+																											<a href="/yak-staty-knedp" @keydown="onsubmenukeydown" data-upper-id="25"  data-j="0" data-k="2">
+								<span>Як стати КНЕДП</span>
+							</a>
+																		</div>
+										<div class="col-xl">
+																				<a href="/certificates" @keydown="onsubmenukeydown" data-upper-id="25"  data-j="1" data-k="0">
+								<span>Актуальні ланцюжки сертифікатів</span>
+							</a>
+																											<a href="/testca-certificates" @keydown="onsubmenukeydown" data-upper-id="25"  data-j="1" data-k="1">
+								<span>Кореневі сертифікати тестового НЕДП</span>
+							</a>
+																											<a href="/testexamples" @keydown="onsubmenukeydown" data-upper-id="25"  data-j="1" data-k="2">
+								<span>Тестові приклади KEП</span>
+							</a>
+																		</div>
+										<div class="col-xl"></div>
+					<div class="col-xl"></div>
+				</div>
+			</div>
+		</div>
+	</transition>
+		<transition name="menu">
+		<div class="big-menu no-mobile"  v-if="isMenu==16">
+			<div class="container">
+				<div class="row menu-list" data-submenu>
+										<div class="col-xl">
+																				<a href="/normative-documentation" @keydown="onsubmenukeydown" data-upper-id="16"  data-j="0" data-k="0">
+								<span>Нормативно-правові акти</span>
+							</a>
+																											<a href="/reglament" @keydown="onsubmenukeydown" data-upper-id="16"  data-j="0" data-k="1">
+								<span>Регламент роботи ЦЗО</span>
+							</a>
+																											<a href="/regulations" @keydown="onsubmenukeydown" data-upper-id="16"  data-j="0" data-k="2">
+								<span>Регуляторні документи ЦЗО. Версійність</span>
+							</a>
+																		</div>
+										<div class="col-xl">
+																				<a href="/servicetypeidentifier" @keydown="onsubmenukeydown" data-upper-id="16"  data-j="1" data-k="0">
+								<span>Ідентифікатор типу послуг</span>
+							</a>
+																											<a href="/registration-documents" @keydown="onsubmenukeydown" data-upper-id="16"  data-j="1" data-k="1">
+								<span>Форми документів</span>
+							</a>
+																											<a href="/terms" @keydown="onsubmenukeydown" data-upper-id="16"  data-j="1" data-k="2">
+								<span>Дозвільні документи</span>
+							</a>
+																		</div>
+										<div class="col-xl"></div>
+					<div class="col-xl"></div>
+				</div>
+			</div>
+		</div>
+	</transition>
+		<transition name="menu">
+		<div class="big-menu no-mobile"  v-if="isMenu==23">
+			<div class="container">
+				<div class="row menu-list" data-submenu>
+										<div class="col-xl">
+																				<a href="/faq" @keydown="onsubmenukeydown" data-upper-id="23"  data-j="0" data-k="0">
+								<span>Питання та відповіді</span>
+							</a>
+																		</div>
+										<div class="col-xl">
+																				<a href="/edp-legislation-clarification" @keydown="onsubmenukeydown" data-upper-id="23"  data-j="1" data-k="0">
+								<span>Роз’яснення законодавства у сфері ЕДП</span>
+							</a>
+																		</div>
+										<div class="col-xl"></div>
+					<div class="col-xl"></div>
+				</div>
+			</div>
+		</div>
+	</transition>
+		<transition name="menu">
+		<div class="big-menu no-mobile"  v-if="isMenu==12">
+			<div class="container">
+				<div class="row menu-list" data-submenu>
+										<div class="col-xl">
+																				<a href="/czo-info" @keydown="onsubmenukeydown" data-upper-id="12"  data-j="0" data-k="0">
+								<span>Бути завжди проінформованим!</span>
+							</a>
+																											<a href="/contacts" @keydown="onsubmenukeydown" data-upper-id="12"  data-j="0" data-k="1">
+								<span>Контактна інформація</span>
+							</a>
+																		</div>
+										<div class="col-xl">
+																				<a href="/about" @keydown="onsubmenukeydown" data-upper-id="12"  data-j="1" data-k="0">
+								<span>Діяльність ЦЗО</span>
+							</a>
+																		</div>
+										<div class="col-xl"></div>
+					<div class="col-xl"></div>
+				</div>
+			</div>
+		</div>
+	</transition>
+	
+	<!-- Desktop shadow -->
+	<transition name="shadow">
+		<div class="shadow no-mobile" v-if="isShadow" v-on:click="isMenu = false; isShadow = false;"></div>
+	</transition>
+
+	<!-- Mobile menu -->
+	<transition name="menu">
+		<div class="big-menu mobile" v-if="isShowMobileMenu">
+			<div class="container position-relative">
+				<div class="d-flex justify-content-between underline-block">
+					<div class="left-side">
+						<a href="/">
+							<img src="/assets/logo/logo-100x100.png" alt="На головну">
+						</a>
+					</div>
+
+					<div class="me-3">
+						<!-- <button type="button" class="anchor" v-on:click="isShowMobileMenu = false">&times;</button> -->
+						<button type="button" class="anchor" @click.prevent="showMobileMenu()" aria-label="Закрити">&times;</button>
+					</div>
+				</div>
+				<div class="row menu-list">
+										<div class="col-md">
+												<a class="header" data-bs-toggle="collapse" href="#block-1" role="button" aria-expanded="false" aria-controls="block-1" tabindex="0">
+							Довірчі послуги							<i class="down-arrow-icon"></i>
+						</a>
+						<div class="collapse multi-collapse" id="block-1">
+							<ul>
+																<li>
+																		<a href="/trustedlist">Довірчий список</a>
+																	</li>
+																<li>
+																		<a href="/ca-registry">Перелік кваліфікованих надавачів</a>
+																	</li>
+																<li>
+																		<a href="/crls">Відкликані сертифікати</a>
+																	</li>
+																<li>
+																		<a href="/serviceoffices">Віддалені пункти реєстрації надавачів довірчих послуг</a>
+																	</li>
+																<li>
+																		<a href="/certificates-search">Пошук сертифікатів</a>
+																	</li>
+																<li>
+																		<a href="/sign">Підписати документ</a>
+																	</li>
+																<li>
+																		<a href="/verify">Перевірити підпис</a>
+																	</li>
+																<li>
+																		<a href="/verify-eu">Перевірити підпис за стандартом ЄС (повний звіт)</a>
+																	</li>
+															</ul>
+						</div>
+												<!-- <h2 class="header">...</h2> -->
+						<div class="line"></div>
+					</div>
+										<div class="col-md">
+												<h2 class="header">
+														<a href="/development">
+								<span>Статистика</span>
+							</a>
+													</h2>
+												<!-- <h2 class="header">...</h2> -->
+						<div class="line"></div>
+					</div>
+										<div class="col-md">
+												<a class="header" data-bs-toggle="collapse" href="#block-25" role="button" aria-expanded="false" aria-controls="block-25" tabindex="0">
+							Для КНЕДП							<i class="down-arrow-icon"></i>
+						</a>
+						<div class="collapse multi-collapse" id="block-25">
+							<ul>
+																<li>
+																		<a href="/tool">Про програмний інтерфейс</a>
+																	</li>
+																<li>
+																		<a href="/policy">Обробка персональних даних IKC ЦЗО</a>
+																	</li>
+																<li>
+																		<a href="/yak-staty-knedp">Як стати КНЕДП</a>
+																	</li>
+																<li>
+																		<a href="/certificates">Актуальні ланцюжки сертифікатів</a>
+																	</li>
+																<li>
+																		<a href="/testca-certificates">Кореневі сертифікати тестового НЕДП</a>
+																	</li>
+																<li>
+																		<a href="/testexamples">Тестові приклади KEП</a>
+																	</li>
+															</ul>
+						</div>
+												<!-- <h2 class="header">...</h2> -->
+						<div class="line"></div>
+					</div>
+										<div class="col-md">
+												<a class="header" data-bs-toggle="collapse" href="#block-16" role="button" aria-expanded="false" aria-controls="block-16" tabindex="0">
+							Документи							<i class="down-arrow-icon"></i>
+						</a>
+						<div class="collapse multi-collapse" id="block-16">
+							<ul>
+																<li>
+																		<a href="/normative-documentation">Нормативно-правові акти</a>
+																	</li>
+																<li>
+																		<a href="/reglament">Регламент роботи ЦЗО</a>
+																	</li>
+																<li>
+																		<a href="/regulations">Регуляторні документи ЦЗО. Версійність</a>
+																	</li>
+																<li>
+																		<a href="/servicetypeidentifier">Ідентифікатор типу послуг</a>
+																	</li>
+																<li>
+																		<a href="/registration-documents">Форми документів</a>
+																	</li>
+																<li>
+																		<a href="/terms">Дозвільні документи</a>
+																	</li>
+															</ul>
+						</div>
+												<!-- <h2 class="header">...</h2> -->
+						<div class="line"></div>
+					</div>
+										<div class="col-md">
+												<a class="header" data-bs-toggle="collapse" href="#block-23" role="button" aria-expanded="false" aria-controls="block-23" tabindex="0">
+							Довідник							<i class="down-arrow-icon"></i>
+						</a>
+						<div class="collapse multi-collapse" id="block-23">
+							<ul>
+																<li>
+																		<a href="/faq">Питання та відповіді</a>
+																	</li>
+																<li>
+																		<a href="/edp-legislation-clarification">Роз’яснення законодавства у сфері ЕДП</a>
+																	</li>
+															</ul>
+						</div>
+												<!-- <h2 class="header">...</h2> -->
+						<div class="line"></div>
+					</div>
+										<div class="col-md">
+												<a class="header" data-bs-toggle="collapse" href="#block-12" role="button" aria-expanded="false" aria-controls="block-12" tabindex="0">
+							Про ЦЗО							<i class="down-arrow-icon"></i>
+						</a>
+						<div class="collapse multi-collapse" id="block-12">
+							<ul>
+																<li>
+																		<a href="/czo-info">Бути завжди проінформованим!</a>
+																	</li>
+																<li>
+																		<a href="/contacts">Контактна інформація</a>
+																	</li>
+																<li>
+																		<a href="/about">Діяльність ЦЗО</a>
+																	</li>
+															</ul>
+						</div>
+												<!-- <h2 class="header">...</h2> -->
+						<div class="line"></div>
+					</div>
+									</div>
+			</div>
+		</div>
+	</transition>
+</div>
+
+
+<main id="main" class="mt-5" tabindex="-1">
+			<div class="container mb-5">
+			<h1>Перевірити підпис</h1><section class="form-block">
+<div class="container-fluid">
+<iframe title="Область перевірки підпису" src="https://id.gov.ua/verify-widget/v20240221/?address=https://czo.gov.ua&language=ua" id="verify-widget" style="width: 100%; height: 900px; border-width: 0;">
+        </iframe> 
+  </div>
+</section>		</div>
+
+		                 <div class="container d-flex flex-column flex-md-row justify-content-between gap-3 align-items-center align-items-md-start" id="changes-btn-wrapper">
+        <div id="near-changes-wrapper"></div>
+                <div class="mb-5 ms-md-auto">
+                <a href="/changes?section=verify" class="btn-black outline sm">Історія змін</a>
+        </div>
+                </div>
+			</main>
+
+<footer><div class="container">
+	<div class="row footer-row">
+		<div class="col-md left-side">
+			<a href="/" class="logo">
+				<img src="/assets/logo/logo-100x100.png" alt="На головну">    
+				<img src="/assets/logo/trident-100x100.png" alt="">
+			</a>
+			<p>Центральний засвідчувальний орган <br> Міністерство цифрової трансформації України <br> 2026. Всі права захищені.</p>
+		</div>
+		<div class="col-md text-left">
+			<b>Важливі ресурси:</b>
+			<br><a href="https://id.gov.ua" class="text-white" target="_blank">Інтегрована система електронної ідентифікації</a>
+			<br><a href="https://diia.gov.ua" class="text-white" target="_blank">Портал Дія</a>
+			<br><a href="https://center.diia.gov.ua" class="text-white" target="_blank">Платформа Дія.Центрів</a>
+			<br><a href="https://guide.diia.gov.ua" class="text-white" target="_blank">Гід з державних послуг</a>
+		</div>
+	</div>
+</div></footer>
+
+	<script>
+		var app = new Vue({
+			el: '#app-menu',
+			data: {
+				isMenu: false,
+				showShortMobileMenu: false,
+				isShowMobileMenu: false,
+				// isMenuDocuments: false,
+				isShadow: false,
+				// isShowAboutMenu: false,
+			},
+
+			computed: {
+				isOpen: function(){
+					return this.isMenu
+				}
+			},
+
+			methods: {
+				showMenu: function(x){
+                        this.isMenu = this.isMenu === x ? false : x
+                        this.isShadow = this.isMenu
+                        const allMenuItems = document.querySelectorAll('[data-menu]')
+                        allMenuItems.forEach(menuItem => {
+                                menuItem.ariaExpanded = menuItem.getAttribute('data-menu') === String(x) ? !!this.isMenu : false;
+                        })
+                        
+                        if (this.isMenu) {
+                                setTimeout(() => {
+                                        const subLinks = document.querySelectorAll('.big-menu a[href]');
+                                        if (subLinks.length > 0) {
+                                                subLinks[0].focus();
+                                                
+                                                // Якщо тиснемо Shift+Tab на ПЕРШОМУ пункті - повертаємось назад
+                                                subLinks[0].addEventListener('keydown', (e) => {
+                                                        if (e.key === 'Tab' && e.shiftKey) {
+                                                                e.preventDefault();
+                                                                this.isMenu = false;
+                                                                this.isShadow = false;
+                                                                const activeBtn = document.querySelector(`[data-menu="${x}"]`);
+                                                                if (activeBtn) activeBtn.focus();
+                                                        }
+                                                });
+                                                
+                                                // Якщо тиснемо Tab на ОСТАННЬОМУ пункті - йдемо вперед
+                                                const lastLink = subLinks[subLinks.length - 1];
+                                                lastLink.addEventListener('keydown', (e) => {
+                                                        if (e.key === 'Tab' && !e.shiftKey) {
+                                                                e.preventDefault();
+                                                                this.isMenu = false;
+                                                                this.isShadow = false;
+                                                                const btnArray = Array.from(allMenuItems);
+                                                                const activeBtn = document.querySelector(`[data-menu="${x}"]`);
+                                                                const nextBtn = btnArray[btnArray.indexOf(activeBtn) + 1];
+                                                                
+                                                                if (nextBtn) {
+                                                                        nextBtn.focus();
+                                                                } else if (activeBtn) {
+                                                                        activeBtn.focus();
+                                                                }
+                                                        }
+                                                });
+                                        }
+                                }, 50);
+                        }
+                },
+                        showMobileMenu: function(){
+                        this.isShowMobileMenu = !this.isShowMobileMenu;
+                        this.isMenu = false;
+                        this.isShadow = false;
+
+                        if (this.isShowMobileMenu) {
+                                setTimeout(() => {
+                                        // ХІРУРГІЧНИЙ ПІДХІД: збираємо тільки Хрестик і нутрощі самого мобільного меню!
+                                        // Іконки пошуку, мови, теми сюди взагалі не потрапляють.
+                                        const getMenuFocusables = () => {
+                                                const els = Array.from(document.querySelectorAll(
+                                                        '.navbar-toggler.mobile, .big-menu.mobile a[href], .big-menu.mobile button:not([disabled]), .big-menu.mobile [tabindex]:not([tabindex="-1"])'
+                                                ));
+                                                return els.filter(el => el.offsetWidth > 0 || el.offsetHeight > 0);
+                                        };
+                                        
+                                        let visibleEls = getMenuFocusables();
+                                        
+                                        // Фокус падає на перший пункт меню (індекс 1, бо індекс 0 - це кнопка "Хрестик")
+                                        if (visibleEls.length > 1) {
+                                                visibleEls[1].focus();
+                                        } else if (visibleEls.length > 0) {
+                                                visibleEls[0].focus();
+                                        }
+                                        
+                                        const trapFocus = (e) => {
+                                                if (!this.isShowMobileMenu) {
+                                                        document.removeEventListener('keydown', trapFocus);
+                                                        return;
+                                                }
+                                                
+                                                if (e.key === 'Escape') {
+                                                        e.preventDefault();
+                                                        this.isShowMobileMenu = false;
+                                                        const toggler = document.querySelector('.navbar-toggler.mobile');
+                                                        if (toggler) toggler.focus();
+                                                        document.removeEventListener('keydown', trapFocus);
+                                                        return;
+                                                }
+                                                
+                                                if (e.key === 'Tab') {
+                                                        e.preventDefault(); // Забираємо керування у браузера
+                                                        
+                                                        let els = getMenuFocusables();
+                                                        if (els.length === 0) return;
+                                                        
+                                                        let currentIndex = els.indexOf(document.activeElement);
+                                                        
+                                                        if (e.shiftKey) {
+                                                                if (currentIndex <= 0) {
+                                                                        els[els.length - 1].focus(); // Назад по колу
+                                                                } else {
+                                                                        els[currentIndex - 1].focus();
+                                                                }
+                                                        } else {
+                                                                if (currentIndex === -1 || currentIndex === els.length - 1) {
+                                                                        els[0].focus(); // Вперед по колу
+                                                                } else {
+                                                                        els[currentIndex + 1].focus();
+                                                                }
+                                                        }
+                                                }
+                                        };
+                                        document.addEventListener('keydown', trapFocus);
+                                }, 100)
+                        } else {
+                                const toggler = document.querySelector('.navbar-toggler.mobile');
+                                if (toggler) toggler.focus();
+                        }
+                },
+				onkeydown: function(e) {
+					const menu_id = parseInt(e.target.dataset.menu)
+					switch (e.key) {
+						case 'ArrowDown':
+							if (menu_id) {
+								e.preventDefault()
+								{
+									if (this.isMenu !== menu_id) {
+										this.isMenu = menu_id
+										this.isShadow = this.isMenu
+									} else {
+										const els = document.querySelectorAll('[data-submenu] a')
+										if (els.length) {
+											els[0].focus()
+										}
+									}
+								}
+							}
+							break
+						case 'ArrowUp':
+							if (menu_id) {
+								e.preventDefault()
+								this.isMenu = false
+								this.isShadow = this.isMenu
+							}
+							break
+						case 'ArrowLeft':
+							e.preventDefault()
+							{
+								const i = parseInt(e.target.dataset.i)
+								const el = document.querySelector(`[data-i="${i-1}"]`)
+								if (el) el.focus()
+							}
+							break
+						case 'ArrowRight':
+							e.preventDefault()
+							{
+								const i = parseInt(e.target.dataset.i)
+								const el = document.querySelector(`[data-i="${i+1}"]`)
+								if (el) el.focus()
+							}
+							break
+						default:
+							break
+					}
+				},
+				onsubmenukeydown: function(e) {
+					switch (e.key) {
+						case 'ArrowDown':
+							e.preventDefault()
+							{
+								const j = parseInt(e.target.dataset.j)
+								const k = parseInt(e.target.dataset.k)
+								const el = document.querySelector(`[data-j="${j}"][data-k="${k+1}"]`) || document.querySelector(`[data-j="${j+1}"][data-k="0"]`)
+								if (el) el.focus()
+							}
+							break
+						case 'ArrowUp':
+							e.preventDefault()
+							{
+								const j = parseInt(e.target.dataset.j)
+								const k = parseInt(e.target.dataset.k)
+								const el = document.querySelector(`[data-j="${j}"][data-k="${k-1}"]`)
+								if (el) el.focus()
+								else {
+									const els = document.querySelectorAll(`[data-j="${j-1}"]`)
+									if (els.length) els[els.length - 1].focus()
+									else {
+										const upper_id = e.target.dataset.upperId
+										const upper_menuitem = document.querySelector(`[data-menu="${upper_id}"]`)
+										if (upper_menuitem) upper_menuitem.focus()
+									}
+								}
+							}
+							break
+						case 'ArrowLeft':
+							e.preventDefault()
+							{
+								const j = parseInt(e.target.dataset.j)
+								const k = parseInt(e.target.dataset.k)
+								const el = document.querySelector(`[data-j="${j-1}"][data-k="${k}"]`) || document.querySelector(`[data-j="0"][data-k="0"]`)
+								if (el) el.focus()
+							}
+							break
+						case 'ArrowRight':
+							e.preventDefault()
+							{
+								const j = parseInt(e.target.dataset.j)
+								const k = parseInt(e.target.dataset.k)
+								const el = document.querySelector(`[data-j="${j+1}"][data-k="${k}"]`)
+								if (el) el.focus()
+								else {
+									const els = document.querySelectorAll(`[data-j="${j}"]`)
+									if (els.length) els[els.length - 1].focus()
+								}
+							}
+							break
+						case 'Escape':
+							e.preventDefault()
+							{
+								this.isMenu = false
+								this.isShadow = this.isMenu
+								const upper_id = e.target.dataset.upperId
+								const upper_menuitem = document.querySelector(`[data-menu="${upper_id}"]`)
+								if (upper_menuitem) upper_menuitem.focus()
+							}
+							break
+						default:
+							break
+					}
+				}
+			}
+		})
+
+		document.querySelector('#app-menu').style.display = ''
+	</script>
+
+	<script src="/assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+	<script src="/assets/js/main.js?v=1692861420"></script>
+
+		<script src="/assets/js/darkmode.js?v=1692868920"></script>
+	<script>
+		document.getElementById('darkmode-switcher').onclick = e => {
+			darkmode.toggleDarkMode()
+			setCookie('bs-theme', document.documentElement.dataset.bsTheme, 365)
+		}
+	</script>
+	
+	<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9NLTKZ5JCS"></script>
+<script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9NLTKZ5JCS');
+</script>
+</body>
+</html>

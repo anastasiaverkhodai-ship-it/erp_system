@@ -1,0 +1,58 @@
+{
+  "checked_on": "2026-12-08",
+  "available_to_agent": [
+    {
+      "channel": "User attachments and local repository",
+      "availability": "AVAILABLE_READ",
+      "use": "Inspect documents actually supplied; add prepared review package without fabricating issuer facts"
+    },
+    {
+      "channel": "Official public websites",
+      "availability": "AVAILABLE_READ_PARTIAL_HTTP_RESTRICTIONS",
+      "use": "Find laws and verify public authority/qualified provider where actual issuer identity supplied"
+    },
+    {
+      "channel": "https://czo.gov.ua/verify",
+      "availability": "PUBLIC_PAGE_VERIFIED",
+      "use": "Candidate verification channel for actual signed document; no private document uploaded or signature verified in this task"
+    },
+    {
+      "channel": "https://czo.gov.ua/ca-registry",
+      "availability": "PUBLIC_DIRECTORY_VERIFIED",
+      "use": "Qualified provider identity; not authority or truth of a tax-withholding record"
+    }
+  ],
+  "unavailable_or_unassigned": [
+    {
+      "channel": "Named competent independent reviewer",
+      "availability": "NOT_NAMED_IN_REVIEWED_MATERIAL",
+      "owner_role": "Project owner/company head",
+      "named_person": null
+    },
+    {
+      "channel": "Issuer bank/payment-service authenticated document export",
+      "availability": "NO_ACTUAL_ISSUER_OR_ACCOUNT_ACCESS_SUPPLIED",
+      "owner_role": "Company treasury/issuer authorised representative",
+      "named_person": null
+    },
+    {
+      "channel": "Employer payroll primary archive and tax cabinet",
+      "availability": "NOT_CONNECTED_OR_INSPECTED",
+      "owner_role": "Company accounting responsible person",
+      "named_person": null
+    },
+    {
+      "channel": "Email/Slack/Teams/Drive connectors",
+      "availability": "NO_RELEVANT_ENABLED_TOOL_DISCOVERED",
+      "note": "No assertion about user subscriptions or outside accounts"
+    },
+    {
+      "channel": "Production receipt-reader database/API",
+      "availability": "NOT_QUERIED_NO_PRODUCTION_ACCESS",
+      "owner_role": "Deployment/security owner",
+      "named_person": null
+    }
+  ],
+  "messages_sent": false,
+  "private_data_requested_from_third_party": false
+}

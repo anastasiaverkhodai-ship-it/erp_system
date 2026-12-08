@@ -1,0 +1,16 @@
+...........................                                              [100%]
+=============================== warnings summary ===============================
+tests/hr/test_payroll_tax_policy_corrections_postgresql.py::test_standard_to_benefit_preserves_original_salary_taxes_and_actual_payments[unposted]
+  /Users/anastasia/Projects/erp_system/tests/hr/test_payroll_psp_cutover_migration_postgresql.py:172: SAWarning: Did not recognize type 'xid8' of column 'history_creation_xid'
+    return [Table(name, metadata, autoload_with=sync, resolve_fks=True)
+
+tests/hr/test_payroll_tax_policy_corrections_postgresql.py: 421 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_payroll_tax_policy_corrections_postgresql.py: 67 warnings
+  /Users/anastasia/Projects/erp_system/app/services/accounting_posting.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    journal_entry.posted_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+27 passed, 489 warnings in 53.49s

@@ -13,6 +13,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
@@ -201,11 +202,9 @@ async def _seed_identity(session):
 
 
 @pytest.mark.asyncio
-async def test_payroll_statutory_real_postgresql_snapshot_and_idempotency():
-    engine = create_async_engine(
-        _postgres_url(),
-        pool_pre_ping=True,
-    )
+@pytest.mark.parametrize("migrated_evidence_engine", ['payroll_financial'], indirect=True)
+async def test_payroll_statutory_real_postgresql_snapshot_and_idempotency(migrated_evidence_engine):
+    engine = migrated_evidence_engine
 
     Session = async_sessionmaker(
         engine,
@@ -458,11 +457,13 @@ async def test_payroll_statutory_real_postgresql_snapshot_and_idempotency():
 
                 for line in lines:
                     assert line.currency_code == "UAH"
-                    assert (
-                        line.rate_effective_from
-                        == date(2026, 1, 1)
-                    )
-                    assert line.rate_effective_to is None
+                    # The dated writer freezes the actual taxable-income
+                    # window; the referenced rate retains its legal interval.
+                    assert line.rate_effective_from == period.start_date
+                    assert line.rate_effective_to == period.end_date
+                    source_rate = await db.get(PayrollStatutoryRate, line.source_rate_id)
+                    assert source_rate.effective_from == date(2026, 1, 1)
+                    assert source_rate.effective_to is None
 
                 second = (
                     await calculate_payroll_statutory_result(

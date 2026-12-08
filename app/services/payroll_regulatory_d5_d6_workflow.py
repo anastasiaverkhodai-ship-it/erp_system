@@ -422,3 +422,111 @@ async def build_verified_d5_d6_workflow(
     review["d6"].update(applicability=evidence["applicability"],
         source_coverage=evidence["coverage"], missing_contract_ids=evidence["missing_contract_ids"])
     return review
+
+
+def d6_interval_physical_fields(interval):
+    """Lossless conversion of a reviewed interval to D6 physical duration cells.
+
+    No prorating across months or rounding a fraction of a minute/day. The
+    reviewed basis code stays a candidate, independent of source verification.
+    """
+    from decimal import Decimal
+    from app.schemas.payroll_d6_evidence import D6Interval
+    if not isinstance(interval,D6Interval):
+        interval=D6Interval.model_validate(interval)
+    if (interval.start_date.year,interval.start_date.month)!=(interval.end_date.year,interval.end_date.month):
+        fail('D6 interval requires an explicit per-month source allocation')
+    result={'start_day':interval.start_date.day,'end_day':interval.end_date.day}
+    if interval.basis_code_candidate is not None:
+        if re.fullmatch(r'[А-ЯЄІЇҐA-Z0-9]{8}',interval.basis_code_candidate) is None:
+            fail('D6 basis candidate cannot fit the physical eight-character field')
+        result['special_service_code']=interval.basis_code_candidate
+    for name,value in [('service',interval.quantity),('normal',interval.normal_quantity)]:
+        if interval.unit=='days':
+            if value!=value.to_integral_value() or value>31:
+                fail('D6 day quantity must be an exact calendar-day count')
+            result[name+'_days']=int(value)
+        else:
+            minutes=value*Decimal(60)
+            if minutes!=minutes.to_integral_value() or minutes<=0:
+                fail('D6 hours cannot be rounded to whole minutes')
+            hours,remainder=divmod(int(minutes),60)
+            if hours>9999:
+                fail('D6 hours exceed physical field capacity')
+            result[name+'_hours']=hours
+            result[name+'_minutes']=remainder
+    return result
+
+
+async def project_reviewed_d6_physical_candidates(db, *, company_id, payroll_period_id):
+    """Join existing reviewed workflow and live HR checks to D6 physical cells.
+
+    This is the missing integration between existing services, not another
+    evidence repository or approval path. Missing citizenship/attestation/code
+    facts stay explicit; no complete statutory row is fabricated.
+    """
+    from sqlalchemy import select
+    from app.models.employee import Employee
+    from app.schemas.payroll_d6_evidence import D6EvidenceCreate
+    from app.services.payroll_d6_evidence_service import validate_context
+    from app.services.payroll_regulatory_d6_live_hr_binding import bind_d6_candidates_to_live_hr
+    from app.services.payroll_regulatory_form_fields import field_contract
+    review=await build_verified_d5_d6_workflow(db,company_id=company_id,payroll_period_id=payroll_period_id)
+    if verify_review_snapshot(review) is not True:
+        fail('Verified existing HR workflow required')
+    facts=review['snapshot']['d6_evidence']
+    if facts['coverage']!='COMPLETE' or facts['missing_contract_ids']:
+        fail('Complete independently reviewed D6 evidence required')
+    contract=field_contract('d6')
+    row_fields={f['key']:f for f in contract['fields'] if f['section']=='rows'}
+    rows=[]
+    for record in facts['records']:
+        payload=record['payload']
+        if (payload.get('payroll_period_id')!=payroll_period_id
+                or payload.get('employment_contract_id')!=record['employment_contract_id']):
+            fail('D6 reviewed evidence identity mismatch')
+        typed=D6EvidenceCreate.model_validate(dict(payload,request_key='internal-read-only-context'))
+        period,employment=await validate_context(db,company_id,typed)
+        employee=await db.scalar(select(Employee).where(Employee.company_id==company_id,
+            Employee.id==employment.employee_id))
+        if employee is None:
+            fail('D6 employee source missing')
+        if not typed.applies:
+            continue
+        for index,interval in enumerate(typed.intervals,1):
+            values=d6_interval_physical_fields(interval)
+            for key,source in [('insured_identity','tax_number'),('first_name','first_name'),
+                               ('last_name','last_name'),('middle_name','middle_name')]:
+                value=getattr(employee,source)
+                if value is not None:values[key]=value
+            bound=None
+            if interval.basis_code_candidate is not None:
+                bound=await bind_d6_candidates_to_live_hr(db,company_id=company_id,payroll_period_id=payroll_period_id,
+                    candidates=[dict(employee_id=employee.id,contract_id=employment.id,
+                        basis_code=interval.basis_code_candidate,period_start=interval.start_date,period_end=interval.end_date,
+                        basis_evidence_reference='payroll_d6_evidence:'+str(record['evidence_id'])
+                        +'/intervals/'+str(index-1)+' sha256:'+record['source_sha256'])])
+            missing=[name for name in ('citizenship','insured_identity','first_name','special_service_code') if name not in values]
+            # Current employee identity/name is a traceable candidate source,
+            # not a silently manufactured immutable historic name snapshot.
+            personal=dict(employee_id=employee.id,company_id=employee.company_id,
+                tax_number=employee.tax_number,first_name=employee.first_name,
+                last_name=employee.last_name,middle_name=employee.middle_name)
+            rows.append(dict(employee_id=employee.id,employment_contract_id=employment.id,
+                evidence_id=record['evidence_id'],evidence_revision=record['revision'],interval_number=index,
+                values=values,physical_xml_candidates={row_fields[k]['xml_tag']:str(v) for k,v in values.items()},
+                missing_required_fields=missing,
+                source_proof=dict(review_id=record['review_id'],reviewed_by=record['reviewed_by'],
+                    evidence_sha256=record['source_sha256'],workflow_sha256=review['snapshot_sha256'],
+                    live_hr_binding_sha256=bound['sha256'] if bound else None,
+                    employee_candidate_sha256=digest(personal),
+                    interval_json_pointer='/intervals/'+str(index-1)),
+                unresolved_dependencies=['DATED_REVIEWED_PERSONAL_ATTRIBUTES','D6_BASIS_CODE_NORMATIVE_MAPPING',
+                    'D6_ATTESTATION_AND_SEASONAL_APPLICABILITY','INDEPENDENT_D6_MAPPING_APPROVAL']))
+    body=dict(schema='D6_REVIEWED_PHYSICAL_CANDIDATES_V1',company_id=company_id,payroll_period_id=payroll_period_id,
+        rows=rows,source_coverage=facts['coverage'],applicability=facts['applicability'],
+        workflow_sha256=review['snapshot_sha256'],source_evidence_count=len(facts['records']),
+        preserved_distinct_basis_intervals=True,statutory_mapping_approved=False,
+        official_generation='BLOCKED',official_rows_generated=0,
+        status='INTERNAL_PARTIAL_PHYSICAL_PROJECTION' if rows else 'REVIEWED_NOT_APPLICABLE')
+    return dict(body,projection_sha256=digest(body))

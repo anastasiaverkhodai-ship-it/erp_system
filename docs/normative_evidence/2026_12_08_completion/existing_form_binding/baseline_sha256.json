@@ -1,0 +1,5 @@
+{
+  "app/services/payroll_regulatory_d5_d6_workflow.py": "bfa143231aa4a4de56996433ffd920c58b06eec00eb8a7aad03e84bd796407a9",
+  "app/services/payroll_regulatory_4df_d6_evidence_gate.py": "c45356ec1bff430be13c040be73042c710c8f6f3d855a12292a0f05733546f00",
+  "tests/hr/test_payroll_regulatory_4df_d6_evidence_gate.py": "a48bb34e7bdcb4022156d61a3df028950028a863ddb445c4af31317e9144611e"
+}

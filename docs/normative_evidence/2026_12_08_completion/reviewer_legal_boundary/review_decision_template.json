@@ -1,0 +1,28 @@
+{
+  "template_only": true,
+  "status": "UNSIGNED_PENDING_REVIEW",
+  "review_id": null,
+  "reviewer": {
+    "name": null,
+    "organisation": null,
+    "role": null,
+    "competence_reference": null,
+    "independence_from_authors_confirmed": null,
+    "authority_reference": null
+  },
+  "scope": {
+    "company_id": null,
+    "income_months": [],
+    "mapping_review_ids": [],
+    "r12h_evidence_ids": [],
+    "source_manifest_sha256": null,
+    "reviewed_code_commit": null
+  },
+  "decisions": [],
+  "exceptions_and_rejections": [],
+  "decision_date": null,
+  "signed_original_reference": null,
+  "signature_validation_reference": null,
+  "approval": false,
+  "instructions": "Fill from real review only. For each mapping/evidence record: approve/reject/pending, exact source/document SHA256, effective interval, applicability, reasoning and exceptions. Internal/external reviewer both require actual independence and competence. No issuer approval inferred from reviewer signature alone."
+}

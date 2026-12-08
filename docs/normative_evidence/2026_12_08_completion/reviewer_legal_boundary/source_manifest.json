@@ -1,0 +1,150 @@
+{
+  "prepared_on": "2026-12-08",
+  "status": "VERIFIED_CANDIDATE_PENDING_INDEPENDENT_REVIEW",
+  "independent_approval": false,
+  "originals_retained": [
+    {
+      "source_id": "tax_code",
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/tax_code_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/2755-17/print",
+      "sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+      "edition_evidence": "Retained Rada text displayed edition 2026-11-28; fresh original 2026-12-08 download failed405; relevant48.5.1/48.6 independently observed on current official DPS mirror.",
+      "status": "RETAINED_FULL_OFFICIAL_ORIGINAL_HASH_VERIFIED"
+    },
+    {
+      "source_id": "order4",
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/order4_print.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/print",
+      "sha256": "89f6b9ce5db9c52751c4a47cff7b609735abe4201eabfc35989e1d05f88c1229",
+      "edition_evidence": "Retained legal-entity edition effective2026-07-17; use dated field_mapping_candidates manifest for earlier periods.",
+      "status": "RETAINED_FULL_OFFICIAL_ORIGINAL_HASH_VERIFIED"
+    }
+  ],
+  "fresh_acquisition_manifest": "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/acquisition.json",
+  "new_official_sources": [
+    {
+      "source_id": "accounting_organisation_zir",
+      "requested_url": "https://zir.tax.gov.ua/main/bz/view/?id=42638&src=ques",
+      "retrieved_at_utc": "2026-12-08T17:29:45.429631+00:00",
+      "http_status": 200,
+      "final_url": "https://zir.tax.gov.ua/main/bz/view/?id=42638&src=ques",
+      "content_type": "text/html; charset=UTF-8",
+      "last_modified_http": null,
+      "path": "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/accounting_organisation_zir.html",
+      "bytes": 171490,
+      "sha256": "d7c3b5aef8fb94b8873de30ddd3cd1ae71d21c07f3ec19be2d6d2629ece0ef8e",
+      "status": "FULL_OFFICIAL_HTML_CONTENT_VALIDATED"
+    },
+    {
+      "source_id": "czo_verify",
+      "requested_url": "https://czo.gov.ua/verify",
+      "retrieved_at_utc": "2026-12-08T17:30:52.891107+00:00",
+      "http_status": 200,
+      "final_url": "https://czo.gov.ua/verify",
+      "content_type": "text/html; charset=UTF-8",
+      "last_modified_http": null,
+      "path": "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/czo_verify.html",
+      "bytes": 66790,
+      "sha256": "e2b62fbbb772693a3871c484bdce72707e8c718ea302ee71374e92f5fffaa609",
+      "status": "FULL_OFFICIAL_HTML_CONTENT_VALIDATED"
+    },
+    {
+      "source_id": "czo_qualified_providers",
+      "requested_url": "https://czo.gov.ua/ca-registry",
+      "retrieved_at_utc": "2026-12-08T17:30:53.294657+00:00",
+      "http_status": 200,
+      "final_url": "https://czo.gov.ua/ca-registry",
+      "content_type": "text/html; charset=UTF-8",
+      "last_modified_http": null,
+      "path": "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/czo_qualified_providers.html",
+      "bytes": 89085,
+      "sha256": "08c160c985084ec4458166dc0881285174977a62a221abe52afb869b5f3eaff6",
+      "status": "FULL_OFFICIAL_HTML_CONTENT_VALIDATED"
+    }
+  ],
+  "official_web_observations": [
+    {
+      "url": "https://ck.tax.gov.ua/media-ark/news-ark/991580.html",
+      "publication_date": "2026-03-17",
+      "publication_time_local_display": "10:06",
+      "observed_on": "2026-12-08",
+      "body_locator": "article body: Law996 art8(1)(3)(4), PCU48.5.1",
+      "status": "WEB_TEXT_VERIFIED_ORIGINAL_BYTES_UNAVAILABLE403",
+      "legal_effective_date": "Not inferred from publication date"
+    },
+    {
+      "url": "https://tax.gov.ua/nk/spisok2/glava-2--podatkova-zvitnist/",
+      "observed_on": "2026-12-08",
+      "body_locator": "48.5.1 and48.6",
+      "status": "WEB_TEXT_VERIFIED_ORIGINAL_BYTES_UNAVAILABLE403",
+      "publication_date": null,
+      "legal_effective_date": "Specific amendment date not independently re-established; retained law+currentmirror match for selected clauses"
+    }
+  ],
+  "user_acceptance_source": {
+    "path": "/Users/anastasia/.codex/attachments/c7951b40-4b9c-43de-9dfb-5d7d02d090ea/Pasted text.txt",
+    "sha256": "7cc33fada8f969d0bb8262cee8f04344031acf0df595d3f414aaf7a79ccf858e",
+    "sections": "3 and4, lines58–70",
+    "interpretation": "Independent approval mandatory; external accountant employment status not mandated. No fabrication. Private evidence requests allowed."
+  },
+  "repository_criteria": [
+    {
+      "path": "app/services/payroll_regulatory_mapping_registry.py",
+      "sha256": "f680ccd2c3d7de857d915af0b7c02eb103ef3cc1397ea32b7f728375621a48e3",
+      "line_locator": "1–5,25–28",
+      "purpose": "Separate code review with real official sources; no self-approval."
+    },
+    {
+      "path": "docs/phase13_r12h_independent_source_acceptance.md",
+      "sha256": "ae1b245bbf0c83772f12bb392f7ba640fc75d1739e51fe55e225b4c210d6a2ee",
+      "line_locator": "24–60",
+      "purpose": "R12-H retained source acceptance criteria; historical technical report, not current production state."
+    },
+    {
+      "path": "docs/phase13_15_final_acceptance_matrix.md",
+      "sha256": "a15b47615d67f5fe27cbbfdf1848455e4fce96f1ff3a7d52e2f4ba7b46bd5371",
+      "line_locator": "36–52",
+      "purpose": "Independent statutory verification and final acceptance required; historic date2026-11-11."
+    },
+    {
+      "path": "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/r12h_review_package.json",
+      "sha256": "c055d3b465fdf82cb932616b613950dd83ef863d2e0ef0dca17a63b4430cdab9",
+      "line_locator": "all",
+      "purpose": "Current bounded documentary absence and affected fields."
+    },
+    {
+      "path": "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/field_candidates.json",
+      "sha256": "613910ee9247499465c82f889aeecab19334f726611ed9c4c33c8c7af024d2e4",
+      "line_locator": "all",
+      "purpose": "205 candidate review rows; no approval inferred."
+    },
+    {
+      "path": "app/services/payroll_payment_tax_external_signature.py",
+      "sha256": "07b63c4c77c4e63197875b7a8738e46e79c120f201ea60139a728942a3735ea5",
+      "line_locator": "1–9,111",
+      "purpose": "Configured Ed25519 key/envelope proves bytes; not legalKЕП/bank identity/withholding."
+    },
+    {
+      "path": "app/services/payroll_payment_tax_external_binding.py",
+      "sha256": "90065392adebd57660ea6af31c911f2945a907c3e1daa3393368f033b4827bf1",
+      "line_locator": "1–6",
+      "purpose": "Configured key is not independent issuer accreditation."
+    },
+    {
+      "path": "app/services/payroll_payment_tax_receipt_registry.py",
+      "sha256": "8f6f730e6586561962803b74bd1f985fa8334b26a2cc51110a3a985f7724c438",
+      "line_locator": "1–6,136–151",
+      "purpose": "Registry preserves blocked statuses even after signature succeeds."
+    },
+    {
+      "path": "app/services/payroll_receipt_authenticated_channel.py",
+      "sha256": "807f13c5b17250f88bd3c882065c3391bec118c26204d8cfe9d8265247d0629f",
+      "line_locator": "1–10",
+      "purpose": "Reader channel not public; production provisioning separately controlled."
+    }
+  ],
+  "law996_original_status": "MISSING_AFTER_OFFICIAL_FETCH405; exact art8quotation in full officialZIR retained, currentDPS17March2026 corroboration; not full consolidatedstatute",
+  "no_production_access": true,
+  "no_outbound_messages": true,
+  "no_approval_registry_changes": true
+}

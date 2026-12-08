@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="6" time="12.359" timestamp="2026-12-08T18:30:33.059271+00:00" hostname="MacBook-Air-Anas.local"><testcase classname="tests.hr.test_payroll_income_classification_cutover_postgresql" name="test_actual_paid_date_only_history_classification_and_correction_preserve_legacy_records" time="3.829" /><testcase classname="tests.hr.test_payroll_psp_cutover_migration_postgresql" name="test_empty_actual_psp_migration_roundtrip_preserves_all_guards_acl_and_head" time="0.539" /><testcase classname="tests.hr.test_payroll_psp_cutover_migration_postgresql" name="test_actual_cutover_preserves_paid_history_v1_json_and_applied_idempotence" time="2.265" /><testcase classname="tests.hr.test_payroll_psp_cutover_migration_postgresql" name="test_backdated_witness_and_new_v1_requests_denied_without_mutating_old_history" time="1.402" /><testcase classname="tests.hr.test_payroll_psp_cutover_migration_postgresql" name="test_document_only_history_blocks_downgrade_before_any_financial_decision" time="0.156" /><testcase classname="tests.hr.test_payroll_tax_policy_corrections_postgresql" name="test_standard_to_benefit_preserves_original_salary_taxes_and_actual_payments[unposted]" time="2.258"><failure message="assert not [1, 2, 3]&#10; +  where [1, 2, 3] = list([1, 2, 3])&#10; +    where [1, 2, 3] = all()&#10; +      where all = &lt;sqlalchemy.engine.result.ScalarResult object at 0x10eae3a20&gt;.all">tax_engine = &lt;sqlalchemy.ext.asyncio.engine.AsyncEngine object at 0x110e36710&gt;
+posted = False, paid_fraction = Decimal('0')
+
+    @pytest.mark.parametrize("posted,paid_fraction", [
+        (False, D(0)), (True, D(0)), (True, D(".5")), (True, D(1)),
+    ], ids=["unposted", "posted", "part-paid", "fully-paid"])
+    async def test_standard_to_benefit_preserves_original_salary_taxes_and_actual_payments(
+            tax_engine, posted, paid_fraction):
+        async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+&gt;           case = await _setup(db, posted=posted, paid_fraction=paid_fraction)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/hr/test_payroll_tax_policy_corrections_postgresql.py:320: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+db = &lt;sqlalchemy.ext.asyncio.session.AsyncSession object at 0x110ae0890&gt;
+peers = False, posted = False, paid_fraction = Decimal('0')
+split_midmonth = False, initial_benefit = False
+
+    async def _setup(db, *, peers=False, posted=True, paid_fraction=D(0),
+                     split_midmonth=False, initial_benefit=False):
+        company, user, employee, contract = await _seed_identity(db)
+        contract.employment_kind = "primary"
+        employee.payment_iban = "UA213223130000026007233566001"
+        reviewer = User(email=f"tax-policy-reviewer-{uuid4().hex}@example.test",
+                        password_hash="synthetic-test-only", first_name="Independent", last_name="Reviewer",
+                        is_active=True)
+        period = PayrollPeriod(company_id=company.id, year=2026, month=9,
+                               start_date=START, end_date=END, status="draft", created_by=user.id)
+        db.add_all([reviewer, period])
+        await db.flush()
+        case = SimpleNamespace(company=company, user=user, employee=employee, reviewer=reviewer,
+                               period=period, contracts=[contract], calculations=[], taxes=[],
+                               profiles=[], usc_rules=[], payments=[], journals=[], inputs=[])
+        case.evidence = await verified_evidence(
+            db, company_id=company.id, employee_id=employee.id, created_by=user.id,
+            entitlement_type="benefit", entitlement_code=BENEFIT, valid_from=START, valid_to=END,
+        )
+        if peers:
+            secondary = EmploymentContract(
+                company_id=company.id, employee_id=employee.id, contract_number="SYNTHETIC-PEER",
+                contract_type="standard", employment_kind="internal_secondary", work_arrangement="part_time",
+                start_date=date(2026, 1, 1), status="active", created_by=user.id,
+            )
+            db.add(secondary)
+            await db.flush()
+            case.contracts.append(secondary)
+        for index, employment in enumerate(case.contracts):
+            worked = 10560 if index == 0 else 5280
+            rate = EmployeeSalaryRate(company_id=company.id, employment_contract_id=employment.id,
+                                      rate_type="monthly", amount=22000, currency_code="UAH",
+                                      effective_from=date(2026, 1, 1), created_by=user.id)
+            source = PayrollInput(company_id=company.id, payroll_period_id=period.id,
+                                  employment_contract_id=employment.id, monthly_norm_minutes=10560,
+                                  scheduled_minutes=worked, worked_minutes=worked, created_by=user.id)
+            db.add_all([rate, source])
+            await db.flush()
+            slices = [(START, END, worked)]
+            if split_midmonth:
+                first_minutes = 4800 if index == 0 else 2400
+                slices = [(START, date(2026, 9, 14), first_minutes),
+                          (date(2026, 9, 15), END, worked - first_minutes)]
+            for start, end, minutes in slices:
+                db.add(PayrollInputSalarySlice(
+                    company_id=company.id, payroll_input_id=source.id, salary_rate_id=rate.id,
+                    salary_rate_type="monthly", salary_rate_amount=22000, currency_code="UAH",
+                    effective_from=start, effective_to=end, scheduled_minutes=minutes, worked_minutes=minutes,
+                ))
+            await db.flush()
+            case.inputs.append(source)
+            values = dict(employment_contract_id=employment.id, category="standard",
+                          effective_from=date(2026, 1, 1))
+            if initial_benefit and index == 0:
+                values.update(category="benefit_eligible", benefit_code=BENEFIT,
+                              tax_evidence_id=case.evidence.id, effective_from=START, effective_to=END)
+            case.profiles.append(await create_tax_profile(
+                db, company_id=company.id, created_by=user.id, data=TaxProfileCreate(**values),
+            ))
+            case.usc_rules.append(await create_tax_base_rule(
+                db, company_id=company.id, created_by=user.id, data=TaxBaseRuleCreate(
+                    component=USC, employment_kind=employment.employment_kind, base_mode="gross",
+                    maximum_base_amount=D("40000"), rule_code="SYNTHETIC_USC", rule_version="1",
+                    effective_from=date(2026, 1, 1)),
+            ))
+        case.benefit_rule = await create_tax_base_rule(
+            db, company_id=company.id, created_by=user.id, data=TaxBaseRuleCreate(
+                component=PIT, tax_profile_category="benefit_eligible", base_mode="gross_after_benefit",
+                benefit_amount=D("1600"), benefit_income_limit=D("40000"),
+                rule_code="SYNTHETIC_PSP", rule_version="1", effective_from=date(2026, 1, 1)),
+        )
+        # All income source membership is assembled while draft. The production
+        # calculation API requires finalization, and 026--028 freeze it on first use.
+        period.status, period.finalized_by, period.finalized_at = "finalized", user.id, datetime.now(UTC)
+        await db.flush()
+        for source in case.inputs:
+            calculation = await calculate_payroll_input(
+                db, company_id=company.id, payroll_input_id=source.id, calculated_by=user.id,
+                minimum_wage_context={"full_time_norm_minutes": 10560,
+                                      "norm_reference": "SYNTHETIC confirmed full-time September calendar"},
+            )
+            assert calculation.minimum_wage_assessment["correction_basis"]["seal"] == "creation-028-v1"
+            case.calculations.append(calculation)
+        for component, rate in ((Component.PERSONAL_INCOME_TAX, ".18"), (Component.MILITARY_LEVY, ".05"),
+                                (Component.UNIFIED_SOCIAL_CONTRIBUTION, ".22")):
+            await create_statutory_rate(db, company_id=company.id, component=component, rate=D(rate),
+                                       effective_from=date(2026, 1, 1), effective_to=None, actor_user_id=user.id)
+        for calculation in case.calculations:
+            case.taxes.append(await calculate_payroll_statutory_result(
+                db, company_id=company.id, payroll_calculation_id=calculation.id, actor_user_id=user.id))
+        # Original ordinary monthly results intentionally have no dated source links.
+&gt;       assert not list((await db.scalars(select(Source.id).where(Source.company_id == company.id))).all())
+E       assert not [1, 2, 3]
+E        +  where [1, 2, 3] = list([1, 2, 3])
+E        +    where [1, 2, 3] = all()
+E        +      where all = &lt;sqlalchemy.engine.result.ScalarResult object at 0x10eae3a20&gt;.all
+
+tests/hr/test_payroll_tax_policy_corrections_postgresql.py:239: AssertionError</failure></testcase></testsuite></testsuites>

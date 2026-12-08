@@ -71,13 +71,15 @@ def _integer(value, field, lower, upper):
 
 
 def map_review_row(kind, values, *, reporting_month, report_type='original',
-                   correction_kind=None):
+                   correction_kind=None, source_company_id=None, prior_termination_proof=None):
     """Map semantic row fields to official XML tags without writing a report.
 
     Returns unresolved normative dependencies explicitly. A caller-supplied
     category/basis code is never upgraded to an independently approved code.
     Unknown keys fail, rather than silently dropping payroll information.
     """
+    if prior_termination_proof is not None and kind != '4df':
+        raise FormFieldError('Prior termination proof applies only to 4DF')
     first = _date(reporting_month + '-01', 'reporting_month') if type(reporting_month) is str else None
     if first is None or first < date(2026, 7, 1):
         raise FormFieldError('Version 11 requires a reporting month from July 2026')
@@ -265,7 +267,21 @@ def map_review_row(kind, values, *, reporting_month, report_type='original',
             if values.get(k) is not None:
                 d = _date(values[k], k)
                 if (d.year, d.month) != (first.year, first.month):
-                    raise FormFieldError('4DF employment date outside reporting month')
+                    if k != 'termination_date' or d >= first:
+                        raise FormFieldError('4DF employment date outside reporting month')
+                    from app.services.payroll_regulatory_4df_termination_proof import (
+                        require_prior_termination_proof, PriorTerminationProofError,
+                    )
+                    try:
+                        verified_dependencies['DATED_PRIOR_TERMINATION_PAYMENT'] = require_prior_termination_proof(
+                            prior_termination_proof, source_company_id=source_company_id,
+                            reporting_month=reporting_month, taxpayer_identity=values['taxpayer_identity'],
+                            termination_date=d, gross_paid=normalized['T1RXXXXG03'])
+                    except PriorTerminationProofError as exc:
+                        raise FormFieldError(str(exc)) from exc
+        if (prior_termination_proof is not None
+                and 'DATED_PRIOR_TERMINATION_PAYMENT' not in verified_dependencies):
+            raise FormFieldError('Unused prior-termination proof')
     return {'form_code': FORMS[kind], 'xml_fields': normalized,
             'field_contract_sha256': CONTRACT_SHA256,
             'verified_dependencies': verified_dependencies,

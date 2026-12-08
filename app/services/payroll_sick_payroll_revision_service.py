@@ -13,7 +13,7 @@ from app.services.payroll_sick_payroll_replay import replay_sick_payroll, SickPa
 
 
 async def build_sick_payroll_revision(db, *, company_id, original, original_sick,
-                                      replacement_sick, request_key, reason, actor_id, source_pairs=None, leave_replacements=None, attendance_changes=None, severance_replacement=None, inherit_tax_policy=True):
+                                      replacement_sick, request_key, reason, actor_id, source_pairs=None, leave_replacements=None, attendance_changes=None, severance_replacement=None, inherit_tax_policy=True, minimum_wage_context=None):
     await require_current_calculation(db, calculation=original, error_type=SickPayrollReplayError)
     if original.company_id != company_id:
         raise SickPayrollReplayError('Payroll calculation belongs to another company')
@@ -43,7 +43,10 @@ async def build_sick_payroll_revision(db, *, company_id, original, original_sick
             gross_amount=original.gross_amount-sum(line.amount for line in severance_lines))
     basis = verify_basis(working, working_lines)
     parent_fingerprint = basis['sha256']
-    gross, derived, assessment = replay_basis(basis, original.minimum_wage_assessment.get('request'))
+    if minimum_wage_context is not None and (source_pairs != [] or leave_replacements or attendance_changes or severance_replacement):
+        raise SickPayrollReplayError('Minimum-wage context correction cannot combine unrelated source replacements')
+    replay_context = original.minimum_wage_assessment.get('request') if minimum_wage_context is None else minimum_wage_context
+    gross, derived, assessment = replay_basis(basis, replay_context)
     assessment['correction_basis'] = basis
     pairs = source_pairs if source_pairs is not None else [(original_sick, replacement_sick)]
     for old_source, new_source in pairs:

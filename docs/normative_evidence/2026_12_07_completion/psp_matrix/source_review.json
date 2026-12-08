@@ -1,0 +1,143 @@
+{
+  "status": "VERIFIED_CANDIDATE",
+  "normative_approval": false,
+  "independent_reviewer_approval": null,
+  "reviewed_utc": "2026-12-07T22:13:35.000014+00:00",
+  "scope": "Ordinary employment including secondary; excludes Diia City/gig.",
+  "code_audit_status": "READ_ONLY_NO_TEST_EXECUTION",
+  "categories": [
+    {
+      "legal_reference": "169.1.1 / n3917",
+      "category": "Будь-який працівник із відповідним доходом",
+      "amount_rule": "B",
+      "evidence": "Додаткова спеціальна категорія не потрібна; п.4"
+    },
+    {
+      "legal_reference": "169.1.2 / n3918",
+      "category": "Утримує 2+ дітей",
+      "amount_rule": "B на кожну eligible дитину",
+      "evidence": "Народження/батьківство/доказ віку; за потреби опіка; п.5(3)"
+    },
+    {
+      "legal_reference": "169.1.3 «а» / n3920",
+      "category": "Одинока мати/батько, вдова/вдівець, опікун/піклувальник",
+      "amount_rule": "1.5B на кожну eligible дитину",
+      "evidence": "Народження/відомості про батька/доказ віку; рішення опіки за потреби; шлюб+смерть для вдови/вдівця; паспорт; п.5(1). Перевіряти фактичний сімейний статус, не лише назву довідки"
+    },
+    {
+      "legal_reference": "169.1.3 «б» / n3921",
+      "category": "Утримує дитину з інвалідністю",
+      "amount_rule": "1.5B на кожну таку дитину",
+      "evidence": "Народження/батьківство/опіка + медичний доказ; п.5(2). У збереженому тексті: пенсійне посвідчення або МСЕК для 16–18; медвисновок МОЗ до 16. Не застосовувати дорослу схему реформованої експертної команди автоматично до дітей"
+    },
+    {
+      "legal_reference": "169.1.3 «в» / n3922",
+      "category": "Чорнобильська категорія 1/2, зазначена у нормі грамота",
+      "amount_rule": "1.5B",
+      "evidence": "Посвідчення відповідної категорії/серії/перереєстрації/вкладки або грамота; п.5(4)"
+    },
+    {
+      "legal_reference": "169.1.3 «г» / n3923",
+      "category": "Учень/студент/аспірант/ординатор/ад'юнкт",
+      "amount_rule": "1.5B",
+      "evidence": "Довідка навчального закладу/наукової установи про навчання та відсутність бюджетної стипендії, ЗІР 37496"
+    },
+    {
+      "legal_reference": "169.1.3 «ґ» / n3924",
+      "category": "Інвалідність I/II, включно з дитинства, крім спеціальної 169.1.4 «б»",
+      "amount_rule": "1.5B",
+      "evidence": "Пенсійне посвідчення або медичний доказ, п.5(5); актуальні витяги експертної команди — окрема верифікація допустимого виду/чинності, див. нижче"
+    },
+    {
+      "legal_reference": "169.1.3 «д» / n3925",
+      "category": "Довічна стипендія за правозахисну діяльність",
+      "amount_rule": "1.5B",
+      "evidence": "Копія акта Президента про присудження, п.5(6)"
+    },
+    {
+      "legal_reference": "169.1.3 «е» / n3926",
+      "category": "Бойові дії **на території інших країн** після Другої світової; відповідність Закону 3551",
+      "amount_rule": "1.5B",
+      "evidence": "Посвідчення/доказ участі, п.5(7), але застосовувати вузький критерій ПКУ. Звичайний статус УБД/АТО/ООС не дає автоматичного 150%"
+    },
+    {
+      "legal_reference": "169.1.4 «а» / n3928",
+      "category": "Перелічені герої/повні кавалери/4+ медалі «За відвагу»",
+      "amount_rule": "2B",
+      "evidence": "Орденські книжки/офіційні документи нагороди, п.5(8), плюс актуальність статусу"
+    },
+    {
+      "legal_reference": "169.1.4 «б» / n3929",
+      "category": "Вказані учасники Другої світової/тилу; I/II інвалідність учасників бойових дій в інших країнах після війни",
+      "amount_rule": "2B",
+      "evidence": "Документи бойових дій/тилу + інвалідності для відповідної гілки, п.5(9)"
+    },
+    {
+      "legal_reference": "169.1.4 «в» / n3930",
+      "category": "Колишні в'язні концтаборів/гетто/примусового утримання; репресовані/реабілітовані",
+      "amount_rule": "2B",
+      "evidence": "Компетентні довідки/документи або посвідчення жертви нацистських переслідувань, п.5(10–11)"
+    },
+    {
+      "legal_reference": "169.1.4 «г» / n3931",
+      "category": "Насильне вивезення за обставинами норми",
+      "amount_rule": "2B",
+      "evidence": "Посвідчення/документи факту, п.5(12)"
+    },
+    {
+      "legal_reference": "169.1.4 «ґ» / n3932",
+      "category": "Перебування в блокадному Ленінграді у визначені дати",
+      "amount_rule": "2B",
+      "evidence": "Документи факту/періоду, п.5(13)"
+    }
+  ],
+  "canonical_statute_base_url": "https://zakon.rada.gov.ua/laws/show/2755-17",
+  "references": {
+    "category_list": "tax_code.article169.paragraphs.json:#n3917–#n3932",
+    "employer_election": "#n3934–#n3937",
+    "prohibitions": "#n3938–#n3942",
+    "violations": "#n3943–#n3945",
+    "selection": "#n3947",
+    "child_expiry": "#n3949",
+    "other_status_expiry": "#n3950",
+    "last_month": "#n3951",
+    "income_threshold": "#n3953–#n3954",
+    "cross_month_income": "#n3956",
+    "mandatory_recalculation": "#n3957–#n3961",
+    "optional_recalculation": "#n3962",
+    "underpayment": "#n3963–#n3964"
+  },
+  "year2026": {
+    "basis": "budget2026.selected_paragraphs.json:#n26/#n29/#n216 + PCU169.1.1/#n3917 and169.4.1/#n3953",
+    "period_start": "2026-01-01",
+    "period_end": "2026-12-31",
+    "working_age_subsistence": "3328.00",
+    "base_benefit": "1664.00",
+    "standard_income_limit": "4660.00",
+    "enhanced150": "2496.00",
+    "enhanced200": "3328.00",
+    "child_mix_two_one_disabled": "4160.00"
+  },
+  "key_rules": [
+    "One employer chosen by the employee; not automatically primary-only.",
+    "One employee/employer/calendar-month deduction across contracts/dated segments.",
+    "Receipt of application and documents is distinct from document issue date.",
+    "Ordinary children at100%B and disabled children at150%B, with no second100%B for disabled children.",
+    "Only one parent uses child-multiplied threshold; no invented mandatory other-employer certificate.",
+    "General highest eligible benefit, statutory exception for child combination.",
+    "No PSP reduction of military levy or USC.",
+    "Separate169.2.4 violation penalty/restoration from ordinary169.4 recalculation."
+  ],
+  "remaining_dependencies": [
+    "Current full consolidated Order1227 raw original/acquisition; stored full historical official browser text is explicitly marked fallback.",
+    "Current admissibility/effective dates of expert-team electronic extracts specifically for PSP; do not transfer USC8.41 evidence rules automatically.",
+    "Exact cessation month for remarriage/single-parent status or end of child disability; next-month169.3.3(v–e) does not directly cover(a)/(b).",
+    "Historical4108 effectiveness proof for pre2025 replay; current2026 text is supported.",
+    "Real employee applications/evidence and independent normative sign-off; internet sources do not replace them."
+  ],
+  "source_packages_frozen_unmodified": [
+    "successive_primary_usc",
+    "all prior normative approvals"
+  ],
+  "full_review": "source_review.md"
+}

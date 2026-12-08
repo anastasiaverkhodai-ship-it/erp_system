@@ -19,6 +19,7 @@ from sqlalchemy import select, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine
 from sqlalchemy.pool import NullPool
+from payroll_historical_tax_policy_fixture import historical_tax_engine
 
 pytestmark = [pytest.mark.asyncio, pytest.mark.skipif(
     os.getenv("RUN_POSTGRES_E2E") != "1", reason="Isolated PostgreSQL required")]
@@ -164,7 +165,9 @@ async def test_empty_tax_policy_migration_roundtrip_preserves_schema_guards_acl_
     config = Config(str(ROOT / "alembic.ini"))
     config.set_main_option("script_location", str(ROOT / "alembic"))
     expected_head = ScriptDirectory.from_config(config).get_current_head()
-    assert expected_head == migration.revision == REVISION
+    assert migration.revision == REVISION
+    from test_payroll_psp_cutover_migration_postgresql import _migration as descendants_migration, _schema as full_schema
+    descendants = descendants_migration()
 
     async def change(conn, operation):
         def execute(sync):
@@ -179,7 +182,7 @@ async def test_empty_tax_policy_migration_roundtrip_preserves_schema_guards_acl_
         async with owner.connect() as conn:
             await _identity(conn, owner_url.database, "anastasia")
             assert await _head(conn) == [expected_head]
-            before_schema, before_acl = await _schema(conn), await _acl(conn)
+            before_schema, before_acl = await full_schema(conn), await _acl(conn)
             assert len(before_schema["functions"]) == 15
             for table in TABLES:
                 assert await conn.scalar(text(f'SELECT count(*) FROM public."{table}"')) == 0
@@ -189,6 +192,8 @@ async def test_empty_tax_policy_migration_roundtrip_preserves_schema_guards_acl_
             await conn.rollback()
             transaction = await conn.begin()
             try:
+                await change(conn, descendants.downgrade)
+                baseline_schema = await _schema(conn)
                 await change(conn, migration.downgrade)
                 for table in TABLES:
                     assert await conn.scalar(text("SELECT to_regclass(:table)"), {"table": "public." + table}) is None
@@ -199,7 +204,9 @@ async def test_empty_tax_policy_migration_roundtrip_preserves_schema_guards_acl_
                       AND column_name IN ('correction_scope_id','supersedes_id')
                 """)) == 0
                 await change(conn, migration.upgrade)
-                assert await _schema(conn) == before_schema
+                assert await _schema(conn) == baseline_schema
+                await change(conn, descendants.upgrade)
+                assert await full_schema(conn) == before_schema
                 assert await _acl(conn) == before_acl
                 assert await _head(conn) == [expected_head]
                 # Probe actual runtime ACLs on the uncommitted recreated objects
@@ -210,7 +217,7 @@ async def test_empty_tax_policy_migration_roundtrip_preserves_schema_guards_acl_
             finally:
                 await transaction.rollback()
         async with owner.connect() as conn:
-            assert await _schema(conn) == before_schema
+            assert await full_schema(conn) == before_schema
             assert await _acl(conn) == before_acl
             assert await _head(conn) == [expected_head]
         async with runtime.connect() as conn:
@@ -220,16 +227,16 @@ async def test_empty_tax_policy_migration_roundtrip_preserves_schema_guards_acl_
         await owner.dispose()
 
 
-async def test_full_migrated_owner_paid_tax_policy_correction_and_second_standard_commit():
-    # All pre-existing payroll writer runtime ACLs remain a separate gate.
-    runtime_url, owner_url = _urls()
+async def test_full_migrated_owner_paid_tax_policy_correction_and_second_standard_commit(historical_tax_engine):
+    # Exact pre-PSP owner diagnostic. Current native PSP and runtime ACLs have separate acceptance.
+    runtime_url = owner_url = historical_tax_engine.url
     from test_payroll_tax_policy_corrections_postgresql import (
         _setup, _request, _apply, _request_data, _profile_change, _new_rows,
         _rows, _retained, HISTORY_MODELS, CORRECTED_ON,
     )
     from app.models.payroll_tax import PayrollEmployeeTaxProfile as Profile
     from app.services.payroll_sick_settlement_service import sick_settlement_summary
-    engine = create_async_engine(owner_url, poolclass=NullPool)
+    engine = historical_tax_engine
     try:
         async with engine.connect() as conn:
             await _identity(conn, runtime_url.database, "anastasia")

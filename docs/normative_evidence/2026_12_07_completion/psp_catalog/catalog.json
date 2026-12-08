@@ -1,0 +1,1010 @@
+{
+  "schema": "erp-psp-normative-catalog-v1",
+  "version": "ua-pcu169-2026-retained-20261128-v1",
+  "status": "VERIFIED_CANDIDATE",
+  "normative_approval": false,
+  "year": {
+    "year": 2026,
+    "effective_from": "2026-01-01",
+    "effective_to": "2026-12-31",
+    "living_minimum": "3328.00",
+    "references": [
+      {
+        "source_id": "budget2026",
+        "clause": "стаття7, працездатні особи",
+        "excerpt_ref": "n29"
+      },
+      {
+        "source_id": "budget2026",
+        "clause": "Прикінцеві положення пункт1",
+        "excerpt_ref": "n216"
+      },
+      {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.1",
+        "excerpt_ref": "n3917"
+      },
+      {
+        "source_id": "tax_code_20261128",
+        "clause": "169.4.1 абзац1",
+        "excerpt_ref": "n3953"
+      }
+    ],
+    "version": "ua-pcu169-2026-retained-20261128-v1",
+    "status": "VERIFIED_CANDIDATE"
+  },
+  "categories": [
+    {
+      "code": "base",
+      "title_uk": "Загальна ПСП",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.1",
+        "excerpt_ref": "n3917"
+      },
+      "multiplier": "1",
+      "per_child": false,
+      "minimum_children": 0,
+      "qualifying_facts": [
+        "eligible_employer_wage_income"
+      ],
+      "documents": [],
+      "loss_rule": "general_conditions",
+      "limitations": [],
+      "status": "VERIFIED_CANDIDATE"
+    },
+    {
+      "code": "children_two_plus",
+      "title_uk": "Двоє або більше дітей",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.2",
+        "excerpt_ref": "n3918"
+      },
+      "multiplier": "1",
+      "per_child": true,
+      "minimum_children": 2,
+      "qualifying_facts": [
+        "maintains_two_or_more_qualifying_children"
+      ],
+      "documents": [
+        {
+          "when": "each_qualifying_child",
+          "one_of": [
+            "birth_or_parentage_or_foreign_age"
+          ],
+          "proves": "Вік і належний зв’язок із конкретною дитиною",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(3)",
+            "excerpt_ref": "browser.L64"
+          },
+          "evidence_scope": "child"
+        },
+        {
+          "when": "relationship_guardian_or_trustee",
+          "one_of": [
+            "guardianship_order"
+          ],
+          "proves": "Встановлена опіка або піклування над конкретною дитиною",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(3)",
+            "excerpt_ref": "browser.L66"
+          },
+          "evidence_scope": "child"
+        }
+      ],
+      "loss_rule": "169.3.3_child_year_end_or_explicit_same_month_event",
+      "limitations": [],
+      "status": "VERIFIED_CANDIDATE"
+    },
+    {
+      "code": "single_parent_child",
+      "title_uk": "Одинока мати/батько, вдова/вдівець, опікун/піклувальник",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.3(a)",
+        "excerpt_ref": "n3920"
+      },
+      "multiplier": "1.5",
+      "per_child": true,
+      "minimum_children": 1,
+      "qualifying_facts": [
+        "qualifying_parent_widow_guardian_status",
+        "not_in_registered_marriage_where_order1227_5_1_applies"
+      ],
+      "documents": [
+        {
+          "when": "each_qualifying_child",
+          "one_of": [
+            "birth_or_parentage_or_foreign_age"
+          ],
+          "proves": "Народження/батьківство або дозволений іноземний доказ віку",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(1)",
+            "excerpt_ref": "browser.L46"
+          },
+          "evidence_scope": "child"
+        },
+        {
+          "when": "relationship_guardian_or_trustee",
+          "one_of": [
+            "guardianship_order"
+          ],
+          "proves": "Опіка/піклування",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(1)",
+            "excerpt_ref": "browser.L48"
+          },
+          "evidence_scope": "child"
+        },
+        {
+          "when": "status_widow_or_widower",
+          "one_of": [
+            "marriage_certificate"
+          ],
+          "proves": "Зареєстрований шлюб із померлим чоловіком/дружиною",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(1)",
+            "excerpt_ref": "browser.L49"
+          },
+          "evidence_scope": "employee"
+        },
+        {
+          "when": "status_widow_or_widower",
+          "one_of": [
+            "spouse_death_certificate"
+          ],
+          "proves": "Смерть чоловіка/дружини",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(1)",
+            "excerpt_ref": "browser.L49"
+          },
+          "evidence_scope": "employee"
+        },
+        {
+          "when": "always",
+          "one_of": [
+            "passport"
+          ],
+          "proves": "Особу та застосовні відомості про сімейний стан",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(1)",
+            "excerpt_ref": "browser.L51"
+          },
+          "evidence_scope": "employee"
+        }
+      ],
+      "loss_rule": "169.3.3_child_year_end_or_explicit_same_month_event",
+      "limitations": [
+        "Remarriage cessation month requires targeted interpretation; no automatic next-month rule."
+      ],
+      "status": "VERIFIED_CANDIDATE"
+    },
+    {
+      "code": "disabled_child",
+      "title_uk": "Утримання дитини з інвалідністю",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.3(b)",
+        "excerpt_ref": "n3921"
+      },
+      "multiplier": "1.5",
+      "per_child": true,
+      "minimum_children": 1,
+      "qualifying_facts": [
+        "maintains_qualifying_child",
+        "documented_child_disability"
+      ],
+      "documents": [
+        {
+          "when": "each_qualifying_child",
+          "one_of": [
+            "birth_or_parentage_or_foreign_age"
+          ],
+          "proves": "Вік/батьківство конкретної дитини",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(2)",
+            "excerpt_ref": "browser.L56"
+          },
+          "evidence_scope": "child"
+        },
+        {
+          "when": "relationship_guardian_or_trustee",
+          "one_of": [
+            "guardianship_order"
+          ],
+          "proves": "Опіка/піклування",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(2)",
+            "excerpt_ref": "browser.L58"
+          },
+          "evidence_scope": "child"
+        },
+        {
+          "when": "child_age_under_16",
+          "one_of": [
+            "child_under16_moh_conclusion"
+          ],
+          "proves": "Медичний висновок закладу МОЗ",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(2)",
+            "excerpt_ref": "browser.L61"
+          },
+          "evidence_scope": "child"
+        },
+        {
+          "when": "child_age_16_to_18",
+          "one_of": [
+            "child_pension_certificate",
+            "child16_18_msec"
+          ],
+          "proves": "Дозволений доказ інвалідності дитини 16–18 років",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(2)",
+            "excerpt_ref": "browser.L59"
+          },
+          "evidence_scope": "child"
+        }
+      ],
+      "loss_rule": "169.3.3_child_year_end_or_explicit_same_month_event",
+      "limitations": [
+        "Modern medical proof admissibility is not inferred from USC rules.",
+        "Turning18 alone does not end PSP before December; expiry reason must be distinguished from actual disability cessation."
+      ],
+      "status": "VERIFIED_CANDIDATE"
+    },
+    {
+      "code": "chornobyl_1_2",
+      "title_uk": "Чорнобильська категорія 1/2 або зазначена у ПКУ грамота",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.3(v)",
+        "excerpt_ref": "n3922"
+      },
+      "multiplier": "1.5",
+      "per_child": false,
+      "minimum_children": 0,
+      "qualifying_facts": [
+        "statutory_chornobyl_category_1_or_2_or_specified_presidium_award"
+      ],
+      "documents": [
+        {
+          "when": "always",
+          "one_of": [
+            "chornobyl_qualified_certificate_or_award"
+          ],
+          "proves": "Категорія/серія та належні перереєстрація/вкладка або саме передбачена грамота; див. п.5(4), L67–75",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(4)",
+            "excerpt_ref": "browser.L67"
+          },
+          "evidence_scope": "employee"
+        }
+      ],
+      "loss_rule": "169.3.3_status_loss_next_month",
+      "limitations": [],
+      "status": "VERIFIED_CANDIDATE"
+    },
+    {
+      "code": "student_no_budget_stipend",
+      "title_uk": "Навчання без одночасної бюджетної стипендії",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.3(g)",
+        "excerpt_ref": "n3923"
+      },
+      "multiplier": "1.5",
+      "per_child": false,
+      "minimum_children": 0,
+      "qualifying_facts": [
+        "pupil_student_postgraduate_resident_or_adjunct",
+        "no_simultaneous_prohibited_budget_scholarship"
+      ],
+      "documents": [
+        {
+          "when": "always",
+          "one_of": [
+            "study_and_no_budget_scholarship_certificate"
+          ],
+          "proves": "Навчання та неотримання бюджетної стипендії у відповідному періоді",
+          "reference": {
+            "source_id": "zir37496",
+            "clause": "ЗІР 103.08.02",
+            "excerpt_ref": "full_answer"
+          },
+          "evidence_scope": "employee"
+        }
+      ],
+      "loss_rule": "169.3.3_status_loss_next_month",
+      "limitations": [],
+      "status": "VERIFIED_CANDIDATE"
+    },
+    {
+      "code": "disability_i_ii",
+      "title_uk": "Інвалідність I/II, крім спеціальної 200% категорії",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.3(g2)",
+        "excerpt_ref": "n3924"
+      },
+      "multiplier": "1.5",
+      "per_child": false,
+      "minimum_children": 0,
+      "qualifying_facts": [
+        "disability_group_i_or_ii",
+        "not_169_1_4_b_special_disability"
+      ],
+      "documents": [
+        {
+          "when": "adult_disability_i_or_ii",
+          "one_of": [
+            "adult_disability_pension_certificate",
+            "adult_msec"
+          ],
+          "proves": "Інвалідність I або II групи та її підтверджений строк",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(5)",
+            "excerpt_ref": "browser.L76"
+          },
+          "evidence_scope": "employee"
+        }
+      ],
+      "loss_rule": "169.3.3_status_loss_next_month",
+      "limitations": [
+        "GroupIII alone is not a150% ground. Expert-team extract PSP admissibility needs a primary-source rule."
+      ],
+      "status": "VERIFIED_CANDIDATE"
+    },
+    {
+      "code": "lifelong_human_rights_scholar",
+      "title_uk": "Довічна стипендія за правозахисну діяльність",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.3(d)",
+        "excerpt_ref": "n3925"
+      },
+      "multiplier": "1.5",
+      "per_child": false,
+      "minimum_children": 0,
+      "qualifying_facts": [
+        "presidential_lifelong_scholarship_for_human_rights_persecution"
+      ],
+      "documents": [
+        {
+          "when": "always",
+          "one_of": [
+            "president_human_rights_scholarship_act"
+          ],
+          "proves": "Акт Президента про присудження саме зазначеної стипендії",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(6)",
+            "excerpt_ref": "browser.L78"
+          },
+          "evidence_scope": "employee"
+        }
+      ],
+      "loss_rule": "169.3.3_status_loss_next_month",
+      "limitations": [],
+      "status": "VERIFIED_CANDIDATE"
+    },
+    {
+      "code": "combat_abroad",
+      "title_uk": "Бойові дії в інших країнах після Другої світової війни",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.3(e)",
+        "excerpt_ref": "n3926"
+      },
+      "multiplier": "1.5",
+      "per_child": false,
+      "minimum_children": 0,
+      "qualifying_facts": [
+        "post_wwii_combat_on_territory_of_other_countries",
+        "covered_by_law3551",
+        "not_169_1_4_b"
+      ],
+      "documents": [
+        {
+          "when": "always",
+          "one_of": [
+            "competent_combat_certificate"
+          ],
+          "proves": "Документ компетентного органу з фактами участі, території та періоду",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(7)",
+            "excerpt_ref": "browser.L79"
+          },
+          "evidence_scope": "employee"
+        }
+      ],
+      "loss_rule": "169.3.3_status_loss_next_month",
+      "limitations": [
+        "Ordinary UBD/ATO/OOS status is insufficient without the foreign-territory statutory predicate."
+      ],
+      "status": "VERIFIED_CANDIDATE"
+    },
+    {
+      "code": "highest_awards",
+      "title_uk": "Перелічені герої, повні кавалери, чотири і більше медалі «За відвагу»",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.4(a)",
+        "excerpt_ref": "n3928"
+      },
+      "multiplier": "2",
+      "per_child": false,
+      "minimum_children": 0,
+      "qualifying_facts": [
+        "hero_ukraine_or_ussr_or_socialist_labour_or_full_glory_or_labour_glory_or_at_least_four_courage_medals"
+      ],
+      "documents": [
+        {
+          "when": "always",
+          "one_of": [
+            "qualified_award_book_or_competent_certificate"
+          ],
+          "proves": "Орденська книжка/компетентний документ про конкретну передбачену відзнаку",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(8)",
+            "excerpt_ref": "browser.L80"
+          },
+          "evidence_scope": "employee"
+        }
+      ],
+      "loss_rule": "169.3.3_status_loss_next_month",
+      "limitations": [],
+      "status": "VERIFIED_CANDIDATE"
+    },
+    {
+      "code": "wwii_or_disabled_combat_abroad",
+      "title_uk": "Друга світова/тил або I/II інвалідність учасника бойових дій за кордоном",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.4(b)",
+        "excerpt_ref": "n3929"
+      },
+      "multiplier": "2",
+      "per_child": false,
+      "minimum_children": 0,
+      "qualifying_facts": [
+        "wwii_combat_or_wwii_rear_work_or_disabled_i_ii_post_wwii_foreign_combat_under_law3551"
+      ],
+      "documents": [
+        {
+          "when": "branch_wwii_combat",
+          "one_of": [
+            "competent_combat_certificate"
+          ],
+          "proves": "Участь у бойових діях саме Другої світової війни",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(9)",
+            "excerpt_ref": "browser.L82"
+          },
+          "evidence_scope": "employee"
+        },
+        {
+          "when": "branch_wwii_rear",
+          "one_of": [
+            "wwii_rear_work_certificate"
+          ],
+          "proves": "Робота в тилу у визначений воєнний період",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(9)",
+            "excerpt_ref": "browser.L84"
+          },
+          "evidence_scope": "employee"
+        },
+        {
+          "when": "branch_disabled_foreign_combat",
+          "one_of": [
+            "competent_combat_certificate"
+          ],
+          "proves": "Участь у бойових діях у інших країнах після Другої світової",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(9)",
+            "excerpt_ref": "browser.L81"
+          },
+          "evidence_scope": "employee"
+        },
+        {
+          "when": "branch_disabled_foreign_combat",
+          "one_of": [
+            "adult_disability_pension_certificate",
+            "adult_msec"
+          ],
+          "proves": "Інвалідність I або II групи",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(9)",
+            "excerpt_ref": "browser.L82"
+          },
+          "evidence_scope": "employee"
+        }
+      ],
+      "loss_rule": "169.3.3_status_loss_next_month",
+      "limitations": [
+        "Both disability and qualifying foreign combat must be proved for the third branch."
+      ],
+      "status": "VERIFIED_CANDIDATE"
+    },
+    {
+      "code": "nazi_persecution_or_rehabilitated",
+      "title_uk": "Нацистські переслідування, репресії або реабілітація",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.4(v)",
+        "excerpt_ref": "n3930"
+      },
+      "multiplier": "2",
+      "per_child": false,
+      "minimum_children": 0,
+      "qualifying_facts": [
+        "statutory_detention_persecution_repression_or_rehabilitation"
+      ],
+      "documents": [
+        {
+          "when": "branch_concentration_camp_or_repression_rehabilitation",
+          "one_of": [
+            "competent_persecution_or_rehabilitation_certificate"
+          ],
+          "proves": "Факт визначеної категорії з компетентного джерела",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(10)",
+            "excerpt_ref": "browser.L85"
+          },
+          "evidence_scope": "employee"
+        },
+        {
+          "when": "branch_wwii_forced_detention",
+          "one_of": [
+            "nazi_persecution_victim_certificate"
+          ],
+          "proves": "Посвідчення жертви нацистських переслідувань",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(11)",
+            "excerpt_ref": "browser.L87"
+          },
+          "evidence_scope": "employee"
+        }
+      ],
+      "loss_rule": "169.3.3_status_loss_next_month",
+      "limitations": [],
+      "status": "VERIFIED_CANDIDATE"
+    },
+    {
+      "code": "forced_removal",
+      "title_uk": "Насильне вивезення за обставинами ПКУ",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.4(g)",
+        "excerpt_ref": "n3931"
+      },
+      "multiplier": "2",
+      "per_child": false,
+      "minimum_children": 0,
+      "qualifying_facts": [
+        "wwii_forced_removal_from_former_ussr_to_statutorily_specified_territory"
+      ],
+      "documents": [
+        {
+          "when": "always",
+          "one_of": [
+            "nazi_persecution_victim_certificate",
+            "competent_forced_removal_certificate"
+          ],
+          "proves": "Факт, час та географія насильного вивезення",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(12)",
+            "excerpt_ref": "browser.L88"
+          },
+          "evidence_scope": "employee"
+        }
+      ],
+      "loss_rule": "169.3.3_status_loss_next_month",
+      "limitations": [],
+      "status": "VERIFIED_CANDIDATE"
+    },
+    {
+      "code": "leningrad_blockade",
+      "title_uk": "Перебування в блокадному Ленінграді у визначений період",
+      "legal": {
+        "source_id": "tax_code_20261128",
+        "clause": "169.1.4(g2)",
+        "excerpt_ref": "n3932"
+      },
+      "multiplier": "2",
+      "per_child": false,
+      "minimum_children": 0,
+      "qualifying_facts": [
+        "presence_in_blockaded_leningrad_1941_09_08_to_1944_01_27"
+      ],
+      "documents": [
+        {
+          "when": "always",
+          "one_of": [
+            "competent_blockade_presence_certificate"
+          ],
+          "proves": "Перебування на визначеній території в інтервалі08.09.1941–27.01.1944",
+          "reference": {
+            "source_id": "order1227_official_body",
+            "clause": "5(13)",
+            "excerpt_ref": "browser.L89"
+          },
+          "evidence_scope": "employee"
+        }
+      ],
+      "loss_rule": "169.3.3_status_loss_next_month",
+      "limitations": [],
+      "status": "VERIFIED_CANDIDATE"
+    }
+  ],
+  "common_rules": [
+    {
+      "code": "employer_election",
+      "requirement": "Одне обране місце нарахування; зовнішнє сумісництво саме по собі не виключає ПСП.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.2.1",
+          "excerpt_ref": "n3934"
+        },
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.2.2",
+          "excerpt_ref": "n3935"
+        }
+      ]
+    },
+    {
+      "code": "application_and_receipt",
+      "requirement": "Для звичайних трудових працівників: реальна заява, необхідні докази та отримання роботодавцем; дата видачі не є датою отримання.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.2.2",
+          "excerpt_ref": "n3936"
+        },
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.3.2",
+          "excerpt_ref": "n3948"
+        },
+        {
+          "source_id": "order1227_official_body",
+          "clause": "2",
+          "excerpt_ref": "browser.L40"
+        }
+      ]
+    },
+    {
+      "code": "civil_service_exception",
+      "requirement": "Для держслужбовців існує виняток щодо заяви; комерційний resolver не має мовчки застосовувати до них звичайний шлях.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.2.3 останній абзац",
+          "excerpt_ref": "n3942"
+        }
+      ]
+    },
+    {
+      "code": "wage_only",
+      "requirement": "Пільга тільки для зарплати; не зменшує бізнес-дохід; сам факт ФОП не забороняє пільгу щодо належної зарплати.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.2.3",
+          "excerpt_ref": "n3939"
+        },
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.2.3",
+          "excerpt_ref": "n3941"
+        }
+      ]
+    },
+    {
+      "code": "prohibited_budget_income",
+      "requirement": "Виключити зарплатну ПСП за одночасних бюджетних виплат саме категорій169.2.3.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.2.3",
+          "excerpt_ref": "n3940"
+        }
+      ]
+    },
+    {
+      "code": "highest_ground",
+      "requirement": "Найбільша допустима підстава; відсутність документів не дозволяє вигадати вищу підставу.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.3.1",
+          "excerpt_ref": "n3947"
+        },
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.3.2",
+          "excerpt_ref": "n3948"
+        }
+      ]
+    },
+    {
+      "code": "child_composite",
+      "requirement": "169.1.2+169.1.3(b):100%B на звичайну дитину,150%B на дитину з інвалідністю, без подвійного100%B на ту саму дитину.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.3.1",
+          "excerpt_ref": "n3947"
+        },
+        {
+          "source_id": "zir43879",
+          "clause": "ЗІР: двоє дітей, одна з інвалідністю",
+          "excerpt_ref": "full_answer"
+        }
+      ]
+    },
+    {
+      "code": "threshold_election",
+      "requirement": "Множення граничного доходу — лише одному з батьків за підтвердженим твердженням у заяві; спеціальну довідку від роботодавця іншого з батьків не вигадувати.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.4.1 абзац2",
+          "excerpt_ref": "n3954"
+        },
+        {
+          "source_id": "zir33317",
+          "clause": "ЗІР: заява щодо другого з батьків",
+          "excerpt_ref": "full_answer"
+        }
+      ]
+    },
+    {
+      "code": "child_year_end",
+      "requirement": "До кінця року18-річчя або смерті дитини до18; явні інші втрати права169.3.3 можуть бути раніше.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.3.3 абзац1",
+          "excerpt_ref": "n3949"
+        },
+        {
+          "source_id": "dps_child18_20260127",
+          "clause": "ДПС27.01.2026",
+          "excerpt_ref": "article_body"
+        }
+      ]
+    },
+    {
+      "code": "child_same_month_loss",
+      "requirement": "Позбавлення батьківських прав, відмова, передача на державне утримання, курсант на повному утриманні — з місяця події.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.3.3 абзац1",
+          "excerpt_ref": "n3949"
+        }
+      ]
+    },
+    {
+      "code": "other_status_next_month",
+      "requirement": "Втрата статусів169.1.3(v–e) та169.1.4 — з наступного місяця. Не поширювати автоматично на(a)/(b).",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.3.3 абзац2",
+          "excerpt_ref": "n3950"
+        }
+      ]
+    },
+    {
+      "code": "last_month",
+      "requirement": "Врахувати останній місяць смерті/судового статусу/втрати резидентства/звільнення за інших виконаних умов.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.3.4",
+          "excerpt_ref": "n3951"
+        }
+      ]
+    },
+    {
+      "code": "income_month_allocation",
+      "requirement": "Перехідні зарплатні суми, включно з відпустками та лікарняними, відносити до відповідних місяців для перевірки порогу.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.4.1 абзац3",
+          "excerpt_ref": "n3956"
+        }
+      ]
+    },
+    {
+      "code": "mandatory_recalculation",
+      "requirement": "Кінець року, зміна місця ПСП/заборонені доходи, остаточний розрахунок при звільненні — окремі обов’язкові перерахунки.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.4.2(a)",
+          "excerpt_ref": "n3959"
+        },
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.4.2(b)",
+          "excerpt_ref": "n3960"
+        },
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.4.2(v)",
+          "excerpt_ref": "n3961"
+        }
+      ]
+    },
+    {
+      "code": "ordinary_underpayment",
+      "requirement": "Звичайний перерахунок: документована недоплата й порядок утримання169.4.4; без автоматичного100%штрафу.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.4.3",
+          "excerpt_ref": "n3962"
+        },
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.4.4",
+          "excerpt_ref": "n3963"
+        },
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.4.4",
+          "excerpt_ref": "n3964"
+        }
+      ]
+    },
+    {
+      "code": "violation_restoration",
+      "requirement": "Окреме169.2.4: позбавлення з місяця порушення, недоплата+100%штраф, реальне повне погашення, відновлення наступного місяця.",
+      "references": [
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.2.4",
+          "excerpt_ref": "n3943"
+        },
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.2.4",
+          "excerpt_ref": "n3944"
+        },
+        {
+          "source_id": "tax_code_20261128",
+          "clause": "169.2.4",
+          "excerpt_ref": "n3945"
+        }
+      ]
+    }
+  ],
+  "open_proof_questions": [
+    {
+      "code": "CURRENT_ORDER1227_CONSOLIDATION",
+      "categories": [
+        "base",
+        "children_two_plus",
+        "single_parent_child",
+        "disabled_child",
+        "chornobyl_1_2",
+        "student_no_budget_stipend",
+        "disability_i_ii",
+        "lifelong_human_rights_scholar",
+        "combat_abroad",
+        "highest_awards",
+        "wwii_or_disabled_combat_abroad",
+        "nazi_persecution_or_rehabilitated",
+        "forced_removal",
+        "leningrad_blockade"
+      ],
+      "trigger": "claim uses a document form materially different from retained Order1227",
+      "unresolved_point": "Повний історичний офіційний текст збережений; актуальну консолідацію та нові види документа не вважати доведеними датою download.",
+      "handling": "Keep retained named document routes; require targeted current primary-source proof for newer alternatives.",
+      "status": "REQUIRES_TARGETED_PROOF_OR_INTERPRETATION"
+    },
+    {
+      "code": "EXPERT_TEAM_PSP_ADMISSIBILITY",
+      "categories": [
+        "disability_i_ii",
+        "wwii_or_disabled_combat_abroad"
+      ],
+      "trigger": "expert-team electronic extract offered instead of retained pension/MSEC alternatives",
+      "unresolved_point": "Допустимість саме для ПСП та період застосування; правила ЄСВ8.41 не підміняють її.",
+      "handling": "Do not accept the new kind solely from its name or USC eligibility; obtain applicable PSP evidence.",
+      "status": "REQUIRES_TARGETED_PROOF_OR_INTERPRETATION"
+    },
+    {
+      "code": "SINGLE_PARENT_REMARRIAGE_MONTH",
+      "categories": [
+        "single_parent_child"
+      ],
+      "trigger": "registered remarriage or comparable loss during a month",
+      "unresolved_point": "Статус необхідний; точний місяць припинення для169.1.3(a) не названий у загальному next-month правилі.",
+      "handling": "Explicit unresolved event; do not silently extend or choose a tax amount from an invented cessation rule.",
+      "status": "REQUIRES_TARGETED_PROOF_OR_INTERPRETATION"
+    },
+    {
+      "code": "CHILD_DISABILITY_EARLY_CESSATION_MONTH",
+      "categories": [
+        "disabled_child"
+      ],
+      "trigger": "actual disability cessation before age18 or a medical reassessment deadline",
+      "unresolved_point": "Дата/наслідки фактичного припинення статусу відрізняються від самого18-річчя.",
+      "handling": "Require real status/reassessment evidence; do not automatically apply adult next-month status rule.",
+      "status": "REQUIRES_TARGETED_PROOF_OR_INTERPRETATION"
+    },
+    {
+      "code": "CHILD_PROOF_AGE18_EXPIRY_REASON",
+      "categories": [
+        "disabled_child"
+      ],
+      "trigger": "medical.valid_to equals age18 but has no verified expiry reason",
+      "unresolved_point": "ПКУ зберігає ПСП до кінця року18-річчя, але датаvalid_to сама не доводить, що причина лише в досягненні18.",
+      "handling": "Document whether age18 or a separate status loss caused expiry; birthday alone must not end the benefit.",
+      "status": "REQUIRES_TARGETED_PROOF_OR_INTERPRETATION"
+    },
+    {
+      "code": "DISABLED_ONLY_MIXED_THRESHOLD",
+      "categories": [
+        "disabled_child"
+      ],
+      "trigger": "multiple children but only disabled-child ground claimed and proved as a benefit ground",
+      "unresolved_point": "Немає знайденого прямого офіційного прикладу множення на непідтверджені під іншою підставою звичайні діти.",
+      "handling": "Do not infer missing169.1.2 claim/evidence; supported composite ground has all qualifying children count.",
+      "status": "REQUIRES_TARGETED_PROOF_OR_INTERPRETATION"
+    },
+    {
+      "code": "HISTORICAL_PRE2025_VERSION",
+      "categories": [
+        "base",
+        "children_two_plus",
+        "single_parent_child",
+        "disabled_child",
+        "chornobyl_1_2",
+        "student_no_budget_stipend",
+        "disability_i_ii",
+        "lifelong_human_rights_scholar",
+        "combat_abroad",
+        "highest_awards",
+        "wwii_or_disabled_combat_abroad",
+        "nazi_persecution_or_rehabilitated",
+        "forced_removal",
+        "leningrad_blockade"
+      ],
+      "trigger": "attempt to use this catalog for a year other than2026",
+      "unresolved_point": "Окремі історичні редакції, зокрема дата набрання чинності4108-IX, не доведені цим catalog.",
+      "handling": "Reject out-of-period lookup; acquire and register the exact historical legal version.",
+      "status": "REQUIRES_TARGETED_PROOF_OR_INTERPRETATION"
+    }
+  ]
+}

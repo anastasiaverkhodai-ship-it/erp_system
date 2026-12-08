@@ -1,0 +1,11 @@
+{
+  "database": "erp_r3_copy_fcfc8f7827d749bf",
+  "baseline_revision": "p13taxpol261207",
+  "source_commit": "d4cacd4671b388674b6b8b29392eab045754bc79",
+  "role": "anastasia",
+  "scope": "historical-owner-diagnostic",
+  "production_accessed": false,
+  "created": true,
+  "cleanup": true,
+  "migration_exit": 0
+}

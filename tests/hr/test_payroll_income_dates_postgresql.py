@@ -24,7 +24,7 @@ async def test_reviewed_signed_adjustment_reaches_monthly_tax(employee_engine,am
             PayrollCalculationLine.line_type=='manual_adjustment'))
         reviewer=User(email=uuid4().hex+'@example.invalid',password_hash='unused',first_name='Review',last_name='User',is_active=True)
         db.add(reviewer);await db.flush()
-        with pytest.raises(PayrollStatutoryValidationError,match='approved earning dates'):
+        with pytest.raises(PayrollStatutoryValidationError,match='classification'):
             await calculate_payroll_statutory_result(db,company_id=company.id,payroll_calculation_id=calc.id,actor_user_id=user.id)
         assert await db.scalar(select(func.count(PayrollStatutoryResult.id)).where(PayrollStatutoryResult.company_id==company.id))==0
         data=IncomeDateRequestCreate(line_id=line.id,request_key='allocation',document_reference='Confirmed accountant allocation',
@@ -35,6 +35,11 @@ async def test_reviewed_signed_adjustment_reaches_monthly_tax(employee_engine,am
         with pytest.raises(ValueError,match='Independent'):
             await approve_income_dates(db,company_id=company.id,request_id=request.id,actor_id=user.id)
         approved=await approve_income_dates(db,company_id=company.id,request_id=request.id,actor_id=reviewer.id)
+        from app.services.payroll_income_classification_service import request_income_classification,review_income_classification
+        classification=await request_income_classification(db,company_id=company.id,actor_id=user.id,data=dict(
+            line_id=line.id,request_key='SYNTHETIC-CLASSIFIED-ALLOCATION',classification='ordinary_salary',
+            document_reference='SYNTHETIC independently reviewed ordinary wage correction order',dates=None))
+        await review_income_classification(db,company_id=company.id,request_id=classification.id,actor_id=reviewer.id)
         result=await calculate_payroll_statutory_result(db,company_id=company.id,payroll_calculation_id=calc.id,actor_user_id=user.id)
         assert result.employer_contribution_amount==D(usc)
         assert result.net_amount==net

@@ -133,6 +133,12 @@ async def migrated_evidence_context(profile="payroll", audit_label=None):
      'payroll_tax_remittance_lines',
      'users'}
     inserts.add("payroll_deduction_results")
+    # Fresh statutory results always retain dated income provenance. These
+    # append-only test writer privileges are restored by the ACL audit below.
+    inserts.update({"payroll_statutory_line_sources", "payroll_dated_statutory_seals"})
+    # Synthetic salary setup now supplies genuine dated rate/slice sources.
+    # These are INSERT-only fixture grants; teardown restores the exact ACL.
+    inserts.update({"employee_salary_rates", "payroll_input_salary_slices"})
     added = []
     column_updates = {'accounting_periods': ['id'],
      'companies': ['id'],

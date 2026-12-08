@@ -234,6 +234,10 @@ from app.api.v1.payroll_tax_policy import router as payroll_tax_policy_router
 app.include_router(payroll_tax_policy_router, prefix='/api/v1')
 from app.api.v1.payroll_tax_policy_corrections import router as payroll_tax_policy_corrections_router
 app.include_router(payroll_tax_policy_corrections_router, prefix='/api/v1')
+from app.api.v1.payroll_psp import router as payroll_psp_router
+app.include_router(payroll_psp_router, prefix='/api/v1')
+from app.api.v1.payroll_psp_recalculations import router as payroll_psp_recalculations_router
+app.include_router(payroll_psp_recalculations_router, prefix='/api/v1')
 
 from app.api.v1.payroll_tax_evidence import router as payroll_tax_evidence_router
 app.include_router(payroll_tax_evidence_router, prefix="/api/v1")
@@ -266,3 +270,9 @@ app.include_router(payroll_severance_corrections_router, prefix='/api/v1')
 
 from app.api.v1.payroll_d6_evidence import router as payroll_d6_evidence_router
 app.include_router(payroll_d6_evidence_router, prefix="/api/v1")
+
+from app.api.v1.payroll_minimum_wage_corrections import router as payroll_minimum_wage_corrections_router
+app.include_router(payroll_minimum_wage_corrections_router, prefix="/api/v1")
+
+from app.api.v1.payroll_income_classifications import router as payroll_income_classifications_router
+app.include_router(payroll_income_classifications_router, prefix='/api/v1')

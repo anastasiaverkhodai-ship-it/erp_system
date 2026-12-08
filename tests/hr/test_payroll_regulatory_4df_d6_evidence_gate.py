@@ -114,12 +114,12 @@ def test_d6_candidate_not_approved():
 
 
 @pytest.mark.parametrize(
-    "code", ["1234567", "123456789", "ABCDEFGH", None]
+    "code", ["1234567", "123456789", "ЗПЗ013а1", "ЗПЗ013А!", " ЗПЗ013А1", "ЗПЗ013А1 ", None]
 )
 def test_invalid_d6_basis_format(code):
     item = candidate()
     item["basis_code"] = code
-    with pytest.raises(EvidenceGateError, match="eight digits"):
+    with pytest.raises(EvidenceGateError, match="eight uppercase"):
         d6([item])
 
 
@@ -146,3 +146,13 @@ def test_empty_d6_inventory_remains_blocked():
     review = d6([])
     assert review["body"]["candidate_count"] == 0
     assert review["body"]["official_generation"] == "BLOCKED"
+
+
+@pytest.mark.parametrize('code',['ЗПЗ013А1','12345678','ABCDEFGH'])
+def test_d6_eight_character_format_does_not_approve_dictionary_membership(code):
+    item=candidate();item['basis_code']=code
+    result=d6([item])
+    assert result['body']['candidates'][0]['basis_code']==code
+    assert result['body']['candidates'][0]['normative_mapping_approved'] is False
+    assert result['body']['statutory_basis_approved'] is False
+    assert result['body']['official_generation']=='BLOCKED'

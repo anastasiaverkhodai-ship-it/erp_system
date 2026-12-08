@@ -1,0 +1,1841 @@
+{
+  "status": "PASS_BOUNDED_TECHNICAL_PACKAGE",
+  "phase13": "OPEN",
+  "phase13_10": "OPEN",
+  "independent_normative_approval": false,
+  "approved_mapping_count": 0,
+  "official_generation": "BLOCKED",
+  "scope": "Native PSP foundations, lifecycle, batch recalculation, reviewed minimum wage and ordinary-salary classification; no recovery/employment expansion acceptance",
+  "runs": [
+    {
+      "run": "income_classification_20261208_01",
+      "status": "PASS",
+      "counts": {
+        "PASS": 38,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "database_cleanup": true,
+      "source_unchanged": true
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "status": "PASS",
+      "counts": {
+        "PASS": 32,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "database_cleanup": true,
+      "source_unchanged": true
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "status": "PASS",
+      "counts": {
+        "PASS": 27,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "database_cleanup": true,
+      "source_unchanged": true
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "status": "STOP",
+      "counts": {
+        "PASS": 74,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "database_cleanup": true,
+      "source_unchanged": true
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "status": "PASS",
+      "counts": {
+        "PASS": 181,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "database_cleanup": true,
+      "source_unchanged": true
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "status": "PASS",
+      "counts": {
+        "PASS": 33,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "database_cleanup": true,
+      "source_unchanged": true
+    }
+  ],
+  "unique_latest_pass": 350,
+  "cases": [
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_dated_employee_statutory_postgresql::test_individual_midmonth_rate_uses_actual_salary_slices",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_dated_employee_statutory_postgresql::test_midmonth_benefit_and_usc_limits_are_monthly",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_dated_employee_statutory_postgresql::test_midmonth_usc_ceiling_consumed_once",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_dated_employee_statutory_postgresql::test_new_dated_results_use_real_immutable_seals",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_dated_employee_statutory_postgresql::test_two_contract_dated_tax_is_independent_of_call_order[False]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_dated_employee_statutory_postgresql::test_two_contract_dated_tax_is_independent_of_call_order[True]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_api::test_authenticated_company_and_actor_are_server_owned",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_api::test_cross_company_permission_rejected",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_api::test_direct_database_rejection_rolls_back_without_source_disclosure",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_api::test_review_requires_accounting_permission",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_api::test_routes_require_authentication[get-/requests/1]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_api::test_routes_require_authentication[post-/requests/1/review]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_api::test_routes_require_authentication[post-/requests]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_cutover_postgresql::test_actual_paid_date_only_history_classification_and_correction_preserve_legacy_records",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_postgresql::test_direct_sql_source_tamper_and_history_mutation_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_postgresql::test_missing_dates_self_review_and_conflicting_dates_are_blocked",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_postgresql::test_paid_tax_correction_inherits_exact_review_without_rewriting_original_dates",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_postgresql::test_signed_reviewed_wages_apply_actual_native_psp_with_inline_or_existing_dates[-1000-17667.60-False]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_postgresql::test_signed_reviewed_wages_apply_actual_native_psp_with_inline_or_existing_dates[-1000-17667.60-True]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_postgresql::test_signed_reviewed_wages_apply_actual_native_psp_with_inline_or_existing_dates[1000-19207.60-False]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_postgresql::test_signed_reviewed_wages_apply_actual_native_psp_with_inline_or_existing_dates[1000-19207.60-True]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_postgresql::test_sql_rejects_moving_signed_wage_between_reviewed_dates_even_with_same_total",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_changed_native_reference_cannot_inherit_old_classification",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_exact_independent_review_cannot_be_forged_or_used_across_companies",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_frozen_minimum_wage_category_is_not_guessed[None]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_frozen_minimum_wage_category_is_not_guessed[assessment1]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_frozen_minimum_wage_category_is_not_guessed[assessment2]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_frozen_minimum_wage_category_is_not_guessed[assessment3]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_frozen_minimum_wage_category_is_not_guessed[assessment4]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_native_signed_dates_reconcile_in_both_directions[-1000]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_native_signed_dates_reconcile_in_both_directions[0]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_native_signed_dates_reconcile_in_both_directions[1000]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_psp_allocations_retain_signed_dated_parts_for_policy_reappearance",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days0]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days1]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days2]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days3]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days4]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days5]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days6]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_typed_claim_rejects_non_salary_or_user_actor",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_classification_proof::test_zero_earning_cannot_hide_opposite_signed_dates",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_dates_postgresql::test_reviewed_signed_adjustment_reaches_monthly_tax[-1000-3070.74-16170]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_dates_postgresql::test_reviewed_signed_adjustment_reaches_monthly_tax[1000-3347.66-17710]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_20261208_01",
+      "id": "tests.hr.test_payroll_income_dates_postgresql::test_sql_rejects_self_review_and_changed_sum",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_minimum_wage_month_correction_api::test_application_read_is_company_scoped",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_minimum_wage_month_correction_api::test_apply_requires_both_company_permissions[permissions0]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_minimum_wage_month_correction_api::test_apply_requires_both_company_permissions[permissions1]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_minimum_wage_month_correction_api::test_apply_requires_both_company_permissions[permissions2]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_minimum_wage_month_correction_api::test_apply_rolls_back_calculation_or_commit_failure[failure0]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_minimum_wage_month_correction_api::test_apply_rolls_back_calculation_or_commit_failure[failure1]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_minimum_wage_month_correction_api::test_request_cannot_supply_review_or_source_authorization[reviewer]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_minimum_wage_month_correction_api::test_request_cannot_supply_review_or_source_authorization[source_hash]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_minimum_wage_month_correction_api::test_request_cannot_supply_review_or_source_authorization[unpaired_norm]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_minimum_wage_month_correction_api::test_request_carries_employee_month_context_and_actor_without_trusting_client_source_hash",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_minimum_wage_month_corrections_postgresql::test_failed_real_financial_post_rolls_back_whole_minimum_month_application",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_minimum_wage_month_corrections_postgresql::test_reviewed_minimum_context_rebuilds_complete_native_psp_month[paid-income-threshold-loss]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_minimum_wage_month_corrections_postgresql::test_reviewed_minimum_context_rebuilds_complete_native_psp_month[paid-positive-delta]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_minimum_wage_month_corrections_postgresql::test_reviewed_minimum_context_rebuilds_complete_native_psp_month[paid-zero-delta]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_minimum_wage_month_corrections_postgresql::test_reviewed_minimum_context_rebuilds_complete_native_psp_month[unposted-full-accrual]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_minimum_wage_month_guards_postgresql::test_author_cannot_review_and_stale_pending_request_cannot_replace_newer_payroll",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_minimum_wage_month_guards_postgresql::test_resealed_forgery_is_rejected_by_native_database_proof[missing_peer]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_minimum_wage_month_guards_postgresql::test_resealed_forgery_is_rejected_by_native_database_proof[missing_psp]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_minimum_wage_month_guards_postgresql::test_resealed_forgery_is_rejected_by_native_database_proof[original_net]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_minimum_wage_month_guards_postgresql::test_resealed_forgery_is_rejected_by_native_database_proof[planned_gross]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_blocked_document_exposes_only_stable_code_not_private_service_detail",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_claim_creation_passes_employee_scope_without_self_approving_rules",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_company_permission_denial_never_reads_or_writes_private_records[GET-/claims/13-None-employees.read]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_company_permission_denial_never_reads_or_writes_private_records[GET-/decisions/17-None-employees.read]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_company_permission_denial_never_reads_or_writes_private_records[GET-/employees/19/documents/11-None-employees.read]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_company_permission_denial_never_reads_or_writes_private_records[GET-/employees/19/documents/11/content-None-employees.read]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_company_permission_denial_never_reads_or_writes_private_records[POST-/claims/13/review-payload2-employees.manage]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_company_permission_denial_never_reads_or_writes_private_records[POST-/employees/19/claims-payload1-employees.manage]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_company_permission_denial_never_reads_or_writes_private_records[POST-/employees/19/documents-payload0-employees.manage]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_database_errors_rollback_without_sql_parameters_or_file_bytes[commit-claim]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_database_errors_rollback_without_sql_parameters_or_file_bytes[commit-document]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_database_errors_rollback_without_sql_parameters_or_file_bytes[commit-review]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_database_errors_rollback_without_sql_parameters_or_file_bytes[service-claim]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_database_errors_rollback_without_sql_parameters_or_file_bytes[service-document]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_database_errors_rollback_without_sql_parameters_or_file_bytes[service-review]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_document_metadata_omits_bytes_and_download_has_private_headers",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_invalid_base64_rolls_back_before_document_service[%%%SYNTHETIC_INVALID%%%]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_invalid_base64_rolls_back_before_document_service[U1lOVEhFVElDX]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_paper_archive_has_manifest_but_cannot_fabricate_download",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_review_uses_path_claim_and_company_and_keeps_normative_approval_false",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_tampered_copy_never_leaves_metadata_or_download_endpoint[bytes-DOCUMENT_BYTES_FINGERPRINT_MISMATCH-/content]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_tampered_copy_never_leaves_metadata_or_download_endpoint[bytes-DOCUMENT_BYTES_FINGERPRINT_MISMATCH-]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_tampered_copy_never_leaves_metadata_or_download_endpoint[metadata-DOCUMENT_METADATA_FINGERPRINT_MISMATCH-/content]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_tampered_copy_never_leaves_metadata_or_download_endpoint[metadata-DOCUMENT_METADATA_FINGERPRINT_MISMATCH-]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_unavailable_records_are_404_and_queries_preserve_path_scope[/claims/13-payroll_psp_claims-scope2]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_unavailable_records_are_404_and_queries_preserve_path_scope[/decisions/17-payroll_psp_monthly_decisions-scope3]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_unavailable_records_are_404_and_queries_preserve_path_scope[/employees/19/documents/11-payroll_psp_documents-scope0]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_unavailable_records_are_404_and_queries_preserve_path_scope[/employees/19/documents/11/content-payroll_psp_documents-scope1]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_unexpected_commit_error_is_rolled_back_without_document_in_http_body",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_api::test_uploaded_document_forwards_path_scope_and_returns_only_manifest",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[base]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[children_two_plus]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[chornobyl_1_2]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[combat_abroad]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[disability_i_ii]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[disabled_child]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[forced_removal]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[highest_awards]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[leningrad_blockade]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[lifelong_human_rights_scholar]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[nazi_persecution_or_rehabilitated]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[single_parent_child]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[student_no_budget_stipend]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_all_categories_have_native_sql_and_python_amount_parity[wwii_or_disabled_combat_abroad]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_categories_postgresql::test_sql_rejects_forged_document_ownership_even_with_recomputed_claim_hash",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_cumulative_event_cannot_be_removed_by_later_status_snapshot",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_december_recorded_october_violation_is_in_november_context",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_document_renewal_appends_proof_without_requiring_new_application",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_event_only_update_cannot_rewrite_election_or_grounds",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_explicit_old_anchor_cannot_hide_new_known_violation",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_future_application_draft_does_not_block_old_month",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_future_draft_changed_approved_event_remains_blocking",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_future_draft_copied_approved_event_does_not_block_old_month",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_future_unsupported_restoration_does_not_disable_prior_month",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_new_december_application_does_not_replace_old_november_entitlement",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_pending_late_violation_blocks_affected_historical_month",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_pending_status_loss_uses_legal_next_month_not_receipt",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_repeated_complete_snapshot_deduplicates_event_proof",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_reused_event_document_cannot_change_occurrence_date",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_review_context_fingerprint_has_timezone_independent_timestamp",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_review_context_rejects_timezone_ambiguous_timestamp",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_01",
+      "id": "tests.hr.test_payroll_psp_claim_selection.SelectionTests::test_stale_competing_draft_does_not_block_accepted_successor",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_child_combination_is_derived_from_reviewed_native_documents",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_cross_company_document_and_native_claim_are_not_reusable",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[delete-claim]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[delete-document]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[delete-review]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[truncate-claim]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[truncate-document]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[truncate-review]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[update-claim]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[update-document]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_deployed_sql_guards_reject_native_history_mutation[update-review]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_document_claim_and_review_are_idempotent_but_conflicting_keys_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_genuine_generic_verified_evidence_reuse_preserves_native_identity_and_dates",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_incomplete_requested_category_does_not_get_approved_as_zero_or_base",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_late_received_violation_affects_historical_month_and_cannot_use_old_anchor",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_later_receipt_not_issued_date_controls_monthly_entitlement",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_native_medical_renewal_keeps_old_month_and_uses_actual_receipt[received0]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_native_medical_renewal_keeps_old_month_and_uses_actual_receipt[received1]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_new_pending_withdrawal_is_explicitly_blocked_and_not_ignored",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_paper_archive_has_real_reference_without_fake_number_or_file",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_raw_sql_self_review_and_forged_hash_cannot_bypass_service",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_real_native_claim_requires_independent_review_and_remains_valid_later_month",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_subject_mismatch_blocks_documentary_review",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_transaction_rollback_does_not_leave_approved_claim_without_its_request",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_claims_postgresql::test_two_successor_reviews_serialize_to_one_approved_lineage",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_actual_cutover_preserves_paid_history_v1_json_and_applied_idempotence",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_backdated_witness_and_new_v1_requests_denied_without_mutating_old_history",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_document_only_history_blocks_downgrade_before_any_financial_decision",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_empty_actual_psp_migration_roundtrip_preserves_all_guards_acl_and_head",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_psp_financial_integration_postgresql::test_paid_native_psp_attendance_rebuilds_every_peer_and_settles_only_real_deltas",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_psp_financial_integration_postgresql::test_partial_generic_revision_cannot_reuse_peer_psp_and_outer_transaction_rolls_back",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_cannot_infer_withdrawal_month_or_accept_retroactive_voluntary_statement",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_changed_status_start_without_new_applicable_proof_is_blocked",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_existing_context_without_withdrawal_remains_exact_v1_shape",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_explicit_future_withdrawal_preserves_previous_month",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_native_statement_requires_exact_new_document_and_explicit_month",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_new_category_start_and_new_proof_can_reestablish_status_after_previous_loss",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_new_genuine_application_can_end_voluntary_withdrawal",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_new_grounds_require_new_statement_even_when_supporting_documents_are_old",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_new_status_does_not_reset_tax_violation",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_pending_future_withdrawal_does_not_disable_before_explicit_month",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_post_withdrawal_event_snapshot_does_not_backdate_withdrawal",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_same_day_loss_and_reacquisition_requires_explicit_reviewed_ordering",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_withdrawal_must_not_reuse_the_original_application_or_change_grounds",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle.LifecycleTests::test_withdrawal_statement_cannot_be_reused_as_reinstatement_application",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle_postgresql::test_missing_retroactive_or_daily_withdrawal_month_cannot_be_approved[None]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle_postgresql::test_missing_retroactive_or_daily_withdrawal_month_cannot_be_approved[effective1]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle_postgresql::test_missing_retroactive_or_daily_withdrawal_month_cannot_be_approved[effective2]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle_postgresql::test_new_application_and_new_status_proof_do_not_rewrite_old_loss",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle_postgresql::test_prospective_signed_withdrawal_and_new_application_preserve_history",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_lifecycle_postgresql::test_withdrawal_does_not_require_renewing_the_given_up_medical_entitlement",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_monthly_postgresql::test_no_claim_has_proven_zero_decision_not_a_manual_benefit",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_monthly_postgresql::test_pending_claim_prevents_any_financial_or_binding_write",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_monthly_postgresql::test_psp_once_across_internal_contracts_and_preserves_salary[False]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_monthly_postgresql::test_psp_once_across_internal_contracts_and_preserves_salary[True]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_monthly_postgresql::test_runtime_cannot_forge_cutover_witness_or_rewrite_decision",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_archive_mode_accepts_no_fake_external_document_number",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_archive_reference_is_required_and_source_modes_cannot_mix",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_changed_bytes_and_metadata_rejected_before_review",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_claim_cannot_predate_real_document_receipt",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_claim_manifest_exact_membership_and_company_employee",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_claim_native_adapter_uses_actual_receipt_and_does_not_invent_proof",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_claim_payload_is_exact_and_repeatable",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_claim_review_month_does_not_force_annual_application",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_document_id_bool_and_string_are_not_native_identifiers",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_hash_computed_from_received_bytes_not_client_value",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_manifest_has_no_private_document_bytes",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_monetary_claim_reviewer_or_duplicate_child_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_new_numeric_psp_override_approval_flags_or_financial_paid_boolean_are_not_inputs",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_plain_text_rejects_non_utf8_and_null_bytes",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_unimplemented_withdrawal_or_restoration_is_explicit",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_native_proof.ProofTests::test_uploaded_bytes_media_type_and_size_must_match",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_apply_also_requires_accounting_permission",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_apply_calls_whole_batch_once_using_route_anchor",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_both_routes_require_authentication[/requests/44/apply]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_both_routes_require_authentication[/requests]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_company_permission_cannot_be_borrowed[/requests/44/apply]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_company_permission_cannot_be_borrowed[/requests]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_deferred_database_failure_is_rolled_back_without_exposing_document_data",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_public_command_cannot_supply_trusted_source_or_actor[extra0]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_public_command_cannot_supply_trusted_source_or_actor[extra1]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_public_command_cannot_supply_trusted_source_or_actor[extra2]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_public_command_cannot_supply_trusted_source_or_actor[extra3]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_request_derives_actor_company_and_returns_complete_batch",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_service_rejection_rolls_back_whole_batch[apply]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_api::test_service_rejection_rolls_back_whole_batch[request]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_contract.RecalculationTests::test_annual_requires_december_and_triggers_require_exact_native_refs",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_contract.RecalculationTests::test_calendar_membership_includes_zero_income_employed_months",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_contract.RecalculationTests::test_continuing_internal_contract_is_explicitly_outside_bounded_final_settlement",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_contract.RecalculationTests::test_empty_changes_with_exact_native_batch_is_supported",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_contract.RecalculationTests::test_empty_policy_change_without_native_basis_still_fails",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_contract.RecalculationTests::test_member_cannot_borrow_other_employee_or_payload_key",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_contract.RecalculationTests::test_member_cannot_omit_a_current_peer",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_contract.RecalculationTests::test_months_follow_actual_employment_not_assumed_full_year",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_contract.RecalculationTests::test_old_payload_remains_byte_exact_including_existing_defaults",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_contract.RecalculationTests::test_only_documented_complete_termination_can_use_actual_midmonth_date",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_contract.RecalculationTests::test_partial_or_duplicate_calendar_period_is_rejected",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_recalculation_contract.RecalculationTests::test_recalculation_cannot_hide_a_policy_change",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_concurrent_exact_batch_request_and_review_are_idempotent",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_direct_sql_cannot_replace_typed_batch_dates_with_null[correction_date]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_direct_sql_cannot_replace_typed_batch_dates_with_null[through_month]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_direct_sql_cannot_replace_typed_batch_dates_with_null[trigger_date]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_every_mandatory_trigger_uses_native_source_and_all_actual_months[annual]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_every_mandatory_trigger_uses_native_source_and_all_actual_months[employer_change]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_every_mandatory_trigger_uses_native_source_and_all_actual_months[termination]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_existing_monthly_apply_cannot_commit_only_part_of_mandatory_batch",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_last_month_failure_rolls_back_first_month_actual_financial_application",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_omitted_earlier_employed_month_and_self_review_are_rejected",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_two_month_claim_recalculation_changes_taxes_without_inventing_policies[False]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_two_month_claim_recalculation_changes_taxes_without_inventing_policies[True]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_all_disabled_children_count_once",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_all_employee_contracts_aggregate_once",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_application_does_not_expire_at_calendar_year_boundary",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_benefit_capped_by_income_and_no_negative_base",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_child18_medical_proof_covering_birthday_not_silently_discarded",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_child_death_keeps_right_only_through_death_year",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_child_turns18_keeps_right_through_year",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_children_exception_does_not_double_count_disabled_child",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_civil_service_requires_separate_application_exception_policy",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_duplicate_and_cross_employee_sources_or_claims_block",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_exact_14_category_matrix_with_documents",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_exact_income_limit_and_one_cent_above",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_expired_document_is_not_implicit_loss_event",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_external_secondary_elected_employer_not_rejected",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_future_medical_renewal_does_not_invalidate_prior_month",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_generic_enhanced_benefit_does_not_multiply_threshold",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_group_iii_and_generic_ubd_not_enhanced_category",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_guardian_requires_actual_guardianship_document",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_highest_ground_must_meet_its_income_test",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_highest_single_ground_does_not_sum_other_benefits",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_invalid_finite_money_and_unverified_event_block",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_issue_date_does_not_substitute_for_received_date",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_last_employee_month_retains_right",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_midmonth_application_grants_full_monthly_entitlement",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_no_actual_document_number_is_required_for_synthetic_free_form_application",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_no_application_or_no_employer_election",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_no_threshold_multiplication_for_other_parent",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_nonwage_income_excluded_and_fop_status_not_employee_prohibition",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_other_status_loss_applies_from_next_month",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_parent_rights_or_state_maintenance_stop_same_month",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_persecution_evidence_must_match_exact_subcategory",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_renewal_received_december_does_not_fabricate_november_proof",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_repayment_date_without_native_proof_does_not_restore",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_required_attachment_received_next_month_does_not_grant_current_month",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_required_document_negative_for_all_14_categories",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_salary_leave_sick_aggregate_income_month_not_payment_date",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_same_document_id_cannot_describe_two_different_children",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_signed_reviewed_income_adjustment_uses_actual_monthly_net",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_simultaneous_budget_stipend_blocks_salary_psp",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_single_guardian_or_parent_requires_marital_fact",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_statutory_year_parameters_derive_from_pm",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_unknown_other_parent_statement_does_not_grant_multiplier",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_unresolved_remarriage_child_disability_end_and_medical_types_block",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_unsupported_historical_edition_or_arbitrary_year_values_block",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_violation_suspension_and_next_month_restoration_from_verified_financial_fact",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_psp_resolver.MatrixTests::test_widow_requires_both_actual_marriage_and_spouse_death_documents",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_tax_corrections_postgresql::test_changed_native_claim_invalidates_unapplied_tax_review_request",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_tax_corrections_postgresql::test_native_psp_survives_reviewed_usc_only_correction_and_preserves_payments[False]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_psp_tax_corrections_postgresql::test_native_psp_survives_reviewed_usc_only_correction_and_preserves_payments[True]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_psp_zero_income_postgresql::test_paid_full_recall_retains_zero_member_without_invented_pit_source",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_psp_zero_income_postgresql::test_sql_rejects_empty_pit_allocation_for_actual_earning",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_psp_zero_income_postgresql::test_sql_rejects_fresh_header_without_any_monthly_binding",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_regulatory_4df_paid_bridge_postgresql::test_real_native_gross_binding_and_proven_zero_preserve_snapshots[False]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_regulatory_4df_paid_bridge_postgresql::test_real_native_gross_binding_and_proven_zero_preserve_snapshots[True]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_regulatory_4df_termination_postgresql::test_real_prior_dismissal_requires_live_payment_and_read_preserves_history",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_regulatory_d6_physical_postgresql::test_approved_fraction_of_minute_is_not_rounded_into_filing_quantity",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_regulatory_d6_physical_postgresql::test_real_reviewed_interval_is_bound_without_approving_code_or_unknown_fields[days]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_regulatory_d6_physical_postgresql::test_real_reviewed_interval_is_bound_without_approving_code_or_unknown_fields[hours]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_regulatory_native_psp_4df_postgresql::test_native_psp_projection_does_not_finish_missing_peer_taxes",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_regulatory_native_psp_4df_postgresql::test_native_psp_projection_reads_complete_immutable_peer_results[base]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_regulatory_native_psp_4df_postgresql::test_native_psp_projection_reads_complete_immutable_peer_results[combined]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_clean_candidate_20261208_01",
+      "id": "tests.hr.test_payroll_regulatory_native_psp_4df_postgresql::test_native_psp_projection_reads_complete_immutable_peer_results[none]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_statutory_postgresql::test_payroll_statutory_real_postgresql_snapshot_and_idempotency[payroll_financial]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_concurrent_primary_results_and_duplicate_request_share_one_monthly_floor",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_contiguous_primary_month_consumes_floor_once_and_retries_unchanged[False]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_contiguous_primary_month_consumes_floor_once_and_retries_unchanged[True]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_database_write_failure_rolls_back_without_changing_saved_peer",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_gaps_use_actual_full_month_schedule_and_attendance[missing-attendance]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_gaps_use_actual_full_month_schedule_and_attendance[shift-calendar-gap]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_gaps_use_actual_full_month_schedule_and_attendance[six-day-sunday-gap]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_gaps_use_actual_full_month_schedule_and_attendance[six-day-working-gap]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_gaps_use_actual_full_month_schedule_and_attendance[weekend-gap]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_gaps_use_actual_full_month_schedule_and_attendance[working-day-gap]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_invalid_employee_month_refuses_without_partial_statutory_rows[conflicting-schedules-kwargs3-Conflicting USC working-day schedules]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_invalid_employee_month_refuses_without_partial_statutory_rows[missing-peer-kwargs1-COMPLETE_EMPLOYEE_MONTH_REQUIRED]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_invalid_employee_month_refuses_without_partial_statutory_rows[missing-schedule-kwargs2-verified work schedule]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_invalid_employee_month_refuses_without_partial_statutory_rows[overlap-kwargs0-Overlapping primary contracts]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_new_peer_requires_month_correction_and_preserves_saved_result",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_successive_contracts_consume_one_employee_ceiling",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_unclassified_peer_refuses_before_writing_statutory_results",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_verified_reduced_rate_peer_keeps_actual_bases_without_monthly_floor",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_zero_income_primary_preserves_single_floor_and_never_taxes_zero_month[zero_contracts0-expected_base0-1]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_zero_income_primary_preserves_single_floor_and_never_taxes_zero_month[zero_contracts1-expected_base1-1]",
+      "status": "PASS"
+    },
+    {
+      "run": "psp_integrated_package_20261208_02",
+      "id": "tests.hr.test_payroll_successive_primary_usc_postgresql::test_zero_income_primary_preserves_single_floor_and_never_taxes_zero_month[zero_contracts2-expected_base2-0]",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_tax_policy_correction_migration_postgresql::test_empty_tax_policy_migration_roundtrip_preserves_schema_guards_acl_and_head",
+      "status": "PASS"
+    },
+    {
+      "run": "income_classification_cutover_20261208_03",
+      "id": "tests.hr.test_payroll_tax_policy_correction_migration_postgresql::test_full_migrated_owner_paid_tax_policy_correction_and_second_standard_commit",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_complete_employee_month_gets_one_benefit_across_primary_and_secondary",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_concurrent_apply_has_one_complete_employee_month_successor[False]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_concurrent_apply_has_one_complete_employee_month_successor[True]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_exact_request_replay_and_competing_request_become_stale",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_failure_after_first_peer_financial_write_rolls_back_complete_application",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_invalid_apply_preserves_request_and_rolls_back_all_new_versions[changed-financial-state]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_invalid_apply_preserves_request_and_rolls_back_all_new_versions[missing-predecessor]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_invalid_apply_preserves_request_and_rolls_back_all_new_versions[self-review]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_invalid_request_never_creates_correction_or_changes_history[early-correction]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_invalid_request_never_creates_correction_or_changes_history[foreign-contract]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_invalid_request_never_creates_correction_or_changes_history[missing-evidence]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_invalid_request_never_creates_correction_or_changes_history[outside-month]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_invalid_request_never_creates_correction_or_changes_history[overlap]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_invalid_request_never_creates_correction_or_changes_history[wrong-evidence-code]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_invalid_request_never_creates_correction_or_changes_history[wrong-predecessor]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_legacy_shared_benefit_with_zero_used_secondary_reconstructs_exact_native_policies",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_narrow_midmonth_profile_survives_next_rule_correction_and_reconstruction",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_persisted_review_scope_and_tax_sources_reject_sql_changes_and_history_downgrade",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_second_correction_restores_standard_without_changing_paid_history",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_standard_to_benefit_preserves_original_salary_taxes_and_actual_payments[fully-paid]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_standard_to_benefit_preserves_original_salary_taxes_and_actual_payments[part-paid]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_standard_to_benefit_preserves_original_salary_taxes_and_actual_payments[posted]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_standard_to_benefit_preserves_original_salary_taxes_and_actual_payments[unposted]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_usc_only_changes_require_signed_journal_even_with_zero_net_delta[ceiling-expected_usc1-delta1]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_usc_only_changes_require_signed_journal_even_with_zero_net_delta[floor-expected_usc0-delta0]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_usc_only_changes_require_signed_journal_even_with_zero_net_delta[same-money-expected_usc2-delta2]",
+      "status": "PASS"
+    },
+    {
+      "run": "tax_policy_historical_regression_20261208_01",
+      "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_zero_difference_predecessor_cannot_be_followed_by_an_earlier_correction",
+      "status": "PASS"
+    }
+  ],
+  "warnings": "Deprecation and xid8 reflection warnings retained in logs; no skipped scenarios.",
+  "limitations": [
+    "Historical baseline fixture uses actual pre-PSP schema and retained d4cacd4 writers under owner role; current limited-runtime cutover acceptance is separate.",
+    "Clean candidate SQL gate runs selected HEAD plus 144 exact reviewed files; candidate SHA256 verified before and after."
+  ]
+}

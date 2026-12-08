@@ -1,0 +1,1109 @@
+[
+  {
+    "name": "income_classification_20261208_01",
+    "status": "PASS",
+    "counts": {
+      "PASS": 38,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "income_classification_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "income_classification_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "income_classification_20261208_01",
+        "exit": 0
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "1e2bebb127d8ca5036b32452ae350669e041b533b33bd37b194c3aae94f3d4e6"
+  },
+  {
+    "name": "income_classification_cutover_20261208_01",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "income_classification_cutover_20261208_01",
+    "stages": [
+      {
+        "stage": "income_classification_cutover_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "income_classification_cutover_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "income_classification_cutover_20261208_01",
+        "exit": 4
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "3abdc29e13fb73db6b226e41f29fb8bb1c9f6072e885563bca8732e3767f7430"
+  },
+  {
+    "name": "income_classification_cutover_20261208_02",
+    "status": "STOP",
+    "counts": {
+      "PASS": 5,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "income_classification_cutover_20261208_02",
+    "stages": [
+      {
+        "stage": "income_classification_cutover_20261208_02_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "income_classification_cutover_20261208_02_schema",
+        "exit": 0
+      },
+      {
+        "stage": "income_classification_cutover_20261208_02",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "76eac673d4c356f6628c8b5d4fcd1173383ed4e4c8ba17ff8584bf525db40abb"
+  },
+  {
+    "name": "income_classification_cutover_20261208_03",
+    "status": "PASS",
+    "counts": {
+      "PASS": 32,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "income_classification_cutover_20261208_03_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "income_classification_cutover_20261208_03_schema",
+        "exit": 0
+      },
+      {
+        "stage": "income_classification_cutover_20261208_03",
+        "exit": 0
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "e9fd6e3a15e3af303b2043257f65ebbac0ba500024af1204ce4b70185618e24f"
+  },
+  {
+    "name": "psp_chain_cutover_20261208_01",
+    "status": "PASS",
+    "counts": {
+      "PASS": 56,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "psp_chain_cutover_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_chain_cutover_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_chain_cutover_20261208_01",
+        "exit": 0
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "77143c435aab8095605f1d3164ac00f07c501e89968e16ca5834f6353747ea8c"
+  },
+  {
+    "name": "psp_clean_candidate_20261208_01",
+    "status": "PASS",
+    "counts": {
+      "PASS": 33,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "psp_clean_candidate_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_clean_candidate_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_clean_candidate_20261208_01",
+        "exit": 0
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "01b986bcdd7a6226c94480e5e31b9148fe38cb5fae5373d87356dda4d83bca8a"
+  },
+  {
+    "name": "psp_cutover_20261208_04",
+    "status": "STOP",
+    "counts": {
+      "PASS": 2,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_cutover_20261208_04",
+    "stages": [
+      {
+        "stage": "psp_cutover_20261208_04_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_cutover_20261208_04_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_cutover_20261208_04",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "a97662e7a65da022bfc13cdc1a5d7cea7362429036c129cd41e799c00bf2987b"
+  },
+  {
+    "name": "psp_cutover_integration_20261208_05",
+    "status": "STOP",
+    "counts": {
+      "PASS": 2,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_cutover_integration_20261208_05",
+    "stages": [
+      {
+        "stage": "psp_cutover_integration_20261208_05_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_cutover_integration_20261208_05_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_cutover_integration_20261208_05",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "56b56a5bcc387a08bea64c5a1a007890c5123457c588c507ef63b75d2a51e70d"
+  },
+  {
+    "name": "psp_financial_20261208_02",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_financial_20261208_02",
+    "stages": [
+      {
+        "stage": "psp_financial_20261208_02_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_financial_20261208_02_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_financial_20261208_02",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "7f7f0edcdafe527a13bda35060d78b6f520f51b81a3581e574335878e15a0fe8"
+  },
+  {
+    "name": "psp_financial_cutover_20261208_03",
+    "status": "STOP",
+    "counts": {
+      "PASS": 4,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_financial_cutover_20261208_03",
+    "stages": [
+      {
+        "stage": "psp_financial_cutover_20261208_03_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_financial_cutover_20261208_03_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_financial_cutover_20261208_03",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "8d73c43646bb28a61a1fac511d3ffb9adb4efdc9f85ad277f8ab423b6718227f"
+  },
+  {
+    "name": "psp_financial_sick_20261208_01",
+    "status": "STOP",
+    "counts": {
+      "PASS": 13,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_financial_sick_20261208_01",
+    "stages": [
+      {
+        "stage": "psp_financial_sick_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_financial_sick_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_financial_sick_20261208_01",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "0b7d253ce0f01fef071470a8aa404f4dde76b80c0f532b83fc6b1e5fa6198f63"
+  },
+  {
+    "name": "psp_integrated_package_20261208_01",
+    "status": "STOP",
+    "counts": {
+      "PASS": 74,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_integrated_package_20261208_01",
+    "stages": [
+      {
+        "stage": "psp_integrated_package_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_integrated_package_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_integrated_package_20261208_01",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "1565349c8dd3c34d20a661bac43892974b06d6be2b86b71d5b176fcfb5793330"
+  },
+  {
+    "name": "psp_integrated_package_20261208_02",
+    "status": "PASS",
+    "counts": {
+      "PASS": 181,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "psp_integrated_package_20261208_02_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_integrated_package_20261208_02_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_integrated_package_20261208_02",
+        "exit": 0
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "55124229e2fa3bd65ee543e89de0c2129526ac97184b3e54b997bb3cafca5668"
+  },
+  {
+    "name": "psp_integration_20261208_06",
+    "status": "PASS",
+    "counts": {
+      "PASS": 2,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "psp_integration_20261208_06_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_integration_20261208_06_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_integration_20261208_06",
+        "exit": 0
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "6f6674c4cd9389cf3171dfd9690660f8578395f676715926aa1dfb4fe9b083e8"
+  },
+  {
+    "name": "psp_lifecycle_recalculation_20261208_01",
+    "status": "STOP",
+    "counts": {
+      "PASS": 6,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_lifecycle_recalculation_20261208_01",
+    "stages": [
+      {
+        "stage": "psp_lifecycle_recalculation_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_lifecycle_recalculation_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_lifecycle_recalculation_20261208_01",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "3202f0502c48c178b37b99c78e041912bf18a2350c52965df281d12908733f90"
+  },
+  {
+    "name": "psp_lifecycle_recalculation_20261208_02",
+    "status": "STOP",
+    "counts": {
+      "PASS": 131,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_lifecycle_recalculation_20261208_02",
+    "stages": [
+      {
+        "stage": "psp_lifecycle_recalculation_20261208_02_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_lifecycle_recalculation_20261208_02_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_lifecycle_recalculation_20261208_02",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "234b47bfbab8c904d17fe1cb812c00852597fb3f45f82e8228c6f1c18c491d0e"
+  },
+  {
+    "name": "psp_matrix_20261208_01",
+    "status": "PASS",
+    "counts": {
+      "PASS": 124,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "psp_matrix_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_matrix_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_matrix_20261208_01",
+        "exit": 0
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "95740341a34b4c15325c38bd7bf9a3c65380d79f7cd55b3d9f3eff1e48ec686d"
+  },
+  {
+    "name": "psp_minimum_financial_20261208_01",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_minimum_financial_20261208_01",
+    "stages": [
+      {
+        "stage": "psp_minimum_financial_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_minimum_financial_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_minimum_financial_20261208_01",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "688a3f06fc95ada78be412a2e6fd716b823cb92833de142fde14bda467a8201e"
+  },
+  {
+    "name": "psp_minimum_financial_20261208_02",
+    "status": "PASS",
+    "counts": {
+      "PASS": 23,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "psp_minimum_financial_20261208_02_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_minimum_financial_20261208_02_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_minimum_financial_20261208_02",
+        "exit": 0
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "d8321b5e34334bb6573a493245814792a756ae4c17b6ae032b4c1a9774a66ddf"
+  },
+  {
+    "name": "psp_minimum_guards_forms_20261208_01",
+    "status": "STOP",
+    "counts": {
+      "PASS": 3,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_minimum_guards_forms_20261208_01",
+    "stages": [
+      {
+        "stage": "psp_minimum_guards_forms_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_minimum_guards_forms_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_minimum_guards_forms_20261208_01",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "8230d603c520e8f6694355093491b6d225b8c6e0fdc1c8b43cba8d29170fd605"
+  },
+  {
+    "name": "psp_minimum_guards_forms_20261208_02",
+    "status": "STOP",
+    "counts": {
+      "PASS": 4,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_minimum_guards_forms_20261208_02",
+    "stages": [
+      {
+        "stage": "psp_minimum_guards_forms_20261208_02_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_minimum_guards_forms_20261208_02_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_minimum_guards_forms_20261208_02",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "b0634e1680a3cb4bb79ba726f24e645d0679ebe1dc4ce22bccfd3b4580f56559"
+  },
+  {
+    "name": "psp_minimum_guards_forms_20261208_03",
+    "status": "PASS",
+    "counts": {
+      "PASS": 142,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "psp_minimum_guards_forms_20261208_03_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_minimum_guards_forms_20261208_03_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_minimum_guards_forms_20261208_03",
+        "exit": 0
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "b5b14b92646d58e494cc526b1563ee5dcbe4227abbba3d9d5ee477e1a4aca24d"
+  },
+  {
+    "name": "psp_minimum_month_20261208_01",
+    "status": "PASS",
+    "counts": {
+      "PASS": 37,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "psp_minimum_month_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_minimum_month_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_minimum_month_20261208_01",
+        "exit": 0
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "4a0c4a0ecd2babe8a738d333c01ba9cd5281a68d06fa3d871f08c00ce5e3507e"
+  },
+  {
+    "name": "psp_package_a_20261208_01",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 0,
+      "ERROR": 1,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_package_a_20261208_01",
+    "stages": [
+      {
+        "stage": "psp_package_a_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_package_a_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_package_a_20261208_01",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "2a3a66c17e6eef4e02a2da39580fc621cd09ea50222561c689d4889d987640a7"
+  },
+  {
+    "name": "psp_package_a_20261208_02",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_package_a_20261208_02",
+    "stages": [
+      {
+        "stage": "psp_package_a_20261208_02_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_package_a_20261208_02_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_package_a_20261208_02",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "8522b6faf19f7465cb35b0110361f4e54ac2ee707288fa7d1d4a983441cd7d79"
+  },
+  {
+    "name": "psp_package_a_20261208_03",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_package_a_20261208_03",
+    "stages": [
+      {
+        "stage": "psp_package_a_20261208_03_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_package_a_20261208_03_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_package_a_20261208_03",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "0176fa808a8bc82082bcc71be23e294997d2740c57cf6bb929ec28d036852238"
+  },
+  {
+    "name": "psp_package_a_20261208_04",
+    "status": "STOP",
+    "counts": {
+      "PASS": 6,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_package_a_20261208_04",
+    "stages": [
+      {
+        "stage": "psp_package_a_20261208_04_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_package_a_20261208_04_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_package_a_20261208_04",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "d6b1f2a3b414294800caf43cf2c969e6e673043c2a51eeb7fa3c4875c2398c0a"
+  },
+  {
+    "name": "psp_package_a_20261208_05",
+    "status": "STOP",
+    "counts": {
+      "PASS": 31,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_package_a_20261208_05",
+    "stages": [
+      {
+        "stage": "psp_package_a_20261208_05_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_package_a_20261208_05_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_package_a_20261208_05",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "adbb9b43c755bca4d97c70e595d74037014030991b343d53bcaa1a36f0fb235c"
+  },
+  {
+    "name": "psp_targeted_regression_20261208_01",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_targeted_regression_20261208_01",
+    "stages": [
+      {
+        "stage": "psp_targeted_regression_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_targeted_regression_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_targeted_regression_20261208_01",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "4586be38541cad90515a5c69612701d5ff5b19c7ad7391eaf4eba852582b6252"
+  },
+  {
+    "name": "psp_targeted_regression_20261208_02",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_targeted_regression_20261208_02",
+    "stages": [
+      {
+        "stage": "psp_targeted_regression_20261208_02_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_targeted_regression_20261208_02_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_targeted_regression_20261208_02",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "597eeb93e2816a54867f34924e8826239c4a90ea048ac85985a8dc9f028e0445"
+  },
+  {
+    "name": "psp_targeted_regression_20261208_03",
+    "status": "STOP",
+    "counts": {
+      "PASS": 16,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_targeted_regression_20261208_03",
+    "stages": [
+      {
+        "stage": "psp_targeted_regression_20261208_03_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_targeted_regression_20261208_03_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_targeted_regression_20261208_03",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "7e629f5dce417e118ceae31ba4aeabafe5bf6b7dc2124a3005c94de5142a87b5"
+  },
+  {
+    "name": "psp_targeted_regression_20261208_04",
+    "status": "STOP",
+    "counts": {
+      "PASS": 15,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_targeted_regression_20261208_04",
+    "stages": [
+      {
+        "stage": "psp_targeted_regression_20261208_04_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_targeted_regression_20261208_04_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_targeted_regression_20261208_04",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "f35a1d2389af14562a36eeb7785378b1bfce804928ff9245fb90701cdbb2a460"
+  },
+  {
+    "name": "psp_zero_regression_20261208_01",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_zero_regression_20261208_01",
+    "stages": [
+      {
+        "stage": "psp_zero_regression_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_zero_regression_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_zero_regression_20261208_01",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "130f13e3568af50fd3ae56881a7783ff8f2587a97ad4772920d3f12effa468e7"
+  },
+  {
+    "name": "psp_zero_regression_20261208_02",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_zero_regression_20261208_02",
+    "stages": [
+      {
+        "stage": "psp_zero_regression_20261208_02_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_zero_regression_20261208_02_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_zero_regression_20261208_02",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "b135de355b87790ae2c5e1fd9bf1d6fa0695b66096affa6ef6c67d38ff48a31b"
+  },
+  {
+    "name": "psp_zero_regression_20261208_03",
+    "status": "STOP",
+    "counts": {
+      "PASS": 22,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "psp_zero_regression_20261208_03",
+    "stages": [
+      {
+        "stage": "psp_zero_regression_20261208_03_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "psp_zero_regression_20261208_03_schema",
+        "exit": 0
+      },
+      {
+        "stage": "psp_zero_regression_20261208_03",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "52eff7d4d306af8c803520761e626f45cfe674050e7459827191d50c800e360c"
+  },
+  {
+    "name": "reporting_d6_physical_20261208_01",
+    "status": "PASS",
+    "counts": {
+      "PASS": 127,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "reporting_d6_physical_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "reporting_d6_physical_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "reporting_d6_physical_20261208_01",
+        "exit": 0
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "edb1934dabc5a47c8f236738774a57968c7170b86f4bb9f280bf319381d6a04c"
+  },
+  {
+    "name": "reporting_dated_payments_20261208_01",
+    "status": "STOP",
+    "counts": {
+      "PASS": 16,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "reporting_dated_payments_20261208_01",
+    "stages": [
+      {
+        "stage": "reporting_dated_payments_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "reporting_dated_payments_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "reporting_dated_payments_20261208_01",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "5e864a5ba40320090cfa74708646672a4aeca6a136c311e95c586ef89a65c53f"
+  },
+  {
+    "name": "reporting_dated_payments_20261208_02",
+    "status": "STOP",
+    "counts": {
+      "PASS": 125,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "reporting_dated_payments_20261208_02",
+    "stages": [
+      {
+        "stage": "reporting_dated_payments_20261208_02_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "reporting_dated_payments_20261208_02_schema",
+        "exit": 0
+      },
+      {
+        "stage": "reporting_dated_payments_20261208_02",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "702b7df569bb670f200a7d8851f49c7a6046c83c4fbbac360322f8a42f869738"
+  },
+  {
+    "name": "reporting_existing_sources_20261208_01",
+    "status": "STOP",
+    "counts": {
+      "PASS": 0,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": "reporting_existing_sources_20261208_01",
+    "stages": [
+      {
+        "stage": "reporting_existing_sources_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "reporting_existing_sources_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "reporting_existing_sources_20261208_01",
+        "exit": 1
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "79700834ea8e711d6b018d3911eebb199d71b4ab3a1d28c53961b364d3102c11"
+  },
+  {
+    "name": "reporting_existing_sources_20261208_02",
+    "status": "PASS",
+    "counts": {
+      "PASS": 34,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "reporting_existing_sources_20261208_02_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "reporting_existing_sources_20261208_02_schema",
+        "exit": 0
+      },
+      {
+        "stage": "reporting_existing_sources_20261208_02",
+        "exit": 0
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "abe95ac0e0dfe4d80dfe3c758429843c7a77b17faeeee3acb3bedef1f56c00c7"
+  },
+  {
+    "name": "tax_policy_historical_regression_20261208_01",
+    "status": "PASS",
+    "counts": {
+      "PASS": 27,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stop_reason": null,
+    "stages": [
+      {
+        "stage": "tax_policy_historical_regression_20261208_01_upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "tax_policy_historical_regression_20261208_01_schema",
+        "exit": 0
+      },
+      {
+        "stage": "tax_policy_historical_regression_20261208_01",
+        "exit": 0
+      }
+    ],
+    "cleanup": true,
+    "orchestration_sha256": "5f89e0a3e450ff9ed7a818caa479d1474ae037bf00c9bad3951ba50f2e556f62"
+  }
+]

@@ -20,12 +20,12 @@ ROLES = {
 
 async def build_sick_difference_journal(db, *, company_id, replacement_calculation_id,
                                       original, replacement, correction_date, actor_id, source_kind="sick", persist=True):
-    if source_kind not in {'sick','leave','attendance','severance','tax_policy'}:
+    if source_kind not in {'sick','leave','attendance','severance','tax_policy','min_wage'}:
         raise ValueError('Unknown financial correction source')
     role_map=dict(ROLES)
-    if source_kind in {'leave','attendance','severance','tax_policy'}:
+    if source_kind in {'leave','attendance','severance','tax_policy','min_wage'}:
         role_map['payroll_expense']=Role.PAYROLL_EXPENSE
-    label={'leave':'Leave','attendance':'Attendance','sick':'Sick-pay','severance':'Severance','tax_policy':'Tax policy'}[source_kind]
+    label={'leave':'Leave','attendance':'Attendance','sick':'Sick-pay','severance':'Severance','tax_policy':'Tax policy','min_wage':'Minimum wage'}[source_kind]
     await ensure_period_open(company_id, correction_date, db)
     # Settlement values do not participate in accrual differences. Actual
     # employee/PFU balances are loaded separately from confirmed documents.

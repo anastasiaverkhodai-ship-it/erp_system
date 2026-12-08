@@ -64,6 +64,12 @@ async def approve_income_dates(db, *, company_id, request_id, actor_id):
 
 
 async def approved_income_days(db, *, company_id, line):
+    # Additive classification may supply dates for an old frozen source without
+    # rewriting its original date-only approval or statutory result.
+    from app.services.payroll_income_classification_service import approved_income_classification
+    classified = await approved_income_classification(db, company_id=company_id, line=line, required=False)
+    if classified is not None:
+        return classified[0]
     # Unchanged manual lines retain approved dates through immutable payroll
     # revisions. Changed amounts/descriptions cannot inherit an old approval.
     from sqlalchemy import text

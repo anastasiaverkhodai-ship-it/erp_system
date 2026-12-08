@@ -1,0 +1,23 @@
+[
+  {
+    "path": "dps_4df_corrections_20260929.html",
+    "url": "https://zak.tax.gov.ua/media-ark/news-ark/1054572.html",
+    "status": "RETRIEVAL_FAILED",
+    "error": "HTTP Error 403: Forbidden",
+    "retrieved_on": "2026-12-08"
+  },
+  {
+    "path": "zir42644_inactive.html",
+    "url": "https://zir.tax.gov.ua/main/bz/view/?id=42644&src=ques",
+    "status": "RETRIEVAL_FAILED",
+    "error": "HTTP Error 403: Forbidden",
+    "retrieved_on": "2026-12-08"
+  },
+  {
+    "url": "https://zakon.rada.gov.ua/laws/file/text/138/f555428n731.docx",
+    "status": "RETRIEVAL_FAILED",
+    "error": "HTTP405",
+    "observed_in_retained_primary": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order243_print.html",
+    "retrieved_on": "2026-12-08"
+  }
+]

@@ -207,9 +207,12 @@ async def _load_sources(
     )
 
     if not statutory_lines:
-        raise PayrollAccountingSourceStateError(
-            "Payroll statutory result lines are required"
-        )
+        from app.services.payroll_psp_zero_income import is_proven_zero_statutory_result
+        if not await is_proven_zero_statutory_result(db, company_id=company_id,
+                calculation=calculation, statutory=statutory):
+            raise PayrollAccountingSourceStateError(
+                "Payroll statutory result lines are required"
+            )
 
     return (
         calculation,

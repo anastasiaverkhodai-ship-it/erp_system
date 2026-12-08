@@ -1,0 +1,154 @@
+[
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_native_signed_dates_reconcile_in_both_directions[1000]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_native_signed_dates_reconcile_in_both_directions[-1000]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_native_signed_dates_reconcile_in_both_directions[0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_zero_earning_cannot_hide_opposite_signed_dates",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days0]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days5]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_signed_dates_fail_closed_on_wrong_scope_sum_sign_precision[days6]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_frozen_minimum_wage_category_is_not_guessed[None]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_frozen_minimum_wage_category_is_not_guessed[assessment1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_frozen_minimum_wage_category_is_not_guessed[assessment2]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_frozen_minimum_wage_category_is_not_guessed[assessment3]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_frozen_minimum_wage_category_is_not_guessed[assessment4]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_typed_claim_rejects_non_salary_or_user_actor",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_exact_independent_review_cannot_be_forged_or_used_across_companies",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_changed_native_reference_cannot_inherit_old_classification",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_proof::test_psp_allocations_retain_signed_dated_parts_for_policy_reappearance",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_api::test_routes_require_authentication[post-/requests]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_api::test_routes_require_authentication[post-/requests/1/review]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_api::test_routes_require_authentication[get-/requests/1]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_api::test_review_requires_accounting_permission",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_api::test_authenticated_company_and_actor_are_server_owned",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_api::test_cross_company_permission_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_api::test_direct_database_rejection_rolls_back_without_source_disclosure",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_postgresql::test_signed_reviewed_wages_apply_actual_native_psp_with_inline_or_existing_dates[1000-19207.60-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_postgresql::test_signed_reviewed_wages_apply_actual_native_psp_with_inline_or_existing_dates[1000-19207.60-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_postgresql::test_signed_reviewed_wages_apply_actual_native_psp_with_inline_or_existing_dates[-1000-17667.60-False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_postgresql::test_signed_reviewed_wages_apply_actual_native_psp_with_inline_or_existing_dates[-1000-17667.60-True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_postgresql::test_missing_dates_self_review_and_conflicting_dates_are_blocked",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_postgresql::test_direct_sql_source_tamper_and_history_mutation_are_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_postgresql::test_sql_rejects_moving_signed_wage_between_reviewed_dates_even_with_same_total",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_classification_postgresql::test_paid_tax_correction_inherits_exact_review_without_rewriting_original_dates",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_dates_postgresql::test_reviewed_signed_adjustment_reaches_monthly_tax[1000-3347.66-17710]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_dates_postgresql::test_reviewed_signed_adjustment_reaches_monthly_tax[-1000-3070.74-16170]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_income_dates_postgresql::test_sql_rejects_self_review_and_changed_sum",
+    "status": "PASS"
+  }
+]

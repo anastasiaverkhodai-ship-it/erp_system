@@ -268,7 +268,7 @@ async def test_gaps_use_actual_full_month_schedule_and_attendance(
 
 @pytest.mark.parametrize("case,kwargs,message", [
     ("overlap", {"first_end": 15}, "Overlapping primary contracts"),
-    ("missing-peer", {"calculate_second": False}, "Calculate all employee contracts"),
+    ("missing-peer", {"calculate_second": False}, "COMPLETE_EMPLOYEE_MONTH_REQUIRED"),
     ("missing-schedule", {"first_end": 11, "second_start": 14}, "verified work schedule"),
     ("conflicting-schedules", {"first_end": 11, "second_start": 14,
                               "with_schedules": True, "calendars": (MON_SAT, MON_FRI)},
@@ -349,7 +349,7 @@ async def test_new_peer_requires_month_correction_and_preserves_saved_result(emp
         month = await _setup_month(db)
         first = await _calculate(db, month, month.calculations[0])
         before = await _snapshot(db, month.company.id)
-        with pytest.raises(PayrollStatutoryValidationError, match="Saved peer taxes differ"):
+        with pytest.raises(PayrollStatutoryValidationError, match="COORDINATED_EMPLOYEE_MONTH_REPLACEMENT_REQUIRED"):
             async with db.begin_nested():
                 peer = EmploymentContract(
                     company_id=month.company.id, employee_id=month.employee.id,
@@ -407,7 +407,7 @@ async def test_unclassified_peer_refuses_before_writing_statutory_results(employ
         await db.flush()
         before = await _snapshot(db, month.company.id)
         with pytest.raises(PayrollStatutoryValidationError,
-                           match="Classify all employee contracts before aggregate monthly taxation"):
+                           match="UNCLASSIFIED_EMPLOYEE_CONTRACTS"):
             await _calculate(db, month, month.calculations[0])
         assert await _snapshot(db, month.company.id) == before
         assert all(not rows for rows in before.values())

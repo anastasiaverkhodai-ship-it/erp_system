@@ -1,0 +1,14 @@
+[
+  {
+    "path": "alembic/versions/p13incomecls261208_reviewed_income_classification.py",
+    "tested_sha256": "bb72c5e5767c1b6b7a12046867f9f8152b838724ef5f581f1f86426985673e09",
+    "formatted_sha256": "041b6ebc40d111941897cf2e181f282d5a8996cbbde092bcff3fa8fefb081218",
+    "change": "Trailing whitespace only; identical normalized Python AST and canonical PostgreSQL parse for changed SQL strings."
+  },
+  {
+    "path": "app/api/v1/payroll_minimum_wage_corrections.py",
+    "tested_sha256": "91daf2140ad4abb186952f022d77da5d0e76ef23cdc6dfad6c8adf85e418fa32",
+    "formatted_sha256": "0d6b69ef6b163d73d22c40021b31ad360e0e234f7e77bb66327812e0a2b5e28f",
+    "change": "Trailing whitespace only; identical normalized Python AST and canonical PostgreSQL parse for changed SQL strings."
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "publication_index": "https://mof.gov.ua/uk/orders_of_the_Ministry_of_Finance_of_Ukraine_in_2026.",
+  "sources": [
+    {
+      "file": "order243_mof.pdf",
+      "url": "https://mof.gov.ua/storage/files/%D0%9D%D0%B0%D0%BA%D0%B0%D0%B7%20243.pdf",
+      "retrieved_at_utc": "2026-12-08T18:00:17.902199+00:00",
+      "approved": false,
+      "source_role": "official Ministry of Finance publication; compare consolidated Rada version",
+      "acquired": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "file": "order284_mof.pdf",
+      "url": "https://mof.gov.ua/storage/files/%D0%9D%D0%B0%D0%BA%D0%B0%D0%B7%20284.pdf",
+      "retrieved_at_utc": "2026-12-08T18:00:17.902555+00:00",
+      "approved": false,
+      "source_role": "official Ministry of Finance publication; compare consolidated Rada version",
+      "acquired": false,
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "file": "order284_changes_mof.pdf",
+      "url": "https://mof.gov.ua/storage/files/%D0%97%D0%BC%D1%96%D0%BD%D0%B8%20%D0%BD%D0%B0%D0%BA%D0%B0%D0%B7%20284.pdf",
+      "retrieved_at_utc": "2026-12-08T18:00:17.902636+00:00",
+      "approved": false,
+      "source_role": "official Ministry of Finance publication; compare consolidated Rada version",
+      "acquired": false,
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "independent_review": "PENDING",
+  "current_appendix2_acquired": false
+}

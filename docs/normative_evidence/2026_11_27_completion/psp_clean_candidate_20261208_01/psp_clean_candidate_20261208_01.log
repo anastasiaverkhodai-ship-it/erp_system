@@ -1,0 +1,49 @@
+.................................                                        [100%]
+=============================== warnings summary ===============================
+tests/hr/test_payroll_income_classification_postgresql.py: 44 warnings
+tests/hr/test_payroll_income_classification_cutover_postgresql.py: 16 warnings
+tests/hr/test_payroll_psp_cutover_migration_postgresql.py: 40 warnings
+tests/hr/test_payroll_psp_financial_integration_postgresql.py: 25 warnings
+tests/hr/test_payroll_psp_zero_income_postgresql.py: 23 warnings
+tests/hr/test_payroll_minimum_wage_month_corrections_postgresql.py: 91 warnings
+tests/hr/test_payroll_regulatory_native_psp_4df_postgresql.py: 16 warnings
+tests/hr/test_payroll_regulatory_d6_physical_postgresql.py: 48 warnings
+tests/hr/test_payroll_regulatory_4df_paid_bridge_postgresql.py: 36 warnings
+tests/hr/test_payroll_regulatory_4df_termination_postgresql.py: 17 warnings
+  /Users/anastasia/Projects/erp_system/.venv/lib/python3.12/site-packages/sqlalchemy/sql/schema.py:3627: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    return util.wrap_callable(lambda ctx: fn(), fn)  # type: ignore
+
+tests/hr/test_payroll_income_classification_postgresql.py: 3 warnings
+tests/hr/test_payroll_income_classification_cutover_postgresql.py: 3 warnings
+tests/hr/test_payroll_psp_cutover_migration_postgresql.py: 6 warnings
+tests/hr/test_payroll_psp_financial_integration_postgresql.py: 8 warnings
+tests/hr/test_payroll_psp_zero_income_postgresql.py: 3 warnings
+tests/hr/test_payroll_minimum_wage_month_corrections_postgresql.py: 26 warnings
+tests/hr/test_payroll_regulatory_d6_physical_postgresql.py: 3 warnings
+tests/hr/test_payroll_regulatory_4df_paid_bridge_postgresql.py: 8 warnings
+tests/hr/test_payroll_regulatory_4df_termination_postgresql.py: 3 warnings
+  /private/tmp/erp_psp_checkpoint_20261208/app/services/accounting_posting.py:261: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    journal_entry.posted_at = datetime.utcnow()
+
+tests/hr/test_payroll_income_classification_cutover_postgresql.py::test_actual_paid_date_only_history_classification_and_correction_preserve_legacy_records
+tests/hr/test_payroll_psp_cutover_migration_postgresql.py::test_actual_cutover_preserves_paid_history_v1_json_and_applied_idempotence
+tests/hr/test_payroll_psp_cutover_migration_postgresql.py::test_backdated_witness_and_new_v1_requests_denied_without_mutating_old_history
+  /private/tmp/erp_psp_checkpoint_20261208/tests/hr/test_payroll_psp_cutover_migration_postgresql.py:172: SAWarning: Did not recognize type 'xid8' of column 'history_creation_xid'
+    return [Table(name, metadata, autoload_with=sync, resolve_fks=True)
+
+tests/hr/test_payroll_regulatory_4df_paid_bridge_postgresql.py::test_real_native_gross_binding_and_proven_zero_preserve_snapshots[True]
+tests/hr/test_payroll_regulatory_4df_paid_bridge_postgresql.py::test_real_native_gross_binding_and_proven_zero_preserve_snapshots[True]
+tests/hr/test_payroll_regulatory_4df_termination_postgresql.py::test_real_prior_dismissal_requires_live_payment_and_read_preserves_history
+tests/hr/test_payroll_regulatory_4df_termination_postgresql.py::test_real_prior_dismissal_requires_live_payment_and_read_preserves_history
+  /private/tmp/erp_psp_checkpoint_20261208/app/services/accounting_reversal.py:955: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    posted_at=datetime.utcnow(),
+
+tests/hr/test_payroll_regulatory_4df_paid_bridge_postgresql.py::test_real_native_gross_binding_and_proven_zero_preserve_snapshots[True]
+tests/hr/test_payroll_regulatory_4df_paid_bridge_postgresql.py::test_real_native_gross_binding_and_proven_zero_preserve_snapshots[True]
+tests/hr/test_payroll_regulatory_4df_termination_postgresql.py::test_real_prior_dismissal_requires_live_payment_and_read_preserves_history
+tests/hr/test_payroll_regulatory_4df_termination_postgresql.py::test_real_prior_dismissal_requires_live_payment_and_read_preserves_history
+  /private/tmp/erp_psp_checkpoint_20261208/app/services/accounting_reversal.py:977: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    original_entry.reversed_at = datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+33 passed, 430 warnings in 106.90s (0:01:46)

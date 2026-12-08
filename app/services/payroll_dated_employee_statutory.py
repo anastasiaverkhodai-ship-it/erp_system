@@ -17,7 +17,7 @@ from app.services.payroll_revision_service import current_calculation_filter, re
 def money(value):return D(value).quantize(D('.01'),rounding=ROUND_HALF_UP)
 
 
-async def dated_employee_plan(db, *, company_id, calculation):
+async def dated_employee_plan(db, *, company_id, calculation, psp_entitlement=None):
     from app.services.payroll_statutory_service import (PayrollStatutoryValidationError as Error,
         resolve_statutory_rate,resolve_payroll_employee_tax_profile,resolve_payroll_statutory_base_rule)
     period=await db.get(PayrollPeriod,calculation.payroll_period_id)
@@ -102,7 +102,17 @@ async def dated_employee_plan(db, *, company_id, calculation):
     # PSP is a monthly entitlement, never a fresh deduction per dated segment.
     beneficiaries=[g for g in groups if g['component']==Component.PERSONAL_INCOME_TAX and not g['severance']
         and g['profile'] and g['profile'].category=='benefit_eligible' and g['rule'] and g['rule'].base_mode=='gross_after_benefit']
-    if beneficiaries:
+    if psp_entitlement is not None and psp_entitlement['status'] != 'LEGACY_FROZEN_REPLAY':
+        available = D(psp_entitlement['applied'])
+        if D(psp_entitlement['eligible_wage']) != ordinary_total or available < 0:
+            raise Error('Native PSP entitlement differs from verified wage sources')
+        for g in groups:
+            if g['component']==Component.PERSONAL_INCOME_TAX and not g['severance'] and not g['exempt']:
+                used=min(g['base'],available);g['base']-=used;g['benefit']=used;available-=used
+                g['benefit_limit']=psp_entitlement['income_limit']
+        if available:
+            raise Error('Native PSP exceeds eligible taxable wage')
+    elif beneficiaries:
         parameters=set()
         for g in beneficiaries:
             p,r=g['profile'],g['rule']
@@ -202,13 +212,23 @@ async def income_policy_pieces(db, *, company_id, period, employment, calc, line
             for a,b in windows]
 
 
+from app.services.payroll_mutation_guard import serialized_payroll_mutation
+
+
+@serialized_payroll_mutation(ValueError)
 async def write_dated_employee_statutory_result(db, *, company_id, payroll_calculation_id, actor_user_id):
     from app.services.payroll_statutory_service import PayrollStatutoryValidationError as Error
     async with db.begin_nested():
         calc=await db.scalar(select(PayrollCalculation).where(PayrollCalculation.company_id==company_id,
             PayrollCalculation.id==payroll_calculation_id).with_for_update())
         if calc is None:raise Error('Payroll calculation not found in company')
-        calculations,plans=await dated_employee_plan(db,company_id=company_id,calculation=calc)
+        existing = await db.scalar(select(Result).where(Result.company_id==company_id,
+            Result.payroll_calculation_id==calc.id))
+        if existing is not None:
+            return existing
+        from app.services.payroll_psp_monthly_service import prepare_monthly_plan
+        calculations,plans,psp_decision=await prepare_monthly_plan(db, company_id=company_id,
+            calculation=calc, actor_user_id=actor_user_id)
         # Existing peer results must agree, so adding a new contract or changing
         # a policy cannot silently reallocate taxes already recorded elsewhere.
         for peer in calculations:
@@ -231,6 +251,7 @@ async def write_dated_employee_statutory_result(db, *, company_id, payroll_calcu
             row=ResultLine(company_id=company_id,payroll_statutory_result_id=header.id,line_no=index,
                 component=g['component'].value,base_amount=money(g['base']),rate=g['rate'].rate,amount=g['tax'],currency_code='UAH',
                 source_rate_id=g['rate'].id,source_tax_profile_id=profile.id if profile else None,
+                source_psp_decision_id=psp_decision.id if g['component']==Component.PERSONAL_INCOME_TAX else None,
                 source_base_rule_id=rule.id if rule else None,gross_base_amount=g['amount'],
                 benefit_amount_applied=g['benefit'],minimum_base_amount_applied=g['floor'],maximum_base_amount_applied=g['ceiling'],
                 exemption_applied=g['exempt'],base_rule_code=rule.rule_code if rule else None,

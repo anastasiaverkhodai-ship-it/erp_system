@@ -1,0 +1,7 @@
+# D6 basis format source trail
+
+- Current retained Order4 original: docs/normative_evidence/2026_11_28_completion/official_sources/order4_print.html; SHA25689f6b9ce5db9c52751c4a47cff7b609735abe4201eabfc35989e1d05f88c1229. Legal-entity n1871/n1886: eight-position code; n1887: Appendix3 dictionary. n1891/n1892 support distinct actual duration and normal full-month duration, using days OR hours/minutes.
+- Current pinned J0510611.xsd SHA256a37449eda57ca8a69d5740f521e820b7e652e7268323c321f61fb0595fab48f3: T1RXXXXG7S is StrColumn. common_types.xsd SHA256f53226747bda74c793f2fd9e9b55d55e5073219f866b2cd29c10e60ba340fef1: StrColumn extends xs:string. It does not impose a digits-only code.
+- Existing field_contract.json identifies T1RXXXXG7S as special_service_code. Existing map_review_row uses [А-ЯЄІЇҐA-Z0-9]{8}; existing form test already uses ЗПЗ013А1. The updated live binding gate aligns exactly with this established physical contract.
+- Primary historical Appendix3: https://www.tax.gov.ua/data/normativ/000/001/63719/12_Dodatok_3_do_Poryadku_pidstavi_pilg_24_01_2024.pdf#page=1 contains ЗПЗ013А1. This demonstrates that letters are real official code characters. It is not labelled the current243 edition or approval of this employee's special-service eligibility.
+- Retained current Order243 page links Appendix3 as https://zakon.rada.gov.ua/laws/file/text/138/f555428n730.docx. Current dated membership still needs original retrieval and independent normative confirmation; this patch only fixes a proven format inconsistency.

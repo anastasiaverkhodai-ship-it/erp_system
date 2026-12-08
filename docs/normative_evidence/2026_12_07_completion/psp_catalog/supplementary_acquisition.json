@@ -1,0 +1,13 @@
+{
+  "id": "dps_child18_20260127",
+  "url": "https://zak.tax.gov.ua/media-ark/news-ark/975937.html",
+  "publication_date": "2026-01-27",
+  "publication_time_local": "09:58",
+  "effective_date": null,
+  "retrieved_utc": "2026-12-07T22:40:22.505443+00:00",
+  "normative_approval": false,
+  "publication_evidence": "Official page displayed heading, confirmed via web; this posting date is not a legal effective date.",
+  "acquisition_status": "RAW_ACQUISITION_FAILED",
+  "error": "HTTPError: HTTP Error 403: Forbidden",
+  "web_status": "Official full article text read with web tool; raw bytes not acquired"
+}

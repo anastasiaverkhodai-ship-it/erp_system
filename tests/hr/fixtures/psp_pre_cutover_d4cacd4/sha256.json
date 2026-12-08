@@ -1,0 +1,11 @@
+{
+  "source_commit": "d4cacd4671b388674b6b8b29392eab045754bc79",
+  "purpose": "Exact historical Python behavior for transactional PSP cutover acceptance; no normative approval",
+  "files": {
+    "payroll_statutory_service.py.txt": "86546ad28ad53b57ef48a77ac195a641b93805964e16aa51ec05bea567fd2462",
+    "payroll_tax_policy_correction_service.py.txt": "d3a6564dd3947e1c98bc6f01831a0e1e23c98c0c885f200560b160de18492079",
+    "payroll_statutory.py.txt": "d627d827f62ed33c1b0cb23dd9b62c4af578d8472616ee4abe36158cac836fc8",
+    "payroll_tax_policy_correction_source.py.txt": "a1d5445a1914ebb83649d9e1acb23ccc90dcb55355bb28c9665e9716b3094053",
+    "payroll_dated_employee_statutory.py.txt": "3c60abf8448fc03a78fdc88889391703f9fb2b0b77da521434f724a25ff610e7"
+  }
+}

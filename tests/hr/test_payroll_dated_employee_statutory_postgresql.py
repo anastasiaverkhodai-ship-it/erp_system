@@ -61,17 +61,28 @@ async def test_individual_midmonth_rate_uses_actual_salary_slices(employee_engin
 
 
 async def test_midmonth_benefit_and_usc_limits_are_monthly(employee_engine):
-    from app.models.payroll_tax import PayrollEmployeeTaxProfile, PayrollStatutoryBaseRule
+    from app.models.payroll_tax import PayrollStatutoryBaseRule
+    from app.models.user import User
+    from types import SimpleNamespace
+    from uuid import uuid4
+    from test_payroll_psp_claims_postgresql import doc, register_claim, approve
     async with AsyncSession(employee_engine,expire_on_commit=False) as db:
         company,user,employee,contract,calc=await setup(db)
-        evidence=await verified_evidence(db,company_id=company.id,employee_id=employee.id,created_by=user.id,
-            entitlement_type='benefit',entitlement_code='MONTHLY_TEST',valid_from=date(2026,9,15),valid_to=date(2026,12,31))
-        db.add(PayrollEmployeeTaxProfile(company_id=company.id,employee_id=employee.id,
-            employment_contract_id=contract.id,category='benefit_eligible',benefit_code='MONTHLY_TEST',
-            tax_evidence_id=evidence.id,effective_from=date(2026,9,15),effective_to=date(2026,12,31),created_by=user.id))
-        db.add(PayrollStatutoryBaseRule(company_id=company.id,component='personal_income_tax',
-            tax_profile_category='benefit_eligible',base_mode='gross_after_benefit',benefit_amount=1600,
-            benefit_income_limit=30000,rule_code='MONTHLY_TEST',rule_version='1',effective_from=date(2026,1,1),created_by=user.id))
+        reviewer=User(email=f'psp-dated-{uuid4().hex}@example.test',password_hash='SYNTHETIC-ONLY',
+            first_name='Independent',last_name='Test reviewer',is_active=True)
+        db.add(reviewer);await db.flush()
+        case=SimpleNamespace(company=company,creator=user,employee=employee,reviewer=reviewer)
+        application=await doc(db,case,received=date(2026,9,15))
+        children=[]
+        for i in range(5):
+            key=f'SYNTHETIC-child-{i}'
+            birth=await doc(db,case,kind='birth_or_parentage_or_foreign_age',subject=key)
+            children.append(dict(key=key,born_on='2016-01-03',relationship='parent',
+                was_maintained_in_eligible_period=True,disabled_during_eligible_period=False,
+                document_ids=[birth.id]))
+        claim=await register_claim(db,case,application,grounds=[dict(category='children_two_plus')],
+            children=children,threshold=True)
+        await approve(db,case,claim)
         db.add(PayrollStatutoryBaseRule(company_id=company.id,component='unified_social_contribution',
             employment_kind='primary',base_mode='gross',benefit_amount=0,minimum_base_amount=30000,
             maximum_base_amount=40000,exemption_applies=False,rule_code='USC_TEST',rule_version='1',
@@ -80,10 +91,10 @@ async def test_midmonth_benefit_and_usc_limits_are_monthly(employee_engine):
         result=await calculate_payroll_statutory_result(db,company_id=company.id,payroll_calculation_id=calc.id,actor_user_id=user.id)
         rows=list((await db.scalars(select(Line).where(Line.payroll_statutory_result_id==result.id))).all())
         pit=[x for x in rows if x.component=='personal_income_tax']
-        assert sum(x.benefit_amount_applied for x in pit)==D(1600)
-        assert sum(x.amount for x in pit)==D(3672)
+        assert sum(x.benefit_amount_applied for x in pit)==D(8320) # 1664 * 5, once for the month.
+        assert sum(x.amount for x in pit)==D('2462.40')
         assert result.employer_contribution_amount==D('3209.20') # No full-month floor across a reduced rate transition.
-        assert result.net_amount==17228
+        assert result.net_amount==D('18437.60')
 
 
 async def test_midmonth_usc_ceiling_consumed_once(employee_engine):

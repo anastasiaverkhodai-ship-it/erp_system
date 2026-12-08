@@ -1,0 +1,14 @@
+{
+  "205_existing_implementation_evidence.json": "069ed8ae408816d48790908878b2f604f2c5d719e95cfc43102f2286726c5c4e",
+  "PORT.md": "881a6177feea4644378339d7354ce12bc3475d686433bbe39475640a8e700ae8",
+  "app/services/payroll_regulatory_4df_d6_evidence_gate.py": "98d2cb2e3837e61308079679308a5cd6499e45af91eeb7795072750d4d839ef2",
+  "app/services/payroll_regulatory_d5_d6_workflow.py": "2f12bb2e2fb6f050d63c144490b01602a0129d1e9da41970c3ad6af7c1b61c40",
+  "baseline_sha256.json": "b5eda06ef7ff3f3c35c2504e98b9fb8d6f23f54213c0bacf394aa49407cd7277",
+  "format_sources.md": "6dcb22fab4f7b39e29c32677910c76f0e475e3f1a24fe38edf00467937debecf",
+  "payroll_regulatory_4df_d6_evidence_gate.py.diff": "6c59b5d577bcf64ba03058df6148f0ef91f721e13af077f6fec4f75dafd535f6",
+  "payroll_regulatory_d5_d6_workflow.py.diff": "9025e625561e7611b189477d3eace85821145e6c46c67cd42d033dff44064dff",
+  "test_payroll_regulatory_4df_d6_evidence_gate.py.diff": "fd9237837f8170cf8d38f6bf533c156b0406b5e29714af90c5de6f7b628ac59b",
+  "tests/hr/test_payroll_regulatory_4df_d6_evidence_gate.py": "d736deb7fa0441c538cfb0af85ea643dc1beedaea1de714075d94d855a8877fb",
+  "tests/hr/test_payroll_regulatory_d6_physical_intervals.py": "4538adfec2cd93aac717f671c9ce1c47d16feb5ab02f5836bbfe3cc29dfac548",
+  "tests/hr/test_payroll_regulatory_d6_physical_postgresql.py": "b1fb08fb5538252381891f9e54cd9470ed98b253f6cc7426104c580e50fd74a6"
+}

@@ -70,7 +70,7 @@ def _header(kind, values, month):
 
 
 def build_original_form_preview(kind, *, reporting_month, header, rows, tax_office_code,
-                                document_number=1):
+                                document_number=1, source_company_id=None, prior_termination_proofs=None):
     """Build all rows, derived totals and coherent transport/body headers.
 
     No totals or XML fragments are accepted from the caller. Correction
@@ -89,7 +89,13 @@ def build_original_form_preview(kind, *, reporting_month, header, rows, tax_offi
     number = _integer(document_number, 'document_number', 1, 999999)
     contract = field_contract(kind)
     scalar = _header(kind, header, month)
-    mapped = [map_review_row(kind, row, reporting_month=reporting_month) for row in rows]
+    proofs = prior_termination_proofs or {}
+    if (type(proofs) is not dict or (proofs and kind != '4df')
+            or any(type(index) is not int or not 1 <= index <= len(rows) for index in proofs)):
+        raise FormFieldError('Prior termination proofs require exact 1-based 4DF row positions')
+    mapped = [map_review_row(kind, row, reporting_month=reporting_month,
+        source_company_id=source_company_id, prior_termination_proof=proofs.get(index))
+        for index, row in enumerate(rows, 1)]
     totals = {}
     row_tags = {f['key']: f['xml_tag'] for f in contract['fields'] if f['section'] == 'rows'}
     for field in contract['fields']:

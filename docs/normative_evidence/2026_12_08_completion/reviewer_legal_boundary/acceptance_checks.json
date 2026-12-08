@@ -1,0 +1,467 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "existing_test_sources": [
+    {
+      "path": "tests/hr/test_payroll_external_receipt_access_postgresql.py",
+      "sha256": "8267f95749f367d5018b3f4b53d10e600cccd35fa86f8183d517fc49de49a1e9",
+      "testcases": [
+        {
+          "name": "test_returning_id_column_remains_readable",
+          "line": 32
+        },
+        {
+          "name": "test_sensitive_receipt_operation_is_denied",
+          "line": 60
+        },
+        {
+          "name": "test_registry_insert_and_id_grants_are_preserved",
+          "line": 80
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_external_receipt_concurrency.py",
+      "sha256": "79efd5782b7c8f9675bacff720749321573349071e511641cbb35176a02e7ed7",
+      "testcases": [
+        {
+          "name": "test_concurrent_replay_exactly_one_commit",
+          "line": 63
+        },
+        {
+          "name": "test_application_role_cannot_change_receipt",
+          "line": 129
+        },
+        {
+          "name": "test_cross_company_payment_denied",
+          "line": 155
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_external_receipt_consistency_postgresql.py",
+      "sha256": "66e44303403ce7ab50f014914f49c8779e4cfa816c10c45c0b11d13755816df3",
+      "testcases": [
+        {
+          "name": "test_valid_receipt_matches_evidence",
+          "line": 20
+        },
+        {
+          "name": "test_invalid_receipt_is_rejected",
+          "line": 33
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_external_receipt_lifecycle_postgresql.py",
+      "sha256": "dec0251a34039bc70c51ad290418bdbfb1b8b19adf6bddee118ed56fbb7bacbd",
+      "testcases": [
+        {
+          "name": "test_lifecycle_changes_without_mutating_receipt",
+          "line": 71
+        },
+        {
+          "name": "test_lifecycle_company_filter",
+          "line": 167
+        },
+        {
+          "name": "test_historical_receipt_still_immutable",
+          "line": 197
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_external_receipt_protected_lock_postgresql.py",
+      "sha256": "52146bf3aa09dded225db861994e960d03a1d319fd92c6e72173cfc206312e1c",
+      "testcases": [
+        {
+          "name": "test_real_role_insert_returns_id",
+          "line": 75
+        },
+        {
+          "name": "test_invalid_source_is_rejected",
+          "line": 106
+        },
+        {
+          "name": "test_direct_financial_reads_are_denied",
+          "line": 142
+        },
+        {
+          "name": "test_protected_role_permissions_are_scoped",
+          "line": 158
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_external_receipt_tenant_reader_postgresql.py",
+      "sha256": "ef82fde395c69e6a9e0f2080dfee7f860e68ca6ee82dd89a42aa5a5479c2d6de",
+      "testcases": [
+        {
+          "name": "test_authorized_tenant_only",
+          "line": 44
+        },
+        {
+          "name": "test_unauthorized_actor_denied",
+          "line": 78
+        },
+        {
+          "name": "test_invalid_parameters_fail_closed",
+          "line": 104
+        },
+        {
+          "name": "test_application_role_cannot_read_lifecycle",
+          "line": 122
+        },
+        {
+          "name": "test_untrusted_executor_fails_closed",
+          "line": 147
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_payment_tax_external_binding.py",
+      "sha256": "56a878ae0aaa50f95213b0205241ad9b81888c71ca5fa3c8af8534a2e47b462a",
+      "testcases": [
+        {
+          "name": "test_private_registry_loaded",
+          "line": 52
+        },
+        {
+          "name": "test_world_readable_registry_denied",
+          "line": 58
+        },
+        {
+          "name": "test_duplicate_key_denied",
+          "line": 68
+        },
+        {
+          "name": "test_disabled_key_not_accepted",
+          "line": 82
+        },
+        {
+          "name": "test_db_bound_signature_remains_unapproved",
+          "line": 95
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_payment_tax_external_signature.py",
+      "sha256": "7cea5968bda8f5c17df589bb4b9c046acf917030f830bdcf934e1de3a75ffe81",
+      "testcases": [
+        {
+          "name": "test_signed_candidate_is_not_statutory_approval",
+          "line": 61
+        },
+        {
+          "name": "test_invalid_signed_evidence_is_rejected",
+          "line": 82
+        },
+        {
+          "name": "test_signature_from_unknown_key_is_rejected",
+          "line": 90
+        },
+        {
+          "name": "test_replayed_receipt_in_batch_is_rejected",
+          "line": 110
+        },
+        {
+          "name": "test_valid_batch_remains_blocked",
+          "line": 134
+        },
+        {
+          "name": "test_unapproved_payload_fields_are_rejected",
+          "line": 151
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_payment_tax_receipt_registry.py",
+      "sha256": "32a8775a39732ee35faa3e9164e146d38835079da5f660257bf081745a0c78f6",
+      "testcases": [
+        {
+          "name": "test_registry_source_is_fail_closed",
+          "line": 9
+        },
+        {
+          "name": "test_registry_migration_has_global_unique",
+          "line": 22
+        },
+        {
+          "name": "test_signed_payload_canonical_schema",
+          "line": 37
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_receipt_authenticated_channel.py",
+      "sha256": "124aecfd521fd6ed5980af8ee83f102e1dd59faa92450cd30fb9a83339b99f8a",
+      "testcases": [
+        {
+          "name": "test_company_permission_dependency_exists",
+          "line": 36
+        },
+        {
+          "name": "test_invalid_identity_blocks",
+          "line": 61
+        },
+        {
+          "name": "test_missing_credentials_block",
+          "line": 69
+        },
+        {
+          "name": "test_unsafe_login_rejected",
+          "line": 92
+        },
+        {
+          "name": "test_unsafe_role_rejected",
+          "line": 119
+        },
+        {
+          "name": "test_valid_login_security_contract",
+          "line": 127
+        },
+        {
+          "name": "test_valid_blocked_response",
+          "line": 134
+        },
+        {
+          "name": "test_unsafe_response_rejected",
+          "line": 162
+        },
+        {
+          "name": "test_cross_company_row_rejected",
+          "line": 176
+        },
+        {
+          "name": "test_no_public_route_registered_here",
+          "line": 194
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_receipt_dedicated_login_postgresql.py",
+      "sha256": "950b9705457b1bc67d7f46d8cd233f06ed2f7c4a73a53fe5f0a624219e87418f",
+      "testcases": [
+        {
+          "name": "test_real_login_authorized_company",
+          "line": 54
+        },
+        {
+          "name": "test_real_login_denies_unauthorized_actor",
+          "line": 89
+        },
+        {
+          "name": "test_login_direct_read_denied",
+          "line": 121
+        },
+        {
+          "name": "test_login_is_not_superuser_or_owner",
+          "line": 133
+        },
+        {
+          "name": "test_actual_server_bridge_query",
+          "line": 157
+        },
+        {
+          "name": "test_no_direct_reader_privileges",
+          "line": 205
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_receipt_jwt_http_boundary.py",
+      "sha256": "16fdedec99a6ff08d781eab00fd3ee4ffbe8fc113885a1925422830d9b7e3fb3",
+      "testcases": [
+        {
+          "name": "test_valid_jwt_binds_server_actor",
+          "line": 225
+        },
+        {
+          "name": "test_authorized_other_company",
+          "line": 236
+        },
+        {
+          "name": "test_client_actor_spoof_does_not_change_identity",
+          "line": 247
+        },
+        {
+          "name": "test_missing_bearer_denied",
+          "line": 261
+        },
+        {
+          "name": "test_invalid_token_denied",
+          "line": 270
+        },
+        {
+          "name": "test_expired_token_denied",
+          "line": 279
+        },
+        {
+          "name": "test_wrong_signature_denied",
+          "line": 291
+        },
+        {
+          "name": "test_wrong_token_type_denied",
+          "line": 303
+        },
+        {
+          "name": "test_inactive_user_denied",
+          "line": 315
+        },
+        {
+          "name": "test_missing_company_permission_denied",
+          "line": 325
+        },
+        {
+          "name": "test_denied_company_with_spoofed_actor",
+          "line": 335
+        },
+        {
+          "name": "test_bad_company_id_cannot_trigger_reader",
+          "line": 350
+        },
+        {
+          "name": "test_jwt_subject_not_integer_denied",
+          "line": 363
+        },
+        {
+          "name": "test_no_approval_flags_in_http_response",
+          "line": 375
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_receipt_live_jwt_postgresql.py",
+      "sha256": "dfbe4ee591c46e49f54e15068878ab8ce64769a4c2d6067eae5526f6851c735c",
+      "testcases": [
+        {
+          "name": "test_real_postgresql_jwt_authorization",
+          "line": 156
+        },
+        {
+          "name": "test_direct_application_role_still_denied",
+          "line": 233
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_receipt_protected_reader_postgresql.py",
+      "sha256": "a35ac7c204ad28da253255eba3791df08dbb4bfd0834828d33dedfa473c93155",
+      "testcases": [
+        {
+          "name": "test_authorized_tenant",
+          "line": 43
+        },
+        {
+          "name": "test_unauthorized_tenant",
+          "line": 68
+        },
+        {
+          "name": "test_invalid_arguments",
+          "line": 88
+        },
+        {
+          "name": "test_application_role_cannot_execute",
+          "line": 104
+        },
+        {
+          "name": "test_reader_cannot_select_view",
+          "line": 118
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_regulatory_withholding_source_reconciliation.py",
+      "sha256": "f7d242752cf927f5571a849d411de2f39624aa8032765448b54aff54d5098ddd",
+      "testcases": [
+        {
+          "name": "test_partial_payments_reconcile",
+          "line": 39
+        },
+        {
+          "name": "test_complete_settlement_derives_gross_from_source_totals_not_budget_remittances",
+          "line": 52
+        },
+        {
+          "name": "test_settlement_spanning_months_does_not_invent_a_gross_split",
+          "line": 66
+        },
+        {
+          "name": "test_no_pit_inferred_from_non_tax_withholding",
+          "line": 75
+        },
+        {
+          "name": "test_duplicate_payment_rejected",
+          "line": 83
+        },
+        {
+          "name": "test_excess_paid_rejected",
+          "line": 94
+        },
+        {
+          "name": "test_wrong_tax_components_rejected",
+          "line": 103
+        },
+        {
+          "name": "test_wrong_gross_net_rejected",
+          "line": 112
+        },
+        {
+          "name": "test_no_payment_is_not_tax_approval",
+          "line": 121
+        },
+        {
+          "name": "test_unsupported_float_rejected",
+          "line": 129
+        },
+        {
+          "name": "test_multiple_payment_dates_preserved",
+          "line": 136
+        },
+        {
+          "name": "test_document_approval_tamper_rejected",
+          "line": 143
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    },
+    {
+      "path": "tests/hr/test_payroll_regulatory_withholding_source_reconciliation_postgresql.py",
+      "sha256": "cedce62f29534ca72a245c492a9e3c20e33c4816800377bc615186bf0c220fa7",
+      "testcases": [
+        {
+          "name": "test_pg_source_bound_real_payroll",
+          "line": 24
+        },
+        {
+          "name": "test_pg_cross_company_calculation_rejected",
+          "line": 56
+        }
+      ],
+      "execution_in_this_package": "NOT_RUN"
+    }
+  ],
+  "required_real_evidence_checks": [
+    "Actual issuer identity/authority/key ownership verified independently outside ERP; preserve dated lookup and original bytes.",
+    "Reject wrong company/payment/component/date/amount/currency or expired/revoked/unknown authority; reject replay and corrected/reversed stale source.",
+    "Verify cryptographic signature against authenticated issuer key; separate this from substantive withholding verification and legal KEP status.",
+    "Reconcile genuine payroll and executed-payment/tax records; do not manufacture a positive fixture from production data or call synthetic fixture real evidence.",
+    "Independent reviewer signs exact document/source/field hashes and effective-period decisions; author cannot selfapprove.",
+    "All205field decisions and actual remaining financial/renderer gaps must pass integrated13.14/13.15 acceptance before release.",
+    "After genuine source acceptance and separately authorised operational deployment, verify real least-privilege reader/API under owner-controlled process."
+  ],
+  "no_new_test_execution_claim": true
+}

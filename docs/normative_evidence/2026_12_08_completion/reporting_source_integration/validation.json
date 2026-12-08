@@ -1,0 +1,414 @@
+{
+  "schema": "ERP_REPORTING_SOURCE_INTEGRATION_ACCEPTANCE_V1",
+  "prepared_on": "2026-12-08",
+  "git_head": "d4cacd4671b388674b6b8b29392eab045754bc79",
+  "commit_performed": false,
+  "push_performed": false,
+  "new_unique_tests": {
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_combined_psp_preserves_one_financial_owner_and_blank_extra_amounts": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_net_payment_is_not_gross_and_missing_amount_never_becomes_zero": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_single_or_absent_psp_code_has_exactly_one_row[codes0]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_single_or_absent_psp_code_has_exactly_one_row[codes1]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_single_or_absent_psp_code_has_exactly_one_row[codes2]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_single_or_absent_psp_code_has_exactly_one_row[codes3]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_single_or_absent_psp_code_has_exactly_one_row[codes4]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_psp_removal_correction_reproduces_old_rows_and_separates_signed_delta[new]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_psp_removal_correction_reproduces_old_rows_and_separates_signed_delta[correction]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_native_projection_refuses_source_disagreements[amount]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_native_projection_refuses_source_disagreements[partial_peers]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_native_projection_refuses_source_disagreements[scope]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_native_projection_refuses_source_disagreements[code]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_native_projection_refuses_source_disagreements[gross_net_shortcut]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_tampered_packet_cannot_render_even_if_result_is_only_preview": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_resealed_extra_amount_is_still_refused_by_physical_owner_contract": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_native_selected_category_not_amount_determines_candidate_codes": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df::test_unchanged_sources_do_not_generate_spurious_corrections": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df_postgresql::test_native_psp_projection_reads_complete_immutable_peer_results[base]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df_postgresql::test_native_psp_projection_reads_complete_immutable_peer_results[combined]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df_postgresql::test_native_psp_projection_reads_complete_immutable_peer_results[none]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_native_psp_4df_postgresql::test_native_psp_projection_does_not_finish_missing_peer_taxes": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_prior_dismissal_requires_native_dated_payment_even_with_positive_gross": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_matching_native_proof_allows_only_the_prior_termination_cell": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_proof_cannot_authorize_other_identity_amount_date_or_prior_hiring[change0]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_proof_cannot_authorize_other_identity_amount_date_or_prior_hiring[change1]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_proof_cannot_authorize_other_identity_amount_date_or_prior_hiring[change2]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_proof_cannot_authorize_other_identity_amount_date_or_prior_hiring[change3]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_proof_cannot_authorize_other_identity_amount_date_or_prior_hiring[change4]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_proof_cannot_authorize_other_identity_amount_date_or_prior_hiring[change5]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_cross_company_and_json_or_untrusted_proof_rejected[args0]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_cross_company_and_json_or_untrusted_proof_rejected[args1]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_cross_company_and_json_or_untrusted_proof_rejected[args2]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_cross_company_and_json_or_untrusted_proof_rejected[args3]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_proof_cannot_be_smuggled_into_other_forms_or_unused_current_date": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_current_month_dates_keep_existing_behavior_without_exception": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_proof::test_original_xml_threads_exact_native_proof_without_relaxing_other_rows": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_termination_postgresql::test_real_prior_dismissal_requires_live_payment_and_read_preserves_history": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_4df_paid_bridge_postgresql::test_real_native_gross_binding_and_proven_zero_preserve_snapshots[False]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_4df_paid_bridge_postgresql::test_real_native_gross_binding_and_proven_zero_preserve_snapshots[True]": {
+      "status": "PASS",
+      "run": "reporting_dated_payments_20261208_02"
+    },
+    "tests.hr.test_payroll_regulatory_d6_physical_intervals::test_native_day_and_full_month_norm_stay_distinct": {
+      "status": "PASS",
+      "run": "reporting_d6_physical_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_d6_physical_intervals::test_hours_are_losslessly_split_without_invented_days": {
+      "status": "PASS",
+      "run": "reporting_d6_physical_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_d6_physical_intervals::test_unrepresentable_source_requires_correction_not_silent_rounding[patch0]": {
+      "status": "PASS",
+      "run": "reporting_d6_physical_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_d6_physical_intervals::test_unrepresentable_source_requires_correction_not_silent_rounding[patch1]": {
+      "status": "PASS",
+      "run": "reporting_d6_physical_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_d6_physical_intervals::test_unrepresentable_source_requires_correction_not_silent_rounding[patch2]": {
+      "status": "PASS",
+      "run": "reporting_d6_physical_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_d6_physical_intervals::test_unrepresentable_source_requires_correction_not_silent_rounding[patch3]": {
+      "status": "PASS",
+      "run": "reporting_d6_physical_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_d6_physical_intervals::test_unrepresentable_source_requires_correction_not_silent_rounding[patch4]": {
+      "status": "PASS",
+      "run": "reporting_d6_physical_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_d6_physical_intervals::test_unrepresentable_source_requires_correction_not_silent_rounding[patch5]": {
+      "status": "PASS",
+      "run": "reporting_d6_physical_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_d6_physical_intervals::test_missing_candidate_code_stays_missing_not_a_default": {
+      "status": "PASS",
+      "run": "reporting_d6_physical_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_d6_physical_postgresql::test_real_reviewed_interval_is_bound_without_approving_code_or_unknown_fields[days]": {
+      "status": "PASS",
+      "run": "reporting_d6_physical_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_d6_physical_postgresql::test_real_reviewed_interval_is_bound_without_approving_code_or_unknown_fields[hours]": {
+      "status": "PASS",
+      "run": "reporting_d6_physical_20261208_01"
+    },
+    "tests.hr.test_payroll_regulatory_d6_physical_postgresql::test_approved_fraction_of_minute_is_not_rounded_into_filing_quantity": {
+      "status": "PASS",
+      "run": "reporting_d6_physical_20261208_01"
+    }
+  },
+  "runs": [
+    {
+      "label": "psp_minimum_month_20261208_01",
+      "status": "PASS",
+      "counts": {
+        "PASS": 37,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "source_changes_during_run": [],
+      "databases": [
+        {
+          "stage": "psp_minimum_month_20261208_01",
+          "name": "erp_r3_copy_51950aa171994fa7",
+          "created": true,
+          "cleanup": true
+        }
+      ]
+    },
+    {
+      "label": "psp_minimum_guards_forms_20261208_01",
+      "status": "STOP",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "source_changes_during_run": [],
+      "databases": [
+        {
+          "stage": "psp_minimum_guards_forms_20261208_01",
+          "name": "erp_r3_copy_c58e2cea7ed74d06",
+          "created": true,
+          "cleanup": true
+        }
+      ]
+    },
+    {
+      "label": "psp_minimum_guards_forms_20261208_02",
+      "status": "STOP",
+      "counts": {
+        "PASS": 4,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "source_changes_during_run": [],
+      "databases": [
+        {
+          "stage": "psp_minimum_guards_forms_20261208_02",
+          "name": "erp_r3_copy_b7332a32a5884ad4",
+          "created": true,
+          "cleanup": true
+        }
+      ]
+    },
+    {
+      "label": "psp_minimum_guards_forms_20261208_03",
+      "status": "PASS",
+      "counts": {
+        "PASS": 142,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "source_changes_during_run": [],
+      "databases": [
+        {
+          "stage": "psp_minimum_guards_forms_20261208_03",
+          "name": "erp_r3_copy_aa6256ac3a8441a8",
+          "created": true,
+          "cleanup": true
+        }
+      ]
+    },
+    {
+      "label": "reporting_dated_payments_20261208_01",
+      "status": "STOP",
+      "counts": {
+        "PASS": 16,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "source_changes_during_run": [],
+      "databases": [
+        {
+          "stage": "reporting_dated_payments_20261208_01",
+          "name": "erp_r3_copy_48bb87dca6f64445",
+          "created": true,
+          "cleanup": true
+        }
+      ]
+    },
+    {
+      "label": "reporting_dated_payments_20261208_02",
+      "status": "STOP",
+      "counts": {
+        "PASS": 125,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "source_changes_during_run": [],
+      "databases": [
+        {
+          "stage": "reporting_dated_payments_20261208_02",
+          "name": "erp_r3_copy_8f7fa7561f9f42b6",
+          "created": true,
+          "cleanup": true
+        }
+      ]
+    },
+    {
+      "label": "reporting_existing_sources_20261208_01",
+      "status": "STOP",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "source_changes_during_run": [],
+      "databases": [
+        {
+          "stage": "reporting_existing_sources_20261208_01",
+          "name": "erp_r3_copy_3b27abe6cfc845c8",
+          "created": true,
+          "cleanup": true
+        }
+      ]
+    },
+    {
+      "label": "reporting_existing_sources_20261208_02",
+      "status": "PASS",
+      "counts": {
+        "PASS": 34,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "source_changes_during_run": [],
+      "databases": [
+        {
+          "stage": "reporting_existing_sources_20261208_02",
+          "name": "erp_r3_copy_a81d761ac1054390",
+          "created": true,
+          "cleanup": true
+        }
+      ]
+    },
+    {
+      "label": "reporting_d6_physical_20261208_01",
+      "status": "PASS",
+      "counts": {
+        "PASS": 127,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "source_changes_during_run": [],
+      "databases": [
+        {
+          "stage": "reporting_d6_physical_20261208_01",
+          "name": "erp_r3_copy_ff62e099dedc4479",
+          "created": true,
+          "cleanup": true
+        }
+      ]
+    }
+  ],
+  "current_source_sha256": {
+    "app/services/payroll_regulatory_native_psp_4df.py": "8b8ae17ebc67ae62a54d341bef0f69c33ef54c7b635a0a6344e6a4d9b04f0f7f",
+    "app/services/payroll_regulatory_4df_native_projection.py": "c07725057f162b14596c71006dc449df295d29c1441bc563a8cd6e330c4a1d90",
+    "app/services/payroll_regulatory_4df_native_document.py": "d86277ba2f9dca8fda5a8ec3de274df59481d23051d101078a1e625f66037c31",
+    "app/services/payroll_regulatory_4df_paid_income_bridge.py": "dad8c891fff1e541615048bc7e0b8d69363b603f092a68945a18d0241a0698e4",
+    "app/services/payroll_regulatory_4df_termination_proof.py": "90bbca819f36557c66fc3abc93fd2f132ddd75dbd32f60a3c3ed4eb76f43fbc4",
+    "app/services/payroll_regulatory_form_fields.py": "22183934a599196d9b0c82c400dcdddfcc94acf2ffe321e6786545e30119f043",
+    "app/services/payroll_regulatory_form_document.py": "c5aec695e4dad4ff3eb7c45d1ac8bc62797fb54397b494fdf7308a90e5d4dfa0",
+    "app/services/payroll_regulatory_d5_d6_workflow.py": "2f12bb2e2fb6f050d63c144490b01602a0129d1e9da41970c3ad6af7c1b61c40",
+    "app/services/payroll_regulatory_4df_d6_evidence_gate.py": "98d2cb2e3837e61308079679308a5cd6499e45af91eeb7795072750d4d839ef2",
+    "tests/hr/test_payroll_regulatory_4df_paid_bridge_postgresql.py": "4806d2336f1c7e0c586a9f4340c8afe18ac1a355e6c2f008b27a3842be229661",
+    "tests/hr/test_payroll_regulatory_4df_termination_postgresql.py": "5e801832129295166b4af715dfcf1b4021e806673e11504e7891a7b5b3db8373",
+    "tests/hr/test_payroll_regulatory_4df_termination_proof.py": "6e81788dc4e544038171096cd5d9b6bb244f747b1c00bf512147e661bd2ef8d4",
+    "tests/hr/test_payroll_regulatory_d6_physical_intervals.py": "4538adfec2cd93aac717f671c9ce1c47d16feb5ab02f5836bbfe3cc29dfac548",
+    "tests/hr/test_payroll_regulatory_d6_physical_postgresql.py": "b1fb08fb5538252381891f9e54cd9470ed98b253f6cc7426104c580e50fd74a6",
+    "tests/hr/test_payroll_regulatory_native_psp_4df.py": "abe1a46f34adaa41444859918410d9a86e5c8c10afff56b4b0bf293e3fa2b50f",
+    "tests/hr/test_payroll_regulatory_native_psp_4df_postgresql.py": "045a946bff69dd191ae33a2344165ff7d93066d3e79bfacf55dd2b390269d9eb"
+  },
+  "scope": "targeted internal source integration only",
+  "approved_mappings": 0,
+  "official_generation": "BLOCKED",
+  "phase13": "OPEN",
+  "phase13_15": "NOT_FINAL_ACCEPTED",
+  "production_accessed": false
+}

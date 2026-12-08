@@ -257,7 +257,7 @@ def review_d6_basis_candidates(
 ):
     """Validate candidate syntax and evidence, not normative meaning.
 
-    Official eight-digit code mapping must be independently
+    Official eight-character code mapping must be independently
     checked against its applicable statutory reference.
     """
 
@@ -279,10 +279,10 @@ def review_d6_basis_candidates(
 
         code = item.get("basis_code")
         if type(code) is not str or not re.fullmatch(
-            r"[0-9]{8}", code
+            r"[А-ЯЄІЇҐA-Z0-9]{8}", code
         ):
             raise EvidenceGateError(
-                "D6 basis code must have eight digits"
+                "D6 basis code requires eight uppercase letters/digits"
             )
 
         start = item.get("period_start")

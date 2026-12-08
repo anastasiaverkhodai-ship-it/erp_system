@@ -4,7 +4,7 @@ This module never commits. Scoped rows are native policy versions, visible only
 through a reviewed calculation binding. Ordinary policy creation stays separate.
 """
 from datetime import timedelta
-from sqlalchemy import select
+from sqlalchemy import select, or_
 from app.models.employment_contract import EmploymentContract
 from app.models.payroll import PayrollCalculation, PayrollPeriod
 from app.models.payroll_correction import PayrollCorrection
@@ -259,8 +259,16 @@ async def materialize_tax_policy_correction_policies(db, *, company_id, request,
         raise Error('Tax-policy request anchor differs from its payload')
     period = await db.scalar(select(PayrollPeriod).where(
         PayrollPeriod.company_id == company_id, PayrollPeriod.id == scope.payroll_period_id))
-    if period is None or data.correction_date < period.end_date:
-        raise Error('Tax correction must follow the reviewed payroll month')
+    if period is None:
+        raise Error('Tax correction payroll month is missing')
+    if data.correction_date < period.end_date:
+        from app.services.payroll_psp_recalculation_service import allows_final_month_before_end
+        contracts = list((await db.scalars(select(EmploymentContract).where(
+            EmploymentContract.company_id == company_id, EmploymentContract.employee_id == scope.employee_id,
+            EmploymentContract.status != 'cancelled', EmploymentContract.start_date <= period.end_date,
+            or_(EmploymentContract.end_date.is_(None), EmploymentContract.end_date >= period.start_date)))).all())
+        if not allows_final_month_before_end(data,period,contracts):
+            raise Error('Tax correction must follow the reviewed payroll month or verified final settlement')
     snapshot = scope.source_snapshot
     identifiers = snapshot.get('calculation_ids')
     if (not isinstance(identifiers, list) or not identifiers

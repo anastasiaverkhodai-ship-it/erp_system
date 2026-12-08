@@ -1,0 +1,130 @@
+[
+  {
+    "id": "tests.hr.test_payroll_income_classification_cutover_postgresql::test_actual_paid_date_only_history_classification_and_correction_preserve_legacy_records",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_empty_actual_psp_migration_roundtrip_preserves_all_guards_acl_and_head",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_actual_cutover_preserves_paid_history_v1_json_and_applied_idempotence",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_backdated_witness_and_new_v1_requests_denied_without_mutating_old_history",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_document_only_history_blocks_downgrade_before_any_financial_decision",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_tax_policy_correction_migration_postgresql::test_empty_tax_policy_migration_roundtrip_preserves_schema_guards_acl_and_head",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_tax_policy_correction_migration_postgresql::test_full_migrated_owner_paid_tax_policy_correction_and_second_standard_commit",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_month_guards_postgresql::test_resealed_forgery_is_rejected_by_native_database_proof[missing_peer]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_month_guards_postgresql::test_resealed_forgery_is_rejected_by_native_database_proof[planned_gross]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_month_guards_postgresql::test_resealed_forgery_is_rejected_by_native_database_proof[original_net]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_month_guards_postgresql::test_resealed_forgery_is_rejected_by_native_database_proof[missing_psp]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_month_guards_postgresql::test_author_cannot_review_and_stale_pending_request_cannot_replace_newer_payroll",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_month_corrections_postgresql::test_reviewed_minimum_context_rebuilds_complete_native_psp_month[unposted-full-accrual]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_month_corrections_postgresql::test_reviewed_minimum_context_rebuilds_complete_native_psp_month[paid-positive-delta]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_month_corrections_postgresql::test_reviewed_minimum_context_rebuilds_complete_native_psp_month[paid-income-threshold-loss]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_month_corrections_postgresql::test_reviewed_minimum_context_rebuilds_complete_native_psp_month[paid-zero-delta]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_minimum_wage_month_corrections_postgresql::test_failed_real_financial_post_rolls_back_whole_minimum_month_application",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_tax_corrections_postgresql::test_native_psp_survives_reviewed_usc_only_correction_and_preserves_payments[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_tax_corrections_postgresql::test_native_psp_survives_reviewed_usc_only_correction_and_preserves_payments[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_tax_corrections_postgresql::test_changed_native_claim_invalidates_unapplied_tax_review_request",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_two_month_claim_recalculation_changes_taxes_without_inventing_policies[False]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_two_month_claim_recalculation_changes_taxes_without_inventing_policies[True]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_existing_monthly_apply_cannot_commit_only_part_of_mandatory_batch",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_last_month_failure_rolls_back_first_month_actual_financial_application",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_omitted_earlier_employed_month_and_self_review_are_rejected",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_every_mandatory_trigger_uses_native_source_and_all_actual_months[annual]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_every_mandatory_trigger_uses_native_source_and_all_actual_months[employer_change]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_every_mandatory_trigger_uses_native_source_and_all_actual_months[termination]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_direct_sql_cannot_replace_typed_batch_dates_with_null[correction_date]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_direct_sql_cannot_replace_typed_batch_dates_with_null[trigger_date]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_direct_sql_cannot_replace_typed_batch_dates_with_null[through_month]",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_recalculation_postgresql::test_concurrent_exact_batch_request_and_review_are_idempotent",
+    "status": "PASS"
+  }
+]

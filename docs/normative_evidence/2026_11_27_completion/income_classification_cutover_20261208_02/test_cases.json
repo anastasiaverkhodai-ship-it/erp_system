@@ -1,0 +1,26 @@
+[
+  {
+    "id": "tests.hr.test_payroll_income_classification_cutover_postgresql::test_actual_paid_date_only_history_classification_and_correction_preserve_legacy_records",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_empty_actual_psp_migration_roundtrip_preserves_all_guards_acl_and_head",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_actual_cutover_preserves_paid_history_v1_json_and_applied_idempotence",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_backdated_witness_and_new_v1_requests_denied_without_mutating_old_history",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_psp_cutover_migration_postgresql::test_document_only_history_blocks_downgrade_before_any_financial_decision",
+    "status": "PASS"
+  },
+  {
+    "id": "tests.hr.test_payroll_tax_policy_corrections_postgresql::test_standard_to_benefit_preserves_original_salary_taxes_and_actual_payments[unposted]",
+    "status": "FAIL"
+  }
+]

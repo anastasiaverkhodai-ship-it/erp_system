@@ -190,13 +190,16 @@ async def capture_tax_policy_correction_source(db, *, company_id, data):
     period = await db.get(PayrollPeriod, original.payroll_period_id)
     if contract is None or period is None or contract.company_id!=company_id or period.company_id!=company_id:
         raise TaxPolicyCorrectionError('Tax correction employee or month ownership mismatch')
-    if data.correction_date < period.end_date or data.evidence_date > data.correction_date:
-        raise TaxPolicyCorrectionError('Correction date must follow payroll month and documentary evidence')
+    if data.evidence_date > data.correction_date:
+        raise TaxPolicyCorrectionError('Correction date must follow documentary evidence')
     contracts = list((await db.scalars(select(EmploymentContract).where(
         EmploymentContract.company_id==company_id, EmploymentContract.employee_id==contract.employee_id,
         EmploymentContract.status!='cancelled', EmploymentContract.start_date<=period.end_date,
         or_(EmploymentContract.end_date.is_(None), EmploymentContract.end_date>=period.start_date))
         .order_by(EmploymentContract.id).execution_options(populate_existing=True))).all())
+    from app.services.payroll_psp_recalculation_service import allows_final_month_before_end
+    if data.correction_date < period.end_date and not allows_final_month_before_end(data,period,contracts):
+        raise TaxPolicyCorrectionError('Correction date must follow payroll month or verified final settlement')
     calculations = list((await db.scalars(select(PayrollCalculation).where(
         PayrollCalculation.company_id==company_id, PayrollCalculation.payroll_period_id==period.id,
         PayrollCalculation.employment_contract_id.in_([row.id for row in contracts]), current_calculation_filter())
@@ -211,10 +214,17 @@ async def capture_tax_policy_correction_source(db, *, company_id, data):
     if len(parents)!=1:
         raise TaxPolicyCorrectionError('Employee month has inconsistent approved tax policy scopes')
     parent = parents.pop()
-    snapshot = dict(schema='payroll-tax-policy-source-v1',company_id=company_id,
+    snapshot = dict(schema='payroll-tax-policy-source-v2',company_id=company_id,
         employee_id=contract.employee_id,payroll_period_id=period.id,parent_scope_id=parent,
         calculation_ids=[row.id for row in calculations],period=snapshot_row(period),
         contracts=[snapshot_row(row) for row in contracts],calculations=[])
+    from app.services.payroll_psp_claim_context import load_approved_psp_claim_context
+    from app.services.payroll_psp_monthly_service import calculation_psp_decision
+    psp_context=await load_approved_psp_claim_context(db,company_id=company_id,
+        employee_id=contract.employee_id,income_month=period.start_date.replace(day=1))
+    snapshot['psp_claim_context']=canonical(psp_context.proof)
+    psp_entitlement=None
+    psp_ids=set()
     # Validate all immutable earning bases before deriving any replacement.
     for calc in calculations:
         lines=list((await db.scalars(select(PayrollCalculationLine).where(
@@ -244,7 +254,15 @@ async def capture_tax_policy_correction_source(db, *, company_id, data):
             from app.services.payroll_sick_financial_sources import recognized_sick_chain
             recognition=await recognized_sick_chain(db,company_id=company_id,
                 calculation_id=calc.id,as_of=data.correction_date,error_type=TaxPolicyCorrectionError)
+        psp_binding,psp_decision=await calculation_psp_decision(db,company_id=company_id,calculation_id=calc.id)
+        psp_ids.add(psp_decision.id if psp_decision else None)
+        if psp_decision is not None:
+            psp_entitlement=psp_decision.decision['entitlement']
+        elif not result.psp_legacy_accepted:
+            raise TaxPolicyCorrectionError('Original PIT result lacks its native PSP decision')
         item=snapshot_row(calc)
+        item.update(psp_binding=snapshot_row(psp_binding) if psp_binding else None,
+            psp_decision=snapshot_row(psp_decision) if psp_decision else None)
         item.update(recognition_journals=[snapshot_row(row) for row in recognition],lines=[snapshot_row(line) for line in lines],statutory=dict(header=snapshot_row(result),
             lines=[snapshot_row(line) for line in statutory],sources=[snapshot_row(row) for row in sources]),
             financial=canonical(asdict(financial)),journal=snapshot_row(journal) if journal else None,
@@ -255,7 +273,10 @@ async def capture_tax_policy_correction_source(db, *, company_id, data):
         snapshot['calculations'].append(item)
     # Read-only reconstruction authenticates old ordinary results even when
     # their original writer predates the dated statutory source-link table.
-    planned_calculations, plans=await dated_employee_plan(db,company_id=company_id,calculation=original)
+    if len(psp_ids)!=1:
+        raise TaxPolicyCorrectionError('Historical employee month has mixed PSP decision contexts')
+    planned_calculations, plans=await dated_employee_plan(db,company_id=company_id,calculation=original,
+        psp_entitlement=psp_entitlement)
     if {calc.id for calc in planned_calculations}!=set(snapshot['calculation_ids']):
         raise TaxPolicyCorrectionError('Historical source reconstruction has different employee scope')
     for calc,item in zip(calculations,snapshot['calculations']):

@@ -287,3 +287,10 @@ from app.models.payroll_tax_policy_correction import (
     PayrollTaxPolicyCorrectionRequest, PayrollTaxPolicyCorrectionReview,
     PayrollCalculationTaxPolicyBinding,
 )
+
+from app.models.payroll_psp import (PayrollPSPDocument, PayrollPSPClaim, PayrollPSPClaimReview,
+    PayrollPSPMonthlyDecision, PayrollCalculationPSPBinding)
+
+from app.models.payroll_minimum_wage_correction import PayrollMinimumWageCorrectionRequest, PayrollMinimumWageCorrectionReview
+
+from app.models.payroll_income_classification import PayrollIncomeClassificationRequest, PayrollIncomeClassificationReview

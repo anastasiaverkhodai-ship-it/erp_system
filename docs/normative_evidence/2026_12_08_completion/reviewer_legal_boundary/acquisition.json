@@ -1,0 +1,76 @@
+[
+  {
+    "source_id": "accounting_organisation_dps",
+    "requested_url": "https://ck.tax.gov.ua/media-ark/news-ark/991580.html",
+    "retrieved_at_utc": "2026-12-08T17:29:45.034097+00:00",
+    "status": "ACQUISITION_FAILED",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "source_id": "tax_declaration_signatures_dps",
+    "requested_url": "https://tax.gov.ua/nk/spisok2/glava-2--podatkova-zvitnist/",
+    "retrieved_at_utc": "2026-12-08T17:29:45.140443+00:00",
+    "status": "ACQUISITION_FAILED",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "source_id": "accounting_organisation_zir",
+    "requested_url": "https://zir.tax.gov.ua/main/bz/view/?id=42638&src=ques",
+    "retrieved_at_utc": "2026-12-08T17:29:45.429631+00:00",
+    "http_status": 200,
+    "final_url": "https://zir.tax.gov.ua/main/bz/view/?id=42638&src=ques",
+    "content_type": "text/html; charset=UTF-8",
+    "last_modified_http": null,
+    "path": "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/accounting_organisation_zir.html",
+    "bytes": 171490,
+    "sha256": "d7c3b5aef8fb94b8873de30ddd3cd1ae71d21c07f3ec19be2d6d2629ece0ef8e",
+    "status": "FULL_OFFICIAL_HTML_CONTENT_VALIDATED"
+  },
+  {
+    "source_id": "accounting_law_rada",
+    "requested_url": "https://zakon.rada.gov.ua/laws/show/996-14/print",
+    "retrieved_at_utc": "2026-12-08T17:29:47.787142+00:00",
+    "status": "ACQUISITION_FAILED",
+    "error": "HTTP Error 405: Not Allowed"
+  },
+  {
+    "source_id": "tax_code_rada",
+    "requested_url": "https://zakon.rada.gov.ua/laws/show/2755-17/print",
+    "retrieved_at_utc": "2026-12-08T17:29:47.854341+00:00",
+    "status": "ACQUISITION_FAILED",
+    "error": "HTTP Error 405: Not Allowed"
+  },
+  {
+    "source_id": "accounting_organisation_dps_print",
+    "requested_url": "https://ck.tax.gov.ua/media-ark/news-ark/print-991580.html",
+    "retrieved_at_utc": "2026-12-08T17:30:52.783606+00:00",
+    "status": "ACQUISITION_FAILED",
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "source_id": "czo_verify",
+    "requested_url": "https://czo.gov.ua/verify",
+    "retrieved_at_utc": "2026-12-08T17:30:52.891107+00:00",
+    "http_status": 200,
+    "final_url": "https://czo.gov.ua/verify",
+    "content_type": "text/html; charset=UTF-8",
+    "last_modified_http": null,
+    "path": "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/czo_verify.html",
+    "bytes": 66790,
+    "sha256": "e2b62fbbb772693a3871c484bdce72707e8c718ea302ee71374e92f5fffaa609",
+    "status": "FULL_OFFICIAL_HTML_CONTENT_VALIDATED"
+  },
+  {
+    "source_id": "czo_qualified_providers",
+    "requested_url": "https://czo.gov.ua/ca-registry",
+    "retrieved_at_utc": "2026-12-08T17:30:53.294657+00:00",
+    "http_status": 200,
+    "final_url": "https://czo.gov.ua/ca-registry",
+    "content_type": "text/html; charset=UTF-8",
+    "last_modified_http": null,
+    "path": "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/czo_qualified_providers.html",
+    "bytes": 89085,
+    "sha256": "08c160c985084ec4458166dc0881285174977a62a221abe52afb869b5f3eaff6",
+    "status": "FULL_OFFICIAL_HTML_CONTENT_VALIDATED"
+  }
+]
