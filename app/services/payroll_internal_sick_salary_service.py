@@ -1,6 +1,7 @@
 """Separate internal-job salary average backed by actual reviewed peer cases.
 
 The 31-day check is a conservative supported-range guard, not a new legal cap.
+New snapshots also retain monthly source proof; neither check is legal approval.
 """
 from decimal import Decimal as D
 from sqlalchemy import select
@@ -69,6 +70,11 @@ def validate_internal_salary_snapshot(snapshot, *, basis, contract_id, case_star
             seen.add(row['contract_id']);sources.add(source);other+=average
         if D(snapshot['combined_average'])!=own+other or (own+other)*31>maximum:
             raise ValueError()
+        if 'monthly_source_proof' in snapshot or any('monthly_source_basis' in row for row in rows):
+            from app.services.payroll_sick_replacement_limits import monthly_replacement_proof
+            expected=monthly_replacement_proof(own_basis=basis,contract_id=contract_id,other_jobs=rows)
+            if snapshot.get('monthly_source_proof')!=expected:
+                raise ValueError()
     except (KeyError,TypeError,ValueError,ArithmeticError):
         raise PayrollSickLeaveDerivationError('Invalid or unsupported internal salary-average evidence')
     return snapshot
@@ -132,6 +138,7 @@ async def internal_salary_basis(db, *, company_id, contract, basis, case_start, 
                 original_calculation_id=calc.id,insurance_evidence_id=proof.id,
                 leave_request_id=leave.id,reviewed_by=proof.reviewed_by,
                 effective_on=case_start.isoformat(),basis=frozen,basis_sha256=generate_request_fingerprint(frozen),
+                monthly_source_basis=rebuilt,
                 eligible_earnings=str(rebuilt['eligible_earnings']),eligible_days=str(rebuilt['eligible_days'])))
             continue
         linked=(calc.insurance_assessment.get('internal_salary_basis') or {}).get('other_jobs',[])
@@ -142,8 +149,18 @@ async def internal_salary_basis(db, *, company_id, contract, basis, case_start, 
             raise PayrollSickLeaveDerivationError('Salary changed after a dependent internal calculation; coordinated correction required')
         if references and references[0].get('source_kind')=='first_day_minimum_wage' and references[0]['insurance_evidence_id']!=own_evidence_id:
             raise PayrollSickLeaveDerivationError('Minimum salary proof changed after a dependent calculation; coordinated correction required')
+        from app.services.payroll_sick_leave_service import list_sick_leave_calculation_sources
+        saved_sources=await list_sick_leave_calculation_sources(db,company_id=company_id,sick_leave_calculation_id=calc.id)
+        monthly_basis=dict(reference_period_start=calc.reference_period_start,reference_period_end=calc.reference_period_end,
+            limit_reference_end=calc.reference_period_end or calc.insurance_assessment.get('limit_reference_end'),
+            basis_method=calc.insurance_assessment.get('basis_method','actual_history'),
+            eligible_earnings=calc.eligible_earnings,eligible_days=calc.eligible_days,
+            sources=[dict(source_type=s.source_type,source_id=s.source_id,source_period_start=s.source_period_start,
+                source_period_end=s.source_period_end,earnings_amount=s.earnings_amount,eligible_days=s.eligible_days)
+                for s in saved_sources if s.source_type!='insurance_service_evidence'])
         rows.append(dict(contract_id=calc.employment_contract_id,calculation_id=calc.id,revision=calc.revision,
-            insurance_evidence_id=evidence.id,eligible_earnings=str(calc.eligible_earnings),eligible_days=str(calc.eligible_days)))
+            insurance_evidence_id=evidence.id,eligible_earnings=str(calc.eligible_earnings),eligible_days=str(calc.eligible_days),
+            monthly_source_basis=monthly_basis))
     # First-day contracts can have their own approved certificate and real
     # salary basis before another payable calculation is created. This avoids
     # a circular requirement between simultaneous new internal jobs.
@@ -183,7 +200,7 @@ async def internal_salary_basis(db, *, company_id, contract, basis, case_start, 
             rows.append(dict(source_kind='first_day_minimum_wage',contract_id=peer.id,
                 insurance_evidence_id=minimum_proof.id,reviewed_by=minimum_proof.reviewed_by,
                 leave_request_id=certificate.id,approved_by=certificate.approved_by,effective_on=case_start.isoformat(),
-                basis=frozen,basis_sha256=generate_request_fingerprint(frozen),
+                basis=frozen,basis_sha256=generate_request_fingerprint(frozen),monthly_source_basis=peer_basis,
                 eligible_earnings=str(peer_basis['eligible_earnings']),eligible_days=str(peer_basis['eligible_days'])))
             continue
         rates=[x for x in peer_basis['sources'] if x['source_type']=='replacement_salary_rate']
@@ -191,10 +208,15 @@ async def internal_salary_basis(db, *, company_id, contract, basis, case_start, 
             raise PayrollSickLeaveDerivationError('Other first-day job requires one documented salary rate')
         rows.append(dict(source_kind='first_day_salary_rate',contract_id=peer.id,salary_rate_id=rates[0]['source_id'],
             leave_request_id=certificate.id,approved_by=certificate.approved_by,effective_on=case_start.isoformat(),
+            monthly_source_basis=peer_basis,
             eligible_earnings=str(peer_basis['eligible_earnings']),eligible_days=str(peer_basis['eligible_days'])))
+    from app.services.payroll_sick_replacement_limits import frozen_basis,monthly_replacement_proof
+    for row in rows:
+        row['monthly_source_basis']=frozen_basis(row['monthly_source_basis'])
     rows.sort(key=lambda row:row['contract_id'])
     own=D(basis['eligible_earnings'])/D(basis['eligible_days'])
     snapshot=dict(scope='same_company_reviewed_case_averages',contract_id=contract.id,case_start=case_start.isoformat(),
         own_average=str(own),combined_average=str(own+sum((D(x['eligible_earnings'])/D(x['eligible_days']) for x in rows),D(0))),
-        maximum=str(maximum_contribution_base(basis['limit_reference_end'])),other_jobs=rows)
+        maximum=str(maximum_contribution_base(basis['limit_reference_end'])),other_jobs=rows,
+        monthly_source_proof=monthly_replacement_proof(own_basis=basis,contract_id=contract.id,other_jobs=rows))
     return validate_internal_salary_snapshot(snapshot,basis=basis,contract_id=contract.id,case_start=case_start)

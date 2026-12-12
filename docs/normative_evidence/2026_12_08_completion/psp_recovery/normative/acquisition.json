@@ -1,0 +1,20 @@
+[
+  {
+    "url": "https://zir.tax.gov.ua/main/bz/view/?id=26966&src=ques",
+    "retrieved_at": "2026-12-08T19:29:24.482062+00:00",
+    "publication_date": null,
+    "legal_effective_date": null,
+    "retrieval_date_is_not_effective_date": true,
+    "acquired": false,
+    "error": "HTTP Error 504: Gateway Time-out"
+  },
+  {
+    "url": "https://tax.gov.ua/zakonodavstvo/podatkove-zakonodavstvo/nakazi/53913.html",
+    "retrieved_at": "2026-12-08T19:29:48.337828+00:00",
+    "publication_date": null,
+    "legal_effective_date": null,
+    "retrieval_date_is_not_effective_date": true,
+    "acquired": false,
+    "error": "HTTP Error 403: Forbidden"
+  }
+]

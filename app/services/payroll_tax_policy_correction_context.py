@@ -104,6 +104,9 @@ async def _require_binding_origin(db, company_id, calculation, scope, applicatio
         PayrollCorrection.company_id == company_id,
         PayrollCorrection.replacement_payroll_calculation_id == calculation.id))
     if link is None:
+        from app.services.payroll_employment_expansion_service import require_reviewed_fresh_tax_scope_origin
+        if await require_reviewed_fresh_tax_scope_origin(db, company_id=company_id, calculation=calculation, scope=scope):
+            return
         raise Error('Tax-policy binding requires a replacement calculation')
     original = await _calculation(db, company_id, link.original_payroll_calculation_id)
     await _require_lineage(db, company_id, original, calculation)

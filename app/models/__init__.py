@@ -295,3 +295,9 @@ from app.models.payroll_psp import (PayrollPSPDocument, PayrollPSPClaim, Payroll
 from app.models.payroll_minimum_wage_correction import PayrollMinimumWageCorrectionRequest, PayrollMinimumWageCorrectionReview
 
 from app.models.payroll_income_classification import PayrollIncomeClassificationRequest, PayrollIncomeClassificationReview
+
+from app.models.payroll_psp_recovery import PayrollPSPRecoveryEvidence, PayrollPSPRecoveryCase, PayrollPSPRecoveryReview, PayrollPSPRecoveryEvent, PayrollPSPRestorationProof
+
+from app.models.payroll_employment_expansion import PayrollEmploymentExpansionRequest, PayrollEmploymentExpansionReview
+
+from app.models.payroll_personnel_reporting_fact import PayrollPersonnelReportingFact, PayrollPersonnelReportingFactReview

@@ -6,6 +6,13 @@
     "payroll_tax_policy_correction_service.py.txt": "d3a6564dd3947e1c98bc6f01831a0e1e23c98c0c885f200560b160de18492079",
     "payroll_statutory.py.txt": "d627d827f62ed33c1b0cb23dd9b62c4af578d8472616ee4abe36158cac836fc8",
     "payroll_tax_policy_correction_source.py.txt": "a1d5445a1914ebb83649d9e1acb23ccc90dcb55355bb28c9665e9716b3094053",
-    "payroll_dated_employee_statutory.py.txt": "3c60abf8448fc03a78fdc88889391703f9fb2b0b77da521434f724a25ff610e7"
+    "payroll_dated_employee_statutory.py.txt": "3c60abf8448fc03a78fdc88889391703f9fb2b0b77da521434f724a25ff610e7",
+    "payroll_deduction_payment_guard.py.txt": "dd4f95f91e35f37c4333c7ac2c3ae1c4e4c32f1f2eca07e3c6e4e55afd8df38d",
+    "payroll_sick_settlement_service.py.txt": "84ab97455692d389171581cd25339821bd3bb2d4da6aac2e91ffff0fca9b1f3d",
+    "payroll_disbursement_service.py.txt": "4c7b2c61caf52e01f1f9cf65584d46d335c5a5bcc22d64499789198a0540f5c1",
+    "payroll_employee_balance_service.py.txt": "e9e0c467e72424b9ed8c79ccf15e8c3e8e0484a0ab3fcf24ca0d685697383f29",
+    "payroll_paid_income_calculation.py.txt": "c97b04d80390b3f54a1fc5e85acaf20d42f18c00afc08ebafc04d02def259128",
+    "payroll_paid_income_components.py.txt": "0f9f371cbf85ae9b0a3045a2aa7727c0f42e76111c1c7824c0eb4cab6c2fafcc",
+    "payroll_paid_income_service.py.txt": "eee328c590c752566798484c0b49f376f8b5a1ebb9d2bfadc86a8e82467d9603"
   }
 }

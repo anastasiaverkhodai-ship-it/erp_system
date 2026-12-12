@@ -182,6 +182,9 @@ async def create_payroll_disbursement(
             "Employee not found"
         )
 
+    from app.services.payroll_psp_recovery_guards import require_recovery_settlement
+    await require_recovery_settlement(db, company_id=company_id, employee_id=employee.id,
+        payment_date=payment_date, error_type=PayrollDisbursementSourceStateError)
     iban = None
     bank_account = None
     cash_desk = None
@@ -408,6 +411,9 @@ async def create_payroll_disbursement(
     if protected_net and advance_reserved > Decimal(statutory.net_amount) - protected_net:
         raise PayrollDisbursementSourceStateError('Advance offset cannot consume protected severance')
 
+    from app.services.payroll_psp_recovery_collection import payroll_recovery_available_adjustment
+    payable_ceiling += await payroll_recovery_available_adjustment(db, company_id=company_id,
+        calculation_id=calculation.id, payment_date=payment_date)
     amount = payable_ceiling - Decimal(reserved) - advance_reserved if amount is None else Decimal(amount)
     if not amount.is_finite() or amount != amount.quantize(Decimal('0.01')):
         raise PayrollDisbursementSourceStateError('Disbursement amount must be finite money')

@@ -1,0 +1,30 @@
+{
+  "status": "VERIFIED_CANDIDATE_NOT_APPROVED",
+  "primary_complete_original": {
+    "repository_path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/tax_code_print.html",
+    "sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+    "edition_displayed": "2026-11-28",
+    "anchors": [
+      "n3943",
+      "n3944",
+      "n3945",
+      "n3963",
+      "n3964"
+    ],
+    "url": "https://zakon.rada.gov.ua/laws/show/2755-17/print"
+  },
+  "current_official_dps_web_read": {
+    "url": "https://zir.tax.gov.ua/main/bz/view/?id=26966&src=ques",
+    "checked_on": "2026-12-08",
+    "publication_date": null,
+    "legal_effective_date": null,
+    "full_original_acquisition": "FAILED_HTTP_504_NOT_CLAIMED"
+  },
+  "order1023_page": {
+    "url": "https://tax.gov.ua/zakonodavstvo/podatkove-zakonodavstvo/nakazi/53913.html",
+    "act_date": "2010-12-24",
+    "current_validity": "NOT_ESTABLISHED_BY_THIS_PACKAGE",
+    "publication_effective_date": null,
+    "full_original_acquisition": "FAILED_HTTP_403_NOT_CLAIMED"
+  }
+}

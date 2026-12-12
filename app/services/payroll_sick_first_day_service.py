@@ -47,8 +47,9 @@ async def first_day_salary_basis(db, *, company_id, contract, case_start, limite
     # January crosses the known 2025/2026 maximum-base boundary. Until that
     # no-reference-period edge is verified, accept only amounts for which
     # either maximum gives exactly the same daily and monthly result.
-    if _documented_empty_reference is None and case_start.month == 1 and not limited and rate.amount / D('30.44') * 31 > D('160000'):
-        raise PayrollSickLeaveDerivationError('High first-day January benefit requires verified maximum-base treatment')
+    if _documented_empty_reference is None and case_start.month == 1:
+        from app.services.payroll_sick_replacement_limits import require_january_reference_invariance
+        require_january_reference_invariance(amount=rate.amount,limited=limited)
     limit_reference_end = _documented_empty_reference[1] if _documented_empty_reference else case_start.replace(day=1) - timedelta(days=1)
     return dict(reference_period_start=_documented_empty_reference[0] if _documented_empty_reference else None,
         reference_period_end=_documented_empty_reference[1] if _documented_empty_reference else None,

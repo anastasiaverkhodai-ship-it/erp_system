@@ -30,6 +30,9 @@ def allocation_from_record(record):
         body = envelope['body']
         if sha256(canonical(body).encode()).hexdigest() != envelope['sha256']:
             raise ValueError
+        if body.get('schema') == 'PAYROLL_PAID_INCOME_V2':
+            from app.services.payroll_psp_recovery_paid_service import recovery_allocation_from_body
+            return recovery_allocation_from_body(body,record)
         if body['schema'] != 'PAYROLL_PAID_INCOME_V1' or body['company_id'] != record.company_id or body['payment_id'] != record.payroll_disbursement_id or body['journal_id'] != record.journal_entry_id:
             raise ValueError
         part = body['allocation']
@@ -90,6 +93,10 @@ async def freeze_paid_income(db, *, company_id, payment, journal):
         PayrollPaidIncome.company_id==company_id, PayrollPaidIncome.payroll_disbursement_id==payment.id))
     if existing:
         return allocation_from_record(existing)
+    from app.services.payroll_psp_recovery_paid_service import freeze_recovery_paid_income
+    recovered=await freeze_recovery_paid_income(db,company_id=company_id,payment=payment,journal=journal)
+    if recovered is not None:
+        return recovered
     calculation = await db.scalar(select(PayrollCalculation).where(
         PayrollCalculation.company_id==company_id, PayrollCalculation.id==payment.payroll_calculation_id))
     if calculation is None:
@@ -219,6 +226,10 @@ async def read_paid_income(db, *, company_id, payroll_calculation_id):
     Calendar grouping is separate from budget remittances and official form
     approval. No caller amounts, tax allocations or approval flags are inputs.
     """
+    from app.services.payroll_psp_recovery_paid_service import read_recovery_paid_income
+    recovered=await read_recovery_paid_income(db,company_id=company_id,payroll_calculation_id=payroll_calculation_id)
+    if recovered is not None:
+        return recovered
     from app.services.payroll_regulatory_withholding_source_reconciliation import build_source_reconciliation
     source = (await build_source_reconciliation(db,company_id=company_id,
         payroll_calculation_id=payroll_calculation_id))['body']
@@ -312,6 +323,7 @@ async def project_paid_income_month(db, *, company_id, reporting_month):
     except (ValueError, TypeError):
         raise PaidIncomeError('Canonical reporting month required') from None
     following = date(start.year + (start.month == 12), start.month % 12 + 1, 1)
+    from app.models.payroll_psp_recovery import PayrollPSPRecoveryEvent
     # Include the following month's payments only for this month's accruals.
     # Older payroll paid this month must not disappear from the monthly review.
     calculations = list((await db.scalars(select(PayrollCalculation).join(
@@ -319,6 +331,9 @@ async def project_paid_income_month(db, *, company_id, reporting_month):
         (PayrollPeriod.id == PayrollCalculation.payroll_period_id)).where(
             PayrollCalculation.company_id == company_id,
             or_(
+                PayrollCalculation.id.in_(select(PayrollPSPRecoveryEvent.income_calculation_id).where(
+                    PayrollPSPRecoveryEvent.company_id==company_id,PayrollPSPRecoveryEvent.kind=='withholding',
+                    PayrollPSPRecoveryEvent.occurred_on>=start,PayrollPSPRecoveryEvent.occurred_on<following)),
                 PayrollCalculation.id.in_(select(PayrollDisbursement.payroll_calculation_id).where(
                     PayrollDisbursement.company_id == company_id,
                     PayrollDisbursement.payment_date >= start,
@@ -391,6 +406,9 @@ async def project_paid_income_month(db, *, company_id, reporting_month):
 
 async def validate_live_paid_income(db, *, company_id, calculation, period, record, body):
     """A self-consistent hash is not proof of accounting source identity."""
+    if body.get('schema')=='PAYROLL_PAID_INCOME_V2':
+        from app.services.payroll_psp_recovery_paid_service import validate_recovery_paid_income
+        return await validate_recovery_paid_income(db,company_id=company_id,calculation=calculation,period=period,record=record,body=body)
     from app.models.employment_contract import EmploymentContract
     payment = await db.get(PayrollDisbursement, record.payroll_disbursement_id)
     contract = await db.get(EmploymentContract, calculation.employment_contract_id)

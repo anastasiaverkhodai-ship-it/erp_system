@@ -58,6 +58,13 @@ NEXT_MONTH_LOSS = ENHANCED_150 | ENHANCED_200
 
 
 class DocumentKind(str, Enum):
+    PSP_ACTUAL_WITHHOLDING = 'psp_actual_withholding'
+    PSP_COLLECTION_AUTHORITY = 'psp_collection_authority'
+    PSP_EMPLOYER_COVERAGE = 'psp_employer_coverage'
+    PSP_EMPLOYER_REPAYMENT = 'psp_employer_repayment'
+    PSP_PERSONAL_REPAYMENT = 'psp_personal_repayment'
+    PSP_ANNUAL_DECLARATION = 'psp_annual_declaration'
+    PSP_RECOVERY_REVERSAL = 'psp_recovery_reversal'
     APPLICATION = 'application'
     BIRTH_OR_PARENTAGE = 'birth_or_parentage_or_foreign_age'
     GUARDIANSHIP = 'guardianship_order'

@@ -98,8 +98,12 @@ async def sick_settlement_summary(db, *, company_id, calculation_id, as_of):
     result = plan_sick_correction(original=snapshot, replacement=snapshot,
         employee_settled=paid, insurer_received=funding,
         employee_returned=employee_returned, insurer_returned=insurer_returned)
+    from app.services.payroll_psp_recovery_collection import recovery_settlement_adjustment
+    recovery_adjustment = await recovery_settlement_adjustment(db, company_id=company_id,
+        calculation_id=calculation_id, as_of=as_of)
+    actual_employee_balance=result.employee_due-result.employee_overpayment+recovery_adjustment
     return dict(payroll_calculation_id=calculation_id, as_of=as_of, employee_settled=paid,
-        employee_returned=employee_returned, employee_due=result.employee_due,
-        employee_overpayment=result.employee_overpayment, insurer_received=funding,
+        employee_returned=employee_returned, employee_due=max(D(0),actual_employee_balance),
+        employee_overpayment=max(D(0),-actual_employee_balance), insurer_received=funding,
         insurer_returned=insurer_returned, insurer_due=result.insurer_funding_due,
         insurer_excess=result.insurer_funding_excess)

@@ -100,7 +100,12 @@ async def monthly_source(db, *, company_id, calculation):
     from app.services.payroll_minimum_wage_correction_service import reviewed_minimum_wage_claim_selection
     minimum_selection = await reviewed_minimum_wage_claim_selection(db, company_id=company_id,
         calculations=calculations, claim_context=context.proof)
-    if minimum_selection is not None:
+    from app.services.payroll_employment_expansion_service import reviewed_employment_claim_selection
+    employment_selection = await reviewed_employment_claim_selection(db, company_id=company_id,
+        calculations=calculations, claim_context=context.proof)
+    if employment_selection is not None:
+        source['claim_selection'] = employment_selection
+    elif minimum_selection is not None:
         source['claim_selection'] = minimum_selection
     elif scope_id is not None:
         from app.models.payroll_tax_policy_correction import PayrollTaxPolicyCorrectionRequest

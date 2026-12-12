@@ -309,6 +309,34 @@ async def migrated_evidence_context(profile="payroll", audit_label=None):
         column_updates["payroll_statutory_base_rules"] = ["benefit_amount", "rule_code", "updated_at"]
         column_updates["payroll_employee_tax_profiles"] = ["benefit_code", "updated_at"]
         column_updates["payroll_employee_tax_evidence"] = ["verification_status", "verified_by", "verified_at", "updated_at"]
+    if profile == "psp_recovery":
+        # Owner setup is synthetic and rolls back. The tested role may read
+        # legacy financial sources and post a salary payment. All recovery
+        # and paid-income table privileges come from the real migrations.
+        tables = tuple(sorted(set(tables) | {
+            "work_schedule_days", "work_schedules", "attendance_records",
+            "payroll_insurance_funding_lines", "payroll_termination_severances",
+            "payroll_severance_statutory_snapshots", "payroll_leave_compensation_lines",
+            "payroll_leave_compensation_reversals", "payroll_vacation_calculation_sources",
+            "payroll_cash_documents", "payroll_deduction_result_lines",
+            "payroll_deduction_assessment_closures", "payroll_sick_corrections",
+            "bank_statement_reconciliation_active_links", "payroll_leave_day_corrections",
+            "purchase_landed_cost_events", "purchase_landed_cost_valuation_events",
+            "purchase_landed_cost_capitalizations", "fixed_asset_acquisition_costs",
+            "fixed_asset_repair_improvements", "fixed_asset_disposals",
+        }))
+        inserts = {"journal_entries", "journal_entry_lines", "payroll_disbursements",
+                   "payroll_deduction_results"}
+        column_updates = {"companies": ["id"], "accounting_periods": ["id"],
+            "payroll_calculations": ["id"], "journal_entries": ["status", "posted_at"],
+            "payroll_disbursements": ["confirmed_at"]}
+    if profile == "personnel_facts":
+        # Only old native source reads and the company serialization row lock
+        # are fixture baseline privileges. New append-only fact/review rights
+        # come unchanged from the actual migration; teardown restores all ACLs.
+        tables = ("companies", "employees", "employment_contracts", "employment_events")
+        inserts = set()
+        column_updates = {"companies": ["id"]}
     if profile == "regulatory_artifact":
         # Owner seeds only this test's synthetic source in an outer rollback.
         # The runtime operation only reads legacy sources and locks three rows;

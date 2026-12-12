@@ -118,6 +118,16 @@ async def employee_payroll_balance(db, *, company_id:int, employee_id:int, as_of
     for amount, currency in returned:
         target = totals(currency)
         target['returned_amount'] = target.get('returned_amount', Decimal(0))+amount
+    from app.services.payroll_psp_recovery_guards import recovery_balance_adjustment
+    recovery = await recovery_balance_adjustment(db, company_id=company_id,
+        employee_id=employee_id, as_of=as_of)
+    if recovery['case_ids']:
+        target=totals('UAH')
+        target['psp_principal_reclassified']=recovery['principal_reclassified']
+        target['psp_actual_collection']=recovery['actual_collection']
+        target['accrued_net']+=recovery['principal_reclassified']
+        target['deducted_amount']=target.get('deducted_amount',Decimal(0))+recovery['actual_collection']
+        issues.extend(recovery['issues'])
     for row in currencies.values():
         row.setdefault('returned_amount', Decimal(0))
         row.setdefault('advance_paid', Decimal(0))

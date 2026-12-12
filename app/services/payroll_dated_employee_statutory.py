@@ -36,6 +36,18 @@ async def dated_employee_plan(db, *, company_id, calculation, psp_entitlement=No
     by_contract={c.employment_contract_id:c for c in calculations}
     if len(by_contract)!=len(contracts) or len(calculations)!=len(contracts):
         raise Error('Calculate all employee contracts before dated allocation')
+    return await _dated_employee_plan_for_scope(db, company_id=company_id, period=period,
+        contract=contract, contracts=contracts, calculations=calculations, psp_entitlement=psp_entitlement)
+
+
+async def _dated_employee_plan_for_scope(db, *, company_id, period, contract, contracts,
+                                        calculations, psp_entitlement):
+    # Internal numerical engine. Public current payroll always loads the full
+    # current employee scope above; retained replay authenticates immutable
+    # native Decision membership before entering here.
+    from app.services.payroll_statutory_service import (PayrollStatutoryValidationError as Error,
+        resolve_statutory_rate,resolve_payroll_employee_tax_profile,resolve_payroll_statutory_base_rule)
+    by_contract={c.employment_contract_id:c for c in calculations}
     ordered=sorted(contracts,key=lambda c:(c.employment_kind!='primary',c.id))
     primary=[c for c in ordered if c.employment_kind=='primary']
     if len(primary)>1:

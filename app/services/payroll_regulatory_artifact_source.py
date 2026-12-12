@@ -135,7 +135,7 @@ async def capture_regulatory_artifact_source(db, *, company_id, payroll_period_i
     if (not contracts or len(calculations) != len(contracts)
             or {row.employment_contract_id for row in calculations} != {row.id for row in contracts}
             or sorted(row.id for row in calculations) != sorted(row['payroll_calculation_id'] for row in sources)
-            or any(row.contract_type != 'standard' or row.employment_kind not in
+            or any(row.contract_type not in {'standard','employment'} or row.employment_kind not in
                 {'primary','internal_secondary','external_secondary'} for row in contracts)):
         raise RegulatoryArtifactError('Artifact must cover every classified company contract and current payroll calculation')
     by_contract = {row.id: row for row in contracts}
@@ -153,26 +153,24 @@ async def capture_regulatory_artifact_source(db, *, company_id, payroll_period_i
         lines = list((await db.scalars(select(PayrollCalculationLine).where(PayrollCalculationLine.company_id == company_id,
             PayrollCalculationLine.payroll_calculation_id == calculation.id).order_by(PayrollCalculationLine.line_no))).all())
         if (not lines or sum((line.amount for line in lines),D(0)) != calculation.gross_amount
-                or any(line.line_type not in {'salary','supplement','minimum_wage','leave_compensation'} for line in lines)):
+                or any(line.line_type not in {'salary','supplement','minimum_wage','leave_compensation','manual_adjustment','vacation_pay','sick_pay'} for line in lines)):
             raise RegulatoryArtifactError('All earnings need supported source-specific income classification; none may be omitted')
         # The retained native PSP snapshot establishes salary source classification.
         # It is never rerun against current entitlement facts here.
         earning_sources.extend(snapshot_row(line) for line in lines)
-    proofs, groups, employment_events = [], [], []
+    proofs, groups, employment_events, income_bindings = [], [], [], []
     remitted, remit_proof = await _remittances(db, company_id, period, owners)
     reverse = aliased(EmploymentEvent)
     for employee, ids in sorted(by_employee.items()):
         proof = await load_native_4df_psp_proof(db, company_id=company_id, employee_id=employee,
             payroll_period_id=period.id, income_month=month, calculation_ids=ids)
         native = await db.get(PayrollPSPMonthlyDecision, proof['decision_id'], populate_existing=True)
-        own_lines = [row for row in earning_sources if row['payroll_calculation_id'] in ids]
-        expected = {row['id']: row for row in own_lines}
-        incomes = native.source_snapshot['incomes']
-        if (len(incomes) != len(expected) or {row['payroll_calculation_line_id'] for row in incomes} != set(expected)
-                or any(row['classification'] != 'salary'
-                    or row['source_proof']['earning_line'] != expected[row['payroll_calculation_line_id']]
-                    for row in incomes)):
-            raise RegulatoryArtifactError('Retained wage classifications differ from actual earning lines')
+        from app.services.payroll_regulatory_income_source_binding import verify_native_4df_income_bindings
+        try:
+            income_bindings.extend(await verify_native_4df_income_bindings(db,company_id=company_id,
+                period=period,calculations=[row for row in calculations if row.id in ids],decision=native))
+        except ValueError as exc:
+            raise RegulatoryArtifactError('Native source-specific income classification is incomplete or inconsistent') from exc
         proofs.append(proof)
         current = [row for row in sources if row['employee_id'] == employee]
         levies = sum((D(line['amount']) for row in current for line in row['components']
@@ -249,6 +247,7 @@ async def capture_regulatory_artifact_source(db, *, company_id, payroll_period_i
         calculation_ids=sorted(row.id for row in calculations),contract_ids=sorted(by_contract),employee_ids=sorted(by_employee),
         calculations=[snapshot_row(row) for row in calculations],contracts=[snapshot_row(row) for row in contracts],
         earning_lines=earning_sources,readiness_sources=sources,psp_proofs=proofs,
+        income_binding_contract="payroll-regulatory-income-binding-v1",income_classification_bindings=income_bindings,
         identity_reviews=[snapshot_row(row) for row in identity_records],financial_groups=identities,
         financial_lineage=lineage,paid_income=paid,tax_remittances=remit_proof,employment_events=employment_events,
         header=header,header_provenance=provenance,original_packet=packet,

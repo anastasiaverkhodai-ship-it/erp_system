@@ -1,0 +1,137 @@
+"""Authenticate residual gross/tax against real earning and payment sources."""
+from decimal import Decimal as D
+from sqlalchemy import select
+from app.models.payroll import PayrollCalculation,PayrollCalculationLine,PayrollPeriod
+from app.models.payroll_paid_income import PayrollPaidIncome
+from app.models.payroll_disbursement import PayrollDisbursement
+from app.services.payroll_paid_income_calculation import PaidIncomeError,money
+from app.services.payroll_tax_policy_correction_source import canonical,snapshot_row
+from app.services.payroll_sick_financial_sources import sick_settlement_chain
+from app.services.payroll_paid_income_components import load_component_sources,component_evidence
+from app.services.payroll_psp_recovery_paid_plan import recovery_paid_residual
+
+
+def debt_earning_target(case,review,chain):
+    targets=[]
+    for member in case.source_snapshot['members']:
+        for revision in member['revisions']:
+            delta=money(revision['replacement_financial']['personal_income_tax'])-money(revision['original_financial']['personal_income_tax'])
+            if delta:
+                targets.append((member,revision,delta))
+    if len(targets)!=1 or targets[0][2]!=money(case.principal_amount) or targets[0][2]<=0:
+        raise PaidIncomeError('Multi-target recovery requires explicit reviewed principal attribution before paid-income allocation')
+    member,revision,delta=targets[0]
+    return dict(case_id=case.id,review_id=review.id,revision_id=revision['id'],
+        original_calculation_id=revision['original_calculation_id'],replacement_calculation_id=revision['replacement_calculation_id'],
+        payroll_period_id=member['request']['payroll_period_id'],principal_assessed=format(delta,'.2f'),
+        actual_withholding_evidence_ids=case.payload['actual_withholding_evidence_ids'],
+        same_income=revision['replacement_calculation_id'] in chain)
+
+
+async def _remap_slices(db,*,company_id,calculation,old_calculation_id,slices,current_sources):
+    """Only identical native earnings may carry prior component settlement."""
+    old_lines=list((await db.scalars(select(PayrollCalculationLine).where(PayrollCalculationLine.company_id==company_id,
+        PayrollCalculationLine.payroll_calculation_id==old_calculation_id))).all())
+    new_lines=list((await db.scalars(select(PayrollCalculationLine).where(PayrollCalculationLine.company_id==company_id,
+        PayrollCalculationLine.payroll_calculation_id==calculation.id))).all())
+    old_by_id={line.id:line for line in old_lines};new_by_no={line.line_no:line for line in new_lines}
+    ignored={'id','company_id','payroll_calculation_id','created_at'}
+    columns=[column.name for column in PayrollCalculationLine.__table__.columns if column.name not in ignored]
+    mapped=[];lineage=[]
+    for part in slices:
+        old=old_by_id.get(part['calculation_line_id']);new=new_by_no.get(old.line_no) if old else None
+        if old is None or new is None or any(getattr(old,k)!=getattr(new,k) for k in columns):
+            raise PaidIncomeError('Changed earning source requires coordinated historical paid-component allocation')
+        candidates=[source for source in current_sources if source['calculation_line_id']==new.id
+            and all(part.get(k)==source[k] for k in ('accrual_month','income_type','funding','provenance'))]
+        if len(candidates)!=1:
+            raise PaidIncomeError('Prior earning component cannot be uniquely bound to unchanged current source')
+        mapped.append(dict(candidates[0],gross=part['gross']))
+        lineage.append(dict(original_line_id=old.id,current_line_id=new.id,line_no=new.line_no,
+            original_calculation_id=old_calculation_id,current_calculation_id=calculation.id))
+    return mapped,lineage
+
+
+async def capture_recovery_paid_source(db,*,company_id,case,review,income,plan,data):
+    """Capture before insertion of this Event and any paired cash Payment."""
+    calculation=await db.get(PayrollCalculation,data.income_calculation_id)
+    if calculation is None or calculation.company_id!=company_id:
+        raise PaidIncomeError('Current native earning source is missing')
+    period=await db.get(PayrollPeriod,calculation.payroll_period_id)
+    chain=await sick_settlement_chain(db,company_id=company_id,calculation_id=calculation.id)
+    target=debt_earning_target(case,review,chain)
+    current_sources=await load_component_sources(db,company_id=company_id,calculation=calculation,period=period)
+    if any(row['income_type'] not in {'salary','supplement','minimum_wage'} or row['funding']!='employer' or row['accrual_month']!=period.start_date.strftime('%Y-%m') for row in current_sources):
+        raise PaidIncomeError('Dated sick/leave or mixed income requires coordinated recovery component allocation')
+    prior=[];provenance=[];components=[]
+    from app.services.payroll_paid_income_service import allocation_from_record,validate_live_paid_income
+    for item in income['settlements']:
+        if not item['active']:
+            continue
+        j=item['journal']
+        if j is None or j['status']!='posted':
+            raise PaidIncomeError('Unposted prior income reservation has no actual paid gross/tax allocation')
+        if item['kind']=='payment':
+            payment=await db.get(PayrollDisbursement,item['row']['id'])
+            record=await db.scalar(select(PayrollPaidIncome).where(PayrollPaidIncome.company_id==company_id,
+                PayrollPaidIncome.payroll_disbursement_id==payment.id))
+            if record is None:
+                raise PaidIncomeError('Actual immutable prior paid-income allocation required for recovery')
+            body=allocation_from_record(record)
+            old_calc=await db.get(PayrollCalculation,payment.payroll_calculation_id)
+            old_period=await db.get(PayrollPeriod,old_calc.payroll_period_id)
+            if old_calc.id not in chain or body['calculation_id']!=old_calc.id:
+                raise PaidIncomeError('Prior payment does not belong to the exact financial earning lineage')
+            await validate_live_paid_income(db,company_id=company_id,calculation=old_calc,period=old_period,record=record,body=body)
+            if body.get('component_evidence') is None:
+                raise PaidIncomeError('Prior actual payment lacks native earning component allocation')
+            slices,lineage=await _remap_slices(db,company_id=company_id,calculation=calculation,old_calculation_id=old_calc.id,
+                slices=body['component_evidence']['body']['slices'],current_sources=current_sources)
+            key=f'payment:{payment.id}'
+            prior.append(dict(source_key=key,allocation=body['allocation']))
+            components.append(dict(settlement_id=key,slices=slices))
+            provenance.append(dict(kind='payment',source_key=key,payment_id=payment.id,
+                paid_income_record=snapshot_row(record),original_calculation_id=old_calc.id,lineage=lineage))
+        else:
+            raise PaidIncomeError('Prior advance requires coordinated native recovery allocation')
+    # A previous cash-linked Event is already covered by its PaidIncome record.
+    # A previous zero-cash Event still consumed real gross/tax and must be kept.
+    reversed_ids={e['reverses_id'] for e in income['recovery_events'] if e['kind']=='reversal'}
+    for item in income['recovery_events']:
+        if item['kind']!='withholding' or item['id'] in reversed_ids or item['disbursement_id'] is not None:
+            continue
+        proof=item['source_snapshot'].get('paid_income')
+        if proof is not None:verify_recovery_paid_math(proof,event_source=item['source_snapshot'])
+        if proof is None:
+            raise PaidIncomeError('Prior zero-cash collection lacks frozen native paid-income allocation')
+        key=f"recovery:{item['id']}"
+        slices,lineage=await _remap_slices(db,company_id=company_id,calculation=calculation,
+            old_calculation_id=item['income_calculation_id'],slices=proof['component_evidence']['body']['slices'],current_sources=current_sources)
+        prior.append(dict(source_key=key,allocation=proof['result']['allocation']));components.append(dict(settlement_id=key,slices=slices))
+        provenance.append(dict(kind='recovery',source_key=key,event_id=item['id'],source_sha256=item['source_sha256'],lineage=lineage))
+    totals={k:sum((money(t['amount']) for t in income['tax_lines'] if t['component']==component),D(0))
+        for k,component in [('pit','personal_income_tax'),('levy','military_levy')]}
+    reclassified=sum((money(r['allocated_principal']) for r in income['recognition']),D(0))
+    monthly={key:format(money(value),'.2f') for key,value in dict(gross=income['statutory']['gross_amount'],pit=totals['pit'],levy=totals['levy'],reclassified_principal=reclassified).items()}
+    result=recovery_paid_residual(**monthly,previous=prior,principal=plan.principal,penalty=plan.penalty,
+        same_income=target['same_income'],cash=plan.cash_after)
+    evidence=component_evidence(sources=current_sources,previous=components,gross=result['allocation']['gross'])
+    return canonical(dict(schema='psp-recovery-paid-source-v1',company_id=company_id,employee_id=case.employee_id,
+        calculation_id=calculation.id,payroll_period_id=period.id,accrual_month=period.start_date.strftime('%Y-%m'),
+        financial_lineage_ids=list(chain),debt_target=target,monthly_source=monthly,
+        previous_allocations=prior,previous_sources=provenance,component_evidence=evidence,result=result))
+
+
+def verify_recovery_paid_math(proof,*,event_source):
+    """Hash-consistent money is insufficient; live native proof is separate."""
+    try:
+        if proof['schema']!='psp-recovery-paid-source-v1':raise ValueError
+        payload=event_source['payload'];plan=event_source['plan']
+        expected=recovery_paid_residual(**proof['monthly_source'],previous=proof['previous_allocations'],
+            principal=payload['principal'],penalty=payload['penalty'],same_income=proof['debt_target']['same_income'],cash=plan['cash_after'])
+        from app.services.payroll_paid_income_components import verify_component_evidence
+        components=verify_component_evidence(proof['component_evidence'])
+        if proof['result']!=expected or money(components['gross'])!=money(expected['allocation']['gross']):raise ValueError
+        return proof
+    except (ValueError,TypeError,KeyError) as exc:
+        raise PaidIncomeError('Corrupt recovery paid-income allocation') from exc

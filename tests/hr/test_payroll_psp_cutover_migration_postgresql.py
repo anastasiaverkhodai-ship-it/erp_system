@@ -49,11 +49,22 @@ TABLES = ('payroll_psp_documents', 'payroll_psp_claims', 'payroll_psp_claim_revi
           'payroll_psp_monthly_decisions', 'payroll_calculation_psp_bindings',
           'payroll_minimum_wage_correction_requests', 'payroll_minimum_wage_correction_reviews',
           'payroll_income_classification_requests', 'payroll_income_classification_reviews',
-          'payroll_regulatory_artifacts')
+          'payroll_regulatory_artifacts', 'payroll_psp_recovery_evidence',
+          'payroll_psp_recovery_cases', 'payroll_psp_recovery_reviews',
+          'payroll_psp_recovery_events', 'payroll_psp_restoration_proofs',
+          'payroll_employment_expansion_requests', 'payroll_employment_expansion_reviews',
+          'payroll_personnel_reporting_facts', 'payroll_personnel_reporting_fact_reviews')
 FIXTURES = Path(__file__).parent / 'fixtures' / 'psp_pre_cutover_d4cacd4'
 HISTORICAL_COMMIT = 'd4cacd4671b388674b6b8b29392eab045754bc79'
 SERVICES = ('payroll_statutory_service', 'payroll_dated_employee_statutory',
-            'payroll_tax_policy_correction_source', 'payroll_tax_policy_correction_service')
+            'payroll_tax_policy_correction_source', 'payroll_tax_policy_correction_service',
+            'payroll_deduction_payment_guard',
+            'payroll_sick_settlement_service',
+            'payroll_disbursement_service',
+            'payroll_employee_balance_service',
+            'payroll_paid_income_calculation',
+            'payroll_paid_income_components',
+            'payroll_paid_income_service')
 HISTORY = (
     ('payroll_inputs', 'id'), ('payroll_input_salary_slices', 'id'),
     ('employee_salary_rates', 'id'), ('payroll_calculations', 'id'),
@@ -101,7 +112,7 @@ async def _schema(conn):
              p.prosecdef,p.proconfig,pg_get_functiondef(p.oid)
         FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace
        WHERE n.nspname='public' AND (p.proname LIKE 'erp_psp_%' OR p.proname LIKE 'erp_min_wage_%' OR p.proname LIKE 'erp_income_classification_%'
-         OR p.proname LIKE 'erp_regxml_%' OR p.proname='erp_income_date_classification_consistency') ORDER BY 1,2
+         OR p.proname LIKE 'erp_regxml_%' OR p.proname LIKE 'erp_reginc_%' OR p.proname='erp_income_date_classification_consistency') ORDER BY 1,2
     """))).all()]
     result['all_erp_functions'] = [tuple(row) for row in (await conn.execute(text("""
       SELECT p.proname,pg_get_function_identity_arguments(p.oid),pg_get_userbyid(p.proowner),
@@ -221,6 +232,22 @@ def _historical_python(result, line):
                 setattr(package, name, module)
                 loader.exec_module(module)
                 loaded[name] = module
+            # Financial writers must belong to this same historical application.
+            # Current recovery writers legitimately query tables absent before
+            # this cutover. Retain committed writers, never bypass SQL guards.
+            historical_functions = {}
+            for name, old_module in loaded.items():
+                for attribute, current in vars(saved[name]).items():
+                    retained = getattr(old_module, attribute, None)
+                    if (inspect.isfunction(current) and current.__module__ == saved[name].__name__
+                            and inspect.isfunction(retained)):
+                        historical_functions[id(current)] = retained
+            for name, module in list(sys.modules.items()):
+                if module is None or not name.startswith(('app.', 'test_payroll_', 'tests.hr.')):
+                    continue
+                for attribute, value in list(vars(module).items()):
+                    if id(value) in historical_functions:
+                        stack.enter_context(patch.object(module, attribute, historical_functions[id(value)]))
             stack.enter_context(patch.object(setup_module, 'calculate_payroll_statutory_result', loaded[SERVICES[0]].calculate_payroll_statutory_result))
             stack.enter_context(patch.object(setup_module, 'request_tax_policy_correction', loaded[SERVICES[3]].request_tax_policy_correction))
             stack.enter_context(patch.object(setup_module, 'apply_tax_policy_correction', loaded[SERVICES[3]].apply_tax_policy_correction))

@@ -276,3 +276,12 @@ app.include_router(payroll_minimum_wage_corrections_router, prefix="/api/v1")
 
 from app.api.v1.payroll_income_classifications import router as payroll_income_classifications_router
 app.include_router(payroll_income_classifications_router, prefix='/api/v1')
+
+from app.api.v1.payroll_psp_recovery import router as payroll_psp_recovery_router
+app.include_router(payroll_psp_recovery_router, prefix='/api/v1')
+
+from app.api.v1.payroll_employment_expansions import router as payroll_employment_expansions_router
+app.include_router(payroll_employment_expansions_router, prefix="/api/v1")
+
+from app.api.v1.payroll_personnel_reporting_facts import router as payroll_personnel_reporting_facts_router
+app.include_router(payroll_personnel_reporting_facts_router, prefix='/api/v1')
