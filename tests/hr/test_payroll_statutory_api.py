@@ -15,7 +15,11 @@ from payroll_verified_evidence_helper import verified_evidence
 from app.api.deps import get_current_user
 from app.api.v1 import payroll, payroll_statutory
 from app.core.database import get_db
-from app.models.payroll import PayrollPeriod, PayrollInput, PayrollCalculation
+from app.models.employee_salary_rate import EmployeeSalaryRate
+from app.models.payroll import (
+    PayrollPeriod, PayrollInput, PayrollCalculation, PayrollCalculationLine, PayrollInputSalarySlice,
+)
+from app.services.payroll_calculation_service import derive_gross_calculation
 from app.models.permission import Permission
 from app.models.role import Role
 from app.models.rbac import role_permissions
@@ -39,13 +43,36 @@ async def test_statutory_and_input_routes_use_real_service_contracts(employee_en
         db.add(period)
         await db.flush()
         source = PayrollInput(company_id=f['company'], payroll_period_id=period.id,
-            employment_contract_id=employment.id, created_by=f['actor'])
-        db.add(source)
+            employment_contract_id=employment.id, created_by=f['actor'],
+            scheduled_minutes=6000, worked_minutes=6000)
+        rate_row = EmployeeSalaryRate(
+            company_id=f['company'], employment_contract_id=employment.id,
+            rate_type='hourly', amount=Decimal('100'), currency_code='UAH',
+            effective_from=period.start_date, effective_to=period.end_date, created_by=f['actor'],
+        )
+        db.add_all([source, rate_row])
         await db.flush()
+        part = PayrollInputSalarySlice(
+            company_id=f['company'], payroll_input_id=source.id, salary_rate_id=rate_row.id,
+            salary_rate_type=rate_row.rate_type, salary_rate_amount=rate_row.amount,
+            currency_code=rate_row.currency_code, effective_from=period.start_date,
+            effective_to=period.end_date, scheduled_minutes=6000, worked_minutes=6000,
+        )
+        db.add(part)
+        await db.flush()
+        currency, gross, salary_lines = derive_gross_calculation(
+            period=period, payroll_input=source, salary_slices=[part],
+        )
+        assert currency == 'UAH' and gross == Decimal('10000.00') and len(salary_lines) == 1
         calc = PayrollCalculation(id=101, company_id=f['company'], payroll_period_id=period.id,
             payroll_input_id=source.id, employment_contract_id=employment.id,
-            gross_amount=Decimal('10000'), currency_code='UAH', calculated_by=f['actor'])
+            gross_amount=gross, currency_code=currency, calculated_by=f['actor'])
         db.add(calc)
+        await db.flush()
+        db.add(PayrollCalculationLine(
+            company_id=f['company'], payroll_calculation_id=calc.id, **salary_lines[0],
+        ))
+        await db.flush()
         evidence = await verified_evidence(
             db,
             company_id=f['company'],

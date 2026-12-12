@@ -1,24 +1,22 @@
-"""Two narrow E2E proofs for the two payroll tax-scope inheritance hooks.
+"""Historical 1600 UAH examples from before native PSP, including later corrections.
 
-Draft for tests/hr placement. All identities and documents are SYNTHETIC.
-No database/role/guard bypasses: existing isolated fixtures install actual SQL.
+Use the actual p13taxpol261207 child database and pinned statutory writers.
+The synthetic entitlement only checks retained arithmetic and source history.
+Current generic-claim refusal is isolated in test_payroll_tax_policy_scope_current_postgresql.
 """
 import os
 from datetime import UTC, date, datetime, time
 from decimal import Decimal as D
 
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from test_employee_foundation import employee_engine
+from payroll_historical_tax_policy_fixture import historical_tax_engine
 import test_payroll_tax_policy_corrections_postgresql as tax
-from test_payroll_tax_policy_corrections_postgresql import tax_engine
-from app.models.payroll_statutory import PayrollStatutoryResultLine as Line
 from app.models.payroll_tax import PayrollEmployeeTaxProfile as Profile
 from app.models.payroll_tax_policy_correction import PayrollCalculationTaxPolicyBinding as Binding
 from app.models.time_attendance import AttendanceRecord, WorkSchedule, WorkScheduleDay, EmploymentScheduleAssignment
-from app.services.payroll_statutory_service import calculate_payroll_statutory_result
 
 pytestmark = [pytest.mark.asyncio, pytest.mark.skipif(
     os.getenv("RUN_POSTGRES_E2E") != "1", reason="Isolated PostgreSQL required")]
@@ -30,6 +28,11 @@ async def _assert_inherited_profile(db, case, request, calculation, result):
     assert binding.scope_id == request.id
     profile = await db.scalar(select(Profile).where(
         Profile.company_id == case.company.id, Profile.correction_scope_id == request.id))
+    # Resolve the fixture's reflected line mapper while the historical
+    # context is active, including when helpers were imported earlier.
+    Line = tax.Line
+    assert "source_psp_decision_id" not in Line.__table__.c
+    assert "psp_legacy_accepted" not in tax.Result.__table__.c
     lines = list((await db.scalars(select(Line).where(
         Line.company_id == case.company.id,
         Line.payroll_statutory_result_id == result.id))).all())
@@ -40,13 +43,13 @@ async def _assert_inherited_profile(db, case, request, calculation, result):
     return lines
 
 
-async def test_public_minimum_wage_revision_inherits_reviewed_tax_policy_after_legal_reversal(tax_engine):
+async def test_public_minimum_wage_revision_inherits_reviewed_tax_policy_after_legal_reversal(historical_tax_engine):
     from app.services.accounting_reversal import reverse_journal_entry
     from app.services.payroll_accounting_service import get_payroll_accounting_journal
     from app.services.payroll_correction_source_evidence_service import capture_payroll_correction_source
     from app.services.payroll_correction_recalculation_service import recalculate_minimum_wage_correction
 
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         # Unposted original -> full new accrual permits the normal public
         # reversal path. Signed difference journals are intentionally protected.
         case = await tax._setup(db, posted=False)
@@ -77,7 +80,7 @@ async def test_public_minimum_wage_revision_inherits_reviewed_tax_policy_after_l
                     corrected_minimum_wage_context={"full_time_norm_minutes": 11040,
                         "norm_reference": "SYNTHETIC independently confirmed revised calendar"})
         new, link = await recalculate_minimum_wage_correction(db, **args)
-        result = await calculate_payroll_statutory_result(
+        result = await tax.calculate_payroll_statutory_result(
             db, company_id=case.company.id, payroll_calculation_id=new.id, actor_user_id=case.user.id)
         assert new.revision == 3 and new.gross_amount == D("22000")
         assert result.net_amount == D("17228")
@@ -85,7 +88,7 @@ async def test_public_minimum_wage_revision_inherits_reviewed_tax_policy_after_l
         await db.commit()  # Includes inherited binding and provenance guards.
         again, same_link = await recalculate_minimum_wage_correction(db, **args)
         assert (again.id, same_link.id) == (new.id, link.id)
-        assert (await calculate_payroll_statutory_result(
+        assert (await tax.calculate_payroll_statutory_result(
             db, company_id=case.company.id, payroll_calculation_id=new.id,
             actor_user_id=case.user.id)).id == result.id
         await tax._retained(db, case.company.id, before)
@@ -94,18 +97,25 @@ async def test_public_minimum_wage_revision_inherits_reviewed_tax_policy_after_l
 
 
 async def test_reviewed_attendance_revision_inherits_tax_policy_and_preserves_paid_history(
-        tax_engine, monkeypatch):
+        historical_tax_engine, monkeypatch):
     from app.schemas.payroll_attendance_correction import AttendanceCorrectionCreate
     from app.services.payroll_attendance_correction_service import (
         request_attendance_correction, apply_attendance_correction, effective_attendance_changes,
     )
     from app.services.payroll_sick_settlement_service import sick_settlement_summary
 
-    # Existing tax_engine already supplies all common source/revision guards.
-    # Install only the actual additional attendance review/immutability guards;
-    # current metadata owns table/check creation, exactly as the main fixture.
-    await tax._install_guard_migration(
-        tax_engine, "13d4a7b8c066_attendance_financial_corrections.py")
+    # Revision 066 already ran during the historical child's actual upgrade.
+    # Require both active deferred checks; installing them again is invalid.
+    async with historical_tax_engine.connect() as conn:
+        guards = (await conn.execute(text("""
+            SELECT c.relname
+              FROM pg_trigger t JOIN pg_class c ON c.oid=t.tgrelid
+              JOIN pg_namespace n ON n.oid=c.relnamespace
+             WHERE n.nspname='public' AND t.tgname='attendance_review_complete'
+               AND t.tgenabled IN ('O','A') AND t.tgdeferrable AND t.tginitdeferred
+               AND t.tgfoid='public.erp_attendance_correction_complete()'::regprocedure
+        """))).scalars().all()
+        assert sorted(guards)==["payroll_attendance_corrections","payroll_sick_correction_applications"]
     real_seed = tax._seed_identity
     day = date(2026, 9, 10)
 
@@ -136,7 +146,7 @@ async def test_reviewed_attendance_revision_inherits_tax_policy_and_preserves_pa
     # Prepare the actual historical row before inputs, finalization and first
     # payroll; do not insert/alter historical attendance after it is frozen.
     monkeypatch.setattr(tax, "_seed_identity", seed_with_original_attendance)
-    async with AsyncSession(tax_engine, expire_on_commit=False) as db:
+    async with AsyncSession(historical_tax_engine, expire_on_commit=False) as db:
         case = await tax._setup(db, paid_fraction=D(1))
         request = await tax._request(db, case)
         application = await tax._apply(db, case, request)

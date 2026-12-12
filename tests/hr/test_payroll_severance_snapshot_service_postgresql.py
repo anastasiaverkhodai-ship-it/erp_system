@@ -556,7 +556,22 @@ async def _run_severance_snapshot_service_e2e(*, exercise_financial_path=False, 
                         PayrollStatutoryResultLine.payroll_statutory_result_id == result.id,
                         PayrollStatutoryResultLine.company_id == company.id,
                     ))).all()
-                    assert {line.component: (line.base_amount, line.amount) for line in tax_lines} == {
+                    # A dated salary and a severance payment have separate
+                    # attributions even when their tax rates coincide.
+                    from collections import defaultdict
+                    by_component = defaultdict(list)
+                    for line in tax_lines:
+                        by_component[line.component].append((line.base_amount, line.amount))
+                    assert {key: sorted(pairs) for key, pairs in by_component.items()} == {
+                        "personal_income_tax": [(Decimal("1040"), Decimal("187.20")),
+                                                (Decimal("12000"), Decimal("2160"))],
+                        "military_levy": [(Decimal("1040"), Decimal("52")),
+                                          (Decimal("12000"), Decimal("600"))],
+                        "unified_social_contribution": [(Decimal("0"), Decimal("0")),
+                                                        (Decimal("1040"), Decimal("228.80"))],
+                    }
+                    assert {key: (sum(a for a, _ in pairs), sum(b for _, b in pairs))
+                            for key, pairs in by_component.items()} == {
                         "personal_income_tax": (Decimal("13040.00"), Decimal("2347.20")),
                         "military_levy": (Decimal("13040.00"), Decimal("652.00")),
                         "unified_social_contribution": (Decimal("1040.00"), Decimal("228.80")),

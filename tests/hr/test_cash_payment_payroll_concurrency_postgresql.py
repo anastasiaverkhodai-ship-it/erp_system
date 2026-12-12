@@ -11,6 +11,7 @@ from decimal import Decimal
 from uuid import uuid4
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
@@ -124,13 +125,11 @@ def required_values(model, overrides):
 
 
 @pytest.mark.asyncio
-async def test_payment_blocks_concurrent_payroll_overdraft():
+@pytest.mark.parametrize("migrated_evidence_engine", ["cash_financial"], indirect=True)
+async def test_payment_blocks_concurrent_payroll_overdraft(migrated_evidence_engine):
     assert os.getenv("RUN_POSTGRES_E2E") == "1"
 
-    engine = create_async_engine(
-        postgres_url(),
-        pool_pre_ping=True,
-    )
+    engine = migrated_evidence_engine
     Session = async_sessionmaker(
         engine,
         class_=AsyncSession,

@@ -116,11 +116,7 @@ async def test_uncovered_midmonth_statutory_rate_fail_closed(
                     PayrollStatutoryValidationError,
                     PayrollStatutoryNotFoundError,
                 ),
-                match=(
-                    "dated allocation|dated income allocation|"
-                    "no statutory rate applies|rate changes|"
-                    "rate change"
-                ),
+                match="no statutory rate applies on 2026-09-01",
             ):
                 await calculate(
                     db, company, user, calculations[target_index]
@@ -195,7 +191,8 @@ async def test_invalid_employee_calculation_has_no_partial_tax_result(
 
             with pytest.raises(
                 PayrollStatutoryValidationError,
-                match="UAH|correction is not linked",
+                match=("Dated employee taxation requires UAH" if invalid_case == "currency"
+                       else "COMPLETE_EMPLOYEE_MONTH_REQUIRED"),
             ):
                 await calculate(
                     db, company, user, changed

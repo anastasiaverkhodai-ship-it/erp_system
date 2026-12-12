@@ -9,7 +9,8 @@ import os
 import pytest
 from sqlalchemy import select, func, exists, and_, text
 
-from app.core.database import AsyncSessionLocal
+from sqlalchemy.ext.asyncio import async_sessionmaker
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from app.models.cash_desk import CashDesk
 from app.models.journal_entry import JournalEntry
 from app.models.payment import Payment
@@ -20,11 +21,12 @@ from app.models.payroll_disbursement import (
 )
 
 
+@pytest.mark.parametrize("migrated_evidence_engine", ["cash_inventory"], indirect=True)
 @pytest.mark.asyncio
-async def test_legacy_cash_enforcement_readiness_inventory():
+async def test_legacy_cash_enforcement_readiness_inventory(migrated_evidence_engine):
     assert os.getenv("RUN_POSTGRES_E2E") == "1"
 
-    async with AsyncSessionLocal() as db:
+    async with async_sessionmaker(migrated_evidence_engine)() as db:
         name = await db.scalar(
             text("SELECT current_database()")
         )

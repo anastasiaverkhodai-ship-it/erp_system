@@ -8,7 +8,7 @@ from sqlalchemy import select,text
 from sqlalchemy.ext.asyncio import AsyncSession
 from test_employee_foundation import employee_engine
 from test_payroll_average_history import seed
-from test_payroll_average_classification import month
+from payroll_sick_history_salary_fixture import sick_history_month
 from test_payroll_insurance_absence_classification_postgresql import REASONS
 from test_payroll_short_insurance_earnings_postgresql import document
 from app.models.user import User
@@ -29,7 +29,8 @@ async def reference_setup(db,kind='social',reason='maternity_leave'):
     absence=LeaveRequest(company_id=company.id,employment_contract_id=contract.id,leave_type=kind,
         start_date=date(2026,8,1),end_date=date(2026,8,4),status='approved',requested_by=user.id,approved_by=user.id,approved_at=datetime.now(UTC))
     db.add_all([reviewer,absence]);await db.flush()
-    _,calc=await month(db,company,user,contract,3100)
+    _,calc=await sick_history_month(db,company,user,contract,salary_only=True)
+    assert calc.gross_amount==D('3100.00')
     for component,rate in [(Component.PERSONAL_INCOME_TAX,D('.18')),(Component.MILITARY_LEVY,D('.05')),(Component.UNIFIED_SOCIAL_CONTRIBUTION,D('.22'))]:
         await create_statutory_rate(db,company_id=company.id,component=component,rate=rate,effective_from=date(2026,1,1),effective_to=None,actor_user_id=user.id)
     await calculate_payroll_statutory_result(db,company_id=company.id,payroll_calculation_id=calc.id,actor_user_id=user.id)

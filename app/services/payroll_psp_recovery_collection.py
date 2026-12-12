@@ -88,6 +88,10 @@ async def _settlement_records(db,*,company_id,calc,ids,on):
     reserved+=cash+withheld;competing+=withheld
     if kind=='payment':cash_reserved+=cash
    proof.append({'kind':kind,'row':snapshot_row(row),'journal':snapshot_row(journal) if journal else None,'reversal':snapshot_row(reversal) if reversal else None,'active':bool(active)})
+ # The original V1 partial payment already consumed this advance. Replay
+ # the same component order before deriving a residual for the recovery.
+ if {item['kind'] for item in proof if item['active']} == {'advance', 'payment'}:
+  proof.sort(key=lambda item: item['kind'] != 'advance')
  from app.services.payroll_sick_settlement_service import available_return_credit
  credit=await available_return_credit(db,company_id=company_id,calculation_ids=ids,kind='employee',from_date=on)
  return reserved-credit,cash_reserved,competing,proof,credit

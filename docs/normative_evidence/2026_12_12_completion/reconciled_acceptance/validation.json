@@ -1,0 +1,2402 @@
+{
+  "scope": "Phase 13.15, observed HR cases across snapshots; no full-head certification",
+  "method": "Latest exact JUnit classname::name by verified suite start timestamp UTC, then case-file mtime_ns, then stage label and source order. Collection errors tracked separately. Module observed means at least one test, not exhaustive coverage.",
+  "input_stages": 69,
+  "source_inventory_sha256": "201fb2684d10253cedc2b8ae1123c9eac2bea69fbae859439afb6b71924e78a7",
+  "evidence_manifest_sha256": "459da6e50b8c4add18b502261d2dc1a0530cc0f2b38642f71b0dc35e90c4eb45",
+  "raw_counts": {
+    "PASS": 11840,
+    "FAIL": 52,
+    "ERROR": 4,
+    "SKIP": 0
+  },
+  "raw_records": 11896,
+  "latest_counts": {
+    "PASS": 5742,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "unique_case_ids": 5742,
+  "latest_nonpass": [],
+  "failed_then_passed": 51,
+  "latest_test_file_hash_vs_inventory": {
+    "MATCH": 1341,
+    "UNKNOWN": 4360,
+    "DIFFERENT": 41
+  },
+  "nonmatching_test_modules": [
+    "tests/hr/test_payroll_accounting_postgresql.py",
+    "tests/hr/test_payroll_insurance_reference_absences_postgresql.py",
+    "tests/hr/test_payroll_multiline_sick_history_postgresql.py",
+    "tests/hr/test_payroll_regulatory_correction_snapshot_store_postgresql.py",
+    "tests/hr/test_payroll_severance_multiline_postgresql.py",
+    "tests/hr/test_payroll_severance_settlement_postgresql.py",
+    "tests/hr/test_payroll_severance_snapshot_service_postgresql.py",
+    "tests/hr/test_payroll_sick_application_postgresql.py",
+    "tests/hr/test_payroll_sick_erp_history.py",
+    "tests/hr/test_payroll_tax_policy_scope_inheritance_postgresql.py",
+    "tests/hr/test_payroll_tax_rules_postgresql.py",
+    "tests/hr/test_payroll_termination_severance_full_service_postgresql.py"
+  ],
+  "collection_issues": [
+    {
+      "module": "tests/hr/test_payroll_regulatory_personnel_snapshot_postgresql.py",
+      "status": "ERROR",
+      "stage": "prior_employer_snapshots_20261212_01",
+      "id_sha256": "75a9c6a11e6e31b7d6fdfb27eb324f9679faf32b1a4bb5941f7e75159647301b",
+      "later_case_stage": "forms_01"
+    }
+  ],
+  "collection_issues_without_later_case_stage": 0,
+  "expected_modules": 658,
+  "observed_modules": 658,
+  "missing_modules": [],
+  "unexpected_modules": [],
+  "unknown_labels": [],
+  "stage_warnings": {},
+  "junit_tests_minus_case_elements": 112,
+  "stages": [
+    {
+      "label": "recovery_runtime_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "b54f1afba25092f6f33909f8f524bab8058ebb5a1ad5ba31220a3570fc8ebd7b",
+        "test_cases.json": "0c3eebab67ae8c6a81767bfdae40313c3007c13fcf3dd766a71e1111b2804f74",
+        "recovery_runtime_20261212_01.xml": "8a0cf3752e147ab0ab9f2bc6bb8644499e855e08bc4756fb5c9de1657d4be96c"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "1ad8403903f2287f6c996bdb41ae801cbe060001",
+      "junit_started_utc": "2026-12-12T20:47:21.208335+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797108447775335252,
+      "mtime_utc": "2026-12-12T20:47:27.775335+00:00",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "recovery_runtime_20261212_02",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "67890cb81aab76308fc98982f269048c2db3aac4bed779bd1f89235b5c5c98f1",
+        "test_cases.json": "e2ecc875068781f8272295ac1527a6d6f5570bd1f7da3fc979741478b4fed6d5",
+        "recovery_runtime_20261212_02.xml": "3c70d6c5424326c665ab84c8c65db20af81c896d08d1a8635f4017fd8e9c3a8d"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "1ad8403903f2287f6c996bdb41ae801cbe060001",
+      "junit_started_utc": "2026-12-12T20:47:47.281291+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797108473554813529,
+      "mtime_utc": "2026-12-12T20:47:53.554813+00:00",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "recovery_combined_clean_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "dc437de738cbc234a6075bfb24956ad5d0795db9c66b4a0d8a6b26483928bdcb",
+        "test_cases.json": "87f85d61bb65ed94ba4ecf770a92d9693836a1da5f4c79d9b36b9834329ea6fb",
+        "recovery_combined_clean_20261212_01.xml": "92c40888244b38c0925c1162b697487e655c390b739b7d8f0921d5e9e9a9fb61"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "1ad8403903f2287f6c996bdb41ae801cbe060001",
+      "junit_started_utc": "2026-12-12T20:48:16.214474+00:00",
+      "junit_totals": {
+        "tests": 343,
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797108852743591258,
+      "mtime_utc": "2026-12-12T20:54:12.743591+00:00",
+      "counts": {
+        "PASS": 342,
+        "FAIL": 0,
+        "ERROR": 1,
+        "SKIP": 0
+      },
+      "case_records": 343,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "recovery_batch_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "cba370778d643181dfcc0ac196e35e1603602eb6c0db057eab5997138c31eff5",
+        "test_cases.json": "3c4eb204da1dc7a5e70e3261a6e54dee4b9ba62c780c2d8c14558024656e83af",
+        "recovery_batch_20261212_01.xml": "63fa830a143ede6d2d0e06e406cf08c92e4ed205a9dd5267e63f860aa6289572"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "1ad8403903f2287f6c996bdb41ae801cbe060001",
+      "junit_started_utc": "2026-12-12T20:53:56.492736+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797108852729647781,
+      "mtime_utc": "2026-12-12T20:54:12.729648+00:00",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "ERROR": 1,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "recovery_combined_tail_20261212_02",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "6d7e0027359945204238e8ca417c8dbb36f48b23ba9d4c5c1197ddfed9485156",
+        "test_cases.json": "75ce112d0eb25e8cc757a648f5bf2d9e1284e0d269c6988554e128a4d7f96b4a",
+        "recovery_combined_tail_20261212_02.xml": "cb3064997f7c288f9d4e80fd9cdc1aad25f8c388bcdbb6ee940a96cbe307d991"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "1ad8403903f2287f6c996bdb41ae801cbe060001",
+      "junit_started_utc": "2026-12-12T20:54:38.613088+00:00",
+      "junit_totals": {
+        "tests": 64,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797109003278844345,
+      "mtime_utc": "2026-12-12T20:56:43.278844+00:00",
+      "counts": {
+        "PASS": 64,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 64,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "combined_extensions_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "13be1f28357ae92080c7867d5245acf7d019ff69cf64531788a797ce995a134c",
+        "test_cases.json": "31e41cef3030d1fb4fd67f28da692fd516dd4ab0cae12b1635b23789d4796c47",
+        "combined_extensions_20261212_01.xml": "2e197973f3138882b1f295d92e0c86d358ff891b526cd0b24d39d68a07a08a40"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "6c397605f7dcc0ef9736b7067fa02841e08fb022",
+      "junit_started_utc": "2026-12-12T20:58:09.279563+00:00",
+      "junit_totals": {
+        "tests": 131,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797109191581421854,
+      "mtime_utc": "2026-12-12T20:59:51.581422+00:00",
+      "counts": {
+        "PASS": 130,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 131,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "combined_extensions_tail_20261212_02",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "e65b192202a9ff3267c39aa908f9bc2016eed2bc8c3a97a0d9d22c814bd5da13",
+        "test_cases.json": "a60754f7ee107613ddbdf618042262117861b4b0390a9059107e7c970a3fb1d0",
+        "combined_extensions_tail_20261212_02.xml": "98cb092f8f545572590a91186d56a89327b668f4571950a4797de947cb34b9d4"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "6c397605f7dcc0ef9736b7067fa02841e08fb022",
+      "junit_started_utc": "2026-12-12T21:00:25.066509+00:00",
+      "junit_totals": {
+        "tests": 284,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 28,
+      "mtime_ns": 1797109591054240733,
+      "mtime_utc": "2026-12-12T21:06:31.054241+00:00",
+      "counts": {
+        "PASS": 256,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 256,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "advance_annual_integration_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "40b73875b1108f910900a0d0984514c8ee3dfb24775742971a89edf2add7c4c6",
+        "test_cases.json": "f9fd7e755216b72a3048116dcd5fcd839f6f6b247a61cc8ad899c96451f0343f",
+        "advance_annual_integration_20261212_01.xml": "cbb10805f6d338356485b948a272661679e9cd5e176e9b5e5f357bf3f2ce8f04"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "876cc08b52091effad1e4ecf7f82df8c1e1a6158",
+      "junit_started_utc": "2026-12-12T21:07:23.516291+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797109654939171095,
+      "mtime_utc": "2026-12-12T21:07:34.939171+00:00",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "advance_annual_integration_20261212_02",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "4c9f7e7e32fb8785aab74dc0f952734bcc8a8476ccc25bce0519f208891129b5",
+        "test_cases.json": "f9fd7e755216b72a3048116dcd5fcd839f6f6b247a61cc8ad899c96451f0343f",
+        "advance_annual_integration_20261212_02.xml": "f60abae4d51ac9bcdae41862f2f166804f03d494ed80315dc4b263ae42cd9a5b"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "876cc08b52091effad1e4ecf7f82df8c1e1a6158",
+      "junit_started_utc": "2026-12-12T21:08:11.098829+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797109704800241473,
+      "mtime_utc": "2026-12-12T21:08:24.800241+00:00",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "advance_annual_integration_20261212_03",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "a7ae3b361cc4125fdefbf623cf7ea9b94b64c59a44414a7eea628f98d1fc6b39",
+        "test_cases.json": "4b0532834f7bd499cb4ef935a229489e29a47d7c9204e318ebc7f466cbb26e27",
+        "advance_annual_integration_20261212_03.xml": "4cb932588347a6f9715de0ebd2aa632a64d6a79a00349f83813620d07cc04bf1"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "876cc08b52091effad1e4ecf7f82df8c1e1a6158",
+      "junit_started_utc": "2026-12-12T21:08:51.730215+00:00",
+      "junit_totals": {
+        "tests": 123,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797109960826987000,
+      "mtime_utc": "2026-12-12T21:12:40.826987+00:00",
+      "counts": {
+        "PASS": 122,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 123,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "recovery_history_forms_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "72d5ea33ec30fdd2d292dec1518be763508ffb699e1dc9c6ece679d1a43f5543",
+        "test_cases.json": "8e9647bb7d6d74d76e39a7bbaa9f26a499a53663afe7a7fff4976b1369a50d3a",
+        "recovery_history_forms_20261212_01.xml": "658feaea747521006c5bd8d9329f1406adc919debea95da8053265e1c61c5c21"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "876cc08b52091effad1e4ecf7f82df8c1e1a6158",
+      "junit_started_utc": "2026-12-12T21:12:57.278193+00:00",
+      "junit_totals": {
+        "tests": 192,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797110147679728184,
+      "mtime_utc": "2026-12-12T21:15:47.679728+00:00",
+      "counts": {
+        "PASS": 192,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 192,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "prior_employer_snapshots_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "17c5dcd4020fa769ad0d7cbf262d74f2e76960147ee52dd3adac05cffff4794b",
+        "test_cases.json": "7e2d345e43f269b729ceb9e4d4d903dcdf2d41f1ce1cd99ca3cffdd2102fccad",
+        "prior_employer_snapshots_20261212_01.xml": "7f7db0c97621343929691178fe0baa1a0461570a9b3f6451b8cbd665427d641f"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "f940b8a592a26c9f398a77c2ff8307178a64a9cb",
+      "junit_started_utc": "2026-12-12T21:17:14.595539+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 1,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797110239115152763,
+      "mtime_utc": "2026-12-12T21:17:19.115153+00:00",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "ERROR": 1,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "prior_employer_snapshots_20261212_02",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "1f0b5150cc469071e55c1d5ca0287f8fc0005fd41ebbfac02b99795cb1ea9630",
+        "test_cases.json": "445c60a8526e9033d06de030a1bafd10261fdf9cb2dbf8b444512d6356442b57",
+        "prior_employer_snapshots_20261212_02.xml": "6f9157f76cc88b29515d7c8186643ebc88bb83bdf012151af24b43d601ad913d"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "f940b8a592a26c9f398a77c2ff8307178a64a9cb",
+      "junit_started_utc": "2026-12-12T21:18:05.424589+00:00",
+      "junit_totals": {
+        "tests": 338,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 28,
+      "mtime_ns": 1797110836883079192,
+      "mtime_utc": "2026-12-12T21:27:16.883079+00:00",
+      "counts": {
+        "PASS": 310,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 310,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "activity_xml_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "92d889da13b27c6a8f5bc90826f9abaa7867f5d2c2a8dff9bb72a3d5036414ec",
+        "test_cases.json": "6fc13d1a0dbddd00d7962822e82a4e7df304a5545c0c7f91099e132e6d6b85c5",
+        "activity_xml_20261212_01.xml": "e39f45f1fcd97a584e03b2af84c4cae47d5b7043a0db209aed0a4ae60618a69e"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "f940b8a592a26c9f398a77c2ff8307178a64a9cb",
+      "junit_started_utc": "2026-12-12T21:28:09.070922+00:00",
+      "junit_totals": {
+        "tests": 126,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797110954089396758,
+      "mtime_utc": "2026-12-12T21:29:14.089397+00:00",
+      "counts": {
+        "PASS": 126,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 126,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "medical_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "bc0a07cb33e8aa611a423df2d66f5e414dce8498d87fab449f981f94f5bf0b06",
+        "cases.json": "a4d7dfa2f62dbb2b58c8641c7354b02382dede4d8e0c7f8fc0db5533891d5205",
+        "suite.xml": "ac212fe3ff527e47795fadbd4632ff1fc3563fccc2cc6cdbba5b756bdcc845bd"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "head": "p13xmlmeta261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T21:31:16.255135+00:00",
+      "junit_totals": {
+        "tests": 27,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797111139069221676,
+      "mtime_utc": "2026-12-12T21:32:19.069222+00:00",
+      "counts": {
+        "PASS": 23,
+        "FAIL": 4,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 27,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13xmlmeta261212"
+    },
+    {
+      "label": "tax_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "da061b379468098779847e9a39d74a6396d500fcb6a3b9faf27909bacc6441c6",
+        "cases.json": "4513e3ca752e882b31412cf6e45597dbe991720510778899cfe68856032d558e",
+        "suite.xml": "b1f19f384c4b5d1f3e9965a1571417a8f43a68dc6faadd7c067374f83491345a"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "head": "p13xmlmeta261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T21:31:22.195525+00:00",
+      "junit_totals": {
+        "tests": 83,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797111505480903306,
+      "mtime_utc": "2026-12-12T21:38:25.480903+00:00",
+      "counts": {
+        "PASS": 79,
+        "FAIL": 4,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 83,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13xmlmeta261212"
+    },
+    {
+      "label": "forms_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "48320aedb1d6ed315cf55a2abc548421a798586e08a551872170fc91d0460701",
+        "cases.json": "a771750fe4996c5d1ad798adfbc377bf64a565f56320568849ca8482be522572",
+        "suite.xml": "f7e331360d8deb0e0c470b56942e21f0a60c3329bbea835a321635d8b78a97fa"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "head": "p13xmlmeta261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T21:31:25.812552+00:00",
+      "junit_totals": {
+        "tests": 225,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114078883128698,
+      "mtime_utc": "2026-12-12T22:21:18.883129+00:00",
+      "counts": {
+        "PASS": 222,
+        "FAIL": 3,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 225,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13xmlmeta261212"
+    },
+    {
+      "label": "hr_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "642807c9cb713fae25c899d716142a5240a8417062fe0ecba3e73585efface94",
+        "cases.json": "8133fd3b486bc5ee2c5db67f5327857333e20dfce44cfd8ad2c658bf7b83d897",
+        "suite.xml": "a6a09e52605eae32dc45eb4900dacfd043a647a079b111f3962895bc769a64db"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "head": "p13xmlmeta261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T21:31:32.623165+00:00",
+      "junit_totals": {
+        "tests": 31,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797111185936608938,
+      "mtime_utc": "2026-12-12T21:33:05.936609+00:00",
+      "counts": {
+        "PASS": 27,
+        "FAIL": 4,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 31,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13xmlmeta261212"
+    },
+    {
+      "label": "medical_02",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "093ba9b46906f8ab24b188073aa9dfc7677860a21b9c966892bac0a9a50bab79",
+        "cases.json": "5df56ccfdd8e4e5795a7ebe3ea41e8d2f495e898c05895846da771579fb88d95",
+        "suite.xml": "066634054bdc42160b107dccc702dc2cad4502a003daf48da85217e755adb79a"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "head": "p13xmlmeta261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T21:33:28.785607+00:00",
+      "junit_totals": {
+        "tests": 171,
+        "failures": 3,
+        "errors": 1,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114007442200862,
+      "mtime_utc": "2026-12-12T22:20:07.442201+00:00",
+      "counts": {
+        "PASS": 167,
+        "FAIL": 3,
+        "ERROR": 1,
+        "SKIP": 0
+      },
+      "case_records": 171,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13xmlmeta261212"
+    },
+    {
+      "label": "roundtrip_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "bda91773624f82915315cd217430fb02156eb5df4d98cae9682a0456acc9be0d",
+        "cases.json": "db4b47e74b3fb45990603344e84a5044afbae6a7dba0b1dfe733409a8e73d16a",
+        "suite.xml": "22a7c747106092fc82ee2075374f0b4e0369c597594bb1e0324dfb77eb621c6d"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "head": "p13xmlmeta261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T21:34:52.364773+00:00",
+      "junit_totals": {
+        "tests": 8,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797111346189575397,
+      "mtime_utc": "2026-12-12T21:35:46.189575+00:00",
+      "counts": {
+        "PASS": 6,
+        "FAIL": 2,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 8,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13xmlmeta261212"
+    },
+    {
+      "label": "multirevision_reporting_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "e5151e1b5ad449fcde8fd6c9dc57fa6f1bcc3e55dc31f1f08b8c93e48073c980",
+        "test_cases.json": "768b49c61826734db6526d60dbf5ed4ef6c955f23ec70867597e2d73f70b84d5",
+        "multirevision_reporting_20261212_01.xml": "94e7f3715227736a4a9aef85bef63d29b594cc9169cac3ae2ad8aeb812e58a9a"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "f940b8a592a26c9f398a77c2ff8307178a64a9cb",
+      "junit_started_utc": "2026-12-12T21:35:10.136267+00:00",
+      "junit_totals": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797111365577646404,
+      "mtime_utc": "2026-12-12T21:36:05.577646+00:00",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 2,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "receipt_access",
+      "kind": "junit",
+      "sha256": {
+        "access.xml": "6af2e40213715c2cc351fd550a5075bd3a2edaf138fd473025dac3df6007f024"
+      },
+      "warnings": [],
+      "junit_started_utc": "2026-12-12T21:35:56.627655+00:00",
+      "junit_totals": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797111356952228120,
+      "mtime_utc": "2026-12-12T21:35:56.952228+00:00",
+      "counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 9,
+      "repeat_ids_within_stage": 0
+    },
+    {
+      "label": "receipt_lock",
+      "kind": "junit",
+      "sha256": {
+        "lock.xml": "01c0df2a11753851f4503c7f2ac270ede08cb38de2728ecdb13052ea0ff29675"
+      },
+      "warnings": [],
+      "junit_started_utc": "2026-12-12T21:36:01.622401+00:00",
+      "junit_totals": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797111361902310011,
+      "mtime_utc": "2026-12-12T21:36:01.902310+00:00",
+      "counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 9,
+      "repeat_ids_within_stage": 0
+    },
+    {
+      "label": "receipt_reader",
+      "kind": "junit",
+      "sha256": {
+        "reader.xml": "3abf609107f5b2471b439e89fa892095e4ba4f882b6c65ec8276c1a9b4ec9a7e"
+      },
+      "warnings": [],
+      "junit_started_utc": "2026-12-12T21:36:05.071168+00:00",
+      "junit_totals": {
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797111365428542762,
+      "mtime_utc": "2026-12-12T21:36:05.428543+00:00",
+      "counts": {
+        "PASS": 13,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 13,
+      "repeat_ids_within_stage": 0
+    },
+    {
+      "label": "receipt_jwt",
+      "kind": "junit",
+      "sha256": {
+        "jwt.xml": "776382495bbb7bb30dbc79d39990b1d13d2e91bc79adaec269758c909d4abcd5"
+      },
+      "warnings": [],
+      "junit_started_utc": "2026-12-12T21:36:06.849713+00:00",
+      "junit_totals": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797111368250576005,
+      "mtime_utc": "2026-12-12T21:36:08.250576+00:00",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 2,
+      "repeat_ids_within_stage": 0
+    },
+    {
+      "label": "roundtrip_02",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "0a8f3bfc8535f0723d0e126a332c83802775b9b0153adccea40b8e319e9d19ed",
+        "cases.json": "2c28ac3446893f4f3282bcf7ff09c58ceeb852f99b352189ae819fd41bb7a76a",
+        "suite.xml": "5b922dae09d24f0cf08fe6dd19446510ead14a552c438acc683b47692fb4af77"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "head": "p13xmlmeta261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T21:36:38.540347+00:00",
+      "junit_totals": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797111411492745616,
+      "mtime_utc": "2026-12-12T21:36:51.492746+00:00",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 2,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13xmlmeta261212"
+    },
+    {
+      "label": "correction_concurrency_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "a4b156ebb20e8e088c0b34207ee8d43aec0630f35e5b2b5519e1c5f75d90acde",
+        "test_cases.json": "79278e9699ac98b8f59522ec433a929da4baf93788ac0dc2bc7b0f81ba0c6764",
+        "correction_concurrency_20261212_01.xml": "5a89016cad1435958c8ff3fe24785a6ecb03ecb7b8c2c5b8120f665f1e096088"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "f940b8a592a26c9f398a77c2ff8307178a64a9cb",
+      "junit_started_utc": "2026-12-12T21:36:45.774591+00:00",
+      "junit_totals": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797111624960121872,
+      "mtime_utc": "2026-12-12T21:40:24.960122+00:00",
+      "counts": {
+        "PASS": 16,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 16,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "hr_02",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "6849de313c0d6ce4c050b046bb32212333eaf482926bfdcee039315ed2ca600e",
+        "cases.json": "584eb2407d47c1b2f62482a4fbfab8ab4c261a2ac84a8cc1ed2154ffe4ebe598",
+        "suite.xml": "45bbe8e84184025facb5b07f3dec7b27c35b705f0c66e13a7ab889d7affdf6ec"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "head": "p13xmlmeta261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T21:36:48.933173+00:00",
+      "junit_totals": {
+        "tests": 39,
+        "failures": 4,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797111582299906790,
+      "mtime_utc": "2026-12-12T21:39:42.299907+00:00",
+      "counts": {
+        "PASS": 35,
+        "FAIL": 4,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 39,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13xmlmeta261212"
+    },
+    {
+      "label": "mixed_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "4ed690b0a727ef2072a1fa9a2991bc2d5a6a7adbdd250f135327563904da78ae",
+        "cases.json": "ee00c68da542a3d52ef210f22f0dec3628f46b8241650d8ae2c01ee4a2a5dbd0",
+        "suite.xml": "6a15decfcf4bb0c02470fc63a078811a16feb3609f3ecb570aa64d5fd1ba57f2"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T21:37:23.489812+00:00",
+      "junit_totals": {
+        "tests": 31,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797113943772532270,
+      "mtime_utc": "2026-12-12T22:19:03.772532+00:00",
+      "counts": {
+        "PASS": 31,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 31,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "month_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "dd250e82280cc7c0d42005c42307ebc685afae89cf12a08192a3bdcf78b96a9f",
+        "cases.json": "3de03b4fb69a055a4206d811e225b85140ed4e890db6724c5d6fa30d0ff109b5",
+        "suite.xml": "6bfb6b26084764159037b0ddada092916aa91457570c2dd5f54ae9fd1c049ab3"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T21:38:45.307390+00:00",
+      "junit_totals": {
+        "tests": 48,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797113972295170682,
+      "mtime_utc": "2026-12-12T22:19:32.295171+00:00",
+      "counts": {
+        "PASS": 48,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 48,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "paid_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "9919f1c7a8a43f07a411776e9e14ef03c25bd46b516322e7bfc4e06177e20360",
+        "cases.json": "cd3301e77069ac83ee359c2de92dae9d8c92d99f0ccbf6c654b887ba8a2211aa",
+        "suite.xml": "e67493b1f73641622a6b5df4b2814beb757f38e1a5f3e9ffc2080910b397e415"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T21:39:51.896375+00:00",
+      "junit_totals": {
+        "tests": 36,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114006891241190,
+      "mtime_utc": "2026-12-12T22:20:06.891241+00:00",
+      "counts": {
+        "PASS": 36,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 36,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "snapshot_financial_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "4c5222647c924e263c22a9860e2bad814743b4abbc8a7ec30b6d67511243737b",
+        "test_cases.json": "564b384dc05d5514a35b8e03668f64e018b5187abdee8572a40a0cdd9ad0213c",
+        "snapshot_financial_20261212_01.xml": "a50bf814b9e3addd7b14d6e49faa1e433edb3f6c37c1486d48f4702548a69f03"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "f940b8a592a26c9f398a77c2ff8307178a64a9cb",
+      "junit_started_utc": "2026-12-12T22:18:51.955030+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797113952549997588,
+      "mtime_utc": "2026-12-12T22:19:12.549998+00:00",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "sickcase_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "2d22b812f78480f798988a419a969320bf23600db1f4225919d8c50ed42f6805",
+        "cases.json": "6e8e0801772d41bf2936c88a5c5a512df7db3171c5f38f554b0d098391aec9bb",
+        "suite.xml": "cf9ab8a781f7561e5e463c59f1f8b4f133efef2f61ec328c5b160660ab11cced"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T22:19:28.459200+00:00",
+      "junit_totals": {
+        "tests": 15,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797113984649936944,
+      "mtime_utc": "2026-12-12T22:19:44.649937+00:00",
+      "counts": {
+        "PASS": 14,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 15,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "follow_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "eb95cb09b77ff356e9d6d7cd84f1e08646a617feee6683511605c7348c39a7a0",
+        "cases.json": "2f656c821d30ddfec1a7dc30161f0fd51987671d0e98b98136a1111a843e3f91",
+        "suite.xml": "aaeec258340b302719bd82994c6283844585adb82d7396fc77d571711aa19014"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T22:21:35.425513+00:00",
+      "junit_totals": {
+        "tests": 68,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114275099134366,
+      "mtime_utc": "2026-12-12T22:24:35.099134+00:00",
+      "counts": {
+        "PASS": 68,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 68,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "follow_tax_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "88c920df3216d38d0d72fcba612ee57b18b96a230c2a93a17fceeb98b312babe",
+        "cases.json": "04c5dfa066b29a34a5482987f9d6cbacf9af0f12b31f232ce0ab322da0ab26d5",
+        "suite.xml": "286eb91869aac86c8ec516cb4461e308fb5a50fe46473c60f255fbff16a7bb85"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T22:21:39.375140+00:00",
+      "junit_totals": {
+        "tests": 175,
+        "failures": 3,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114540747539410,
+      "mtime_utc": "2026-12-12T22:29:00.747540+00:00",
+      "counts": {
+        "PASS": 172,
+        "FAIL": 3,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 175,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "follow_med_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "d1ff3a069e088468eac21f7e705dbf3cdce896ff6314338fdf6523e42f495a24",
+        "cases.json": "9adead01d42d5e1ad676d833fdf84752907a04ab3125138455c4f5093be61b0a",
+        "suite.xml": "3e40269a6215b0091855f5a56e4bb0a22692b690fb79b44c24a5436364c533b8"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T22:21:43.574915+00:00",
+      "junit_totals": {
+        "tests": 60,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114258883758112,
+      "mtime_utc": "2026-12-12T22:24:18.883758+00:00",
+      "counts": {
+        "PASS": 60,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 60,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "external_period_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "190aed97c03ffd56877f26323a4edc928772493b6bd76a365f86049697490b89",
+        "test_cases.json": "462ced590a174100e27bf1c71fe422203c7766a5a46b7b02f3e128e8a9fa1eed",
+        "external_period_20261212_01.xml": "6f6f610b3649667428ab09fa11181109ea56aa7daae3896d33503f69f80cb633"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:21:47.645789+00:00",
+      "junit_totals": {
+        "tests": 96,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114271015860221,
+      "mtime_utc": "2026-12-12T22:24:31.015860+00:00",
+      "counts": {
+        "PASS": 96,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 96,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "sourcefix_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "6c567ae8dae977cbbb8c5d74bb2e9314016d49afee305250e5e4cf5e47c8aa7d",
+        "cases.json": "ce1e22fef58862c76b8e68ed2c8165b971d8c26998055f8ac60e4aa9d74f8c3a",
+        "suite.xml": "73b9ead341ce88db3a782be9d156cc4291e9ecbc6691f9de99d2093df7f25af4"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T22:22:53.626457+00:00",
+      "junit_totals": {
+        "tests": 13,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114258545920499,
+      "mtime_utc": "2026-12-12T22:24:18.545921+00:00",
+      "counts": {
+        "PASS": 13,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 13,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "offline_03",
+      "kind": "junit",
+      "sha256": {
+        "offline_03.xml": "1d4332f546892b9c48b53620ee55c070f0e328e6a0356a6b666d0ecca66e9968"
+      },
+      "warnings": [],
+      "junit_started_utc": "2026-12-12T22:23:04.392214+00:00",
+      "junit_totals": {
+        "tests": 4331,
+        "failures": 10,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 28,
+      "mtime_ns": 1797114252545234357,
+      "mtime_utc": "2026-12-12T22:24:12.545234+00:00",
+      "counts": {
+        "PASS": 4293,
+        "FAIL": 10,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 4303,
+      "repeat_ids_within_stage": 0
+    },
+    {
+      "label": "rolefinal_01",
+      "kind": "junit",
+      "sha256": {
+        "roles.xml": "ee83d9d3fc0f0b82cc4943f904660c013275b596da2e6de433bbbf7950a8db65"
+      },
+      "warnings": [],
+      "junit_started_utc": "2026-12-12T22:24:09.374602+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114249893245511,
+      "mtime_utc": "2026-12-12T22:24:09.893245+00:00",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0
+    },
+    {
+      "label": "insurance_migrations_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "4e0e8c05e784ca1d559e714384bcab11eea97ef6dca1469c7feccffe93a84ee3",
+        "test_cases.json": "6b1f11ebbdb9aadf13867b424697bbe0ad8a26e109a255a4b10d3f476e194160",
+        "insurance_migrations_20261212_01.xml": "316ca79dead13d7e9f76d19dda83f479967e2a50ff5e87cf65476ccdf0460688"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:24:46.737206+00:00",
+      "junit_totals": {
+        "tests": 24,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114320735624035,
+      "mtime_utc": "2026-12-12T22:25:20.735624+00:00",
+      "counts": {
+        "PASS": 24,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 24,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "offline_04",
+      "kind": "junit",
+      "sha256": {
+        "offline_04.xml": "fbc53362b1a1165ec20d197c0bee8cda01a6980b6a3da69b0209a66b3e3eac8e"
+      },
+      "warnings": [],
+      "junit_started_utc": "2026-12-12T22:24:56.485618+00:00",
+      "junit_totals": {
+        "tests": 17,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114299204224930,
+      "mtime_utc": "2026-12-12T22:24:59.204225+00:00",
+      "counts": {
+        "PASS": 17,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 17,
+      "repeat_ids_within_stage": 0
+    },
+    {
+      "label": "custody_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "5d80580ee014ac48b2f3a4f42bded965f9a32752fd8aceb785beafc6feaf272d",
+        "cases.json": "7c1e737ed981eefa5762bd1a33e6dd586814b739ff809c8c69e103ccefeba9fc",
+        "suite.xml": "2b7a88e55fbe24c6f2ce52a24773f4618d1eda34c73cde14850abda897b58a31"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T22:25:27.637848+00:00",
+      "junit_totals": {
+        "tests": 8,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114341915183363,
+      "mtime_utc": "2026-12-12T22:25:41.915183+00:00",
+      "counts": {
+        "PASS": 8,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 8,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "runtime_financial_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "b54a2642655fccb9af31e6cced634f17d390ecc4e6a74a1002febe52d189d3b8",
+        "test_cases.json": "c8672465b59f44ae01f9efd7902f6b3897a221942b33068a0c3b554af4fa833e",
+        "runtime_financial_20261212_01.xml": "aa1032947db9f5ba2e50cf49a2ab36fb275922044f665a6624e1cabcc9df8834"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:25:34.459733+00:00",
+      "junit_totals": {
+        "tests": 46,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114404036948032,
+      "mtime_utc": "2026-12-12T22:26:44.036948+00:00",
+      "counts": {
+        "PASS": 45,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 46,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "dedicated_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "1572b3112a44135b344fbc59660c5d26c89cc0fc577622029f10b33c44abf258",
+        "cases.json": "003a767a687dcc0f87227d35e6a743c6124813bdbffa3122f0c82bebee51a757",
+        "suite.xml": "f5ee49943b078ef05e88467987e194ee30bf20b657ecdb529c9de2cbace3470b"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T22:27:21.911719+00:00",
+      "junit_totals": {
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114443097080343,
+      "mtime_utc": "2026-12-12T22:27:23.097080+00:00",
+      "counts": {
+        "PASS": 14,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 14,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "runtime_financial_20261212_02",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "041db71668dfcb8782aabb85c5b522fae1717d89e51df01f0a7c5d838f4bf42a",
+        "test_cases.json": "93c46e456ddabe0fafed9349bec9f19907ad3a93ddb3d30babb765e2212d970b",
+        "runtime_financial_20261212_02.xml": "c4b9155eea0c3692f3b31652dff178289c1e7507c774b48a4023cdce0bec2d64"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:27:57.458484+00:00",
+      "junit_totals": {
+        "tests": 58,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114588424792936,
+      "mtime_utc": "2026-12-12T22:29:48.424793+00:00",
+      "counts": {
+        "PASS": 57,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 58,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "api_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "9e1a7842221b690db64bb56bb7ee20c6402ab9f5e4581f119a7f91d30771e26d",
+        "cases.json": "184d797b5e495a49bf2d3896157e22b211d83dc6da839b459c45a0cc338e46cd",
+        "suite.xml": "3faeb4d51d8961e6fe40e1827ee1e5e87c9bc8f3148d75cc709bd4334ba3c611"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T22:28:30.315152+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114515045620511,
+      "mtime_utc": "2026-12-12T22:28:35.045620+00:00",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "tenant_01",
+      "kind": "junit",
+      "sha256": {
+        "tenant.xml": "567b58ea41fe0f1e6076626bbacd4409e2ad8bae17861e1f281e6aaf540e73d4"
+      },
+      "warnings": [],
+      "junit_started_utc": "2026-12-12T22:29:22.622294+00:00",
+      "junit_totals": {
+        "tests": 16,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114562737074411,
+      "mtime_utc": "2026-12-12T22:29:22.737074+00:00",
+      "counts": {
+        "PASS": 16,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 16,
+      "repeat_ids_within_stage": 0
+    },
+    {
+      "label": "r12d",
+      "kind": "historical_receipt_contract",
+      "sha256": {
+        "D.xml": "8d28294e961b03508ee9979ab05c53e4b787460ebf77e98764965897a3268c5c"
+      },
+      "warnings": [],
+      "junit_started_utc": "2026-12-12T22:29:43.817519+00:00",
+      "junit_totals": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114584073765543,
+      "mtime_utc": "2026-12-12T22:29:44.073766+00:00",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 3,
+      "repeat_ids_within_stage": 0
+    },
+    {
+      "label": "r12e",
+      "kind": "historical_receipt_contract",
+      "sha256": {
+        "E.xml": "9704d7ba3c5dc6803c46cd4bbdc846c633fbcd6e1b1838e4ad6f9dd8cfe4009a"
+      },
+      "warnings": [],
+      "junit_started_utc": "2026-12-12T22:29:44.521522+00:00",
+      "junit_totals": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114584612694469,
+      "mtime_utc": "2026-12-12T22:29:44.612695+00:00",
+      "counts": {
+        "PASS": 12,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 12,
+      "repeat_ids_within_stage": 0
+    },
+    {
+      "label": "r12f",
+      "kind": "historical_receipt_contract",
+      "sha256": {
+        "F.xml": "91f11effb343695f12d1681483af62135e6e040a38522206fff1956b1f41e2b3"
+      },
+      "warnings": [],
+      "junit_started_utc": "2026-12-12T22:29:45.069607+00:00",
+      "junit_totals": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114585171503617,
+      "mtime_utc": "2026-12-12T22:29:45.171504+00:00",
+      "counts": {
+        "PASS": 11,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 11,
+      "repeat_ids_within_stage": 0
+    },
+    {
+      "label": "freeze_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "a82c97ebf6c9f65320bce7aa66aab42ea0edec3e9ba2835d071ec6adeff60798",
+        "cases.json": "f346cd636c18d076cbcf92e19eef2e39cc4fcda6218ab618c41e1660528448e7",
+        "suite.xml": "7824a16556bccc67a3e60e3a1662cc6484a899b8c08648552dc83aa7ddf95437"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T22:29:51.819100+00:00",
+      "junit_totals": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114593585916058,
+      "mtime_utc": "2026-12-12T22:29:53.585916+00:00",
+      "counts": {
+        "PASS": 12,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 12,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "public_financial_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "7a3fc0354277c2f6017c9a61273c1f2d3b4045a6a9877793a8071f5907ba89c2",
+        "test_cases.json": "e2923c9dc83f097784663b1d1443777bfc86381c2515596ec95ea75be30a329c",
+        "public_financial_20261212_01.xml": "8d1772ba493e54abe188e233fd6d90222655d8da4375f1e0f6743a5b7cb4fc0c"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:30:11.962613+00:00",
+      "junit_totals": {
+        "tests": 23,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114643531547938,
+      "mtime_utc": "2026-12-12T22:30:43.531548+00:00",
+      "counts": {
+        "PASS": 22,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 23,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "runtime_financial_20261212_03",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "2730bdff09702cdec18795e72aba1a8a5c7cee648b6ea368b0e773dfe7046d8d",
+        "test_cases.json": "c9d3ce9c16685f7bee1e2d79f2d97a8a6f9d0c3bb7af7be7d1a471fd3405681d",
+        "runtime_financial_20261212_03.xml": "c7db6cb3343ffbe493dfef68c600d539446c10abda07f69b5f1535805d2d2800"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:31:13.317622+00:00",
+      "junit_totals": {
+        "tests": 13,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114729291294036,
+      "mtime_utc": "2026-12-12T22:32:09.291294+00:00",
+      "counts": {
+        "PASS": 12,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 13,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "membership_01",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "731c176fbbeeb5233ecc916f6aa4597199ebbecd79d7f38f01b633078e523039",
+        "cases.json": "5c99d34a58beb3b1db0f195fb1b8925d420168b33f82827853189692e36fa5aa",
+        "suite.xml": "ccac0fb451aa37bdf5c5281af082e8d20a2cb9f65432928e3772634ff9f2e837"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T22:31:48.137916+00:00",
+      "junit_totals": {
+        "tests": 3,
+        "failures": 2,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114709253368501,
+      "mtime_utc": "2026-12-12T22:31:49.253369+00:00",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 2,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 3,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "policy_history_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "5e39ffa6c3e34d9d5c396cf78de381c466d8d6a4bb4b071ddbf7d59dd1322219",
+        "test_cases.json": "42e3bd63fdd58c4cfdd1692494431916da8164f077cd4f3ab2f9dd7e5c8f97df",
+        "policy_history_20261212_01.xml": "4f44a510afce46c27c6e817d80a7bbae632d0b9473b5c3aaeccde66df926f418"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:32:28.999130+00:00",
+      "junit_totals": {
+        "tests": 32,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114828121041241,
+      "mtime_utc": "2026-12-12T22:33:48.121041+00:00",
+      "counts": {
+        "PASS": 32,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 32,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "runtime_financial_20261212_04",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "610a07022c58559dfea7e7f1ff31958f71d3e3c34359976caa74d9a16a513aef",
+        "test_cases.json": "a0562b0caaa82ef89c9f7b7ab4a1bf7d84bc7c728f20fe70fa9ff10dea09b94a",
+        "runtime_financial_20261212_04.xml": "7c9fdb41a7eeec4ac765fdd1084ca8fe395c395d02ae20eef743063c95a8ff16"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:35:09.466178+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114917514648058,
+      "mtime_utc": "2026-12-12T22:35:17.514648+00:00",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "public_financial_20261212_02",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "390e2dad737ad774d4605a0f9084ac9d3dcd98929d292b021d69763e612ad0c7",
+        "test_cases.json": "e29c0fda2724fe95a4a01f45534fb05b7866350bd577b82a958e744d2ad780a5",
+        "public_financial_20261212_02.xml": "d62f485fe072bb27b411765467025a6ffa2ed9b423a456dd8d3600dae77844a0"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:35:36.661169+00:00",
+      "junit_totals": {
+        "tests": 36,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797115018167338951,
+      "mtime_utc": "2026-12-12T22:36:58.167339+00:00",
+      "counts": {
+        "PASS": 36,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 36,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "membership_02",
+      "kind": "cluster",
+      "sha256": {
+        "validation.json": "6ca3fae43b84a2783c86e5bde9d447b33ba638faa0baa4abdc0d77436edcf588",
+        "cases.json": "5279c923cf3f2044a9ff35857524fbc2f70e37d504ba284d8ab09420597bdc27",
+        "suite.xml": "0b42714811e136bf649235363bf1a021d5cd572635bf4e34d91751e1965a1a02"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "head": "p13debtadv261212",
+      "cleanup": true,
+      "junit_started_utc": "2026-12-12T22:35:52.557422+00:00",
+      "junit_totals": {
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797114953786955936,
+      "mtime_utc": "2026-12-12T22:35:53.786956+00:00",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 3,
+      "repeat_ids_within_stage": 0,
+      "production_accessed": false,
+      "migration_head": "p13debtadv261212"
+    },
+    {
+      "label": "migration_children_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "4d46260a90cdabae8f70aff282e805586ae8edb50a80b123b7b77f16c9c30acc",
+        "test_cases.json": "97ac481325a68f9307195d5bcf0d79053f92773376f4b95fcb771ab8781be2ee",
+        "migration_children_20261212_01.xml": "c3ef72b28f0ff82ef0fb86f54ee621d998b3ecfe4e7b5dde808b605cfb1517d8"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:37:15.892599+00:00",
+      "junit_totals": {
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797115088231517675,
+      "mtime_utc": "2026-12-12T22:38:08.231518+00:00",
+      "counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 9,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "runtime_financial_20261212_05",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "6fb4c9b514689f5d9d69d0c014a31c5410034b476273f9f3959fbf190899c35c",
+        "test_cases.json": "87374a2167596dae94baa10ae192caa148caedbd79a4c795335fe92ad78431eb",
+        "runtime_financial_20261212_05.xml": "a4fc02a489f7dab4f6793901a790e41751fd9de3257b833d1c6dee7b842ec255"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:38:25.228141+00:00",
+      "junit_totals": {
+        "tests": 63,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797115229703664638,
+      "mtime_utc": "2026-12-12T22:40:29.703665+00:00",
+      "counts": {
+        "PASS": 62,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 63,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "offline_05",
+      "kind": "junit",
+      "sha256": {
+        "offline_05.xml": "4669b345b1b08c87cb70b6f8aa7ba2d70ec3e9a2350feacdd3a00384aa3f60f8"
+      },
+      "warnings": [],
+      "junit_started_utc": "2026-12-12T22:38:46.373171+00:00",
+      "junit_totals": {
+        "tests": 4341,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 28,
+      "mtime_ns": 1797115162466654373,
+      "mtime_utc": "2026-12-12T22:39:22.466655+00:00",
+      "counts": {
+        "PASS": 4313,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 4313,
+      "repeat_ids_within_stage": 0
+    },
+    {
+      "label": "withheld_schema_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "1551d4795aecaffc006eb87f0ec259409a0c573454a9a92869419c6f5b8237c8",
+        "test_cases.json": "8badb5c1230a38945127ffd290c3c71030ae89b3e48bc2030e962b8414af109e",
+        "withheld_schema_20261212_01.xml": "e8afa93db6cc416c42d27ec015d5f4c6598c65044bf68361f8e1daecbfa1def8"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:40:46.732141+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797115247881523923,
+      "mtime_utc": "2026-12-12T22:40:47.881524+00:00",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "bank_schema_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "f3fcdf24f474f0d22a9f2cb5dbbee49f83469c381988d932f181f8d8429b2685",
+        "test_cases.json": "5250ce0161806f783b0bfe50eeda6e0b3815330f22da432f16fd9bbed71c6efd",
+        "bank_schema_20261212_01.xml": "c6db18883132637d3e06f55f3b23f8c5e7b882064f0a60a97f7b73b8d94fad77"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:40:54.438656+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797115258604231912,
+      "mtime_utc": "2026-12-12T22:40:58.604232+00:00",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "nonempty_severance_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "49af0ae61b0244cb80cd99736b5bf0802ee42e732c227bad17b8933a32ef1cc5",
+        "test_cases.json": "7119c18c6569fcd3b385dfe89da26ba05b5ae7ef741de10a736575fdb479fd2f",
+        "nonempty_severance_20261212_01.xml": "fbbe717f3335a32294efe146dba4bb0be3620ff084d868928f9cc9783d6efdf1"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:41:04.982885+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797115269622870646,
+      "mtime_utc": "2026-12-12T22:41:09.622870+00:00",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "runtime_financial_20261212_06",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "4378da319c98ba7f8be2242e301b062cc8a84b7c8d74485bbfe3bb2a6282fa6e",
+        "test_cases.json": "438007eb7eebf70c142bd429e065393a1201156f1683773a941c595b30f4c98d",
+        "runtime_financial_20261212_06.xml": "444473129cb31f2c91dda316fe75d56ba12f5e086dbd19a04ace649f7e58a653"
+      },
+      "warnings": [],
+      "run_status": "STOP",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:41:26.562958+00:00",
+      "junit_totals": {
+        "tests": 1,
+        "failures": 1,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797115290786567210,
+      "mtime_utc": "2026-12-12T22:41:30.786567+00:00",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 1,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "runtime_financial_20261212_07",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "2c4d92d831ae1e8f9e9b0c6d28c01cd6e6b50f5b510945bc46c8cb0172cbb374",
+        "test_cases.json": "377a6462fb90f07f5456a408efebe084d1081a51f726e708e3a19445a0037b42",
+        "runtime_financial_20261212_07.xml": "fec54026f8c8c99c59c7cac1ecd641d38084604a4538178ef12db13bad86865e"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:42:23.296679+00:00",
+      "junit_totals": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797115393343679810,
+      "mtime_utc": "2026-12-12T22:43:13.343680+00:00",
+      "counts": {
+        "PASS": 11,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 11,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "rules_boundary_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "c0efa26c41fa02c38de950acffaf44e0249eb824de3b39e9a7cf3248816dcb4b",
+        "test_cases.json": "de56f198b18831feef48e34ca02ede0aa35beab1f049ed7f3ad5b144cad33c4f",
+        "rules_boundary_20261212_01.xml": "3b2c1633ebdb42c81e786b4e7db82e42db039ce0d4cf3d82e47d85bfc83abb90"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:43:33.792148+00:00",
+      "junit_totals": {
+        "tests": 2,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797115423159164980,
+      "mtime_utc": "2026-12-12T22:43:43.159165+00:00",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 2,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    },
+    {
+      "label": "disjoint_external_20261212_01",
+      "kind": "live",
+      "sha256": {
+        "orchestration.json": "34e3fbbbaee49ee1996dd8f67feeb244fc956593a014997252afc1c0f35eaac4",
+        "test_cases.json": "cbc6309325e2a4f04da05184fb46bdff31478b7904498ab4d4241de765252aab",
+        "disjoint_external_20261212_01.xml": "861646464d8d2842495e8f4c21a3f6ede2cf30311894992c96902565123ab047"
+      },
+      "warnings": [],
+      "run_status": "PASS",
+      "git_head": "08d1fe98cf31695e65fd01f90619381827db96eb",
+      "junit_started_utc": "2026-12-12T22:44:07.585507+00:00",
+      "junit_totals": {
+        "tests": 126,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "junit_tests_minus_case_elements": 0,
+      "mtime_ns": 1797115571476720364,
+      "mtime_utc": "2026-12-12T22:46:11.476720+00:00",
+      "counts": {
+        "PASS": 126,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "case_records": 126,
+      "repeat_ids_within_stage": 0,
+      "cleanup": true,
+      "production_accessed": false,
+      "catalog": [
+        "PASS"
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d"
+    }
+  ],
+  "current_collection": {
+    "collected": 5742,
+    "cases_with_result": 5742,
+    "current_counts": {
+      "PASS": 5742
+    },
+    "missing": 0,
+    "historical_only": 0,
+    "historical_only_counts": {},
+    "case_ids_digest": "9f1b19534d50799efbed884c7ba28e95fc31f7cdb1f26d8196d4f143c8b7cf3c"
+  },
+  "base": "08d1fe98cf31695e65fd01f90619381827db96eb",
+  "phase13": "OPEN",
+  "phase13_15": "OPEN",
+  "official_generation": "BLOCKED",
+  "r12h": "OPEN",
+  "approved_mappings": 0,
+  "review_manifest_sha256": "1a6f16f83a81a98cb4b7fa1e887930bfbfb9fbed42e2ff7caba7b81de93db306",
+  "role_roundtrip": {
+    "before": {
+      "rows": 949,
+      "sha256": "7540f20d101928cd86db850809ec612cae5281dce62c2fd8b107702bbf59efb1"
+    },
+    "after": {
+      "rows": 949,
+      "sha256": "7540f20d101928cd86db850809ec612cae5281dce62c2fd8b107702bbf59efb1"
+    },
+    "head": "p13debtadv261212",
+    "cleanup": true
+  },
+  "protected_file_count": 119,
+  "protected_verified_before": true,
+  "production_database_accessed": false,
+  "caveat": "A roll-up of the latest result per collected HR identifier across revisions, roles and fixtures. Live runner manifests guard the original checkout, including for runs with a separate candidate root. A file hash difference is not current-tree validation. The saved candidate manifests are separate. Historical contracts and synthetic receipts do not certify current official filings.",
+  "fixture_scope": "Temporary clusters or empty generated databases. The membership probe first checks denial of TRUNCATE, then grants it on three empty tables only to the fixture writer inside a separate disposable cluster. Payroll statutory provenance remains protected.",
+  "evidence_sha256": {
+    "roles": "fb2a0c44e0e0c7b5f8208b5db1a01cca47ba6c5f2464a0d1901d4be127a2f6e0",
+    "legacy": "ebb18ec17e3339105bc2215ac85a1e1e18f4b8174065f079b547a34adb53c556",
+    "receipts": "8d878ab37d771b12916481269ac253c980169166302dec3bfc278ad3adbeaaa0",
+    "tenant": "7abdba9417e1e5b73f689b61aa92c2f9aacbf4da0d219d392466a04d8aa02052",
+    "membership": "9dfd09b7d9748a7d60d607ec97b26d9ab12a321d1175876c2d87281ae1a84711",
+    "cluster": "ddbfcfbe451d5e65eb7d46e646185664085a29fe8748e00d0c878824d84651b7"
+  }
+}

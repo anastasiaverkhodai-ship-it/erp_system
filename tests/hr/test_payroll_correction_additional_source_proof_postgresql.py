@@ -10,10 +10,10 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
-    create_async_engine,
 )
 
 from app.core.config import settings
+from test_employee_foundation import employee_engine
 from app.models.employee_salary_rate import EmployeeSalaryRate
 from app.models.payroll import (
     PayrollPeriod,
@@ -34,16 +34,19 @@ from tests.hr.test_payroll_correction_postgresql import (
 
 
 @pytest.mark.asyncio
-async def test_additional_source_proof_empty_components_postgresql():
+async def test_additional_source_proof_empty_components_postgresql(employee_engine):
     assert os.environ.get("RUN_POSTGRES_E2E") == "1"
 
     url = make_url(str(settings.database_url))
     assert url.get_backend_name() == "postgresql"
     assert (url.database or "").startswith("erp_r3_copy_")
 
-    engine = create_async_engine(
-        url.set(drivername="postgresql+asyncpg")
-    )
+    assert url.host in ("localhost", "127.0.0.1", "::1")
+    assert url.username == "erp_user"
+
+    # Seed only the app-owned disposable fixture schema. Public migration
+    # ownership and ACLs remain unchanged; no privileged runtime connection.
+    engine = employee_engine
     Session = async_sessionmaker(
         engine, class_=AsyncSession, expire_on_commit=False
     )
@@ -53,6 +56,14 @@ async def test_additional_source_proof_empty_components_postgresql():
             assert await db.scalar(
                 text("SELECT current_database()")
             ) == url.database
+
+            assert await db.scalar(text("SELECT current_user")) == "erp_user"
+            schema = await db.scalar(text("SELECT current_schema()"))
+            assert schema.startswith("test_employee_")
+            assert await db.scalar(text(
+                "SELECT pg_get_userbyid(c.relowner) = current_user "
+                "FROM pg_class c WHERE c.oid = 'companies'::regclass"
+            ))
 
             company, actor, employee, contract = (
                 await _seed_identity(db)

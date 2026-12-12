@@ -10,10 +10,10 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
-    create_async_engine,
 )
 
 from app.core.config import settings
+from payroll_source_proof_fixtures import employee_engine, payroll_source_proof_engine
 from app.models.employee_salary_rate import EmployeeSalaryRate
 from app.models.payroll import (
     PayrollPeriod,
@@ -34,16 +34,14 @@ from tests.hr.test_payroll_correction_postgresql import (
 
 
 @pytest.mark.asyncio
-async def test_populated_supplement_source_proof_postgresql():
+async def test_populated_supplement_source_proof_postgresql(payroll_source_proof_engine):
     assert os.environ.get("RUN_POSTGRES_E2E") == "1"
 
     url = make_url(str(settings.database_url))
     assert url.get_backend_name() == "postgresql"
     assert (url.database or "").startswith("erp_r3_copy_")
 
-    engine = create_async_engine(
-        url.set(drivername="postgresql+asyncpg")
-    )
+    engine = payroll_source_proof_engine
     Session = async_sessionmaker(
         engine, class_=AsyncSession, expire_on_commit=False
     )

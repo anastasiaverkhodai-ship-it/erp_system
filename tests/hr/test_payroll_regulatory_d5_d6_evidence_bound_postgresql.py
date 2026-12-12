@@ -5,6 +5,7 @@ import os
 import runpy
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import (
@@ -26,7 +27,7 @@ from app.services.payroll_regulatory_internal_reconciliation import (
 
 
 @pytest.mark.asyncio
-async def test_real_d5_d6_hr_inventory_bound_into_snapshot():
+async def test_real_d5_d6_hr_inventory_bound_into_snapshot(migrated_evidence_engine):
     assert os.environ.get("RUN_POSTGRES_E2E") == "1"
 
     seed = runpy.run_path(
@@ -40,7 +41,7 @@ async def test_real_d5_d6_hr_inventory_bound_into_snapshot():
     create_report = helpers["create_report"]
     add_row = helpers["add_internal_row"]
 
-    engine = create_async_engine(settings.database_url)
+    engine = migrated_evidence_engine
 
     try:
         sessions = async_sessionmaker(

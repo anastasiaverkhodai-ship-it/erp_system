@@ -1,0 +1,19 @@
+{
+  "checked_on": "2026-12-12",
+  "document_type": "ERP_FACT_EXTRACT_NOT_ISSUER_ORIGINAL",
+  "currency": "UAH",
+  "general_ceiling_from": "2026-01-01",
+  "general_monthly_base": "172940.00",
+  "general_daily_limit": "5681.34",
+  "scope": "General figures only. Does not resolve the reference month if no calculation period exists, or priority among employers.",
+  "references": [
+    {
+      "source_url": "https://www.pfu.gov.ua/vn/414833-zrosla-minimalna-zarplata-yak-tse-vplynulo-na-rozmir-likarnyanyh-i-dekretnyh/",
+      "publication_date": "2026-01-13"
+    },
+    {
+      "source_url": "https://www.pfu.gov.ua/zk/723626-yak-novyj-rozmir-minimalnoyi-zarplaty-vplynuv-na-likarnyani-ta-dekretni/",
+      "publication_date": "2026-01-14"
+    }
+  ]
+}

@@ -33,17 +33,37 @@ pytestmark = pytest.mark.asyncio
 
 
 async def initialize(db, monkeypatch):
-    company_id, report_id, allocations = await prepare(
-        db, monkeypatch
-    )
+    from app.models.payroll import PayrollCalculation
+    from app.services import payroll_regulatory_dated_4df_service as dated
+    from app.services import payroll_regulatory_readiness_service as readiness
+    from app.services import payroll_regulatory_persisted_source_verifier as provenance
 
-    rows = await persist_dated_4df_rows(
-        db,
-        company_id=company_id,
-        payroll_regulatory_report_id=report_id,
-        reviewed_allocations=allocations,
-    )
+    live_verifier = provenance.verify_persisted_payroll_sources
+    # The persistence helper replaces validation while constructing synthetic
+    # rows. Its verifier must never shadow the generator's independent lookup.
+    with monkeypatch.context() as setup_patch:
+        company_id, report_id, allocations = await prepare(db, setup_patch)
+        fixture_readiness = dated.payroll_regulatory_readiness
+        rows = await persist_dated_4df_rows(
+            db, company_id=company_id, payroll_regulatory_report_id=report_id,
+            reviewed_allocations=allocations,
+        )
+    assert provenance.verify_persisted_payroll_sources is live_verifier
 
+    async def substituted_revision(session, **scope):
+        evidence = await fixture_readiness(session, **scope)
+        source, = evidence["calculation_sources"]
+        revision = await session.scalar(
+            select(PayrollCalculation.revision).where(
+                PayrollCalculation.company_id == scope["company_id"],
+                PayrollCalculation.id == source["payroll_calculation_id"],
+            )
+        )
+        assert type(revision) is int
+        source["revision"] = revision + 1
+        return evidence
+
+    monkeypatch.setattr(readiness, "payroll_regulatory_readiness", substituted_revision)
     assert len(rows) == 2
 
     report = await db.get(
@@ -88,18 +108,6 @@ async def test_substituted_revision_rejected_before_normative_gate(
             db, monkeypatch
         )
 
-        # Readiness is a local fixture substitution.
-        # The report, rows, queries and generator use
-        # actual PostgreSQL ORM persistence.
-        import app.services.payroll_regulatory_readiness_service as readiness_module
-        import app.services.payroll_regulatory_dated_4df_service as dated_module
-
-        monkeypatch.setattr(
-            readiness_module,
-            "payroll_regulatory_readiness",
-            dated_module.payroll_regulatory_readiness,
-        )
-
         with pytest.raises(
             PayrollRegulatoryReportError,
             match="Independent payroll source verification failed: Persisted source identity mismatch: revision",
@@ -142,15 +150,6 @@ async def test_substituted_revision_rejected_before_slice_validation(
     ) as db:
         company_id, report_id = await initialize(
             db, monkeypatch
-        )
-
-        import app.services.payroll_regulatory_readiness_service as readiness_module
-        import app.services.payroll_regulatory_dated_4df_service as dated_module
-
-        monkeypatch.setattr(
-            readiness_module,
-            "payroll_regulatory_readiness",
-            dated_module.payroll_regulatory_readiness,
         )
 
         rows = list((

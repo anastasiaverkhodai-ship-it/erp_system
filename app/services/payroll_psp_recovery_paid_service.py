@@ -116,8 +116,10 @@ async def read_recovery_paid_income(db,*,company_id,payroll_calculation_id):
     """Follow actual earning ancestors without applying the obsolete net cap."""
     from app.services.payroll_sick_financial_sources import sick_settlement_chain
     from app.services.payroll_paid_income_service import allocation_from_record,validate_live_paid_income,report_month_for_record
-    calc=await db.get(PayrollCalculation,payroll_calculation_id)
-    if calc is None or calc.company_id!=company_id:raise PaidIncomeError('Payroll source not found')
+    from app.services.payroll_regulatory_withholding_source_reconciliation import load_company_calculation
+    calc = await load_company_calculation(
+        db, company_id=company_id, payroll_calculation_id=payroll_calculation_id
+    )
     ids=await sick_settlement_chain(db,company_id=company_id,calculation_id=calc.id)
     events=list((await db.scalars(select(Event).where(Event.company_id==company_id,Event.income_calculation_id.in_(ids)).order_by(Event.id))).all())
     if not events:return None

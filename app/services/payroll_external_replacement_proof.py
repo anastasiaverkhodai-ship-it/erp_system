@@ -26,6 +26,24 @@ def _coverage(basis):
     return required
 
 
+def _require_independent_reference(employed_from, case_start, facts):
+    """Check the other job's own window when no local days overlap (1266, 25–27, 30).
+
+    Only check coverage. The other employer's days, exclusions, wage and
+    average remain its own documented facts. No synthetic zero months.
+    """
+    month = case_start.replace(day=1)
+    first = employed_from if employed_from.day == 1 else _month_end(employed_from) + timedelta(days=1)
+    start = max(first, month.replace(year=month.year - 1))
+    end = month - timedelta(days=1)
+    if start > end:
+        # No completed month, so include the actual days before the case.
+        start, end = employed_from, case_start - timedelta(days=1)
+    required = _coverage(dict(reference_period_start=start, reference_period_end=end))
+    if any(key not in facts or facts[key][0] < through for key, through in required.items()):
+        raise Error('Replacement requires evidence for the other employer’s own reference period')
+
+
 def external_replacement_proof(basis, packet):
     required = _coverage(basis)
     employers = []
@@ -54,6 +72,10 @@ def external_replacement_proof(basis, packet):
             case_month.append(fact.model_dump(mode='json'))
         if facts and certificate.employed_from == packet.case_start:
             raise Error('First-day employment cannot be evidenced by prior zero earnings rows')
+        # Local day one and an excluded period ending before this job
+        # started both leave its entire reference window unchecked above.
+        if facts and (not required or certificate.employed_from > max(required.values())):
+            _require_independent_reference(certificate.employed_from, packet.case_start, facts)
         if not facts:
             # The schema permits [] only when employment actually began on
             # the case date, with a dated contractual amount and separate

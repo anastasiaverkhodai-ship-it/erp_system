@@ -139,7 +139,7 @@ async def test_actual_duplicate_peer_component_rejected(
 
         with pytest.raises(
             PayrollStatutoryValidationError,
-            match="Multiple peer statutory tax lines",
+            match="Saved peer taxes differ; correct the complete employee month",
         ):
             await calculate_payroll_statutory_result(
                 db,

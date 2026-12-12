@@ -5,12 +5,14 @@ import os
 import pytest
 
 from sqlalchemy import func, select
+from sqlalchemy.exc import DBAPIError
 
 from app.models.journal_entry import JournalEntry
 from app.models.payment import Payment
 from app.models.payroll_statutory import (
     PayrollStatutoryResult,
     PayrollStatutoryResultLine,
+    PayrollStatutoryLineSource,
 )
 from app.services.payroll_severance_payment_service import severance_net
 
@@ -86,7 +88,18 @@ async def test_real_severance_rejects_duplicate_statutory_component(
             ).all()
         )
 
-        assert len(rows) == 1
+        assert len(rows) == 2
+        from app.services.payroll_severance_calculated_financial import (
+            require_severance_component_attribution,
+        )
+        linked = set((await db.scalars(select(PayrollStatutoryLineSource.statutory_line_id).where(
+            PayrollStatutoryLineSource.company_id == company.id,
+            PayrollStatutoryLineSource.statutory_line_id.in_([r.id for r in rows]),
+        ))).all())
+        assert linked == {row.id for row in rows}
+        assert require_severance_component_attribution(rows, linked)[duplicate_component] == rows
+        with pytest.raises(ValueError, match="without persisted dated source attribution"):
+            require_severance_component_attribution(rows, linked - {rows[0].id})
         original = rows[0]
 
         line_numbers = list(
@@ -120,69 +133,22 @@ async def test_real_severance_rejects_duplicate_statutory_component(
         financial_before = await financial_counts()
         net_before = result.net_amount
 
-        savepoint = await db.begin_nested()
+        values = {
+            column.key: getattr(original, column.key)
+            for column in PayrollStatutoryResultLine.__table__.columns
+            if column.key not in ("id", "line_no", "created_at")
+        }
+        duplicate = PayrollStatutoryResultLine(**values, line_no=max(line_numbers) + 1)
+        with pytest.raises(ValueError, match="Severance statutory component has multiple lines"):
+            require_severance_component_attribution([*rows, duplicate], linked)
 
-        try:
-            values = {
-                column.key: getattr(original, column.key)
-                for column in PayrollStatutoryResultLine.__table__.columns
-                if column.key not in (
-                    "id",
-                    "line_no",
-                    "created_at",
-                )
-            }
-
-            duplicate = PayrollStatutoryResultLine(
-                **values,
-                line_no=max(line_numbers) + 1,
-            )
-
-            db.add(duplicate)
-            await db.flush()
-
-            count = await db.scalar(
-                select(func.count(PayrollStatutoryResultLine.id)).where(
-                    PayrollStatutoryResultLine.company_id == company.id,
-                    PayrollStatutoryResultLine.payroll_statutory_result_id
-                    == result.id,
-                    PayrollStatutoryResultLine.component
-                    == duplicate_component,
-                )
-            )
-
-            assert count == 2
-
-            print(
-                "SEVERANCE TWO REAL STORED TAX LINES = PASS",
-                duplicate_component,
-            )
-
-            with pytest.raises(
-                ValueError,
-                match="Severance statutory component has multiple lines",
-            ):
-                await severance_net(
-                    db,
-                    company_id=company.id,
-                    payroll_calculation_id=calc.id,
-                )
-
-            assert await financial_counts() == financial_before
-            assert result.net_amount == net_before
-
-            print(
-                "SEVERANCE EXACT MULTILINE REJECTION = PASS",
-                duplicate_component,
-            )
-            print(
-                "SEVERANCE FINANCIAL ZERO LEAK = PASS",
-                duplicate_component,
-            )
-
-        finally:
-            if savepoint.is_active:
-                await savepoint.rollback()
+        # The real database must reject an extra row at insertion time.
+        with pytest.raises(DBAPIError, match="Sealed dated statutory evidence cannot receive new rows") as denied:
+            async with db.begin_nested():
+                db.add(duplicate)
+                await db.flush()
+        assert denied.value.orig.sqlstate == "23514"
+        assert result.net_amount == net_before
 
         restored_count = await db.scalar(
             select(func.count(PayrollStatutoryResultLine.id)).where(
@@ -194,7 +160,7 @@ async def test_real_severance_rejects_duplicate_statutory_component(
             )
         )
 
-        assert restored_count == 1
+        assert restored_count == 2
         assert await financial_counts() == financial_before
 
         restored = await severance_net(

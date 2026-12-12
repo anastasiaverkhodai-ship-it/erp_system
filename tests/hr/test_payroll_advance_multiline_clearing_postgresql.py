@@ -268,6 +268,8 @@ async def test_real_posted_clearing_rejects_multiline_statutory_taxes(employee_e
             payroll_input_id=payroll_input.id,
             calculated_by=f["actor"],
         )
+        from payroll_advance_psp_fixture import require_native_application
+        await require_native_application(db, f, monthly_calculation)
         monthly_statutory = await calculate_payroll_statutory_result(
             db,
             company_id=f["company"],
@@ -281,6 +283,13 @@ async def test_real_posted_clearing_rejects_multiline_statutory_taxes(employee_e
         assert monthly_statutory.payroll_calculation_id == monthly_calculation.id
         assert monthly_statutory.currency_code == "UAH"
         assert monthly_statutory.net_amount >= retry.paid_amount
+        from app.services.payroll_psp_monthly_service import calculation_psp_decision
+        binding, decision = await calculation_psp_decision(
+            db, company_id=f['company'], calculation_id=monthly_calculation.id
+        )
+        assert binding and decision.decision['mode'] == 'INELIGIBLE'
+        assert Decimal(decision.decision['entitlement']['applied']) == 0
+        assert retry.calculation_snapshot_json == original
 
         from app.services.payroll_advance_service import (
             generate_and_post_payroll_advance_journal,

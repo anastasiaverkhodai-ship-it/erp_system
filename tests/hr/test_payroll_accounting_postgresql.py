@@ -13,6 +13,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
@@ -218,11 +219,9 @@ async def _seed_identity(session):
 @pytest.mark.asyncio
 
 
-async def test_payroll_accounting_real_postgresql_e2e():
-    engine = create_async_engine(
-        _postgres_url(),
-        pool_pre_ping=True,
-    )
+@pytest.mark.parametrize("migrated_evidence_engine", ['payroll_financial'], indirect=True)
+async def test_payroll_accounting_real_postgresql_e2e(migrated_evidence_engine):
+    engine = migrated_evidence_engine
 
     Session = async_sessionmaker(
         engine,
@@ -530,13 +529,15 @@ async def test_payroll_accounting_real_postgresql_e2e():
                 )
                 assert usc_line.source_rate_id == usc.id
 
+                # Keep the effective date of each approved rate separate
+                # from the period of the dated taxable source.
+                for rate in (pit, military, usc):
+                    assert rate.effective_from == date(2026, 1, 1)
+                    assert rate.effective_to is None
                 for line in lines:
                     assert line.currency_code == "UAH"
-                    assert (
-                        line.rate_effective_from
-                        == date(2026, 1, 1)
-                    )
-                    assert line.rate_effective_to is None
+                    assert line.rate_effective_from == date(2026, 9, 1)
+                    assert line.rate_effective_to == date(2026, 9, 30)
 
                 second = (
                     await calculate_payroll_statutory_result(

@@ -60,7 +60,7 @@
     "app/services/payroll_regulatory_payment_evidence.py": "a57531171b985c72e4aa3e650e20c2e4516423a4d1ee87e3eaea7c8d806823d7",
     "app/services/payroll_regulatory_personnel_projection.py": "e72cd3f53f14adf8fca1ac1c1ade8991ebf82e215d9478b271e5e14418f3ac11",
     "app/services/payroll_regulatory_report_service.py": "e1eaff48746da087696eaf7b0b261f8118ede0f1364f4e416d52d5b70179d910",
-    "app/services/payroll_regulatory_withholding_source_reconciliation.py": "f819a4e6ec923f180b35f66e5123704b4f282ff209828d4f936253e4ab605bbc",
+    "app/services/payroll_regulatory_withholding_source_reconciliation.py": "40716d813f7b9308d02a9a3e5c829ad702dafe1e5a56f9206e97d50c5e206b2f",
     "docs/normative_evidence/2026_11_13/forms/4df.xlsx": "776a04a466143ef34c5e07dd37a7cdf19d6f3c994ad826b0b9b55cf04aee36ca",
     "docs/normative_evidence/2026_11_13/forms/4df_cells.json": "62f1c0c45fb065c38c77fe24342669334bc0170e2c90aaf99b63837611633c5c",
     "docs/normative_evidence/2026_11_13/forms/J0510111.pdf": "bb993691e510516aac289f28c2c24cf02b9e7936c1cbac47cb64c2254d5084c7",
@@ -120,7 +120,7 @@
     "tests/hr/test_payroll_external_receipt_consistency_postgresql.py": "66e44303403ce7ab50f014914f49c8779e4cfa816c10c45c0b11d13755816df3",
     "tests/hr/test_payroll_external_receipt_lifecycle_postgresql.py": "dec0251a34039bc70c51ad290418bdbfb1b8b19adf6bddee118ed56fbb7bacbd",
     "tests/hr/test_payroll_external_receipt_protected_lock_postgresql.py": "52146bf3aa09dded225db861994e960d03a1d319fd92c6e72173cfc206312e1c",
-    "tests/hr/test_payroll_external_receipt_tenant_reader_postgresql.py": "ef82fde395c69e6a9e0f2080dfee7f860e68ca6ee82dd89a42aa5a5479c2d6de",
+    "tests/hr/test_payroll_external_receipt_tenant_reader_postgresql.py": "97f950544e8db7b4347758af4a7a4955e601b1b45c3b0f3ed84adf481de86e7b",
     "tests/hr/test_payroll_payment_tax_external_binding.py": "56a878ae0aaa50f95213b0205241ad9b81888c71ca5fa3c8af8534a2e47b462a",
     "tests/hr/test_payroll_payment_tax_external_signature.py": "7cea5968bda8f5c17df589bb4b9c046acf917030f830bdcf934e1de3a75ffe81",
     "tests/hr/test_payroll_payment_tax_receipt_registry.py": "32a8775a39732ee35faa3e9164e146d38835079da5f660257bf081745a0c78f6",
@@ -208,6 +208,12 @@
     "app/services/payroll_regulatory_form_fields.py": [
       "22183934a599196d9b0c82c400dcdddfcc94acf2ffe321e6786545e30119f043",
       "8eb4a3994a39b9ef47726fc008cf0e7a961fce63e7254062fb56562723314305"
+    ],
+    "app/services/payroll_regulatory_withholding_source_reconciliation.py": [
+      "f819a4e6ec923f180b35f66e5123704b4f282ff209828d4f936253e4ab605bbc"
+    ],
+    "tests/hr/test_payroll_external_receipt_tenant_reader_postgresql.py": [
+      "ef82fde395c69e6a9e0f2080dfee7f860e68ca6ee82dd89a42aa5a5479c2d6de"
     ]
   },
   "integration": "docs/normative_evidence/2026_12_08_completion/reporting_source_integration/205_psp_projection_overlay.json",

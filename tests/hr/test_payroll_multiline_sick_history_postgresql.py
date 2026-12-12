@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from test_employee_foundation import employee_engine
 from test_payroll_average_history import seed
-from test_payroll_average_classification import month
+from payroll_sick_history_salary_fixture import sick_history_month
 from app.models.leave_request import LeaveRequest
 from app.models.payroll import PayrollCalculationLine
 from app.models.payroll_supplement import PayrollSupplement
@@ -37,7 +37,7 @@ async def test_sick_history_rejects_two_real_usc_lines(employee_engine):
         sick=await calculate_sick_leave_pay(db,leave_request_id=paid[1].id,**common,
             benefit_case_code='ORDINARY_TEMPORARY_INCAPACITY',insurance_service_months=120,
             benefit_percent=D(100),limited_service_rule_applied=False,employer_days=D(2),insurer_days=D(0))
-        source,calc=await month(db,company,user,contract,4200)
+        source, calc = await sick_history_month(db, company, user, contract)
         db.add_all([
             PayrollCalculationLine(company_id=company.id,payroll_calculation_id=calc.id,line_no=2,
                 line_type='vacation_pay',quantity=3,rate=100,amount=300,currency_code='UAH',source_vacation_calculation_id=vacation.id),
@@ -60,6 +60,8 @@ async def test_sick_history_rejects_two_real_usc_lines(employee_engine):
             await create_statutory_rate(db,company_id=company.id,component=component,rate=rate,
                 effective_from=date(2026,1,1),effective_to=None,actor_user_id=user.id)
         tax=await calculate_payroll_statutory_result(db,company_id=company.id,payroll_calculation_id=calc.id,actor_user_id=user.id)
+        assert tax.gross_amount == D('4200.00')
+        assert tax.employer_contribution_amount == D('924.00')
 
         from app.models.payroll_statutory import (
             PayrollStatutoryResultLine as USCLine,

@@ -495,6 +495,10 @@ async def test_full_payroll_service_with_severance(migrated_evidence_engine):
                     PayrollDeductionAccountingConflictError,
                 )
 
+                # Exercise legacy reads inside a savepoint. A new header
+                # with no monthly PSP decision must never survive commit.
+                from sqlalchemy.exc import IntegrityError
+                probe = await db.begin_nested()
                 legacy_statutory = PayrollStatutoryResult(
                     company_id=company.id,
                     payroll_calculation_id=calculation.id,
@@ -837,6 +841,14 @@ async def test_full_payroll_service_with_severance(migrated_evidence_engine):
                     flush=True,
                 )
 
+                invalid_payment_id = legacy_payment.id
+                with pytest.raises(IntegrityError, match="Fresh statutory result has no monthly source decision") as denied:
+                    await db.execute(text("SET CONSTRAINTS ALL IMMEDIATE"))
+                assert denied.value.orig.sqlstate == "23514"
+                await probe.rollback()
+                assert await financial_counts() == counts_before
+                assert await db.get(PayrollDisbursement, invalid_payment_id) is None
+
                 # NEGATIVE 1: finalized periods must still reject
                 # ordinary source-creation preflight.
                 with pytest.raises(
@@ -952,6 +964,19 @@ async def test_full_payroll_service_with_severance(migrated_evidence_engine):
                     Decimal(calculation.gross_amount)
                     == Decimal("13040.00")
                 )
+
+                saved_id, saved_company = calculation.id, company.id
+
+        # The valid salary, severance and top-up survive in a fresh session.
+        async with Session() as check:
+            persisted = await check.get(PayrollCalculation, saved_id)
+            assert persisted.company_id == saved_company
+            assert persisted.gross_amount == Decimal("13040.00")
+            assert await check.scalar(select(func.count()).select_from(PayrollStatutoryResult).where(
+                PayrollStatutoryResult.company_id == saved_company,
+                PayrollStatutoryResult.payroll_calculation_id == saved_id,
+            )) == 0
+            assert await check.get(PayrollDisbursement, invalid_payment_id) is None
 
         print("FULL calculate_payroll_input = PASS")
         print("SALARY LINE = 400.00 UAH")

@@ -105,8 +105,9 @@ async def test_event_migration_and_immutable_history(employee_engine):
         from app.models.payroll_leave_compensation import PayrollLeaveCompensation
         from app.models.payroll_termination_severance import PayrollTerminationSeverance
         from app.models.payroll_d5_professional_evidence import PayrollD5ProfessionalEvidence
+        from app.models.payroll_personnel_reporting_fact import PayrollPersonnelReportingFact
         from sqlalchemy.schema import DropConstraint, AddConstraint
-        incoming = [constraint for model in (PayrollLeaveBalanceEntry, PayrollLeaveCompensation, PayrollTerminationSeverance, PayrollD5ProfessionalEvidence)
+        incoming = [constraint for model in (PayrollLeaveBalanceEntry, PayrollLeaveCompensation, PayrollTerminationSeverance, PayrollD5ProfessionalEvidence, PayrollPersonnelReportingFact)
             for constraint in model.__table__.foreign_key_constraints
             if constraint.referred_table.name == 'employment_events']
         from sqlalchemy import inspect as sa_inspect
@@ -123,6 +124,7 @@ async def test_event_migration_and_immutable_history(employee_engine):
         incoming = existing_incoming
         for constraint in incoming:
             await connection.execute(DropConstraint(constraint, isolate_from_table=False))
+        assert any(c.name == 'fk_personnel_fact_event' for c in incoming)
         await connection.execute(text('DROP TABLE employment_events'))
         def run(sync, method):
             with Operations.context(MigrationContext.configure(sync)):
@@ -132,6 +134,11 @@ async def test_event_migration_and_immutable_history(employee_engine):
         await connection.run_sync(run,'upgrade')
         for constraint in incoming:
             await connection.execute(AddConstraint(constraint, isolate_from_table=False))
+        assert await connection.scalar(text(
+            "SELECT count(*) FROM pg_constraint WHERE conname='fk_personnel_fact_event' "
+            "AND conrelid='payroll_personnel_reporting_facts'::regclass "
+            "AND confrelid='employment_events'::regclass AND convalidated"
+        )) == 1
     async with AsyncSession(employee_engine,expire_on_commit=False) as db:
         f=await setup(db);c=await contract(db,f)
         row=await create_employment_event(db,company_id=f['company'],contract_id=c.id,

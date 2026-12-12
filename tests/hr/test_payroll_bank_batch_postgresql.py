@@ -6,6 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 import pytest
 import pytest_asyncio
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy import event, func, select, text
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from app.models.payroll_bank_batch import PayrollBankBatch as Batch, PayrollBankBatchAllocation as Allocation
@@ -18,12 +19,12 @@ from app.services.accounting_reversal import reverse_journal_entry, AccountingRe
 spec = importlib.util.spec_from_file_location("batch_real_sources", Path(__file__).with_name("test_phase13_cross_calculation_real_postgresql.py"))
 real = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(real)
-pytestmark = pytest.mark.asyncio
+pytestmark = [pytest.mark.asyncio, pytest.mark.parametrize("migrated_evidence_engine", ["bank_batch"], indirect=True)]
 
 
 @pytest_asyncio.fixture
-async def case():
-    engine = create_async_engine(real._postgres_url())
+async def case(migrated_evidence_engine):
+    engine = migrated_evidence_engine
     Session = async_sessionmaker(engine, expire_on_commit=False)
     async with Session() as db:
         base = real._fixture_module()

@@ -71,6 +71,21 @@ async def _remap_slices(db,*,company_id,calculation,old_calculation_id,slices,cu
     return mapped,lineage
 
 
+def verify_prior_payment_after_advance(*, payment_body, previous, allocation, advance_slices):
+    """Match the prior V1 settlement to its independently reloaded advance."""
+    source = dict(advance_id=previous['advance_id'], journal_id=previous['journal_id'])
+    if (payment_body.get('schema') != 'PAYROLL_PAID_INCOME_V1'
+            or payment_body.get('previous_sources') != [source]
+            or payment_body.get('component_issue') is not None
+            or payment_body.get('component_evidence', {}).get('body', {}).get('previous') != [advance_slices]):
+        raise PaidIncomeError('Prior payment must retain the exact automatic advance and salary components')
+    prior = payment_body.get('previous_allocations')
+    if (not isinstance(prior, list) or len(prior) != 1 or not isinstance(prior[0], dict)
+            or set(prior[0]) != set(allocation)
+            or any(money(prior[0][name]) != money(value) for name, value in allocation.items())):
+        raise PaidIncomeError('Prior payment differs from native automatic advance gross and taxes')
+
+
 async def capture_recovery_paid_source(db,*,company_id,case,review,income,plan,data):
     """Capture before insertion of this Event and any paired cash Payment."""
     calculation=await db.get(PayrollCalculation,data.income_calculation_id)
@@ -84,6 +99,11 @@ async def capture_recovery_paid_source(db,*,company_id,case,review,income,plan,d
         raise PaidIncomeError('Dated sick/leave or mixed income requires coordinated recovery component allocation')
     prior=[];provenance=[];components=[]
     from app.services.payroll_paid_income_service import allocation_from_record,validate_live_paid_income
+    active = [item for item in income['settlements'] if item['active']]
+    mixed = {item['kind'] for item in active} == {'advance', 'payment'}
+    if mixed and (len(active) != 2 or active[0]['kind'] != 'advance'
+                  or target['same_income'] or len(chain) != 1 or income['recognition']):
+        raise PaidIncomeError('Mixed prior settlement requires one advance then one payment on uncorrected income')
     for item in income['settlements']:
         if not item['active']:
             continue
@@ -104,6 +124,13 @@ async def capture_recovery_paid_source(db,*,company_id,case,review,income,plan,d
             await validate_live_paid_income(db,company_id=company_id,calculation=old_calc,period=old_period,record=record,body=body)
             if body.get('component_evidence') is None:
                 raise PaidIncomeError('Prior actual payment lacks native earning component allocation')
+            if mixed:
+                if (old_calc.id != calculation.id or payment.withheld_amount
+                        or str(active[0]['row']['payment_date']) > str(payment.payment_date)
+                        or payment.payment_date > case.assessed_on or record.created_at >= case.created_at):
+                    raise PaidIncomeError('Ordinary payment must follow its advance and predate debt registration')
+                verify_prior_payment_after_advance(payment_body=body, previous=provenance[0],
+                    allocation=prior[0]['allocation'], advance_slices=components[0])
             slices,lineage=await _remap_slices(db,company_id=company_id,calculation=calculation,old_calculation_id=old_calc.id,
                 slices=body['component_evidence']['body']['slices'],current_sources=current_sources)
             key=f'payment:{payment.id}'

@@ -13,6 +13,7 @@ from decimal import Decimal
 from types import SimpleNamespace
 
 import pytest
+import pytest_asyncio
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -28,28 +29,109 @@ from app.services.payroll_regulatory_report_service import (
 pytestmark = pytest.mark.asyncio
 
 
-@pytest.fixture
-def employee_engine():
+@pytest_asyncio.fixture
+async def employee_engine():
+    """Minimal seed/row-lock ACLs on a fully migrated disposable database.
+
+    Keep migration-owned public tables and their real triggers. Restore added
+    privileges after this fixture so subsequent negative tests cannot inherit
+    this writer's access. Never change role membership or production ACLs.
+    """
     import os
+    import re
+    from sqlalchemy import text
     from sqlalchemy.engine import make_url
     from sqlalchemy.ext.asyncio import create_async_engine
+    from sqlalchemy.pool import NullPool
 
-    raw = os.environ.get("DATABASE_URL")
-    if not raw:
-        pytest.fail("Isolated DATABASE_URL required")
-
-    url = make_url(raw)
-    if (
-        not url.drivername.startswith("postgresql")
-        or not (url.database or "").startswith("erp_r3_copy_")
-    ):
-        pytest.fail("Refusing non-isolated PostgreSQL database")
-
-    if url.drivername != "postgresql+asyncpg":
-        url = url.set(drivername="postgresql+asyncpg")
-
-    return create_async_engine(url, pool_pre_ping=True)
-
+    assert os.environ.get("RUN_POSTGRES_E2E") == "1"
+    runtime = make_url(os.environ["DATABASE_URL"])
+    observer = make_url(os.environ["ERP_TEST_OBSERVER_DATABASE_URL"])
+    assert re.fullmatch(r"erp_r3_copy_[0-9a-f]{16}", runtime.database or "")
+    assert observer.database == runtime.database
+    assert runtime.host in ("localhost", "127.0.0.1", "::1")
+    assert observer.host in (None, "localhost", "127.0.0.1", "::1")
+    assert (runtime.port or 5432) == (observer.port or 5432) == 5432
+    assert not runtime.query and not observer.query
+    assert runtime.username == "erp_user" and observer.username == "anastasia"
+    engine = create_async_engine(runtime.set(drivername="postgresql+asyncpg"),
+        poolclass=NullPool, connect_args={"server_settings": {"search_path": "public"}})
+    owner = create_async_engine(observer.set(drivername="postgresql+asyncpg"), poolclass=NullPool)
+    tables = (
+        "companies", "users", "employees", "employment_contracts",
+        "payroll_periods", "payroll_inputs", "payroll_calculations",
+        "payroll_regulatory_reports", "payroll_regulatory_report_rows",
+    )
+    added = []
+    # UPDATE(id) is the minimum column privilege for SELECT FOR UPDATE;
+    # the fixture does not grant table-wide UPDATE, DELETE or TRUNCATE.
+    column_updates = {
+        "companies": ("id",),
+        "payroll_regulatory_reports": ("id",),
+        # c027 locks and seals the input; c026 then reads calculations.
+        # Either granted column also satisfies SELECT FOR UPDATE.
+        "payroll_inputs": ("history_sealed", "history_epoch"),
+    }
+    try:
+        async with engine.connect() as conn:
+            assert await conn.scalar(text("SELECT current_database()")) == runtime.database
+            assert await conn.scalar(text("SELECT current_user")) == "erp_user"
+            assert await conn.scalar(text("SHOW search_path")) == "public"
+        async with owner.begin() as conn:
+            assert await conn.scalar(text("SELECT current_database()")) == runtime.database
+            assert await conn.scalar(text("SELECT current_user")) == "anastasia"
+            for table in tables:
+                qualified = "public." + table
+                assert await conn.scalar(text(
+                    "SELECT pg_get_userbyid(relowner) FROM pg_class WHERE oid=to_regclass(:t)"
+                ), {"t": qualified}) == "anastasia"
+                for privilege in ("SELECT", "INSERT"):
+                    if not await conn.scalar(text(
+                        "SELECT has_table_privilege('erp_user', :t, :p)"
+                    ), {"t": qualified, "p": privilege}):
+                        await conn.execute(text(f"GRANT {privilege} ON TABLE {qualified} TO erp_user"))
+                        added.append(("TABLE", qualified, privilege))
+                for column in column_updates.get(table, ()):
+                    if not await conn.scalar(text(
+                        "SELECT has_column_privilege('erp_user', :t, :c, 'UPDATE')"
+                    ), {"t": qualified, "c": column}):
+                        privilege = f"UPDATE ({column})"
+                        await conn.execute(text(f"GRANT {privilege} ON TABLE {qualified} TO erp_user"))
+                        added.append(("TABLE", qualified, privilege))
+                sequence = await conn.scalar(text("SELECT pg_get_serial_sequence(:t, 'id')"), {"t": qualified})
+                if sequence:
+                    assert re.fullmatch(r"public\.[a-z_][a-z0-9_]*", sequence)
+                    assert await conn.scalar(text(
+                        "SELECT pg_get_userbyid(relowner) FROM pg_class WHERE oid=to_regclass(:t)"
+                    ), {"t": sequence}) == "anastasia"
+                    if not await conn.scalar(text("SELECT has_sequence_privilege('erp_user', :t, 'USAGE')"), {"t": sequence}):
+                        await conn.execute(text(f"GRANT USAGE ON SEQUENCE {sequence} TO erp_user"))
+                        added.append(("SEQUENCE", sequence, "USAGE"))
+        async with engine.connect() as conn:
+            for table in tables:
+                assert (await conn.execute(text(
+                    "SELECT has_table_privilege(current_user,:t,'SELECT'), "
+                    "has_table_privilege(current_user,:t,'INSERT'), "
+                    "has_table_privilege(current_user,:t,'UPDATE'), "
+                    "has_table_privilege(current_user,:t,'DELETE'), "
+                    "has_table_privilege(current_user,:t,'TRUNCATE')"
+                ), {"t": "public." + table})).one() == (True, True, False, False, False)
+                actual_updates = set((await conn.execute(text(
+                    "SELECT attname FROM pg_attribute WHERE attrelid=to_regclass(:t) "
+                    "AND attnum > 0 AND NOT attisdropped "
+                    "AND has_column_privilege(current_user, attrelid, attnum, 'UPDATE')"
+                ), {"t": "public." + table})).scalars())
+                assert actual_updates == set(column_updates.get(table, ()))
+        yield engine
+    finally:
+        await engine.dispose()
+        try:
+            if added:
+                async with owner.begin() as conn:
+                    for kind, qualified, privilege in reversed(added):
+                        await conn.execute(text(f"REVOKE {privilege} ON {kind} {qualified} FROM erp_user"))
+        finally:
+            await owner.dispose()
 
 
 def source_for(calculation, employee_id, contract_id):
@@ -325,3 +407,34 @@ async def test_real_form_writer_two_slices_and_idempotency(
         print("REAL FORM WRITER DRAFT STATUS = PASS")
 
         await db.rollback()
+
+
+async def test_real_history_seal_rejects_mutation(employee_engine):
+    """Prove the real history guard rejects UPDATE, not missing ACLs."""
+    from sqlalchemy import text
+    from sqlalchemy.exc import DBAPIError
+    from test_payroll_regulatory_reporting_postgresql import _seed_payroll
+
+    async with AsyncSession(employee_engine, expire_on_commit=False) as db:
+        *_, payroll_input, calculation = await _seed_payroll(db)
+        input_id = payroll_input.id
+        state = await db.execute(text(
+            "SELECT history_sealed, history_epoch FROM public.payroll_inputs WHERE id=:id"
+        ), {"id": input_id})
+        assert state.one() == (True, 1)
+        assert await db.scalar(text(
+            "SELECT history_creation_xid = pg_current_xact_id() "
+            "FROM public.payroll_calculations WHERE id=:id"
+        ), {"id": calculation.id})
+        await db.commit()
+        for column, value in (("history_sealed", "FALSE"), ("history_epoch", "history_epoch + 1")):
+            with pytest.raises(DBAPIError) as denied:
+                async with db.begin_nested():
+                    await db.execute(text(
+                        f"UPDATE public.payroll_inputs SET {column}={value} WHERE id=:id"
+                    ), {"id": input_id})
+            assert denied.value.orig.sqlstate == "23514"
+            assert "Historical payroll source is immutable" in str(denied.value)
+        assert (await db.execute(text(
+            "SELECT history_sealed, history_epoch FROM public.payroll_inputs WHERE id=:id"
+        ), {"id": input_id})).one() == (True, 1)

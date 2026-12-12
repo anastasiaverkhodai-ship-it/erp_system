@@ -3,6 +3,7 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from uuid import uuid4
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 import app.models
@@ -100,8 +101,9 @@ from app.models.cash_document import CashDocument
 from app.services.payroll_cash_bank_gl_control_service import reconcile_payroll_bank_sources
 
 @pytest.mark.asyncio
-async def test_payroll_cash_disbursement_real_postgresql_e2e():
-    engine = create_async_engine(_postgres_url(), pool_pre_ping=True)
+@pytest.mark.parametrize("migrated_evidence_engine", ["payout_cash"], indirect=True)
+async def test_payroll_cash_disbursement_real_postgresql_e2e(migrated_evidence_engine):
+    engine = migrated_evidence_engine
     Session = async_sessionmaker(engine, class_=AsyncSession, expire_on_commit=False)
     try:
         async with Session() as db:

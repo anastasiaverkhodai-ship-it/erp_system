@@ -47,7 +47,7 @@ async def batch_engine(recovery_engine):
     yield recovery_engine
 
 
-async def seed_batch(db, *, before_finalization=None):
+async def seed_batch(db, *, before_finalization=None, prior_cash=None):
     c = await seed_two_months(db, paid=True, initial_claim=True)
     assert [row.amount for row in c.payments] == [D('3379.52')] * 2
     c.bank = await db.scalar(select(BankAccount).where(BankAccount.company_id==c.company.id))
@@ -64,6 +64,19 @@ async def seed_batch(db, *, before_finalization=None):
     c.claim = await withdraw(db,c,statement,c.claim)
     await approve(db,c,c.claim,month=date(2026,9,1))
     await db.commit()
+    if prior_cash is not None:
+        # Post and commit the ordinary settlement before the native debt exists.
+        from app.services.payroll_disbursement_service import (
+            create_payroll_disbursement, generate_and_post_payroll_disbursement_journal,
+        )
+        assessed = PAYDAY
+        await _post_november_income(db, c, november)
+        c.partial = await create_payroll_disbursement(db, company_id=c.company.id,
+            payroll_calculation_id=c.income_id, bank_account_id=c.bank.id, amount=prior_cash,
+            payment_date=PAYDAY, created_by=c.creator.id, request_key='SYNTHETIC-PRIOR-PARTIAL')
+        await generate_and_post_payroll_disbursement_journal(db, company_id=c.company.id,
+            payroll_disbursement_id=c.partial.id, created_by=c.creator.id)
+        await db.commit()
     requests = await request_psp_recalculation(db,company_id=c.company.id,data=dict(command(c),correction_date=assessed),actor_id=c.creator.id)
     await apply_psp_recalculation(db,company_id=c.company.id,anchor_request_id=requests[0].id,actor_id=c.reviewer.id)
     await db.commit()
@@ -95,6 +108,12 @@ async def seed_batch(db, *, before_finalization=None):
         review_reference='SYNTHETIC independent debt and accounting review'),actor_id=c.reviewer.id)
     await db.commit()
     assert c.case.principal_amount == D('599.04')
+    if prior_cash is None:
+        await _post_november_income(db, c, november)
+    return c
+
+
+async def _post_november_income(db, c, november):
     period = november
     inp=PayrollInput(company_id=c.company.id,payroll_period_id=period.id,employment_contract_id=c.contract.id,monthly_norm_minutes=10560,scheduled_minutes=1920,worked_minutes=1920,created_by=c.creator.id)
     db.add(inp);await db.flush()
@@ -105,7 +124,6 @@ async def seed_batch(db, *, before_finalization=None):
     result=await assess(db,c,calc);assert result.net_amount==D('3080')
     await generate_and_post_payroll_journal_entry(db,company_id=c.company.id,payroll_calculation_id=calc.id,created_by=c.creator.id,posting_date=period.end_date);await db.commit()
     c.income_id = calc.id
-    return c
 
 
 async def collect_batch(db,c,principal):

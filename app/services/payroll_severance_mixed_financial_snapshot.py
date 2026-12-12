@@ -256,6 +256,33 @@ def verify_statutory_financial_integrity(
     return True
 
 
+def _require_mixed_source_coverage(income_lines, statutory_lines, sources):
+    """Every component must account for each payroll line exactly once by amount."""
+    by_id = {line.id: line for line in statutory_lines}
+    expected = {(component, income.id): income.amount
+                for component in COMPONENTS for income in income_lines}
+    covered = {}
+    gross = {}
+    windows = {}
+    for link in sources:
+        line = by_id.get(link.statutory_line_id)
+        if line is None or (line.component, link.payroll_calculation_line_id) not in expected:
+            raise SeveranceFinancialSourceError("Unrelated statutory income source")
+        key = (line.component, link.payroll_calculation_line_id)
+        start, end = link.income_effective_from, link.income_effective_to
+        previous = windows.setdefault(key, [])
+        if (start > end or start < line.rate_effective_from
+                or (line.rate_effective_to is not None and end > line.rate_effective_to)
+                or any(start <= hi and end >= lo for lo, hi in previous)):
+            raise SeveranceFinancialSourceError("Invalid or duplicate dated source coverage")
+        previous.append((start, end))
+        covered[key] = covered.get(key, Decimal(0)) + link.source_amount
+        gross[line.id] = gross.get(line.id, Decimal(0)) + link.source_amount
+    if (len(by_id) != len(statutory_lines) or covered != expected
+            or gross != {line.id: line.gross_base_amount for line in statutory_lines}):
+        raise SeveranceFinancialSourceError("Incomplete or inconsistent statutory source coverage")
+
+
 async def load_mixed_severance_financial_preview(
     db,
     *,
@@ -336,24 +363,41 @@ async def load_mixed_severance_financial_preview(
         )
     ).all())
 
-    totals = {}
+    if not isinstance(review, SeveranceAllocationReview) or review.income_date is None:
+        raise SeveranceFinancialSourceError("Dated allocation review required")
+    if any(line.currency_code != "UAH" or line.component not in COMPONENTS
+           for line in statutory_lines):
+        raise SeveranceFinancialSourceError("Unsupported statutory component")
+    if {line.component for line in statutory_lines} != COMPONENTS:
+        raise SeveranceFinancialSourceError("Incomplete persisted statutory components")
 
-    for line in statutory_lines:
-        if (
-            line.component not in COMPONENTS
-            or line.component in totals
-            or line.currency_code != "UAH"
-        ):
-            raise SeveranceFinancialSourceError(
-                "Unsupported or duplicate statutory component"
-            )
-
-        totals[line.component] = line.amount
-
-    if set(totals) != COMPONENTS:
-        raise SeveranceFinancialSourceError(
-            "Incomplete persisted statutory components"
+    calculated = None
+    if len(statutory_lines) > len(COMPONENTS):
+        # The dated writer separates ordinary and severance income even for
+        # zero SSC. Never infer attribution from duplicate names or totals.
+        from app.models.payroll_statutory import PayrollStatutoryLineSource
+        from app.services.payroll_accounting_service import PayrollAccountingError
+        from app.services.payroll_severance_calculated_financial import (
+            load_calculated_severance_financial,
         )
+        from app.services.payroll_severance_trusted_classification import TRUSTED_POLICIES
+
+        links = (await db.scalars(select(PayrollStatutoryLineSource).where(
+            PayrollStatutoryLineSource.company_id == company_id,
+            PayrollStatutoryLineSource.statutory_line_id.in_([line.id for line in statutory_lines]),
+        ))).all()
+        _require_mixed_source_coverage(income_lines, statutory_lines, links)
+        try:
+            calculated = await load_calculated_severance_financial(
+                db, company_id=company_id, calculation_id=payroll_calculation_id,
+                income_date=review.income_date, policies=TRUSTED_POLICIES,
+            )
+        except (ValueError, PayrollAccountingError) as exc:
+            raise SeveranceFinancialSourceError("Unverified dated severance attribution") from exc
+
+    totals = {component: Decimal(0) for component in COMPONENTS}
+    for line in statutory_lines:
+        totals[line.component] += exact_money(line.amount)
 
     verify_statutory_financial_integrity(
         gross_amount=split.total_gross,
@@ -361,15 +405,7 @@ async def load_mixed_severance_financial_preview(
         component_totals=totals,
     )
 
-    if (
-        review is None
-        or review.income_date is None
-    ):
-        raise SeveranceFinancialSourceError(
-            "Dated allocation review required"
-        )
-
-    return bind_review_to_statutory_totals(
+    preview = bind_review_to_statutory_totals(
         review=review,
         company_id=company_id,
         calculation_id=payroll_calculation_id,
@@ -378,3 +414,6 @@ async def load_mixed_severance_financial_preview(
         ordinary_gross=split.ordinary_gross,
         source_ids=split.severance_source_ids,
     )
+    if calculated is not None and preview.financial != calculated:
+        raise SeveranceFinancialSourceError("Review differs from dated severance attribution")
+    return preview

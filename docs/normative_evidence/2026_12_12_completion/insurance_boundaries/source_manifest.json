@@ -69,7 +69,7 @@
       "retrieval": "NOT_DOWNLOADED",
       "error": "HTTP Error 403: Forbidden",
       "web_text_consulted": true,
-      "publication_date": null
+      "publication_date": "2026-09-09"
     },
     "pfu_december": {
       "source_url": "https://www.pfu.gov.ua/vn/420573-vypadky-obmezhennya-rozmiru-dopomogy-po-tymchasovij-nepratsezdatnosti-dopomogy-po-vagitnosti-i-pologah/",
@@ -102,6 +102,29 @@
       "sha256": null,
       "retrieval": "NOT_DOWNLOADED",
       "error": "HTTP Error 405: Not Allowed"
+    },
+    "pfu_ceiling_2026-01-13": {
+      "source_url": "https://www.pfu.gov.ua/vn/414833-zrosla-minimalna-zarplata-yak-tse-vplynulo-na-rozmir-likarnyanyh-i-dekretnyh/",
+      "checked_on": "2026-12-12",
+      "sha256": null,
+      "retrieval": "NOT_DOWNLOADED",
+      "error": "HTTP Error 403: Forbidden",
+      "web_text_consulted": true,
+      "publication_date": "2026-01-13"
+    },
+    "pfu_ceiling_2026-01-14": {
+      "source_url": "https://www.pfu.gov.ua/zk/723626-yak-novyj-rozmir-minimalnoyi-zarplaty-vplynuv-na-likarnyani-ta-dekretni/",
+      "checked_on": "2026-12-12",
+      "sha256": null,
+      "retrieval": "NOT_DOWNLOADED",
+      "error": "HTTP Error 403: Forbidden",
+      "web_text_consulted": true,
+      "publication_date": "2026-01-14"
     }
+  },
+  "erp_fact_extract": {
+    "path": "docs/normative_evidence/2026_12_12_completion/insurance_boundaries/pfu_2026_general_ceiling.json",
+    "sha256": "87282b4aa7aaeebccf5640fc1ea172be08b8d0767dafd7309657174907c1a433",
+    "original": false
   }
 }

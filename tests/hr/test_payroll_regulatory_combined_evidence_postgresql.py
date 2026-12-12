@@ -38,8 +38,11 @@ from app.services.payroll_regulatory_d5_d6_evidence_bound_writer import (
 )
 
 
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine as combined_engine
+
+
 @pytest.mark.asyncio
-async def test_real_combined_four_form_immutable_evidence():
+async def test_real_combined_four_form_immutable_evidence(combined_engine):
     assert os.environ.get("RUN_POSTGRES_E2E") == "1"
 
     deduction_helpers = runpy.run_path(
@@ -107,7 +110,7 @@ async def test_real_combined_four_form_immutable_evidence():
             bank,
         )
 
-    engine = create_async_engine(settings.database_url)
+    engine = combined_engine
 
     try:
         sessions = async_sessionmaker(

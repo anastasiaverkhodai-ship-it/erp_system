@@ -1,3 +1,9 @@
+"""Synthetic component rules retained against the actual pre-PSP application.
+
+The historical owner diagnostic uses p13taxpol261207 and the SHA-checked
+d4cacd4 writers. This module exercises the current refusal. A separate module replays the old rules.
+These synthetic amounts and rates are regression inputs only.
+"""
 from __future__ import annotations
 
 from datetime import UTC, date, datetime
@@ -9,37 +15,25 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
-    create_async_engine,
 )
 
+from app.models.employee_salary_rate import EmployeeSalaryRate
 from app.models.employment_contract import EmploymentContract
 from app.models.payroll import (
     PayrollCalculation,
+    PayrollCalculationLine,
     PayrollInput,
+    PayrollInputSalarySlice,
     PayrollPeriod,
     PayrollPeriodStatus,
 )
-from app.models.payroll_statutory import (
-    PayrollStatutoryComponent,
-    PayrollStatutoryResult,
-    PayrollStatutoryResultLine,
-)
+from app.models.payroll_statutory import PayrollStatutoryComponent
 from app.models.payroll_tax import (
     PayrollEmployeeTaxProfile,
     PayrollStatutoryBaseRule,
 )
-from app.services.payroll_calculation_service import (
-    calculate_payroll_input,
-)
-from app.services.payroll_statutory_service import (
-    calculate_payroll_statutory_result,
-    create_statutory_rate,
-    list_statutory_result_lines,
-    resolve_payroll_employee_tax_profile,
-    resolve_payroll_statutory_base_rule,
-)
+from app.services.payroll_calculation_service import derive_gross_calculation
 from tests.hr.test_payroll_accounting_postgresql import (
-    _postgres_url,
     _required_values,
     _seed_identity,
 )
@@ -50,7 +44,27 @@ pytestmark = pytest.mark.asyncio
 
 @pytest.mark.parametrize("migrated_evidence_engine", ["tax_rules"], indirect=True)
 async def test_payroll_tax_rules_real_postgresql_e2e(migrated_evidence_engine):
-    engine = migrated_evidence_engine
+    await _exercise_tax_rules(migrated_evidence_engine, current=True)
+
+
+async def _exercise_tax_rules(engine, *, current):
+    # Resolve writers and reflected old columns only inside the fixture's
+    # context. No pre-bound mapper may point at the wrong schema revision.
+    from app.models.payroll_statutory import (
+        PayrollStatutoryResult,
+        PayrollStatutoryResultLine,
+    )
+    from app.services.payroll_statutory_service import (
+        PayrollStatutoryValidationError,
+        calculate_payroll_statutory_result,
+        create_statutory_rate,
+        list_statutory_result_lines,
+        resolve_payroll_employee_tax_profile,
+        resolve_payroll_statutory_base_rule,
+    )
+
+    assert ("psp_legacy_accepted" in PayrollStatutoryResult.__table__.c) is current
+    assert ("source_psp_decision_id" in PayrollStatutoryResultLine.__table__.c) is current
 
     Session = async_sessionmaker(
         engine,
@@ -109,9 +123,7 @@ async def test_payroll_tax_rules_real_postgresql_e2e(migrated_evidence_engine):
                             "worked_minutes": 6000,
                             "leave_days": 0,
                             "sick_days": 0,
-                            "manual_adjustment_amount": Decimal("10000.00"),
-                            "manual_adjustment_reason": "13.10 tax-rule test vector",
-
+                            "manual_adjustment_amount": Decimal("0.00"),
                             "created_by": user.id,
                         },
                     )
@@ -119,22 +131,46 @@ async def test_payroll_tax_rules_real_postgresql_e2e(migrated_evidence_engine):
                 db.add(payroll_input)
                 await db.flush()
 
+                # The same frozen 100 hours at 100 UAH/hour on both schemas.
+                salary = EmployeeSalaryRate(
+                    company_id=company.id, employment_contract_id=contract.id,
+                    rate_type="hourly", amount=Decimal("100.00"), currency_code="UAH",
+                    effective_from=period.start_date, effective_to=period.end_date,
+                    created_by=user.id,
+                )
+                db.add(salary)
+                await db.flush()
+                part = PayrollInputSalarySlice(
+                    company_id=company.id, payroll_input_id=payroll_input.id,
+                    salary_rate_id=salary.id, salary_rate_type=salary.rate_type,
+                    salary_rate_amount=salary.amount, currency_code=salary.currency_code,
+                    effective_from=salary.effective_from, effective_to=salary.effective_to,
+                    scheduled_minutes=payroll_input.scheduled_minutes,
+                    worked_minutes=payroll_input.worked_minutes,
+                )
+                db.add(part)
+                await db.flush()
+                currency, gross, earnings = derive_gross_calculation(
+                    period=period, payroll_input=payroll_input, salary_slices=[part],
+                )
+                assert currency == "UAH" and len(earnings) == 1
                 calculation = PayrollCalculation(
-                    **_required_values(
-                        PayrollCalculation,
-                        {
-                            "company_id": company.id,
-                            "payroll_period_id": period.id,
-                            "payroll_input_id": payroll_input.id,
-                            "employment_contract_id": contract.id,
-                            "gross_amount": Decimal("10000.00"),
-                            "currency_code": "UAH",
-                            "calculated_by": user.id,
-                        },
-                    )
+                    company_id=company.id, payroll_period_id=period.id,
+                    payroll_input_id=payroll_input.id, employment_contract_id=contract.id,
+                    gross_amount=gross, currency_code=currency, calculated_by=user.id,
                 )
                 db.add(calculation)
                 await db.flush()
+                earning = PayrollCalculationLine(
+                    company_id=company.id, payroll_calculation_id=calculation.id, **earnings[0],
+                )
+                db.add(earning)
+                await db.flush()
+                assert earning.line_type == "salary" and earning.amount == gross
+                assert earning.source_salary_rate_id == salary.id
+                assert (earning.source_effective_from, earning.source_effective_to) == (
+                    period.start_date, period.end_date,
+                )
 
                 assert Decimal(calculation.gross_amount) == Decimal(
                     "10000.00"
@@ -329,6 +365,39 @@ async def test_payroll_tax_rules_real_postgresql_e2e(migrated_evidence_engine):
 
                 assert resolved_usc is not None
                 assert resolved_usc.id == usc_rule.id
+
+                if current:
+                    from app.models.payroll_psp import (
+                        PayrollCalculationPSPBinding, PayrollPSPMonthlyDecision,
+                    )
+                    from app.models.payroll_statutory import (
+                        PayrollDatedStatutorySeal, PayrollStatutoryLineSource,
+                    )
+                    # No valid claim and no migration-witnessed frozen lineage.
+                    # The verified generic profile must not confer a fresh PSP.
+                    assert profile.tax_evidence_id == evidence.id
+                    assert pit_rule.benefit_amount == Decimal("1000.00")
+                    with pytest.raises(
+                        PayrollStatutoryValidationError,
+                        match="^NATIVE_PSP_CLAIM_REQUIRED_FOR_NEW_ENTITLEMENT$",
+                    ):
+                        await calculate_payroll_statutory_result(
+                            db, company_id=company.id, payroll_calculation_id=calculation.id,
+                            actor_user_id=user.id,
+                        )
+                    for model in (
+                        PayrollStatutoryResult, PayrollStatutoryResultLine,
+                        PayrollStatutoryLineSource, PayrollDatedStatutorySeal,
+                        PayrollPSPMonthlyDecision, PayrollCalculationPSPBinding,
+                    ):
+                        assert await db.scalar(
+                            select(model).where(model.company_id == company.id)
+                        ) is None
+                    await db.refresh(earning)
+                    assert earning.amount == Decimal("10000.00")
+                    assert earning.source_salary_rate_id == salary.id
+                    await db.rollback()
+                    return
 
                 first = await calculate_payroll_statutory_result(
                     db,

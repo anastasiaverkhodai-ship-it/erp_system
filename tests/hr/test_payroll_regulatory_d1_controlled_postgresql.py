@@ -12,6 +12,7 @@ import os
 import runpy
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
@@ -35,7 +36,7 @@ FORMS = ("D1", "4DF", "D5", "D6")
 
 
 @pytest.mark.asyncio
-async def test_d1_gate_rejects_missing_real_statutory_sources():
+async def test_d1_gate_rejects_missing_real_statutory_sources(migrated_evidence_engine):
     assert os.environ.get("RUN_POSTGRES_E2E") == "1"
 
     # Use the already tested ERP PostgreSQL factories.
@@ -52,7 +53,7 @@ async def test_d1_gate_rejects_missing_real_statutory_sources():
     create_report = helpers["create_report"]
     add_internal_row = helpers["add_internal_row"]
 
-    engine = create_async_engine(settings.database_url)
+    engine = migrated_evidence_engine
 
     try:
         sessions = async_sessionmaker(

@@ -9,11 +9,11 @@ from sqlalchemy import delete, select
 from decimal import Decimal
 
 import pytest
+from payroll_source_proof_fixtures import employee_engine, payroll_source_proof_engine
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
-    create_async_engine,
 )
 
 from app.models.payroll import (
@@ -198,7 +198,7 @@ async def _seed_identity(session):
     return company, user, employee, contract
 
 @pytest.mark.asyncio
-async def test_payroll_correction_revision_contract_real_postgresql():
+async def test_payroll_correction_revision_contract_real_postgresql(payroll_source_proof_engine):
     url = _postgres_url()
 
     if not url:
@@ -207,10 +207,7 @@ async def test_payroll_correction_revision_contract_real_postgresql():
             "13.13 real PostgreSQL E2E must not skip"
         )
 
-    engine = create_async_engine(
-        url,
-        echo=False,
-    )
+    engine = payroll_source_proof_engine
 
     Session = async_sessionmaker(
         engine,

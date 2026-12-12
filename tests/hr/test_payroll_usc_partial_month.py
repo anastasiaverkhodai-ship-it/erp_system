@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from test_employee_foundation import employee_engine
 from test_payroll_employee_tax_base import setup_month
 from app.models.employment_contract import EmploymentContract
-from app.models.payroll import PayrollPeriod, PayrollInput
+from app.models.payroll import PayrollPeriod
 from app.models.payroll_statutory import PayrollStatutoryResultLine
 from app.schemas.time_attendance import (
     WorkScheduleCreate, WorkScheduleDayInput, EmploymentScheduleAssignmentCreate, AttendanceCreate,
@@ -36,24 +36,14 @@ pytestmark = [pytest.mark.asyncio, pytest.mark.skipif(
 ])
 async def test_partial_primary_month_floor(employee_engine, hire_day, end_day, missing_day, expected, single, corrected):
     async with AsyncSession(employee_engine, expire_on_commit=False) as db:
-        company, user, calculations = await setup_month(db, ('1000','500'), '8000', '10000')
-        if single:
-            secondary = calculations.pop()
-            secondary_input = await db.get(PayrollInput, secondary.payroll_input_id)
-            secondary_contract = await db.get(EmploymentContract, secondary.employment_contract_id)
-            await db.delete(secondary)
-            await db.flush()
-            await db.delete(secondary_input)
-            await db.flush()
-            await db.delete(secondary_contract)
-            await db.flush()
+        scheduled=480*sum(date(2026,8,day).weekday()<5 for day in range(hire_day,(end_day or 31)+1))
+        minutes=scheduled-(480 if missing_day and not corrected else 0)
+        company, user, calculations = await setup_month(db, ('1000',) if single else ('1000','500'),
+            '8000', '10000', month=8, primary_start=date(2026,8,hire_day),
+            primary_end=date(2026,8,end_day) if end_day else None,
+            primary_minutes=minutes,primary_scheduled=scheduled)
         primary = await db.get(EmploymentContract, calculations[0].employment_contract_id)
-        primary.start_date = date(2026,8,hire_day)
-        primary.end_date = date(2026,8,end_day) if end_day else None
-        primary.status = 'ended' if end_day else 'active'
         period = await db.get(PayrollPeriod, calculations[0].payroll_period_id)
-        period.month = 8
-        period.start_date, period.end_date = date(2026,8,1), date(2026,8,31)
         period.status, period.finalized_by, period.finalized_at = 'draft', None, None
         await db.flush()
         schedule = await create_work_schedule(db, company_id=company.id, created_by=user.id,

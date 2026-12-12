@@ -158,9 +158,15 @@ async def test_medical_review_covers_same_employee_secondary_contract(employee_e
     from app.models.employment_contract import EmploymentContract
     from app.models.payroll_opening import PayrollEarningsHistory
     from app.services.payroll_sick_history_service import calculate_sick_from_history
-    await install_calendar(employee_engine)
-    async with AsyncSession(employee_engine,expire_on_commit=False) as db:
-        company,args,sick,calc,tax,bank,journal=await setup(db)
+    from app.services.payroll_psp_monthly_service import calculation_psp_decision
+    from app.services.payroll_revision_service import current_calculation_filter
+
+    peer = peer_sick = peer_calc = None
+
+    async def prepare_peer(db, company, args, sick, calc):
+        # The monthly decision must see both contracts before primary tax
+        # and posting. The peer keeps its original unposted payroll state.
+        nonlocal peer, peer_sick, peer_calc
         original_contract=await db.get(EmploymentContract,calc.employment_contract_id)
         values={c.name:getattr(original_contract,c.name) for c in EmploymentContract.__table__.columns
             if c.name not in {'id','created_at','updated_at'}}
@@ -181,9 +187,31 @@ async def test_medical_review_covers_same_employee_secondary_contract(employee_e
         peer_sick=await calculate_sick_from_history(db,**{**args,'leave_request_id':peer_leave.id})
         from app.models.payroll import PayrollPeriod
         from test_payroll_sick_payroll_revision_postgresql import payroll_for_sick
-        await payroll_for_sick(db,company,peer_sick,args['calculated_by'],
+        peer_calc=await payroll_for_sick(db,company,peer_sick,args['calculated_by'],
             existing_period=await db.get(PayrollPeriod,calc.payroll_period_id))
 
+    await install_calendar(employee_engine)
+    async with AsyncSession(employee_engine,expire_on_commit=False) as db:
+        company,args,sick,calc,tax,bank,journal=await setup(db,before_tax=prepare_peer)
+        assert calc.payroll_period_id == peer_calc.payroll_period_id
+        assert calc.employment_contract_id != peer_calc.employment_contract_id
+
+        async def monthly_decision(ids):
+            assert len(ids) == 2
+            decisions = set()
+            for calculation_id in ids:
+                binding, decision = await calculation_psp_decision(
+                    db, company_id=company.id, calculation_id=calculation_id,
+                )
+                assert binding is not None and decision is not None
+                assert set(decision.source_snapshot['calculation_ids']) == ids
+                assert decision.decision['mode'] == 'NO_CLAIM'
+                decisions.add(decision.id)
+            assert len(decisions) == 1
+            return decisions.pop()
+
+        original_ids = {calc.id, peer_calc.id}
+        original_decision = await monthly_decision(original_ids)
         evidence=await db.get(PayrollInsuranceEvidence,sick.insurance_evidence_id)
         request=await request_attendance_correction(db,company_id=company.id,actor_id=args['calculated_by'],
             data=AttendanceCorrectionCreate(calculation_id=calc.id,correction_date=date(2026,10,31),
@@ -192,9 +220,22 @@ async def test_medical_review_covers_same_employee_secondary_contract(employee_e
                 sick_calendar=dict(original_sick_id=sick.id,insurance_evidence_id=evidence.id,
                     start_date=date(2026,9,28),end_date=date(2026,9,30),
                     medical_document_reference='Verified corrected electronic medical certificate')))
-        await apply_attendance_correction(db,company_id=company.id,request_id=request.id,actor_id=evidence.reviewed_by)
+        application=await apply_attendance_correction(db,company_id=company.id,request_id=request.id,actor_id=evidence.reviewed_by)
         revised=await db.scalar(select(PayrollSickLeaveCalculation).where(
             PayrollSickLeaveCalculation.company_id==company.id,PayrollSickLeaveCalculation.supersedes_id==peer_sick.id))
         assert revised is not None and revised.employment_contract_id==peer.id
         assert revised.sick_days==peer_sick.sick_days
+        assert revised.insurance_evidence_id == peer_sick.insurance_evidence_id
+        current = (await db.scalars(select(PayrollCalculation).where(
+            PayrollCalculation.company_id == company.id,
+            PayrollCalculation.payroll_input_id.in_([calc.payroll_input_id, peer_calc.payroll_input_id]),
+            current_calculation_filter(),
+        ))).all()
+        current_ids = {row.id for row in current}
+        assert current_ids == set(application.payroll_calculation_ids)
+        assert {row.employment_contract_id for row in current} == {calc.employment_contract_id, peer.id}
+        assert current_ids.isdisjoint(original_ids)
+        assert await monthly_decision(current_ids) != original_decision
+        assert await monthly_decision(original_ids) == original_decision
+        assert journal.status == 'posted'
         await db.execute(text('SET CONSTRAINTS ALL IMMEDIATE'))

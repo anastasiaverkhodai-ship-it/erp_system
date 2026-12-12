@@ -14,6 +14,7 @@ from alembic.config import Config
 from alembic.script import ScriptDirectory
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError
@@ -171,10 +172,10 @@ async def add_internal_row(
 
 
 @pytest.mark.asyncio
-async def test_real_postgresql_writer_full_lifecycle():
+async def test_real_postgresql_writer_full_lifecycle(migrated_evidence_engine):
     assert os.environ.get("RUN_POSTGRES_E2E") == "1"
 
-    engine = create_async_engine(settings.database_url)
+    engine = migrated_evidence_engine
 
     try:
         sessions = async_sessionmaker(

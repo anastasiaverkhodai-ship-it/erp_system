@@ -268,6 +268,8 @@ async def test_automatic_advance_keeps_minimum_taxes_evidence_and_retry_snapshot
             payroll_input_id=payroll_input.id,
             calculated_by=f["actor"],
         )
+        from payroll_advance_psp_fixture import require_native_application
+        await require_native_application(db, f, monthly_calculation)
         monthly_statutory = await calculate_payroll_statutory_result(
             db,
             company_id=f["company"],
@@ -281,6 +283,13 @@ async def test_automatic_advance_keeps_minimum_taxes_evidence_and_retry_snapshot
         assert monthly_statutory.payroll_calculation_id == monthly_calculation.id
         assert monthly_statutory.currency_code == "UAH"
         assert monthly_statutory.net_amount >= retry.paid_amount
+        from app.services.payroll_psp_monthly_service import calculation_psp_decision
+        binding, decision = await calculation_psp_decision(
+            db, company_id=f['company'], calculation_id=monthly_calculation.id
+        )
+        assert binding and decision.decision['mode'] == 'INELIGIBLE'
+        assert Decimal(decision.decision['entitlement']['applied']) == 0
+        assert retry.calculation_snapshot_json == original
 
         from app.services.payroll_advance_service import (
             generate_and_post_payroll_advance_journal,
@@ -1183,8 +1192,13 @@ async def test_automatic_advance_keeps_minimum_taxes_evidence_and_retry_snapshot
                     - advance_due["military_levy"],
             }
 
+            # 18,750 exceeds the 2026 base threshold. The 1,000
+            # generic profile amount is not a native monthly deduction.
+            assert monthly_calculation.gross_amount == Decimal("18750.00")
+            assert tax_due["personal_income_tax"] == Decimal("3375.00")
+            assert advance_due["personal_income_tax"] == Decimal("1980.00")
             assert r6b3_result.unpaid == {
-                "personal_income_tax": Decimal("1215.00"),
+                "personal_income_tax": Decimal("1395.00"),
                 "military_levy": Decimal("387.50"),
             }
 

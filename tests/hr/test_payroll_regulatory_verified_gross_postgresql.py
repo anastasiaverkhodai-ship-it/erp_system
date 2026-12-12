@@ -5,6 +5,7 @@ import os
 import runpy
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import (
@@ -21,10 +22,10 @@ from app.services.payroll_regulatory_verified_gross_writer import (
 
 
 @pytest.mark.asyncio
-async def test_actual_calculation_gross_controls_internal_snapshot():
+async def test_actual_calculation_gross_controls_internal_snapshot(migrated_evidence_engine):
     assert os.environ.get("RUN_POSTGRES_E2E") == "1"
 
-    engine = create_async_engine(settings.database_url)
+    engine = migrated_evidence_engine
 
     seed = runpy.run_path(
         "tests/hr/test_payroll_regulatory_reporting_postgresql.py"

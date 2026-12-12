@@ -13,6 +13,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy import func, select
 from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import (
@@ -287,12 +288,10 @@ async def _counts(db, company_id):
     )
 
 
-async def test_real_cross_calculation_posting_and_rollback():
+@pytest.mark.parametrize("migrated_evidence_engine", ["cross_calculation"], indirect=True)
+async def test_real_cross_calculation_posting_and_rollback(migrated_evidence_engine):
     base = _fixture_module()
-    engine = create_async_engine(
-        _postgres_url(),
-        pool_pre_ping=True,
-    )
+    engine = migrated_evidence_engine
 
     Session = async_sessionmaker(
         engine,

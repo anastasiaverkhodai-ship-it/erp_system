@@ -24,7 +24,51 @@ from app.services.payroll_disbursement_service import create_payroll_disbursemen
 pytestmark = pytest.mark.asyncio
 
 
-async def setup(db, *, service_months=120, post=True, with_salary=False):
+async def _salary_peer(db, company, args, sick, primary):
+    """Include actual part-time earnings before the employee-month decision is frozen."""
+    from datetime import UTC, datetime
+    from app.models.employee_salary_rate import EmployeeSalaryRate
+    from app.models.employment_contract import EmploymentContract
+    from app.models.payroll import PayrollPeriod, PayrollInput, PayrollInputSalarySlice, PayrollCalculationLine
+    from app.services.payroll_calculation_service import calculate_payroll_input
+
+    actor = args['calculated_by']
+    contract = await db.get(EmploymentContract, sick.employment_contract_id)
+    assert contract.id==primary.employment_contract_id
+    employee_id = contract.employee_id
+    period = await db.get(PayrollPeriod, primary.payroll_period_id)
+    peer = EmploymentContract(company_id=company.id, employee_id=employee_id,
+        contract_number='SECONDARY', contract_type='indefinite', employment_kind='internal_secondary',
+        work_arrangement='part_time', start_date=date(2025,1,1), created_by=actor)
+    db.add(peer)
+    await db.flush()
+    salary = EmployeeSalaryRate(company_id=company.id, employment_contract_id=peer.id,
+        rate_type='monthly', amount=D(22000), currency_code='UAH', effective_from=period.start_date,
+        created_by=actor)
+    source = PayrollInput(company_id=company.id, payroll_period_id=period.id,
+        employment_contract_id=peer.id, monthly_norm_minutes=10560,
+        scheduled_minutes=480, worked_minutes=480, created_by=actor)
+    db.add_all([salary, source])
+    await db.flush()
+    db.add(PayrollInputSalarySlice(company_id=company.id, payroll_input_id=source.id,
+        salary_rate_id=salary.id, salary_rate_type=salary.rate_type, salary_rate_amount=salary.amount,
+        currency_code=salary.currency_code, effective_from=period.start_date, effective_to=period.end_date,
+        scheduled_minutes=source.scheduled_minutes, worked_minutes=source.worked_minutes))
+    period.status='finalized'
+    period.finalized_by=actor
+    period.finalized_at=datetime.now(UTC)
+    await db.flush()
+    calc = await calculate_payroll_input(db, company_id=company.id, payroll_input_id=source.id,
+        calculated_by=actor, minimum_wage_context={'full_time_norm_minutes':10560,
+            'norm_reference':'SYNTHETIC September 2026 full-time calendar'})
+    line = (await db.scalars(select(PayrollCalculationLine).where(
+        PayrollCalculationLine.company_id==company.id,
+        PayrollCalculationLine.payroll_calculation_id==calc.id))).one()
+    assert line.line_type=='salary' and line.source_salary_rate_id==salary.id
+    assert line.amount==calc.gross_amount==D(1000)
+
+
+async def setup(db, *, service_months=120, post=True, with_salary=False, before_tax=None):
     from test_payroll_insurance_evidence import insurance_setup
     from app.services.payroll_insurance_evidence_service import review_insurance_evidence
     company, user, contract, leave, reviewer, _, evidence = await insurance_setup(db, total=service_months)
@@ -34,6 +78,8 @@ async def setup(db, *, service_months=120, post=True, with_salary=False):
         insurance_evidence_id=evidence.id, calculated_by=user.id)
     sick = await calculate_sick_from_history(db, **args)
     calc = await payroll_for_sick(db, company, sick, args['calculated_by'], with_salary=with_salary)
+    if before_tax is not None:
+        await before_tax(db, company, args, sick, calc)
     for component, rate in [(Component.PERSONAL_INCOME_TAX, D('.18')),
             (Component.MILITARY_LEVY, D('.05')), (Component.UNIFIED_SOCIAL_CONTRIBUTION, D('.22'))]:
         await create_statutory_rate(db, company_id=company.id, component=component, rate=rate,
@@ -237,52 +283,34 @@ async def test_continuation_correction_revises_whole_case_and_both_payroll_month
 
 
 async def test_sick_correction_revises_peer_contract_without_paying_it_twice(employee_engine):
-    from app.models.employment_contract import EmploymentContract
-    from app.models.payroll import PayrollPeriod, PayrollInput, PayrollCalculation, PayrollCalculationLine
-    from app.services.payroll_correction_basis import make_basis, replay_basis
+    from app.models.payroll import PayrollCalculation
+    from app.models.payroll_psp import PayrollCalculationPSPBinding as Binding
     from app.services.payroll_sick_financial_sources import recognized_sick_chain
     from sqlalchemy import text
     await install_revision_guards(employee_engine)
     await protect(employee_engine)
     async with AsyncSession(employee_engine, expire_on_commit=False) as db:
-        company, args, sick, primary, _, bank, _ = await setup(db)
-        original_contract = await db.get(EmploymentContract, primary.employment_contract_id)
-        peer = EmploymentContract(company_id=company.id, employee_id=original_contract.employee_id,
-            contract_number='SECONDARY', contract_type='indefinite', employment_kind='internal_secondary',
-            start_date=date(2025,1,1), created_by=args['calculated_by'])
-        db.add(peer)
-        await db.flush()
-        period = await db.get(PayrollPeriod, primary.payroll_period_id)
-        payroll_input = PayrollInput(company_id=company.id, payroll_period_id=period.id,
-            employment_contract_id=peer.id, created_by=args['calculated_by'])
-        db.add(payroll_input)
-        await db.flush()
-        lines = [dict(line_no=1, line_type='manual_adjustment', description='Documented salary adjustment',
-            quantity=D(1), rate=D(1000), amount=D(1000), currency_code='UAH')]
-        facts = dict(rate_type='monthly', minimum_rate='8647', ordinary_worked_minutes=0,
-            default_norm_minutes=10560, earnings=[dict(category='ordinary_salary', amount='1000')],
-            adjustment='0', has_adjustment=False, period_start=period.start_date.isoformat(),
-            period_end=period.end_date.isoformat(), rule_version='UA-4695-IX-2026-v1')
-        basis = make_basis(company_id=company.id, period=period, payroll_input=payroll_input,
-            salary_slices=[], facts=facts, lines=lines)
-        gross, lines, assessment = replay_basis(basis,{})
-        calc = PayrollCalculation(company_id=company.id, payroll_period_id=period.id,
-            payroll_input_id=payroll_input.id, employment_contract_id=peer.id,
-            gross_amount=gross, currency_code='UAH', calculated_by=args['calculated_by'],
-            minimum_wage_assessment=dict(assessment,correction_basis=basis))
-        db.add(calc)
-        await db.flush()
-        db.add_all([PayrollCalculationLine(company_id=company.id, payroll_calculation_id=calc.id, **line)
-            for line in lines])
-        await db.flush()
-        await db.refresh(calc)
-        await calculate_payroll_statutory_result(db, company_id=company.id,
+        company, args, sick, primary, _, bank, _ = await setup(db, before_tax=_salary_peer)
+        calc = (await db.scalars(select(PayrollCalculation).where(PayrollCalculation.company_id==company.id,
+            PayrollCalculation.payroll_period_id==primary.payroll_period_id, PayrollCalculation.id!=primary.id))).one()
+
+        async def month_decision(ids):
+            bindings=list((await db.scalars(select(Binding).where(Binding.company_id==company.id,
+                Binding.calculation_id.in_(ids)))).all())
+            assert len(bindings)==2 and {b.calculation_id for b in bindings}==set(ids)
+            assert len({b.decision_id for b in bindings})==1
+            return bindings[0].decision_id
+
+        original_decision=await month_decision([primary.id,calc.id])
+        tax = await calculate_payroll_statutory_result(db, company_id=company.id,
             payroll_calculation_id=calc.id, actor_user_id=args['calculated_by'])
+        assert tax.net_amount==D(770) and tax.employer_contribution_amount==D(220)
         journal = await generate_and_post_payroll_journal_entry(db, company_id=company.id,
             payroll_calculation_id=calc.id, created_by=args['calculated_by'])
         payout = await create_payroll_disbursement(db, company_id=company.id,
             payroll_calculation_id=calc.id, bank_account_id=bank.id, payment_date=date(2026,9,30),
             created_by=args['calculated_by'], request_key='peer-paid')
+        assert payout.amount==tax.net_amount
         await generate_and_post_payroll_disbursement_journal(db, company_id=company.id,
             payroll_disbursement_id=payout.id, created_by=args['calculated_by'])
         evidence = await changed_evidence(db,company,args)
@@ -290,6 +318,8 @@ async def test_sick_correction_revises_peer_contract_without_paying_it_twice(emp
             insurance_evidence_id=evidence.id,correction_date=date(2026,10,26),request_key='peer-correction',
             reason='Reviewed employee insurance history',actor_id=args['calculated_by'])
         assert len(application.payroll_calculation_ids)==2
+        assert await month_decision(application.payroll_calculation_ids)!=original_decision
+        assert await month_decision([primary.id,calc.id])==original_decision
         edge = await db.scalar(select(PayrollSickPayrollRevision).where(
             PayrollSickPayrollRevision.original_calculation_id==calc.id))
         assert edge.net_delta==0 and edge.journal_entry_id is None

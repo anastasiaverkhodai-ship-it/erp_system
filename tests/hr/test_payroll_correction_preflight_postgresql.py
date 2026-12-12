@@ -16,10 +16,10 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
-    create_async_engine,
 )
 
 from app.core.config import settings
+from payroll_source_proof_fixtures import employee_engine, payroll_source_proof_engine
 from app.models.payroll import (
     PayrollCalculation,
     PayrollInput,
@@ -59,9 +59,9 @@ def _isolated_url():
 
 
 @pytest.mark.asyncio
-async def test_preflight_eligibility_and_negative_guards_real_postgresql():
+async def test_preflight_eligibility_and_negative_guards_real_postgresql(payroll_source_proof_engine):
     url = _isolated_url()
-    engine = create_async_engine(url, echo=False)
+    engine = payroll_source_proof_engine
 
     Session = async_sessionmaker(
         engine,

@@ -218,14 +218,8 @@ def reconcile_sources(
     }
 
 
-async def build_source_reconciliation(
-    db,
-    *,
-    company_id,
-    payroll_calculation_id,
-):
-    """Load real payroll sources and active posted disbursements."""
-
+async def load_company_calculation(db, *, company_id, payroll_calculation_id):
+    """Use one tenant boundary for regular and recovery payments."""
     require_id(company_id, "company")
     require_id(
         payroll_calculation_id, "payroll calculation"
@@ -242,6 +236,20 @@ async def build_source_reconciliation(
         raise WithholdingReconciliationError(
             "Payroll calculation not found for company"
         )
+    return calculation
+
+
+async def build_source_reconciliation(
+    db,
+    *,
+    company_id,
+    payroll_calculation_id,
+):
+    """Load real payroll sources and active posted disbursements."""
+
+    calculation = await load_company_calculation(
+        db, company_id=company_id, payroll_calculation_id=payroll_calculation_id
+    )
 
     statutory = await db.scalar(
         select(PayrollStatutoryResult).where(

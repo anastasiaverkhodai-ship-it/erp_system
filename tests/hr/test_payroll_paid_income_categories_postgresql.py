@@ -53,6 +53,17 @@ async def assert_components(engine, company, calc, expected, expected_month):
         with pytest.raises(WithholdingReconciliationError, match='not found for company'):
             await read_paid_income(reader, company_id=company + 999999,
                                    payroll_calculation_id=calc)
+    # Repeat without a calculation in the identity map. A foreign key
+    # and a nonexistent ID must have the same externally visible outcome.
+    async with AsyncSession(engine) as empty_reader:
+        from app.services.payroll_psp_recovery_paid_service import read_recovery_paid_income
+        for company_id, calculation_id in ((company + 999999, calc), (company, calc + 999999)):
+            with pytest.raises(WithholdingReconciliationError,
+                               match='^Payroll calculation not found for company$'):
+                await read_recovery_paid_income(
+                    empty_reader, company_id=company_id, payroll_calculation_id=calculation_id
+                )
+        assert not empty_reader.new and not empty_reader.dirty and not empty_reader.deleted
     async with AsyncSession(engine) as reader:
         reread = list((await reader.scalars(select(PayrollPaidIncome).where(
             PayrollPaidIncome.company_id == company))).all())

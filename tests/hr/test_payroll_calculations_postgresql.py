@@ -3,6 +3,7 @@ from decimal import Decimal
 from uuid import uuid4
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
@@ -187,11 +188,9 @@ async def _seed_identity(session):
     return company, user, employee, contract
 
 
-async def test_payroll_calculation_real_postgresql_snapshot_and_idempotency():
-    engine = create_async_engine(
-        _database_url(),
-        pool_pre_ping=True,
-    )
+@pytest.mark.parametrize("migrated_evidence_engine", ['payroll_financial'], indirect=True)
+async def test_payroll_calculation_real_postgresql_snapshot_and_idempotency(migrated_evidence_engine):
+    engine = migrated_evidence_engine
 
     Session = async_sessionmaker(
         engine,

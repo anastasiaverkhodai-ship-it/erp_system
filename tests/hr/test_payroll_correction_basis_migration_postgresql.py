@@ -11,6 +11,8 @@ from sqlalchemy import text
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.ext.asyncio import create_async_engine
 from app.core.config import settings
+from alembic.config import Config
+from alembic.script import ScriptDirectory
 import pytest
 
 
@@ -61,11 +63,18 @@ async def test_actual_basis_migration_roundtrip():
 
         # From here forward, the protected migration chain
         # must remain intact.
+        cli('upgrade', 'p13d6grant261105')
+        d6_rejected = subprocess.run(
+            [sys.executable, '-m', 'alembic', 'downgrade', '13d4a7b8c025'],
+            env=env, capture_output=True, text=True,
+        )
+        assert d6_rejected.returncode != 0
+        assert 'D6 permission hardening must be reviewed before downgrade' in d6_rejected.stdout + d6_rejected.stderr
         cli('upgrade','head')
         cli('check')
 
-        # Negative control: the current D6 permission hardening
-        # must refuse an unreviewed historical downgrade.
+        # The newer receipt-reader guard must also reject a head downgrade.
+        # D6 itself was exercised above at its own revision.
         rejected = subprocess.run(
             [
                 sys.executable,
@@ -81,7 +90,7 @@ async def test_actual_basis_migration_roundtrip():
 
         assert rejected.returncode != 0
         assert (
-            'D6 permission hardening must be reviewed before downgrade'
+            'Protected receipt reader requires reviewed recovery'
             in rejected.stdout + rejected.stderr
         )
 
@@ -97,7 +106,7 @@ async def test_actual_basis_migration_roundtrip():
         assert current.returncode == 0, (
             current.stdout + current.stderr
         )
-        assert 'p13d6grant261105' in (
+        assert ScriptDirectory.from_config(Config('alembic.ini')).get_current_head() in (
             current.stdout + current.stderr
         )
 

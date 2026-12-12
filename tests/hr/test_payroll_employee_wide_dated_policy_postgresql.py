@@ -101,7 +101,7 @@ async def test_midmonth_employee_policy_requires_dated_allocation(
 
             with pytest.raises(
                 PayrollStatutoryValidationError,
-                match="dated allocation",
+                match="Dated attendance does not reconcile to frozen salary minutes",
             ):
                 await calculate_payroll_statutory_result(
                     db,

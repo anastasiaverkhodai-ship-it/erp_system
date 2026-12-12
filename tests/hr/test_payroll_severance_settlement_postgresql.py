@@ -94,14 +94,24 @@ async def finance(db, company, user, employee, contract, calc, tax, *, deduction
         )
     ).all())
 
-    totals = {line.component: D(line.amount) for line in component_rows}
-    assert len(totals) == 3
-    assert len(component_rows) == 3
+    # Salary and severance are separate dated sources, including zero SSC.
+    assert len(component_rows) == 6
+    totals = {}
+    for component in ("personal_income_tax", "military_levy", "unified_social_contribution"):
+        parts = [D(line.amount) for line in component_rows if line.component == component]
+        assert len(parts) == 2
+        totals[component] = sum(parts, D("0"))
+    assert totals == {
+        "personal_income_tax": D("2347.20"),
+        "military_levy": D("652.00"),
+        "unified_social_contribution": D("228.80"),
+    }
 
-    # Test values illustrate arithmetic reconciliation, not legal attribution.
-    illustrative = {
-        "personal_income_tax": D("1800.00"),
-        "military_levy": D("500.00"),
+    # Independently expected for the persisted 12,000 UAH severance source.
+    # The 1,040 UAH salary and minimum-wage top-up stay in ordinary income.
+    severance_taxes = {
+        "personal_income_tax": D("2160.00"),
+        "military_levy": D("600.00"),
         "unified_social_contribution": D("0.00"),
     }
 
@@ -109,8 +119,8 @@ async def finance(db, company, user, employee, contract, calc, tax, *, deduction
         ComponentAllocation(
             component=component,
             statutory_total=total,
-            ordinary_amount=total - illustrative[component],
-            severance_amount=illustrative[component],
+            ordinary_amount=total - severance_taxes[component],
+            severance_amount=severance_taxes[component],
             evidence_reference="PG-E2E-ILLUSTRATIVE-NOT-APPROVED",
         )
         for component, total in totals.items()
@@ -204,8 +214,29 @@ async def finance(db, company, user, employee, contract, calc, tax, *, deduction
     assert mixed_preview.financial.gross == expected_severance
     assert mixed_preview.ordinary_gross == expected_ordinary
 
-    # Illustrative tax amounts must match the review, not a guessed
-    # percentage of severance gross.
+    assert mixed_preview.financial.net == D("9240.00")
+    # Moving one kopeck between income classes preserves every payroll
+    # total but must fail comparison with the sealed source allocation.
+    shifted = [
+        replace(row, ordinary_amount=row.ordinary_amount + D("0.01"),
+                severance_amount=row.severance_amount - D("0.01"))
+        if row.component == "personal_income_tax" else row
+        for row in review.allocations
+    ]
+    balanced_forgery = build_dated_severance_allocation_review(
+        company_id=company.id, payroll_calculation_id=calc.id,
+        income_date=contract.end_date, currency_code="UAH", rows=shifted,
+    )
+    with pytest.raises(SeveranceFinancialSourceError, match="differs from dated severance attribution"):
+        await load_mixed_severance_financial_preview(
+            db, company_id=company.id, payroll_calculation_id=calc.id, review=balanced_forgery,
+        )
+    with pytest.raises(SeveranceFinancialSourceError, match="Unverified dated severance attribution"):
+        await load_mixed_severance_financial_preview(
+            db, company_id=company.id, payroll_calculation_id=calc.id,
+            review=replace(review, income_date=date(2026, 1, 1)),
+        )
+
     assert (
         mixed_preview.financial.personal_income_tax
         == review.component("personal_income_tax").severance_amount

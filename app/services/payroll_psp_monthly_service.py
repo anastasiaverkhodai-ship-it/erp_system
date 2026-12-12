@@ -46,13 +46,16 @@ async def monthly_source(db, *, company_id, calculation):
         EmploymentContract.status != 'cancelled', EmploymentContract.start_date <= period.end_date,
         or_(EmploymentContract.end_date.is_(None), EmploymentContract.end_date >= period.start_date))
         .order_by(EmploymentContract.id))).all())
+    # A complete set of peers cannot authorize an excluded target contract.
+    if contract.id not in {row.id for row in contracts}:
+        raise PSPBlocked('CONTRACT_OUTSIDE_MONTH', 'Employment contract does not cover payroll period')
     if any(row.employment_kind not in {'primary', 'internal_secondary', 'external_secondary'} for row in contracts):
         raise PSPBlocked('UNCLASSIFIED_EMPLOYEE_CONTRACTS')
     calculations = list((await db.scalars(select(Calculation).where(Calculation.company_id == company_id,
         Calculation.payroll_period_id == period.id,
         Calculation.employment_contract_id.in_([row.id for row in contracts]), current_calculation_filter())
         .order_by(Calculation.id))).all())
-    if (len(calculations) != len(contracts)
+    if (len(calculations) != len(contracts) or calculation.id not in {row.id for row in calculations}
             or {row.employment_contract_id for row in calculations} != {row.id for row in contracts}):
         raise PSPBlocked('COMPLETE_EMPLOYEE_MONTH_REQUIRED')
     context = await load_approved_psp_claim_context(db, company_id=company_id,
