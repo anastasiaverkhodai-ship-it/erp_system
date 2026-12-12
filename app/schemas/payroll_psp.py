@@ -1,7 +1,9 @@
 """Typed documentary facts for independently reviewed PSP claims."""
 from datetime import date
+from decimal import Decimal
+import re
 from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, model_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, model_serializer, model_validator
 from app.services.payroll_psp_resolver import Category, DocumentKind, EventKind, STATUS
 
 PositiveID = Annotated[int, Field(gt=0, strict=True)]
@@ -75,12 +77,45 @@ class PSPGroundFacts(StrictModel):
         return self
 
 
+class PreviousEmployerPSP(StrictModel):
+    """Independently checked facts. No assumed day from a document's issue date."""
+    income_month: date
+    amount_applied: Decimal = Field(gt=0, max_digits=18, decimal_places=2, allow_inf_nan=False)
+    new_employer_key: str = Field(pattern=r'^UA:[0-9]{8}$')
+    new_contract_id: PositiveID
+    new_start_date: date
+
+
 class PSPEventFacts(StrictModel):
     kind: EventKind
     occurred_on: date
     subject_key: str = Field(default='employee', min_length=1, max_length=100)
     category: Category | None = None
     document_ids: list[PositiveID] = Field(min_length=1)
+    previous_psp: PreviousEmployerPSP | None = None
+
+    @model_validator(mode='after')
+    def require_prior_use_facts(self):
+        facts = self.previous_psp
+        if self.kind != EventKind.PRIOR_EMPLOYER_PSP:
+            if facts is not None:
+                raise ValueError('Previous-employer facts are specific to the documented dismissal event')
+            return self
+        if (facts is None or self.category is not None or not re.fullmatch(r'UA:[0-9]{8}', self.subject_key)
+                or self.subject_key == facts.new_employer_key):
+            raise ValueError('Two distinct identified employers and prior PSP evidence required')
+        if (facts.income_month != self.occurred_on.replace(day=1)
+                or facts.income_month != facts.new_start_date.replace(day=1)
+                or self.occurred_on >= facts.new_start_date):
+            raise ValueError('Prior PSP, dismissal and strictly later new hire must be in the same income month')
+        return self
+
+    @model_serializer(mode='wrap')
+    def preserve_historical_shape(self, handler):
+        value = handler(self)
+        if self.previous_psp is None:
+            value.pop('previous_psp', None)
+        return value
 
 
 class PSPClaimFacts(StrictModel):
@@ -108,6 +143,10 @@ class PSPClaimFacts(StrictModel):
                     or len(set(group.document_ids)) != len(group.document_ids)):
                 raise ValueError('Document references must be distinct positive IDs')
         for event in self.events:
+            if event.kind == EventKind.PRIOR_EMPLOYER_PSP:
+                if event.subject_key in keys:
+                    raise ValueError('Employer identity cannot be used as a child identity')
+                continue
             if event.subject_key != 'employee' and event.subject_key not in keys:
                 raise ValueError('Event refers to an unknown child')
         if self.threshold_multiplier_elected and self.other_parent_not_using_multiplier is not True:

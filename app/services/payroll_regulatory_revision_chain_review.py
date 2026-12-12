@@ -249,6 +249,10 @@ def review_revision_chain(
              "original_calculation_id": incoming[identifier]}
             for identifier in active if identifier in incoming
         ],
+        "unchanged_calculation_ids": [
+            identifier for identifier in active
+            if identifier not in incoming and by_id[identifier]["revision"] == 1
+        ],
         "missing_active_statutory_ids": missing_active,
         "duplicate_statutory_ids": duplicates,
         "correction_financial_reconciliation": (

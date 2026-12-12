@@ -108,9 +108,14 @@ def reconcile_correction_delta(
                 or replacement in predecessors or original in predecessors.values()):
             raise FinancialReconciliationError("Ambiguous correction baseline")
         predecessors[replacement] = original
-    if set(predecessors) != set(active):
+    unchanged = chain.get("unchanged_calculation_ids", [])
+    if (not isinstance(unchanged, list)
+            or any(type(i) is not int or i not in active for i in unchanged)
+            or len(set(unchanged)) != len(unchanged)
+            or set(unchanged) & set(predecessors)
+            or set(predecessors) | set(unchanged) != set(active)):
         raise FinancialReconciliationError("Incomplete immediate correction baseline")
-    baseline = set(predecessors.values())
+    baseline = set(predecessors.values()) | set(unchanged)
 
     expected_ids = set(active + historical)
     by_line = {}
@@ -177,6 +182,10 @@ def reconcile_correction_delta(
         components[key][side + "_tax"] += amount(
             line.get("amount")
         )
+
+        if calculation_id in unchanged:
+            components[key]["historical_base"] += amount(line.get("base_amount"))
+            components[key]["historical_tax"] += amount(line.get("amount"))
 
         by_line[line_id] = {
             "calculation_id": calculation_id,
@@ -260,6 +269,9 @@ def reconcile_correction_delta(
             target["side"] + "_sources"
         ] += source_amount
 
+        if target["calculation_id"] in unchanged:
+            components[target["key"]]["historical_sources"] += source_amount
+
     missing = sorted(
         identifier
         for identifier, row in by_line.items()
@@ -327,6 +339,7 @@ def reconcile_correction_delta(
         "active_calculation_ids": sorted(active),
         "historical_calculation_ids": sorted(historical),
         "baseline_calculation_ids": sorted(baseline),
+        "unchanged_calculation_ids": sorted(unchanged),
         "delta_basis": "IMMEDIATE_PREDECESSOR_FULL_AMOUNTS",
         "historical_double_count_in_active_totals": False,
         "correction_chain_provenance": "INPUT_CHAIN_ONLY",

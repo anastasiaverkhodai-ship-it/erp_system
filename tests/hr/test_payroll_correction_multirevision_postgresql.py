@@ -34,6 +34,59 @@ pytestmark = [
 
 
 
+async def prepare_disposable_snapshot_access(db):
+    """Supply the copy's missing runtime ACL, never alter a source database.
+
+    Fresh Alembic installs create this legacy table as the migration login.
+    This fixture models SELECT/INSERT access only; it is not production ACL
+    acceptance or evidence of complete owner-role separation.
+    """
+    import re
+    from sqlalchemy import text
+    from sqlalchemy.engine import make_url
+    from sqlalchemy.ext.asyncio import create_async_engine
+    from sqlalchemy.pool import NullPool
+
+    runtime = db.bind.url
+    observer = make_url(os.environ["ERP_TEST_OBSERVER_DATABASE_URL"])
+    assert os.environ.get("RUN_POSTGRES_E2E") == "1"
+    assert re.fullmatch(r"erp_r3_copy_[0-9a-f]{16}", runtime.database or "")
+    assert runtime.host in ("localhost", "127.0.0.1", "::1")
+    assert observer.host in (None, "localhost", "127.0.0.1", "::1")
+    assert observer.database == runtime.database
+    assert (observer.port or 5432) == (runtime.port or 5432)
+    assert runtime.username == "erp_user" and observer.username == "anastasia"
+    assert not observer.query and not runtime.query
+    assert await db.scalar(text("SELECT current_database()")) == runtime.database
+    assert await db.scalar(text("SELECT current_user")) == "erp_user"
+    schema = await db.scalar(text("SELECT current_schema()"))
+    assert schema.startswith("test_employee_")
+    assert await db.scalar(text("SHOW search_path")) == schema
+    admin = create_async_engine(observer, poolclass=NullPool)
+    try:
+        async with admin.begin() as conn:
+            assert await conn.scalar(text("SELECT current_database()")) == runtime.database
+            assert await conn.scalar(text("SELECT current_user")) == "anastasia"
+            assert await conn.scalar(text(
+                "SELECT pg_get_userbyid(relowner) FROM pg_class "
+                "WHERE oid='public.payroll_regulatory_correction_snapshots'::regclass"
+            )) == "anastasia"
+            await conn.execute(text(
+                "GRANT SELECT, INSERT ON public.payroll_regulatory_correction_snapshots TO erp_user"
+            ))
+            await conn.execute(text(
+                "GRANT USAGE, SELECT ON SEQUENCE public.payroll_regulatory_correction_snapshots_id_seq TO erp_user"
+            ))
+    finally:
+        await admin.dispose()
+    privileges = (await db.execute(text(
+        "SELECT has_table_privilege(current_user, "
+        "'public.payroll_regulatory_correction_snapshots', p) "
+        "FROM unnest(ARRAY['SELECT','INSERT','UPDATE','DELETE','TRUNCATE']) AS p"
+    ))).scalars().all()
+    assert privileges == [True, True, False, False, False]
+
+
 async def install_and_verify_snapshot_migration(db):
     """Verify the migrated public table from the actual payroll session.
 
@@ -42,6 +95,7 @@ async def install_and_verify_snapshot_migration(db):
     """
     from sqlalchemy import text
 
+    await prepare_disposable_snapshot_access(db)
     conn = await db.connection()
 
     evidence = (
@@ -110,6 +164,12 @@ async def install_and_verify_snapshot_migration(db):
         'created_at',
     }
 
+    catalog_columns = (await conn.execute(text("""
+        SELECT attname FROM pg_attribute
+        WHERE attrelid='public.payroll_regulatory_correction_snapshots'::regclass
+          AND attnum > 0 AND NOT attisdropped
+    """))).scalars().all()
+    assert set(catalog_columns) == expected_columns
     assert set(columns) == expected_columns, (
         "Snapshot migration columns mismatch"
     )
@@ -295,12 +355,13 @@ async def test_multirevision_delta_and_persisted_history(employee_engine, next_n
                 "DELETE FROM public.payroll_regulatory_correction_snapshots "
                 "WHERE id = :snapshot_id",
             ):
-                with pytest.raises(DBAPIError):
+                with pytest.raises(DBAPIError) as denied:
                     async with db.begin_nested():
                         await db.execute(
                             text(sql),
                             {"snapshot_id": first["id"]},
                         )
+                assert denied.value.orig.sqlstate == "42501"
 
             print(
                 report_kind.upper(),
@@ -372,9 +433,10 @@ async def test_multirevision_delta_and_persisted_history(employee_engine, next_n
                        "SET projection_sha256 = projection_sha256 WHERE id=:id"
                        if verb == "UPDATE" else
                        "DELETE FROM public.payroll_regulatory_correction_snapshots WHERE id=:id")
-                with pytest.raises(DBAPIError):
+                with pytest.raises(DBAPIError) as denied:
                     async with db.begin_nested():
                         await db.execute(text(sql), {"id": created["id"]})
+                assert denied.value.orig.sqlstate == "42501"
         await db.commit()
 
         async def retry_snapshot(report_kind):

@@ -1,0 +1,32 @@
+{
+  "checked": "2026-12-12",
+  "applicable_tax_year": 2026,
+  "classification": "VERIFIED_CANDIDATE",
+  "crosscheck_url": "https://tax.gov.ua/nk/rozdil-iv--podatok-na-dohodi-fizichnih-o/",
+  "retained_url": "https://zakon.rada.gov.ua/laws/show/2755-17/print",
+  "retained_version": "2026-11-28",
+  "provisions": [
+    "169.2.1",
+    "169.2.2",
+    "169.3.4"
+  ],
+  "anchors": [
+    "n3934",
+    "n3935",
+    "n3936",
+    "n3951"
+  ],
+  "tax_code_path": "docs/normative_evidence/2026_12_07_completion/psp_matrix/tax_code_retained_20261128.html",
+  "tax_code_sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+  "zir": {
+    "id": "27413",
+    "url": "https://zir.tax.gov.ua/main/bz/view/?id=27413&src=ques",
+    "revision_date": null,
+    "retrieved_on": "2026-12-12",
+    "http_status": 200,
+    "raw_size": 147769,
+    "raw_sha256": "a5df154578b005353d48e3f4d5f668f3e7e77fc803d94ed949bcd37e5b0b5ffb",
+    "gzip_path": "docs/normative_evidence/2026_12_12_completion/psp_prior_employer/dps_zir27413.html.gz",
+    "gzip_sha256": "fd4d867f74d922c1707c41667cbd78bd1e66121e72f1c4f38f937d8e06204f27"
+  }
+}

@@ -146,6 +146,13 @@ async def persist_correction_snapshot(
             "Financial correction projection is not verified"
         )
 
+    if len(result["seal"]["payload"]["active_calculation_ids"]) > 1:
+        from app.services.payroll_regulatory_aggregate_snapshot_store import persist_aggregate_correction_snapshot
+        return await persist_aggregate_correction_snapshot(
+            db, company_id=company_id,
+            payroll_period_id=payroll_period_id, report_kind=report_kind,
+        )
+
     params = validate_snapshot_envelope(
         company_id=company_id,
         payroll_period_id=payroll_period_id,

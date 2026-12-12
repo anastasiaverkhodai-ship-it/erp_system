@@ -5,6 +5,7 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from test_employee_foundation import employee_engine
+from test_payroll_correction_multirevision_postgresql import install_and_verify_snapshot_migration
 from test_payroll_correction_basis_postgresql import prepare, protect
 
 from app.models.payroll import PayrollPeriod
@@ -32,94 +33,6 @@ pytestmark = [
     ),
 ]
 
-
-
-async def install_and_verify_snapshot_migration(db):
-    """Verify the migrated public table from the actual payroll session.
-
-    No test-time schema migration, no search_path modification,
-    no source database writes.
-    """
-    from sqlalchemy import text
-
-    conn = await db.connection()
-
-    evidence = (
-        await conn.execute(
-            text("""
-                SELECT
-                    current_database() AS database_name,
-                    current_schema() AS schema_name,
-                    current_setting('search_path') AS search_path,
-                    to_regclass(
-                        'public.payroll_regulatory_correction_snapshots'
-                    ) AS snapshot_table
-            """)
-        )
-    ).mappings().one()
-
-    database = evidence["database_name"]
-
-    assert database.startswith("erp_r3_copy_"), (
-        "STOP: PostgreSQL copy isolation missing"
-    )
-
-    assert evidence["snapshot_table"] is not None, (
-        "Alembic snapshot migration was not applied"
-    )
-
-    trigger_count = await conn.scalar(
-        text("""
-            SELECT count(*)
-            FROM pg_trigger
-            WHERE tgrelid = to_regclass(
-                'public.payroll_regulatory_correction_snapshots'
-            )
-              AND tgname = 'trg_prcs_immutable'
-              AND tgenabled = 'O'
-              AND NOT tgisinternal
-        """)
-    )
-
-    assert trigger_count == 1, (
-        "Immutable snapshot trigger missing or disabled"
-    )
-
-    columns = (
-        await conn.execute(
-            text("""
-                SELECT column_name
-                FROM information_schema.columns
-                WHERE table_schema = 'public'
-                  AND table_name =
-                    'payroll_regulatory_correction_snapshots'
-            """)
-        )
-    ).scalars().all()
-
-    expected_columns = {
-        'id',
-        'company_id',
-        'payroll_period_id',
-        'report_kind',
-        'original_calculation_id',
-        'replacement_calculation_id',
-        'schema_version',
-        'projection',
-        'projection_sha256',
-        'created_at',
-    }
-
-    assert set(columns) == expected_columns, (
-        "Snapshot migration columns mismatch"
-    )
-
-    print("SESSION DATABASE =", database)
-    print("SESSION SCHEMA =", evidence["schema_name"])
-    print("SESSION SEARCH PATH =", evidence["search_path"])
-    print("PUBLIC SNAPSHOT TABLE = VERIFIED")
-    print("PUBLIC IMMUTABLE TRIGGER = VERIFIED")
-    print("PUBLIC SNAPSHOT SCHEMA = VERIFIED")
 
 
 async def test_d1_and_4df_real_correction_control(employee_engine):
@@ -276,12 +189,13 @@ async def test_d1_and_4df_real_correction_control(employee_engine):
                 "DELETE FROM public.payroll_regulatory_correction_snapshots "
                 "WHERE id = :snapshot_id",
             ):
-                with pytest.raises(DBAPIError):
+                with pytest.raises(DBAPIError) as denied:
                     async with db.begin_nested():
                         await db.execute(
                             text(sql),
                             {"snapshot_id": first["id"]},
                         )
+                assert denied.value.orig.sqlstate == "42501"
 
             print(
                 report_kind.upper(),

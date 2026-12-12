@@ -143,10 +143,16 @@ def build_correction_projection(control, delta):
     # Multi-revision amounts are relative to the verified predecessor,
     # while the sealed history retains every excluded revision.
     baseline_fields = {}
-    if len(historical) > 1:
+    unchanged = delta.get("unchanged_calculation_ids", [])
+    if (not isinstance(unchanged, list)
+            or any(type(i) is not int or i not in active for i in unchanged)
+            or len(set(unchanged)) != len(unchanged)):
+        raise FinancialReconciliationError("Unsafe unchanged membership")
+    if len(historical) > 1 or len(active) > 1:
         baseline = delta.get("baseline_calculation_ids")
         if (not isinstance(baseline, list) or not baseline
-                or any(type(i) is not int or i not in historical for i in baseline)
+                or any(type(i) is not int or i not in historical + unchanged for i in baseline)
+                or not set(unchanged).issubset(baseline)
                 or len(set(baseline)) != len(baseline)
                 or len(baseline) != len(active)):
             raise FinancialReconciliationError("Unsafe correction baseline")
@@ -154,6 +160,9 @@ def build_correction_projection(control, delta):
             "baseline_calculation_ids": sorted(baseline),
             "baseline_semantics": "immediate_predecessor",
         }
+
+    if unchanged:
+        baseline_fields["unchanged_calculation_ids"] = sorted(unchanged)
 
     rows = delta.get("components")
     if not isinstance(rows, list) or len(rows) != 3:

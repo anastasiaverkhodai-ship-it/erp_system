@@ -4,7 +4,9 @@ Retries return retained bytes. A new revision re-reads current sources; no old
 artifact is relabelled or silently regenerated. The transaction belongs to the
 caller and an official generate call remains independently blocked.
 """
+from datetime import date
 from hashlib import sha256
+import xml.etree.ElementTree as ET
 from sqlalchemy import select
 from app.models.payroll_regulatory_artifact import PayrollRegulatoryArtifact as Artifact
 from app.models.payroll_regulatory_report import PayrollRegulatoryReport, PayrollRegulatoryReportRow
@@ -15,6 +17,51 @@ from app.services.payroll_regulatory_artifact_source import (
 from app.services.payroll_regulatory_4df_native_document import build_native_4df_preview
 from app.services.payroll_regulatory_4df_native_projection import project_4df_replacement, verify_packet
 from app.schemas.payroll_regulatory_artifact import RegulatoryArtifactCreate
+
+
+def _verify_xml_period_and_type(row):
+    """Check retained bytes against their own source, including prior revisions."""
+    types = {'original': ('1', 'HZ'), 'new': ('2', 'HZN'), 'correction': ('3', 'HZU')}
+    raw = bytes(row.xml_bytes)
+    error = 'Retained XML reporting month or document type is inconsistent'
+    if (not 0 < len(raw) <= 20 * 1024 * 1024 or b'\x00' in raw or b'<!DOCTYPE' in raw
+            or b'<!ENTITY' in raw or row.document_type not in types):
+        raise RegulatoryArtifactError(error)
+    original = row.source_snapshot['original_packet']
+    emitted = row.manifest['emitted_packet']
+    month = original.get('income_month')
+    try:
+        first = date.fromisoformat(month + '-01')
+        root = ET.fromstring(raw.decode('utf-8'))
+    except (TypeError, ValueError, ET.ParseError) as exc:
+        raise RegulatoryArtifactError(error) from exc
+    if (month != first.isoformat()[:7] or row.source_snapshot.get('reporting_month', month) != month
+            or original.get('report_type') != 'original' or emitted.get('report_type') != row.document_type
+            or row.request.get('document_type', 'original') != row.document_type
+            or any(packet.get('company_id') != row.company_id
+                   or packet.get('payroll_period_id') != row.payroll_period_id
+                   or packet.get('income_month') != month for packet in (original, emitted))
+            or row.manifest.get('render', {}).get('document_sha256') != row.xml_sha256
+            or root.tag != 'DECLAR' or [element.tag for element in root] != ['DECLARHEAD', 'DECLARBODY']):
+        raise RegulatoryArtifactError(error)
+    status, marker = types[row.document_type]
+    expected = {
+        'DECLARHEAD': {'C_DOC': 'J05', 'C_DOC_SUB': '104', 'C_DOC_VER': '11',
+                       'C_DOC_STAN': status, 'PERIOD_MONTH': str(first.month),
+                       'PERIOD_YEAR': str(first.year), 'PERIOD_TYPE': '1'},
+        'DECLARBODY': {'HZM': str(first.month), 'HZY': str(first.year), marker: '1'},
+    }
+    critical = set(expected['DECLARHEAD']) | {'HZM', 'HZY', 'HZ', 'HZN', 'HZU'}
+    for section in root:
+        pending = expected[section.tag].copy()
+        for cell in section:
+            if cell.tag.rsplit('}', 1)[-1] not in critical:
+                continue
+            if (cell.tag not in pending or cell.attrib or len(cell)
+                    or cell.text != pending.pop(cell.tag)):
+                raise RegulatoryArtifactError(error)
+        if pending:
+            raise RegulatoryArtifactError(error)
 
 
 def verify_retained_artifact(row):
@@ -43,6 +90,7 @@ def verify_retained_artifact(row):
         raise RegulatoryArtifactError('Retained artifact envelope mismatch')
     verify_packet(row.source_snapshot['original_packet'])
     verify_packet(row.manifest['emitted_packet'])
+    _verify_xml_period_and_type(row)
     return row
 
 

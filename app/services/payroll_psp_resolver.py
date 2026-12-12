@@ -65,6 +65,7 @@ class DocumentKind(str, Enum):
     PSP_PERSONAL_REPAYMENT = 'psp_personal_repayment'
     PSP_ANNUAL_DECLARATION = 'psp_annual_declaration'
     PSP_RECOVERY_REVERSAL = 'psp_recovery_reversal'
+    PRIOR_EMPLOYER_PSP = 'previous_employer_psp_at_dismissal'
     APPLICATION = 'application'
     BIRTH_OR_PARENTAGE = 'birth_or_parentage_or_foreign_age'
     GUARDIANSHIP = 'guardianship_order'
@@ -112,6 +113,7 @@ class EventKind(str, Enum):
     STATUS_LOST = 'status_lost'
     REMARRIAGE = 'remarriage'
     CHILD_DISABILITY_ENDED = 'child_disability_ended'
+    PRIOR_EMPLOYER_PSP = 'previous_employer_psp_applied'
     TERMINATION = 'employment_termination'
     EMPLOYEE_DEATH = 'employee_death'
     RESIDENCY_LOST = 'residency_lost'
@@ -582,6 +584,11 @@ def resolve_psp_entitlement(*, income_month: date, company_id: int, employee_id:
                 raise PSPBlocked('INVALID_FULL_REPAYMENT_PROOF')
             if _month(paid) >= month:
                 return finish('RESTORATION_STARTS_MONTH_AFTER_FULL_REPAYMENT')
+    # PCU 169.2.1 / DPS ZIR 27413. Actual prior use is a monthly bar, not
+    # a finding of a violation. Preserve any stronger existing suspension.
+    if any(event.kind == EventKind.PRIOR_EMPLOYER_PSP and _month(event.occurred_on) == month
+           for event in claim.events):
+        return finish('PSP_ALREADY_APPLIED_BY_PREVIOUS_EMPLOYER')
     candidates = [_ground_candidate(claim, ground, month, end, normative, wage) for ground in claim.grounds]
     normal = next((candidate for candidate in candidates if candidate.categories == (Category.CHILDREN,)), None)
     disabled = next((candidate for candidate in candidates if candidate.categories == (Category.DISABLED_CHILD,)), None)

@@ -12,7 +12,7 @@ from app.models.payroll_psp import PayrollPSPDocument as Document, PayrollPSPCla
 from app.schemas.payroll_psp import PSPDocumentCreate, PSPClaimCreate, PSPClaimReviewCreate
 from app.services.payroll_psp_proof import (canonical, digest, document_proof_body, inspect_document_content,
     claim_document_ids, claim_document_manifest, claim_payload, to_verified_claim)
-from app.services.payroll_psp_resolver import PSPBlocked, NORMATIVE_2026, resolve_psp_entitlement, _ground_candidate
+from app.services.payroll_psp_resolver import EventKind, DocumentKind, PSPBlocked, NORMATIVE_2026, resolve_psp_entitlement, _ground_candidate
 from app.services.payroll_psp_catalog_binding import NORMATIVE_MANIFEST_SHA256
 
 
@@ -70,6 +70,32 @@ async def register_psp_document(db, *, company_id, employee_id, data, actor_id, 
     return row
 
 
+async def _prior_employer_psp(db, company_id, employee_id, data, by_id, event):
+    """Verify the new employer and contract without looking up any other tenant."""
+    from app.models.company import Company
+    from app.models.employment_contract import EmploymentContract as Contract
+
+    facts = event.previous_psp
+    registration = await db.scalar(select(Company.edrpou).where(Company.id == company_id))
+    if not registration or facts.new_employer_key != 'UA:' + registration:
+        raise PSPBlocked('PREVIOUS_PSP_EMPLOYER_IDENTITY_MISMATCH')
+    start = await db.scalar(select(Contract.start_date).where(
+        Contract.company_id == company_id, Contract.employee_id == employee_id,
+        Contract.id == facts.new_contract_id, Contract.status != 'cancelled'))
+    if (start != facts.new_start_date or by_id[data.facts.application_document_id].received_on < start
+            or await db.scalar(select(Contract.id).where(
+                Contract.company_id == company_id, Contract.employee_id == employee_id,
+                Contract.start_date < start, Contract.status != 'cancelled',
+                (Contract.end_date.is_(None)) | (Contract.end_date >= start)).limit(1))):
+        raise PSPBlocked('PREVIOUS_PSP_NEW_EMPLOYMENT_NOT_PROVED')
+    for identifier in event.document_ids:
+        document = by_id[identifier]
+        if (document.document_kind != DocumentKind.PRIOR_EMPLOYER_PSP.value
+                or document.source_kind not in {'uploaded_copy', 'paper_archive'}
+                or document.issued_on < event.occurred_on or document.received_on > data.received_on):
+            raise PSPBlocked('PREVIOUS_PSP_DATED_NATIVE_EVIDENCE_REQUIRED')
+
+
 async def _documents(db, *, company_id, employee_id, data):
     rows = list((await db.scalars(select(Document).where(Document.company_id == company_id,
         Document.employee_id == employee_id, Document.id.in_(claim_document_ids(data)))
@@ -82,6 +108,9 @@ async def _documents(db, *, company_id, employee_id, data):
     associations += [(identifier, event.subject_key) for event in data.facts.events for identifier in event.document_ids]
     if any(by_id[identifier].subject_key != subject for identifier, subject in associations):
         raise PSPBlocked('DOCUMENT_SUBJECT_MISMATCH')
+    for event in data.facts.events:
+        if event.kind == EventKind.PRIOR_EMPLOYER_PSP:
+            await _prior_employer_psp(db, company_id, employee_id, data, by_id, event)
     for row in rows:
         if row.source_kind == 'existing_tax_evidence':
             existing = await _generic_evidence(db, company_id=company_id, employee_id=employee_id,
