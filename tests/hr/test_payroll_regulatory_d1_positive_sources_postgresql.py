@@ -25,6 +25,7 @@ import runpy
 from decimal import Decimal
 
 import pytest
+from payroll_migrated_evidence_fixtures import migrated_evidence_engine
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import (
@@ -48,8 +49,9 @@ from app.services.payroll_regulatory_internal_reconciliation import (
 )
 
 
+@pytest.mark.parametrize("migrated_evidence_engine", ["deduction"], indirect=True)
 @pytest.mark.asyncio
-async def test_positive_current_statutory_sources_write_d1_snapshot():
+async def test_positive_current_statutory_sources_write_d1_snapshot(migrated_evidence_engine):
     assert os.environ.get("RUN_POSTGRES_E2E") == "1"
 
     # Use the complete statutory payroll factory. Its deduction
@@ -86,7 +88,7 @@ async def test_positive_current_statutory_sources_write_d1_snapshot():
     create_report = helpers["create_report"]
     add_internal_row = helpers["add_internal_row"]
 
-    engine = create_async_engine(settings.database_url)
+    engine = migrated_evidence_engine
 
     try:
         sessions = async_sessionmaker(

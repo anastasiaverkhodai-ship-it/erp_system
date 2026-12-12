@@ -1,0 +1,91 @@
+{
+  "prepared_on": "2026-12-08",
+  "field_count": 205,
+  "forms": {
+    "d1": 46,
+    "4df": 93,
+    "d5": 35,
+    "d6": 31
+  },
+  "sections": {
+    "header": 61,
+    "rows": 74,
+    "totals": 11,
+    "section_ii": 46,
+    "section_iii": 13
+  },
+  "candidate_status_counts": {
+    "VERIFIED_CANDIDATE": 22,
+    "PENDING_APPROVAL": 183
+  },
+  "erp_binding_counts": {
+    "IMPLEMENTED_PREVIEW_DERIVATION": 23,
+    "ORIGINAL_ONLY": 8,
+    "AVAILABLE_PARTIAL_SOURCE": 68,
+    "NO_VERIFIED_PERSISTED_BINDING": 106
+  },
+  "order4_field_rule_context_rows": 191,
+  "primary_form_label_only_rows": [
+    "d1:rows:T1RXXXXG5",
+    "d1:rows:T1RXXXXG6",
+    "d1:rows:T1RXXXXG7S",
+    "d1:rows:T1RXXXXG111S",
+    "d1:rows:T1RXXXXG112S",
+    "d1:rows:T1RXXXXG113S",
+    "d1:rows:T1RXXXXG19",
+    "d1:rows:T1RXXXXG21",
+    "d1:rows:T1RXXXXG24",
+    "d1:totals:R01G19",
+    "d5:rows:T1RXXXXG19S",
+    "d6:rows:T1RXXXXG81S",
+    "d6:rows:T1RXXXXG82S",
+    "d6:rows:T1RXXXXG83S"
+  ],
+  "primary_cells_available_for_label_only": 14,
+  "all205_physical_xsd_body_tags_match": true,
+  "independent_review_status_counts": {
+    "PENDING_APPROVAL": 205
+  },
+  "approved_mapping_count": 0,
+  "fully_verified_end_to_end_filing_bindings": 0,
+  "statutory_closure_percent_claimed": null,
+  "tests_run": false,
+  "db_accessed": false,
+  "repo_source_code_modified": false,
+  "runtime_approvals_modified": false,
+  "candidate_status_meaning": {
+    "VERIFIED_CANDIDATE": "Narrow deterministic ORIGINAL PREVIEW transformations only (generated header values or derived totals); upstream ERP/legal gates remain.",
+    "PENDING_APPROVAL": "Reviewable field with concrete retained sources and explicitly unfinished ERP/semantic facts; not declared a verified end-to-end binding."
+  },
+  "shared_remaining_gates": [
+    "Dated persisted header/signatory/parent report sources",
+    "Source-to-physical-field binding and whole-form reconciliation",
+    "Applicability and unsupported 59 section II/III fields",
+    "Complete new/correction form documents and accepted-original lineage",
+    "Independent205-field normative decision and approved effective policy",
+    "Finalizer implementation; existing unconditional blocking exception is retained",
+    "R12-H genuine independent issuer/withholding evidence and review",
+    "Integrated 13.15 acceptance after implementations/approvals"
+  ],
+  "static_document_validation": {
+    "result": "PASS",
+    "checks": [
+      "205 unique identities exactly equal contract and all four XSD DBody tag sets",
+      "Retained Order4 original SHA matches extracted paragraphs metadata",
+      "All selected Order4 anchors exist and belong to legal-entity section, not FOP/NPD",
+      "All physical PDF hashes match pinned contract and DPS source manifest",
+      "Each named service/class/test function exists at recorded source line",
+      "Every declared table.column exists in parsed model; JSON subpaths separately identified",
+      "All205 independent review decisions pending, reviewer null, approved false",
+      "Runtime APPROVED_MAPPINGS statically parsed as empty tuple; no imports/writes",
+      "59 extra4DF fields retained with explicit activity-specific missing sources",
+      "No tests, DB, migration, Git mutation or production connection performed"
+    ],
+    "not_checked": [
+      "Real company/employee records",
+      "Authenticity of external R12-H documents",
+      "Fresh PostgreSQL behavior of cited historical tests",
+      "Independent legal approval"
+    ]
+  }
+}

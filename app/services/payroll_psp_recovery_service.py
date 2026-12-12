@@ -123,7 +123,12 @@ async def recovery_position(db,*,company_id,case_id,as_of):
  events=tuple(RecoveryEvent(e.id,e.kind,e.occurred_on,e.principal_amount,e.penalty_amount,e.source_sha256,e.reverses_id) for e in rows)
  for row in rows:
   if source_hash(row.source_snapshot)!=row.source_sha256:raise Error('Recovery event source hash mismatch')
-  if row.kind!='annual_transfer':
+  annual_reversal = row.kind == 'reversal' and any(
+   original.id == row.reverses_id and original.kind == 'annual_transfer' for original in rows)
+  if row.kind == 'annual_transfer' or annual_reversal:
+   if row.journal_entry_id is not None or row.disbursement_id is not None:
+    raise Error('Annual disclosure and reversal cannot create a journal or settlement')
+  else:
    journal=await db.scalar(select(JournalEntry).where(JournalEntry.company_id==company_id,JournalEntry.id==row.journal_entry_id))
    if journal is None or journal.status not in ('posted','reversed') or journal.entry_date!=row.occurred_on:raise Error('Actual recovery financial journal required')
    if journal.status=='reversed' and row.kind!='reversal' and row.occurred_on<=as_of and not any(x.reverses_id==row.id and x.occurred_on<=as_of for x in rows):

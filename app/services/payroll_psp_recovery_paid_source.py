@@ -111,8 +111,37 @@ async def capture_recovery_paid_source(db,*,company_id,case,review,income,plan,d
             components.append(dict(settlement_id=key,slices=slices))
             provenance.append(dict(kind='payment',source_key=key,payment_id=payment.id,
                 paid_income_record=snapshot_row(record),original_calculation_id=old_calc.id,lineage=lineage))
+        elif item['kind']=='advance':
+            from app.models.payroll_advance import PayrollAdvance
+            from app.services.payroll_advance_tax_source_proof import (
+                AdvanceTaxSourceProofError, verify_automatic_advance_tax_source_in_db,
+            )
+            from app.services.payroll_paid_income_components import allocate_components
+            advance = await db.get(PayrollAdvance, item['row']['id'])
+            if (not advance or advance.company_id != company_id
+                    or advance.payroll_period_id != period.id
+                    or advance.employment_contract_id != calculation.employment_contract_id
+                    or advance.withheld_amount or str(advance.payment_date) != str(j['entry_date'])):
+                raise PaidIncomeError('Posted advance requires the same earning and no competing deduction')
+            try:
+                native = await verify_automatic_advance_tax_source_in_db(db, advance)
+            except AdvanceTaxSourceProofError as exc:
+                raise PaidIncomeError('Prior advance requires verified automatic tax sources') from exc
+            taxes = {c.component:c.amount for c in native.components}
+            if set(taxes) != {'personal_income_tax','military_levy','unified_social_contribution'}:
+                raise PaidIncomeError('Advance requires exact PIT, levy and employer contribution evidence')
+            allocation = {k:format(money(v),'.2f') for k,v in dict(
+                gross=native.gross_amount, net=native.net_amount,
+                pit=taxes['personal_income_tax'], levy=taxes['military_levy']).items()}
+            key = f'advance:{advance.id}'
+            slices = allocate_components(sources=current_sources, previous=components,
+                                         gross=allocation['gross'], salary_only=True)
+            components.append(dict(settlement_id=key, slices=slices))
+            prior.append(dict(source_key=key, allocation=allocation))
+            provenance.append(dict(kind='advance', source_key=key, advance_id=advance.id,
+                                   journal_id=j['id']))
         else:
-            raise PaidIncomeError('Prior advance requires coordinated native recovery allocation')
+            raise PaidIncomeError('Unexpected recovery settlement kind')
     # A previous cash-linked Event is already covered by its PaidIncome record.
     # A previous zero-cash Event still consumed real gross/tax and must be kept.
     reversed_ids={e['reverses_id'] for e in income['recovery_events'] if e['kind']=='reversal'}

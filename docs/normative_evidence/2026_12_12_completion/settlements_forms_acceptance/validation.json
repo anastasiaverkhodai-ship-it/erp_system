@@ -1,0 +1,1505 @@
+{
+  "distinct_latest_results": {
+    "PASS": 245,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "runs": {
+    "advance_annual_integration_20261212_01": {
+      "status": "STOP",
+      "git_head": "876cc08b52091effad1e4ecf7f82df8c1e1a6158",
+      "pytest_paths": [
+        "tests/hr/test_payroll_psp_recovery_advance_postgresql.py",
+        "tests/hr/test_payroll_psp_annual_disclosure_postgresql.py",
+        "tests/hr/test_payroll_psp_annual_disclosure.py",
+        "tests/hr/test_payroll_psp_recovery_batch_postgresql.py",
+        "tests/hr/test_payroll_psp_recovery_migration_postgresql.py",
+        "tests/hr/test_payroll_psp_recovery_runtime_postgresql.py",
+        "tests/hr/test_payroll_integrated_settlement_postgresql.py",
+        "tests/hr/test_payroll_tax_remittance.py",
+        "tests/hr/test_payroll_insurance_funding.py",
+        "tests/hr/test_payroll_tax_balance.py",
+        "tests/hr/test_payroll_sick_correction_financial_integration_postgresql.py",
+        "tests/hr/test_payroll_leave_correction_financial_postgresql.py",
+        "tests/hr/test_payroll_regulatory_personnel_projection_postgresql.py",
+        "tests/hr/test_payroll_regulatory_personnel_projection.py",
+        "tests/hr/test_payroll_regulatory_form_fields.py"
+      ],
+      "production_accessed": false,
+      "stages": [
+        {
+          "stage": "advance_annual_integration_20261212_01_upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "advance_annual_integration_20261212_01_schema",
+          "exit": 0
+        },
+        {
+          "stage": "advance_annual_integration_20261212_01",
+          "exit": 1
+        }
+      ],
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "cleanup": true,
+      "catalog": [
+        "PASS"
+      ],
+      "test_cases": [
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_automatic_advance_consumed_once_and_retained_after_recovery",
+          "status": "FAIL"
+        }
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d",
+      "xml_sha256": "cbb10805f6d338356485b948a272661679e9cd5e176e9b5e5f357bf3f2ce8f04"
+    },
+    "advance_annual_integration_20261212_02": {
+      "status": "STOP",
+      "git_head": "876cc08b52091effad1e4ecf7f82df8c1e1a6158",
+      "pytest_paths": [
+        "tests/hr/test_payroll_psp_recovery_advance_postgresql.py",
+        "tests/hr/test_payroll_psp_annual_disclosure_postgresql.py",
+        "tests/hr/test_payroll_psp_annual_disclosure.py",
+        "tests/hr/test_payroll_psp_recovery_batch_postgresql.py",
+        "tests/hr/test_payroll_psp_recovery_migration_postgresql.py",
+        "tests/hr/test_payroll_psp_recovery_runtime_postgresql.py",
+        "tests/hr/test_payroll_integrated_settlement_postgresql.py",
+        "tests/hr/test_payroll_tax_remittance.py",
+        "tests/hr/test_payroll_insurance_funding.py",
+        "tests/hr/test_payroll_tax_balance.py",
+        "tests/hr/test_payroll_sick_correction_financial_integration_postgresql.py",
+        "tests/hr/test_payroll_leave_correction_financial_postgresql.py",
+        "tests/hr/test_payroll_regulatory_personnel_projection_postgresql.py",
+        "tests/hr/test_payroll_regulatory_personnel_projection.py",
+        "tests/hr/test_payroll_regulatory_form_fields.py"
+      ],
+      "production_accessed": false,
+      "stages": [
+        {
+          "stage": "advance_annual_integration_20261212_02_upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "advance_annual_integration_20261212_02_schema",
+          "exit": 0
+        },
+        {
+          "stage": "advance_annual_integration_20261212_02",
+          "exit": 1
+        }
+      ],
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "cleanup": true,
+      "catalog": [
+        "PASS"
+      ],
+      "test_cases": [
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_automatic_advance_consumed_once_and_retained_after_recovery",
+          "status": "FAIL"
+        }
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d",
+      "xml_sha256": "f60abae4d51ac9bcdae41862f2f166804f03d494ed80315dc4b263ae42cd9a5b"
+    },
+    "advance_annual_integration_20261212_03": {
+      "status": "STOP",
+      "git_head": "876cc08b52091effad1e4ecf7f82df8c1e1a6158",
+      "pytest_paths": [
+        "tests/hr/test_payroll_psp_recovery_advance_postgresql.py",
+        "tests/hr/test_payroll_psp_annual_disclosure_postgresql.py",
+        "tests/hr/test_payroll_psp_annual_disclosure.py",
+        "tests/hr/test_payroll_psp_recovery_batch_postgresql.py",
+        "tests/hr/test_payroll_psp_recovery_migration_postgresql.py",
+        "tests/hr/test_payroll_psp_recovery_runtime_postgresql.py",
+        "tests/hr/test_payroll_integrated_settlement_postgresql.py",
+        "tests/hr/test_payroll_tax_remittance.py",
+        "tests/hr/test_payroll_insurance_funding.py",
+        "tests/hr/test_payroll_tax_balance.py",
+        "tests/hr/test_payroll_sick_correction_financial_integration_postgresql.py",
+        "tests/hr/test_payroll_leave_correction_financial_postgresql.py",
+        "tests/hr/test_payroll_regulatory_personnel_projection_postgresql.py",
+        "tests/hr/test_payroll_regulatory_personnel_projection.py",
+        "tests/hr/test_payroll_regulatory_form_fields.py"
+      ],
+      "production_accessed": false,
+      "stages": [
+        {
+          "stage": "advance_annual_integration_20261212_03_upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "advance_annual_integration_20261212_03_schema",
+          "exit": 0
+        },
+        {
+          "stage": "advance_annual_integration_20261212_03",
+          "exit": 1
+        }
+      ],
+      "counts": {
+        "PASS": 122,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "cleanup": true,
+      "catalog": [
+        "PASS"
+      ],
+      "test_cases": [
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_automatic_advance_consumed_once_and_retained_after_recovery",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_database_rejects_rehashed_advance_substitution[wrong_journal]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_database_rejects_rehashed_advance_substitution[different_tax]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure_postgresql::test_final_taxable_income_debt_disclosure_reversal_and_preservation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure_postgresql::test_disclosure_requires_actual_final_shortfall_and_full_remainder[income]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure_postgresql::test_disclosure_requires_actual_final_shortfall_and_full_remainder[prior_review]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure_postgresql::test_disclosure_requires_actual_final_shortfall_and_full_remainder[active]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure_postgresql::test_disclosure_requires_actual_final_shortfall_and_full_remainder[partial]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure_postgresql::test_disclosure_requires_actual_final_shortfall_and_full_remainder[early]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_actual_unpaid_total_has_no_payment_effect[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_actual_unpaid_total_has_no_payment_effect[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_annual_rejects_mismatched_year_branch_amount_and_chronology[True-1-termination_contract_id-None]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_annual_rejects_mismatched_year_branch_amount_and_chronology[False-1-termination_contract_id-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_annual_rejects_mismatched_year_branch_amount_and_chronology[True-1-principal-bad2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_annual_rejects_mismatched_year_branch_amount_and_chronology[True-1-principal-bad3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_annual_rejects_mismatched_year_branch_amount_and_chronology[False-1-penalty-bad4]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_annual_rejects_mismatched_year_branch_amount_and_chronology[False-3-annual_transfer_penalty-bad5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_annual_rejects_mismatched_year_branch_amount_and_chronology[True-3-annual_transfer_principal-bad6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_annual_rejects_mismatched_year_branch_amount_and_chronology[True-1-statement_received_on-bad7]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_annual_rejects_mismatched_year_branch_amount_and_chronology[False-2-issued_on-bad8]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_annual_rejects_mismatched_year_branch_amount_and_chronology[True-2-received_on-bad9]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_annual_rejects_mismatched_year_branch_amount_and_chronology[False-0-assessed_on-bad10]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure::test_annual_rejects_mismatched_year_branch_amount_and_chronology[True-0-assessed_on-bad11]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_batch_postgresql::test_older_batch_preserves_paid_history_and_new_income_tax[599.04]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_batch_postgresql::test_older_batch_preserves_paid_history_and_new_income_tax[100.00]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_batch_postgresql::test_rehashed_missing_debt_member_cannot_commit",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_migration_postgresql::test_real_recovery_roundtrip_preserves_every_old_financial_row_guard_acl_and_head",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_migration_postgresql::test_genuine_uploaded_recovery_document_alone_protects_downgrade_history",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_runtime_postgresql::test_migrated_recovery_runtime_partial_collection_and_protected_history[psp_recovery]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_integrated_settlement_postgresql::test_two_accounts_three_taxes_correction_and_reversal_preserve_payroll[ordinary]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_integrated_settlement_postgresql::test_two_accounts_three_taxes_correction_and_reversal_preserve_payroll[external-child-care-excluded-period]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_tax_remittance::test_partial_tax_payments_no_duplicate_posting_and_reversal_guard[personal_income_tax-total0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_tax_remittance::test_partial_tax_payments_no_duplicate_posting_and_reversal_guard[military_levy-total1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_tax_remittance::test_partial_tax_payments_no_duplicate_posting_and_reversal_guard[unified_social_contribution-total2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_tax_remittance::test_component_and_company_isolation_and_full_payment_reconciliation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_tax_remittance::test_later_reversal_does_not_release_earlier_tax_capacity",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_tax_remittance::test_funding_http_permissions_and_no_duplicate_posting",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_tax_remittance::test_concurrent_tax_attribution_cannot_exceed_liability",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_insurance_funding::test_partial_receipts_limits_retry_reversal_and_source_guard",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_insurance_funding::test_receipt_cannot_be_reversed_while_payroll_is_paid[False-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_insurance_funding::test_receipt_cannot_be_reversed_while_payroll_is_paid[True-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_insurance_funding::test_receipt_cannot_be_reversed_while_payroll_is_paid[False-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_insurance_funding::test_later_reversal_does_not_release_past_funding_capacity",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_insurance_funding::test_funding_http_permissions_and_no_duplicate_posting",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_insurance_funding::test_unattributed_receipt_uses_company_lock_before_reversal",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_insurance_funding::test_child_care_receivable_funding_and_real_payroll_payment[False-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_insurance_funding::test_child_care_receivable_funding_and_real_payroll_payment[False-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_insurance_funding::test_child_care_receivable_funding_and_real_payroll_payment[True-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_insurance_funding::test_child_care_receivable_funding_and_real_payroll_payment[True-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_tax_balance::test_tax_balances_preserve_dates_reversals_and_components",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_tax_balance::test_unattributed_payment_is_not_reported_as_allocated_tax",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_sick_correction_financial_integration_postgresql::test_posted_payroll_can_register_request_without_destructive_replacement",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_sick_correction_financial_integration_postgresql::test_unlinked_calculation_can_register_correction",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_paid_vacation_correction_retains_payment_and_requires_review[0-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_paid_vacation_correction_retains_payment_and_requires_review[0-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_paid_vacation_correction_retains_payment_and_requires_review[5-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_paid_vacation_correction_retains_payment_and_requires_review[5-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_compensation_recheck_preserves_paid_final_settlement[50-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_compensation_recheck_preserves_paid_final_settlement[50-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_compensation_recheck_preserves_paid_final_settlement[100-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_compensation_recheck_preserves_paid_final_settlement[100-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_compensation_recheck_preserves_paid_final_settlement[200-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_compensation_recheck_preserves_paid_final_settlement[200-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_returned_days_increase_already_paid_compensation_once[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_returned_days_increase_already_paid_compensation_once[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_unpaid_and_partly_paid_leave_only_pays_remaining_difference[already_paid0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_unpaid_and_partly_paid_leave_only_pays_remaining_difference[already_paid1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_concurrent_review_applies_one_financial_revision",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_second_correction_keeps_first_calculation_source_history",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_leave_correction_financial_postgresql::test_failure_after_posting_rolls_back_entire_leave_correction",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d1_native_usc_one_or_two_contracts_and_missing_fact[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d1_native_usc_one_or_two_contracts_and_missing_fact[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d5_documented_hire_keeps_classifier_unapproved[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d5_documented_hire_keeps_classifier_unapproved[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d6_reviewed_coverage_with_optional_documented_basis[applies]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d6_reviewed_coverage_with_optional_documented_basis[not_applicable]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d6_reviewed_coverage_with_optional_documented_basis[missing_code]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_traces_three_independently_reconciled_amounts_without_implying_a_category",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[duplicate]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[employee]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[company]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[period]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[usc]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[total]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[line]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[count]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[currency]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[adjusted]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[mixed]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[prior]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[spans]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[multiple]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[missing]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[wrong-total]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_no_backdating_or_unknown_additional_fields[d1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_no_backdating_or_unknown_additional_fields[d5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_no_backdating_or_unknown_additional_fields[d6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_rehashed_approval_or_cross_company_fails[d1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_rehashed_approval_or_cross_company_fails[d5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_rehashed_approval_or_cross_company_fails[d6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_preserves_separate_name_columns_and_does_not_infer_transfer_dates[hire-external_secondary-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_preserves_separate_name_columns_and_does_not_infer_transfer_dates[hire-internal_secondary-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_preserves_separate_name_columns_and_does_not_infer_transfer_dates[transfer-external_secondary-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_preserves_separate_name_columns_and_does_not_infer_transfer_dates[transfer-internal_secondary-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_preserves_separate_name_columns_and_does_not_infer_transfer_dates[termination-external_secondary-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_preserves_separate_name_columns_and_does_not_infer_transfer_dates[termination-internal_secondary-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_identity_event_or_category_mismatch_rejected[identity]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_identity_event_or_category_mismatch_rejected[name]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_identity_event_or_category_mismatch_rejected[workplace]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_identity_event_or_category_mismatch_rejected[event]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_identity_event_or_category_mismatch_rejected[category]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_documented_row_runs_existing_full_contract_and_preserves_pending_approval",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_rejects_rehashed_bad_or_unrelated_interval[drift]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_rejects_rehashed_bad_or_unrelated_interval[missing]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_rejects_rehashed_bad_or_unrelated_interval[overlap]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_rejects_rehashed_bad_or_unrelated_interval[tamper]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_rejects_rehashed_bad_or_unrelated_interval[excess]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_rejects_rehashed_bad_or_unrelated_interval[duplicate]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_scope_is_native_and_form_specific[scope0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_scope_is_native_and_form_specific[scope1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_scope_is_native_and_form_specific[scope2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_scope_is_native_and_form_specific[scope3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_every_body_field_has_verified_official_pdf_location[d1]",
+          "status": "FAIL"
+        }
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d",
+      "xml_sha256": "4cb932588347a6f9715de0ebd2aa632a64d6a79a00349f83813620d07cc04bf1"
+    },
+    "recovery_history_forms_20261212_01": {
+      "status": "PASS",
+      "git_head": "876cc08b52091effad1e4ecf7f82df8c1e1a6158",
+      "pytest_paths": [
+        "tests/hr/test_payroll_psp_recovery_advance_postgresql.py",
+        "tests/hr/test_payroll_psp_recovery_migration_postgresql.py",
+        "tests/hr/test_payroll_psp_recovery_runtime_postgresql.py",
+        "tests/hr/test_payroll_psp_recovery_batch_postgresql.py",
+        "tests/hr/test_payroll_psp_annual_disclosure_postgresql.py",
+        "tests/hr/test_payroll_integrated_settlement_postgresql.py",
+        "tests/hr/test_payroll_advance_tax_settlement_postgresql.py",
+        "tests/hr/test_payroll_independent_review_bundle.py",
+        "tests/hr/test_payroll_d6_workplace_evidence.py",
+        "tests/hr/test_payroll_d6_workplace_evidence_postgresql.py",
+        "tests/hr/test_payroll_regulatory_d1_positive_sources_postgresql.py",
+        "tests/hr/test_payroll_d6_evidence_contract.py",
+        "tests/hr/test_payroll_d6_evidence_api.py",
+        "tests/hr/test_payroll_d6_evidence_postgresql.py",
+        "tests/hr/test_payroll_regulatory_personnel_projection.py",
+        "tests/hr/test_payroll_regulatory_personnel_projection_postgresql.py",
+        "tests/hr/test_payroll_regulatory_form_fields.py"
+      ],
+      "production_accessed": false,
+      "stages": [
+        {
+          "stage": "recovery_history_forms_20261212_01_upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "recovery_history_forms_20261212_01_schema",
+          "exit": 0
+        },
+        {
+          "stage": "recovery_history_forms_20261212_01",
+          "exit": 0
+        }
+      ],
+      "counts": {
+        "PASS": 192,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "cleanup": true,
+      "catalog": [
+        "PASS"
+      ],
+      "test_cases": [
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_automatic_advance_consumed_once_and_retained_after_recovery",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_database_rejects_rehashed_advance_substitution[wrong_journal]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_database_rejects_rehashed_advance_substitution[different_tax]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_migration_postgresql::test_real_recovery_roundtrip_preserves_every_old_financial_row_guard_acl_and_head",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_migration_postgresql::test_genuine_uploaded_recovery_document_alone_protects_downgrade_history",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_runtime_postgresql::test_migrated_recovery_runtime_partial_collection_and_protected_history[psp_recovery]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_batch_postgresql::test_older_batch_preserves_paid_history_and_new_income_tax[599.04]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_batch_postgresql::test_older_batch_preserves_paid_history_and_new_income_tax[100.00]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_batch_postgresql::test_rehashed_missing_debt_member_cannot_commit",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure_postgresql::test_final_taxable_income_debt_disclosure_reversal_and_preservation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure_postgresql::test_disclosure_requires_actual_final_shortfall_and_full_remainder[income]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure_postgresql::test_disclosure_requires_actual_final_shortfall_and_full_remainder[prior_review]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure_postgresql::test_disclosure_requires_actual_final_shortfall_and_full_remainder[active]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure_postgresql::test_disclosure_requires_actual_final_shortfall_and_full_remainder[partial]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_annual_disclosure_postgresql::test_disclosure_requires_actual_final_shortfall_and_full_remainder[early]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_integrated_settlement_postgresql::test_two_accounts_three_taxes_correction_and_reversal_preserve_payroll[ordinary]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_integrated_settlement_postgresql::test_two_accounts_three_taxes_correction_and_reversal_preserve_payroll[external-child-care-excluded-period]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_advance_tax_settlement_postgresql::test_advance_then_monthly_settlement_and_historical_reversal[personal_income_tax-advance_amount0-monthly_total0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_advance_tax_settlement_postgresql::test_advance_then_monthly_settlement_and_historical_reversal[military_levy-advance_amount1-monthly_total1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_advance_tax_settlement_postgresql::test_advance_then_monthly_settlement_and_historical_reversal[unified_social_contribution-advance_amount2-monthly_total2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_advance_tax_settlement_postgresql::test_advance_snapshot_cannot_impersonate_another_employee",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_independent_review_bundle::test_review_graph_is_reproducible_and_has_no_decisions",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_independent_review_bundle::test_mixed_versions_and_simulated_review_claims_cannot_rebuild[field-Unexpected independent decision]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_independent_review_bundle::test_mixed_versions_and_simulated_review_claims_cannot_rebuild[owner-signed record]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_independent_review_bundle::test_mixed_versions_and_simulated_review_claims_cannot_rebuild[overlay-Overlay points]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_independent_review_bundle::test_mixed_versions_and_simulated_review_claims_cannot_rebuild[tampered_document-Document hash mismatch]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_independent_review_bundle::test_mixed_versions_and_simulated_review_claims_cannot_rebuild[correction_url-Invalid provision]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_independent_review_bundle::test_mixed_versions_and_simulated_review_claims_cannot_rebuild[symbol-Missing or ambiguous source symbol]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_independent_review_bundle::test_path_escape_and_spreadsheet_formulas_are_rejected",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_retained_interval_does_not_acquire_null_keys_or_a_new_fingerprint",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_official_season_domain_is_the_enumeration_of_the_actual_column_type",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_reviewed_workplace_details_encode_exact_values_without_assigning_meaning[1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_reviewed_workplace_details_encode_exact_values_without_assigning_meaning[2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_reviewed_workplace_details_encode_exact_values_without_assigning_meaning[3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_binary_flags_and_unrepresentable_codes_are_rejected_end_to_end[0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_binary_flags_and_unrepresentable_codes_are_rejected_end_to_end[-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_binary_flags_and_unrepresentable_codes_are_rejected_end_to_end[4]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_binary_flags_and_unrepresentable_codes_are_rejected_end_to_end[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_binary_flags_and_unrepresentable_codes_are_rejected_end_to_end[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_binary_flags_and_unrepresentable_codes_are_rejected_end_to_end[1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_binary_flags_and_unrepresentable_codes_are_rejected_end_to_end[1.0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_missing_scope_or_caller_approval_is_rejected[attestation-order_number- ]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_missing_scope_or_caller_approval_is_rejected[attestation-order_date-None]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_missing_scope_or_caller_approval_is_rejected[attestation-order_date-2026-10-01]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_missing_scope_or_caller_approval_is_rejected[seasonal_production-issued_on-2026-10-01]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_missing_scope_or_caller_approval_is_rejected[attestation-document_reference-]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_missing_scope_or_caller_approval_is_rejected[seasonal_production-document_reference-]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_missing_scope_or_caller_approval_is_rejected[attestation-valid_to-2026-09-29]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_missing_scope_or_caller_approval_is_rejected[seasonal_production-valid_from-2026-09-02]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_missing_scope_or_caller_approval_is_rejected[attestation-valid_to-2026-08-31]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_missing_scope_or_caller_approval_is_rejected[seasonal_production-valid_to-2026-08-31]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_missing_scope_or_caller_approval_is_rejected[attestation-approved-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_missing_scope_or_caller_approval_is_rejected[seasonal_production-statutory_mapping_approved-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_independent_conditional_sources_do_not_invent_the_other_field[attestation]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence::test_independent_conditional_sources_do_not_invent_the_other_field[seasonal_production]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence_postgresql::test_later_reviewed_order_and_season_preserve_old_d6_fingerprint[1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence_postgresql::test_later_reviewed_order_and_season_preserve_old_d6_fingerprint[2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_workplace_evidence_postgresql::test_later_reviewed_order_and_season_preserve_old_d6_fingerprint[3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_d1_positive_sources_postgresql::test_positive_current_statutory_sources_write_d1_snapshot[deduction]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_contract::test_partial_service_can_retain_full_period_normal_duration",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_contract::test_invalid_interval[change0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_contract::test_invalid_interval[change1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_contract::test_invalid_interval[change2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_contract::test_invalid_interval[change3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_contract::test_migration_and_metadata_install_identical_protection",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_api::test_authenticated_company_scope[create-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_api::test_authenticated_company_scope[create-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_api::test_authenticated_company_scope[review-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_api::test_authenticated_company_scope[review-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_api::test_authenticated_company_scope[summary-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_api::test_authenticated_company_scope[summary-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_api::test_authenticated_company_scope[read-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_api::test_authenticated_company_scope[read-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_api::test_review_failure_rolls_back",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_api::test_unapplied_migration_is_service_unavailable_not_a_sql_error",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_postgresql::test_full_review_correction_and_snapshot",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_postgresql::test_stale_parallel_correction_and_request_conflicts",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_postgresql::test_database_immutability[payroll_d6_evidence]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_postgresql::test_database_immutability[payroll_d6_evidence_reviews]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_postgresql::test_period_tenant_and_interval_scope",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_postgresql::test_reviewed_facts_persist_in_immutable_snapshots",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_postgresql::test_rejection_does_not_replace_approved_evidence",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_d6_evidence_postgresql::test_missing_migration_is_explicit_and_other_reporting_stays_available",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_traces_three_independently_reconciled_amounts_without_implying_a_category",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[duplicate]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[employee]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[company]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[period]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[usc]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[total]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[line]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[count]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_incomplete_or_conflicting_membership_rejected[currency]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[adjusted]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[mixed]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[prior]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[spans]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[multiple]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[missing]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d1_never_attributes_unresolved_period_or_base[wrong-total]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_no_backdating_or_unknown_additional_fields[d1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_no_backdating_or_unknown_additional_fields[d5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_no_backdating_or_unknown_additional_fields[d6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_rehashed_approval_or_cross_company_fails[d1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_rehashed_approval_or_cross_company_fails[d5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_rehashed_approval_or_cross_company_fails[d6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_preserves_separate_name_columns_and_does_not_infer_transfer_dates[hire-external_secondary-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_preserves_separate_name_columns_and_does_not_infer_transfer_dates[hire-internal_secondary-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_preserves_separate_name_columns_and_does_not_infer_transfer_dates[transfer-external_secondary-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_preserves_separate_name_columns_and_does_not_infer_transfer_dates[transfer-internal_secondary-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_preserves_separate_name_columns_and_does_not_infer_transfer_dates[termination-external_secondary-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_preserves_separate_name_columns_and_does_not_infer_transfer_dates[termination-internal_secondary-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_identity_event_or_category_mismatch_rejected[identity]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_identity_event_or_category_mismatch_rejected[name]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_identity_event_or_category_mismatch_rejected[workplace]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_identity_event_or_category_mismatch_rejected[event]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d5_identity_event_or_category_mismatch_rejected[category]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_documented_row_runs_existing_full_contract_and_preserves_pending_approval",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_rejects_rehashed_bad_or_unrelated_interval[drift]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_rejects_rehashed_bad_or_unrelated_interval[missing]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_rejects_rehashed_bad_or_unrelated_interval[overlap]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_rejects_rehashed_bad_or_unrelated_interval[tamper]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_rejects_rehashed_bad_or_unrelated_interval[excess]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_d6_rejects_rehashed_bad_or_unrelated_interval[duplicate]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_scope_is_native_and_form_specific[scope0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_scope_is_native_and_form_specific[scope1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_scope_is_native_and_form_specific[scope2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection::test_scope_is_native_and_form_specific[scope3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d1_native_usc_one_or_two_contracts_and_missing_fact[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d1_native_usc_one_or_two_contracts_and_missing_fact[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d5_documented_hire_keeps_classifier_unapproved[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d5_documented_hire_keeps_classifier_unapproved[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d6_reviewed_coverage_with_optional_documented_basis[applies]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d6_reviewed_coverage_with_optional_documented_basis[not_applicable]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_personnel_projection_postgresql::test_d6_reviewed_coverage_with_optional_documented_basis[missing_code]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_every_body_field_has_verified_official_pdf_location[d1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_every_body_field_has_verified_official_pdf_location[4df]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_every_body_field_has_verified_official_pdf_location[d5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_every_body_field_has_verified_official_pdf_location[d6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_four_df_income_code_is_g05_not_g06_and_levy_is_not_pit",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_gender_uses_electronic_encoding_without_self_approval[\\u0416-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_gender_uses_electronic_encoding_without_self_approval[\\u0427-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_projection_is_pure_and_never_self_approves[d1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_projection_is_pure_and_never_self_approves[4df]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_projection_is_pure_and_never_self_approves[d5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_projection_is_pure_and_never_self_approves[d6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_original_and_correction_markers_do_not_interchange[d1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_original_and_correction_markers_do_not_interchange[4df]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_original_and_correction_markers_do_not_interchange[d5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_original_and_correction_markers_do_not_interchange[d6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_invalid_money_rejected[NaN]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_invalid_money_rejected[Infinity]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_invalid_money_rejected[1.001]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_invalid_money_rejected[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_invalid_money_rejected[2.2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_identity_formats_are_form_specific_and_preserve_zeroes",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_employment_without_income_does_not_invent_zero_salary",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_days_use_income_month_not_reporting_month",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d5_conditional_fields_and_scope[patch0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d5_conditional_fields_and_scope[patch1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d5_conditional_fields_and_scope[patch2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d5_conditional_fields_and_scope[patch3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d5_conditional_fields_and_scope[patch4]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d5_conditional_fields_and_scope[patch5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d5_transfer_does_not_require_termination_ground",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d5_row_uses_approved_dated_profession_instead_of_caller_assertion",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d5_unknown_or_mismatched_profession_cannot_reach_xml[patch0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d5_unknown_or_mismatched_profession_cannot_reach_xml[patch1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d5_unknown_or_mismatched_profession_cannot_reach_xml[patch2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d6_units_norm_and_attestation_pair[patch0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d6_units_norm_and_attestation_pair[patch1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d6_units_norm_and_attestation_pair[patch2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d6_units_norm_and_attestation_pair[patch3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d6_units_norm_and_attestation_pair[patch4]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d6_hours_minutes_are_not_decimal_hours",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_corrupt_field_contract_does_not_approve_or_map",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_no_silent_version_backdating[2026-06]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_no_silent_version_backdating[2025-10]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_no_silent_version_backdating[2026-13]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_no_silent_version_backdating[2026-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_unknown_semantic_input_is_not_silently_ignored",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_monetary_amendment_maps_direction_without_row_marker[2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_monetary_amendment_maps_direction_without_row_marker[3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_monetary_amendment_rejects_mixed_mechanisms_and_signed_delta[patch0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_monetary_amendment_rejects_mixed_mechanisms_and_signed_delta[patch1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_monetary_amendment_rejects_mixed_mechanisms_and_signed_delta[patch2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_monetary_amendment_rejects_mixed_mechanisms_and_signed_delta[patch3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_monetary_amendment_rejects_mixed_mechanisms_and_signed_delta[patch4]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_monetary_amendment_rejects_mixed_mechanisms_and_signed_delta[patch5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_details_amendment_requires_marker_and_preserves_prior_accrual_type",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d1_amendment_cannot_infer_mechanism_from_an_ambiguous_row",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_form_fields::test_d5_exclusion_preserves_erroneous_profession_without_approving_it",
+          "status": "PASS"
+        }
+      ],
+      "runner_sha256": "edaae58b69f8f098f492bb0315278af73e1c28b5fb00eb21042722fdfa58755d",
+      "xml_sha256": "658feaea747521006c5bd8d9329f1406adc919debea95da8053265e1c61c5c21"
+    }
+  },
+  "scope": "13.10 prior advance and annual disclosure; 13.11-13.13 settlement integration; 13.14 personnel and review preparation",
+  "unchanged_prepared_files": {
+    "docs/normative_evidence/2026_11_27_completion/reviewer_package/r12h_evidence_register.json": "eac696f8a56a302902bed4362054cb9d174372d2d25f71717cb8a9979a854c24",
+    "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/README.md": "f69a933a1e8488003ae2a6ed953e7b6b6de1d9627037faea9da81a156b1c6957",
+    "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/coverage.json": "13f340cbc14b5ae66ccb9116941f61da50d93a4543461f0abbcd213e8de18846",
+    "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/field_candidates.csv": "8de2a9d78507782e8195796a82f63c4455ab8e85fddc23d7b3082c60a57a156e",
+    "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/field_candidates.json": "613910ee9247499465c82f889aeecab19334f726611ed9c4c33c8c7af024d2e4",
+    "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/r12h_review_package.json": "c055d3b465fdf82cb932616b613950dd83ef863d2e0ef0dca17a63b4430cdab9",
+    "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/source_manifest.json": "f1325235d1de42e5801d7975c7dfad1b444a68277ac0b231815ba67d6017378c",
+    "tests/hr/test_payroll_regulatory_d1_positive_sources_postgresql.py": "ec7718171b3e8aa37b6a304085354a7a9d37f039dad1140b40dc3efea33033f9"
+  },
+  "review_manifest_sha256": "ff3dede2105983d3401e739be80674a32c2cc8078fadeb6e61b6f6131c2dc6e4",
+  "followup": "Actual advance dated before recognition; amount precision checked separately from settlement serialization; added committed PDF dependencies to test copy. Retested with stronger advance history guards and D6 workplace evidence.",
+  "earlier_candidate_changed_before_retest": {
+    "app/schemas/payroll_d6_evidence.py": "19e800d0efbaa8738c7091cb7b9e3d9e5cae95297ed5641f718dd538f54ee270",
+    "app/services/payroll_regulatory_form_fields.py": "49b6f891d91e3de2cc42a39a167e731a1b1818fed69e1d26ee69c4ac484e6e6f",
+    "app/services/payroll_d6_evidence_service.py": "437cbcabebef20213c5d7b3b1c432966d149d170cbb19dbd00c6dabad3f2eef1",
+    "app/services/payroll_regulatory_d5_d6_workflow.py": "2f12bb2e2fb6f050d63c144490b01602a0129d1e9da41970c3ad6af7c1b61c40",
+    "tests/hr/test_payroll_regulatory_d1_positive_sources_postgresql.py": "bc7b644f505ae59590f58551a688b3547fdc6e1dcf473191eca37eeb23289f5b",
+    "tests/hr/test_payroll_psp_recovery_advance_postgresql.py": "f07b3352857621624274b6e2543f9f7cd2cca94dcf29da1eca719c8a4d47576f",
+    "alembic/versions/p13advrec261212_prior_automatic_advance.py": "e915b9a341f6b0eaf028d99306e3518e1b9dd7a3828f9f5340a71410d797047c"
+  },
+  "base": "876cc08b52091effad1e4ecf7f82df8c1e1a6158",
+  "phase13": "OPEN",
+  "official_generation": "BLOCKED"
+}

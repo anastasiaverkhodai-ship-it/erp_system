@@ -1,0 +1,77 @@
+{
+  "prepared_on": "2026-12-08",
+  "status": "OPEN",
+  "reviewer": null,
+  "independent_approval": false,
+  "genuine_external_evidence_available_in_reviewed_package": false,
+  "absence_scope": "This bounded repository package inspection, not a claim that evidence does not exist elsewhere. No production DB, external provider account or personal document store was queried.",
+  "current_corroboration": {
+    "path": "docs/phase13_10_tax_policy_corrections_acceptance_2026_12_07.md",
+    "sha256": "5e13e969e277613c7ee5e79dd6263cc5278280e56c5487ebdc4311c334888023"
+  },
+  "earlier_technical_acceptance": {
+    "path": "docs/phase13_r12h_independent_source_acceptance.md",
+    "sha256": "ae1b245bbf0c83772f12bb392f7ba640fc75d1739e51fe55e225b4c210d6a2ee"
+  },
+  "earlier_external_register": {
+    "path": "docs/normative_evidence/2026_11_27_completion/reviewer_package/r12h_evidence_register.json",
+    "sha256": "eac696f8a56a302902bed4362054cb9d174372d2d25f71717cb8a9979a854c24"
+  },
+  "requirements": [
+    {
+      "id": "issuer_identity",
+      "status": "NOT_PROVIDED_IN_REVIEWED_PACKAGE",
+      "needed": "Authentic issuer identity/accreditation, authoritative lookup/reference and independently recorded verification.",
+      "cannot_substitute": "ERP user role, configured public key, synthetic certificate or test fixture."
+    },
+    {
+      "id": "actual_withholding",
+      "status": "NOT_PROVIDED_IN_REVIEWED_PACKAGE",
+      "needed": "Authoritative external record of actual tax withholding linked to actual payroll payout and issuer signature/provenance.",
+      "cannot_substitute": "Posted tax remittance, internal payroll accrual, client-uploaded receipt without authenticated provenance."
+    },
+    {
+      "id": "payment_reconciliation",
+      "status": "NOT_INDEPENDENTLY_APPROVED",
+      "needed": "Company, employee/calculation, payment, component, amount and effective-date reconciliation; correction history and replay/mismatch evidence.",
+      "cannot_substitute": "Net disbursement plus arbitrary budget remittance as statutory gross paid."
+    },
+    {
+      "id": "independent_reviewer",
+      "status": "NO_NAMED_REVIEWER_EVIDENCE_IN_PACKAGE",
+      "needed": "Named independent competent reviewer; dated signed decision and exact evidence references including rejected/exception cases.",
+      "cannot_substitute": "Agent generated acceptance or test-only approved fixture."
+    },
+    {
+      "id": "operational_reader",
+      "status": "NOT_REVALIDATED_READ_ONLY_NO_PRODUCTION_ACCESS",
+      "needed": "Controlled deployment/credential and reader/API security acceptance only after real source acceptance.",
+      "cannot_substitute": "Old November production-head or credential statements as verified December state."
+    }
+  ],
+  "affected_fields": [
+    "4df:rows:T1RXXXXG03"
+  ],
+  "related_fields": [
+    "4df:rows:T1RXXXXG04",
+    "4df:rows:T1RXXXXG5",
+    "4df:totals:R01G03"
+  ],
+  "technical_controls_present": [
+    {
+      "path": "app/services/payroll_regulatory_4df_independent_provenance.py",
+      "sha256": "e1f6cc10b4ebc522a867ef784051ca0221ed3a3541d3c765cae4ae2b087b5740"
+    },
+    {
+      "path": "app/services/payroll_regulatory_withholding_source_reconciliation.py",
+      "sha256": "f819a4e6ec923f180b35f66e5123704b4f282ff209828d4f936253e4ab605bbc"
+    },
+    {
+      "path": "app/services/payroll_regulatory_d6_live_hr_binding.py",
+      "sha256": "005f69f66df6324163e4ca1074d2278bd29e0963b08672ebb07deaef2f768fd9"
+    }
+  ],
+  "test_evidence_limit": "Existing test sources and historic technical report show controls, not authentic external evidence; this docs package runs no tests.",
+  "official_generation": "BLOCKED",
+  "approvals_modified": false
+}

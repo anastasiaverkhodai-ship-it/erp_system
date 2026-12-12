@@ -153,6 +153,8 @@ async def collect_recovery_from_salary(db,*,company_id,case_id,data,actor_id):
   await recovery_position(db,company_id=company_id,case_id=case_id,as_of=data.collection_date);return old
  case,review,debt,events,state=await recovery_position(db,company_id=company_id,case_id=case_id,as_of=data.collection_date)
  if any(e.occurred_on>data.collection_date for e in events):raise Error('Collection cannot precede recorded recovery events')
+ if state.annual_transfer_principal or state.annual_transfer_penalty:
+  raise Error('Active annual disclosure requires reconciliation before further salary collection')
  capacity,income=await capture_income_capacity(db,company_id=company_id,case=case,debt=debt,data=data)
  plan=plan_collection(company_id=company_id,employee_id=case.employee_id,debt=debt,remaining=state,income=capacity,principal=data.principal,penalty=data.penalty)
  if plan.cash_after and (data.bank_account_id is None)==(data.cash_desk_id is None):raise Error('Actual positive cash settlement needs exactly one bank or cash source')

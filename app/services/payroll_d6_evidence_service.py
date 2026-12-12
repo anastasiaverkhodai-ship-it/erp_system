@@ -58,6 +58,9 @@ async def create_evidence(db, *, company_id, actor_id, data: D6EvidenceCreate):
     await authorize(db, company_id, actor_id)
     await require_schema(db)
     await lock_company(db, company_id)
+    # Validate the actual serialized command even if an internal caller
+    # changed a typed interval after constructing it.
+    data = D6EvidenceCreate.model_validate(data.model_dump(mode="python"))
     payload=data.model_dump(mode="json", exclude={"request_key"})
     fingerprint=digest(payload)
     previous_request=await db.scalar(select(Evidence).where(Evidence.company_id==company_id, Evidence.request_key==data.request_key))

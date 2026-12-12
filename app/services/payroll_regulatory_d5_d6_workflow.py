@@ -441,6 +441,11 @@ def d6_interval_physical_fields(interval):
         if re.fullmatch(r'[А-ЯЄІЇҐA-Z0-9]{8}',interval.basis_code_candidate) is None:
             fail('D6 basis candidate cannot fit the physical eight-character field')
         result['special_service_code']=interval.basis_code_candidate
+    if interval.attestation is not None:
+        result['attestation_order_number'] = interval.attestation.order_number
+        result['attestation_order_date'] = interval.attestation.order_date.isoformat()
+    if interval.seasonal_production is not None:
+        result['seasonal'] = interval.seasonal_production.code_candidate
     for name,value in [('service',interval.quantity),('normal',interval.normal_quantity)]:
         if interval.unit=='days':
             if value!=value.to_integral_value() or value>31:
@@ -470,7 +475,7 @@ async def project_reviewed_d6_physical_candidates(db, *, company_id, payroll_per
     from app.schemas.payroll_d6_evidence import D6EvidenceCreate
     from app.services.payroll_d6_evidence_service import validate_context
     from app.services.payroll_regulatory_d6_live_hr_binding import bind_d6_candidates_to_live_hr
-    from app.services.payroll_regulatory_form_fields import field_contract
+    from app.services.payroll_regulatory_form_fields import field_contract, _date
     review=await build_verified_d5_d6_workflow(db,company_id=company_id,payroll_period_id=payroll_period_id)
     if verify_review_snapshot(review) is not True:
         fail('Verified existing HR workflow required')
@@ -514,7 +519,9 @@ async def project_reviewed_d6_physical_candidates(db, *, company_id, payroll_per
                 last_name=employee.last_name,middle_name=employee.middle_name)
             rows.append(dict(employee_id=employee.id,employment_contract_id=employment.id,
                 evidence_id=record['evidence_id'],evidence_revision=record['revision'],interval_number=index,
-                values=values,physical_xml_candidates={row_fields[k]['xml_tag']:str(v) for k,v in values.items()},
+                values=values,physical_xml_candidates={row_fields[k]['xml_tag']:
+                    (_date(v, k).strftime('%d%m%Y') if row_fields[k]['rule']=='optional_date' else str(v))
+                    for k,v in values.items()},
                 missing_required_fields=missing,
                 source_proof=dict(review_id=record['review_id'],reviewed_by=record['reviewed_by'],
                     evidence_sha256=record['source_sha256'],workflow_sha256=review['snapshot_sha256'],
@@ -523,6 +530,16 @@ async def project_reviewed_d6_physical_candidates(db, *, company_id, payroll_per
                     interval_json_pointer='/intervals/'+str(index-1)),
                 unresolved_dependencies=['DATED_REVIEWED_PERSONAL_ATTRIBUTES','D6_BASIS_CODE_NORMATIVE_MAPPING',
                     'D6_ATTESTATION_AND_SEASONAL_APPLICABILITY','INDEPENDENT_D6_MAPPING_APPROVAL']))
+            documents = {}
+            for key, source in [('attestation', interval.attestation),
+                                ('seasonal_production', interval.seasonal_production)]:
+                if source is not None:
+                    documents[key] = dict(json_pointer=f'/intervals/{index-1}/{key}',
+                                          sha256=digest(source.model_dump(mode='json')))
+            if documents:
+                rows[-1]['source_proof']['workplace_documents'] = documents
+            if interval.seasonal_production is not None:
+                rows[-1]['unresolved_dependencies'].append('D6_SEASONAL_CODE_MEANING_AND_APPLICABILITY')
     body=dict(schema='D6_REVIEWED_PHYSICAL_CANDIDATES_V1',company_id=company_id,payroll_period_id=payroll_period_id,
         rows=rows,source_coverage=facts['coverage'],applicability=facts['applicability'],
         workflow_sha256=review['snapshot_sha256'],source_evidence_count=len(facts['records']),

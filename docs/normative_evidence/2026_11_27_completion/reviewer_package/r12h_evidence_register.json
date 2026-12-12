@@ -1,0 +1,30 @@
+{
+  "user_confirmation": "2026-11-27: no independent reviewer or confirmed R12-H evidence supplied",
+  "technical_report": "docs/phase13_r12h_independent_source_acceptance.md",
+  "required": [
+    {
+      "id": "issuer",
+      "evidence": "Authoritative issuer identity/accreditation checked independently",
+      "status": "NOT_PROVIDED"
+    },
+    {
+      "id": "withholding",
+      "evidence": "Authoritative external actual withholding record; internal receipt insufficient",
+      "status": "NOT_PROVIDED"
+    },
+    {
+      "id": "reconciliation",
+      "evidence": "Company/payment/tax component/amount/date reconciliation with correction history",
+      "status": "NOT_APPROVED"
+    },
+    {
+      "id": "review",
+      "evidence": "Named independent reviewer, source references and recorded decision",
+      "status": "NO_REVIEWER_ASSIGNED"
+    }
+  ],
+  "reviewer": null,
+  "signature": null,
+  "approval": false,
+  "operational_boundary": "Production credentials/API deployment remains separate; no production connection in this task."
+}

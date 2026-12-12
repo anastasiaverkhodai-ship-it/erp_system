@@ -77,7 +77,8 @@ async def _financial_setup(db, case, *, paid, ended_on):
             case.payments.append(payment)
 
 
-async def seed_two_months(db, *, paid, months=((9,30),(10,31)), ended_on=None, initial_claim=False):
+async def seed_two_months(db, *, paid, months=((9,30),(10,31)), ended_on=None, initial_claim=False,
+                          final_minutes=1920):
     case = await setup_case(db)
     case.contract.start_date = date(2026, 9, 1)  # initial fixture fact before any frozen income exists
     case.contract.work_arrangement = 'part_time'
@@ -93,14 +94,15 @@ async def seed_two_months(db, *, paid, months=((9,30),(10,31)), ended_on=None, i
         period = PayrollPeriod(company_id=case.company.id, year=2026, month=month,
             start_date=start, end_date=end, status='draft', created_by=case.creator.id)
         db.add(period); await db.flush()
+        minutes = final_minutes if month == months[-1][0] else 1920
         inp = PayrollInput(company_id=case.company.id, payroll_period_id=period.id,
             employment_contract_id=case.contract.id, monthly_norm_minutes=10560,
-            scheduled_minutes=1920, worked_minutes=1920, created_by=case.creator.id)
+            scheduled_minutes=minutes, worked_minutes=minutes, created_by=case.creator.id)
         db.add(inp); await db.flush()
         db.add(PayrollInputSalarySlice(company_id=case.company.id, payroll_input_id=inp.id,
             salary_rate_id=rate.id, salary_rate_type='monthly', salary_rate_amount=22000,
             currency_code='UAH', effective_from=start, effective_to=min(end,ended_on) if ended_on else end,
-            scheduled_minutes=1920, worked_minutes=1920))
+            scheduled_minutes=minutes, worked_minutes=minutes))
         await db.flush()
         period.status='finalized'; period.finalized_by=case.creator.id; period.finalized_at=datetime.now(UTC)
         await db.flush()

@@ -1,0 +1,304 @@
+{
+  "approval_count": 0,
+  "baseline": "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/field_candidates.json",
+  "baseline_date": "2026-12-08",
+  "current_sha256": {
+    "app/data/payroll_forms/2026_11/J0500111.xsd": "df02ee1e3d1a696036e3008322073d1ae43119596edd5105d48fc54d6c56d846",
+    "app/data/payroll_forms/2026_11/J0510111.xsd": "567d002432ea80527f62c488861a7bfc6901fbd177e01f080fb0b83bbd3f3aec",
+    "app/data/payroll_forms/2026_11/J0510411.xsd": "fd4c7305bfd1fe1e5f5848f84be17a9bbb93d677c2f287b44133f30b28adcf27",
+    "app/data/payroll_forms/2026_11/J0510511.xsd": "8e624643d369d75d44d7b64c95a0771a0e2cd40be0c3d36e4744937bf7e18400",
+    "app/data/payroll_forms/2026_11/J0510611.xsd": "a37449eda57ca8a69d5740f521e820b7e652e7268323c321f61fb0595fab48f3",
+    "app/data/payroll_forms/2026_11/common_types.xsd": "f53226747bda74c793f2fd9e9b55d55e5073219f866b2cd29c10e60ba340fef1",
+    "app/data/payroll_forms/2026_11/field_contract.json": "0bdd53a23de2ee0837c64cfe9400427b844fe20097510031cfa9c75ef1ac7faa",
+    "app/data/payroll_forms/2026_11/provenance.json": "da8a6e6acd86287cedb94c5692e0e1c33b4f9445891b8eb3e85f1e84c03ef73f",
+    "app/models/company.py": "41d82fda9cafa6d7e9c756a965bb5bd0d669e02ddffce2929add2b40c7195465",
+    "app/models/employee.py": "c5caca65530f9cfbd7beebfbf78ef5e988b57f307f25ba6c7be115f035ad49d1",
+    "app/models/employment_contract.py": "83d55da6e4aaaf3d15b31678dd4550e14605be8de8f47ddca43ff10c5135b763",
+    "app/models/employment_event.py": "736aa4096d09df9c1e891a0668a56c25bf7a7dc32a35bbdc988b099707010854",
+    "app/models/journal_entry.py": "01fc7cfbe2c6577754b6269319c1c3f75987900710d47a082af07b4afdd1658b",
+    "app/models/payroll.py": "87de201ab8496f41b1852deb34da18527e0efe222b314d28bc25efe9f5887362",
+    "app/models/payroll_d5_professional_evidence.py": "23e4f52c70c9ba130ca7cc08218ffcd2f2ea301d226dbd0d4f4fe40d08fa41e4",
+    "app/models/payroll_d6_evidence.py": "a9cdc710f6d7ec27df86312e206c45fbde7de3f0c0da9494c485b2022adefb68",
+    "app/models/payroll_disbursement.py": "765b8a949367553a51957e5d58a0b824ccee99202b83f888a276e977a4b485bd",
+    "app/models/payroll_regulatory_correction_snapshot.py": "be9a4337f82964bbaef6f7bc97c367965ff4e85845f4208069c00e09a0eaa999",
+    "app/models/payroll_regulatory_report.py": "ce4d391e3b75759261e385bcb0ecd693e1e257f93dd07e7a1700fc2c761d0aa7",
+    "app/models/payroll_statutory.py": "c5a403f20bdc407b095e9a09eab9fddca3c9403339c96e52f1b3c013e0dae2ba",
+    "app/models/payroll_tax_remittance.py": "3b1efc5485bea9c7e9fcaba610c4e1c82c15fc8e21ceb214d7b521246d8637d8",
+    "app/models/payroll_taxpayer_identity_review.py": "8e516a6bdcaad156747a9f16030dfe4f80176a370fa2a0fd0df651028ce68096",
+    "app/schemas/payroll_d6_evidence.py": "4ae089ebad4159713578790712edbf3c72bd0be7dba79ff4acbaa80e9ceb8404",
+    "app/services/payroll_d5_database_correction_chain.py": "8fd8ea0ac3478d5ab42b3c0aa1672ea100a707640efb86a4693195f30133110f",
+    "app/services/payroll_d5_database_field_projection.py": "c4b59524c16e0dbe762e4763890c2e85dec6b480e7c6513e29c8e98749f6cb09",
+    "app/services/payroll_d5_event_field_candidate.py": "5ccfaa4fb26e3be37c45f33a94876a530ce30a90daab537381ee7e772b3c77eb",
+    "app/services/payroll_d5_event_sources.py": "ac498ebaea432f0e86407a7764a0f12cb13894e8cad55ef1201f531bc0289d95",
+    "app/services/payroll_d5_regulatory_review_bridge.py": "2a84066dd1c76a8223107b7763886f4f61d323383a97f978b4e9f1ec98b5b59c",
+    "app/services/payroll_d5_source_history_binding.py": "700cdcc2017ec22aa9cad3d8b9470b365503a2aa2353e06ba64e5c0d8294e6fd",
+    "app/services/payroll_d6_evidence_service.py": "93381fb693b3cdba037e928275d6136737f5e67275f2b67932dddf5d830c92f9",
+    "app/services/payroll_payment_tax_external_binding.py": "90065392adebd57660ea6af31c911f2945a907c3e1daa3393368f033b4827bf1",
+    "app/services/payroll_payment_tax_external_signature.py": "07b63c4c77c4e63197875b7a8738e46e79c120f201ea60139a728942a3735ea5",
+    "app/services/payroll_payment_tax_receipt_registry.py": "8f6f730e6586561962803b74bd1f985fa8334b26a2cc51110a3a985f7724c438",
+    "app/services/payroll_receipt_authenticated_channel.py": "807f13c5b17250f88bd3c882065c3391bec118c26204d8cfe9d8265247d0629f",
+    "app/services/payroll_regulatory_4df_d6_evidence_gate.py": "98d2cb2e3837e61308079679308a5cd6499e45af91eeb7795072750d4d839ef2",
+    "app/services/payroll_regulatory_4df_independent_provenance.py": "e1f6cc10b4ebc522a867ef784051ca0221ed3a3541d3c765cae4ae2b087b5740",
+    "app/services/payroll_regulatory_4df_native_document.py": "d86277ba2f9dca8fda5a8ec3de274df59481d23051d101078a1e625f66037c31",
+    "app/services/payroll_regulatory_4df_native_projection.py": "c07725057f162b14596c71006dc449df295d29c1441bc563a8cd6e330c4a1d90",
+    "app/services/payroll_regulatory_4df_paid_income_bridge.py": "dad8c891fff1e541615048bc7e0b8d69363b603f092a68945a18d0241a0698e4",
+    "app/services/payroll_regulatory_4df_projection.py": "6bd3b87efcd9cfc92082b3c9fb80467b166a157c3ce6058ea081ccd978bc7147",
+    "app/services/payroll_regulatory_4df_taxpayer_identity.py": "2f02e520ea62ff9551f162cb10a11b16948cdf29a7c790f83d14719e063d1a35",
+    "app/services/payroll_regulatory_4df_termination_proof.py": "90bbca819f36557c66fc3abc93fd2f132ddd75dbd32f60a3c3ed4eb76f43fbc4",
+    "app/services/payroll_regulatory_d1_completeness.py": "22fe9274b26ff30a0fcba32c9c84d2199f50980a54ed5d860fd9c41d0713f415",
+    "app/services/payroll_regulatory_d1_dated_sources.py": "34ac0a37eb766a98e67bad9b06a26a6405647132711ffd4d777e290fc618dac6",
+    "app/services/payroll_regulatory_d1_evidence_bound_writer.py": "466351a2af1adce2158b9b6e21fa9b0a38001da71065dcd78612efb4d31af9b5",
+    "app/services/payroll_regulatory_d1_review_projection.py": "622ae083138248c66f2b1a4deea1f04d288460da4b5614c1903dacddf95ed758",
+    "app/services/payroll_regulatory_d1_tax_controlled_writer.py": "44d1a3bebaf493a7a973fc7ea71f926d4b9802794f8144ef3be94721516188da",
+    "app/services/payroll_regulatory_d5_d6_workflow.py": "8740d7ad89fc1dae3d830e13dad0d873b30fcc9db5bd1eb28abaa6e6dc940dc8",
+    "app/services/payroll_regulatory_d6_live_hr_binding.py": "005f69f66df6324163e4ca1074d2278bd29e0963b08672ebb07deaef2f768fd9",
+    "app/services/payroll_regulatory_form_document.py": "c5aec695e4dad4ff3eb7c45d1ac8bc62797fb54397b494fdf7308a90e5d4dfa0",
+    "app/services/payroll_regulatory_form_fields.py": "4a4c0578237f822b960102a8b7a270e99941214cf72977a855e9a6ab3cba063d",
+    "app/services/payroll_regulatory_form_version_gate.py": "9d988654b0fd1baf8c41206a56f8a585640e03e7f9f94a2e5f3c278001255024",
+    "app/services/payroll_regulatory_mapping_registry.py": "f680ccd2c3d7de857d915af0b7c02eb103ef3cc1397ea32b7f728375621a48e3",
+    "app/services/payroll_regulatory_native_psp_4df.py": "8b8ae17ebc67ae62a54d341bef0f69c33ef54c7b635a0a6344e6a4d9b04f0f7f",
+    "app/services/payroll_regulatory_payment_evidence.py": "a57531171b985c72e4aa3e650e20c2e4516423a4d1ee87e3eaea7c8d806823d7",
+    "app/services/payroll_regulatory_personnel_projection.py": "e72cd3f53f14adf8fca1ac1c1ade8991ebf82e215d9478b271e5e14418f3ac11",
+    "app/services/payroll_regulatory_report_service.py": "e1eaff48746da087696eaf7b0b261f8118ede0f1364f4e416d52d5b70179d910",
+    "app/services/payroll_regulatory_withholding_source_reconciliation.py": "f819a4e6ec923f180b35f66e5123704b4f282ff209828d4f936253e4ab605bbc",
+    "docs/normative_evidence/2026_11_13/forms/4df.xlsx": "776a04a466143ef34c5e07dd37a7cdf19d6f3c994ad826b0b9b55cf04aee36ca",
+    "docs/normative_evidence/2026_11_13/forms/4df_cells.json": "62f1c0c45fb065c38c77fe24342669334bc0170e2c90aaf99b63837611633c5c",
+    "docs/normative_evidence/2026_11_13/forms/J0510111.pdf": "bb993691e510516aac289f28c2c24cf02b9e7936c1cbac47cb64c2254d5084c7",
+    "docs/normative_evidence/2026_11_13/forms/J0510411.pdf": "2088a7ebb08f4e09510d391c703920420f004ede4d8f9af1256d4f1023a3d776",
+    "docs/normative_evidence/2026_11_13/forms/J0510511.pdf": "327b319820bd9b8064ec7a29a9b1f17bc62c5b7e436d9e264a22127635cbcb36",
+    "docs/normative_evidence/2026_11_13/forms/J0510611.pdf": "f8353f09f7ee9b93f97b413335b7a85f156910c4c6171ad62b2556ff9758abed",
+    "docs/normative_evidence/2026_11_13/forms/d1.xlsx": "4e28ed28ef08ba02ccb61c055ac7e7f07b828b3bb91767f7d852082f47bb596c",
+    "docs/normative_evidence/2026_11_13/forms/d1_cells.json": "c9a9b2767154ef26c17bd96e16814448b07ff12ee0294bee120fa10d9c2db33c",
+    "docs/normative_evidence/2026_11_13/forms/d5.xlsx": "4beac22fe3c5da87483c142486883f3ad20c10562b88c0c0aaa81925e8ef04d7",
+    "docs/normative_evidence/2026_11_13/forms/d5_cells.json": "54c8ac9a81cbb59a9c4f3485deb2617c3a8cdc22577f5a9728cd4022ac5a6c02",
+    "docs/normative_evidence/2026_11_13/forms/d6.xlsx": "473208f89f4458c0252617489daea0deb79eb5a6e33655a5111c87e7bd74faaf",
+    "docs/normative_evidence/2026_11_13/forms/d6_cells.json": "7c88d9e3f12ee2d516ed940a5beeb384e0f15f5ab20a622c640802c35f32b4f4",
+    "docs/normative_evidence/2026_11_13/forms/dps_sources.json": "4201caf02559d8cacfd5b1c091a6d3d2f59f1e69fe67771660f3a626ac739441",
+    "docs/normative_evidence/2026_11_13/forms/sources.json": "a4b7fc5aa8df83dd3bdae4e6e48cb0bb56f965742566010bf9f8b8e168f5e7a0",
+    "docs/normative_evidence/2026_11_27_completion/reviewer_package/r12h_evidence_register.json": "eac696f8a56a302902bed4362054cb9d174372d2d25f71717cb8a9979a854c24",
+    "docs/normative_evidence/2026_11_28_completion/official_alternatives/order243_print.html": "320ba3b67fe8512cb0dc93658b3ab5e7b404e43204e7b58537621be83a0bc1bd",
+    "docs/normative_evidence/2026_11_28_completion/official_alternatives/order243_print.paragraphs.json": "25987520138965ecc194f6ae859819a45e2f61427124709902cf970a2775e9d5",
+    "docs/normative_evidence/2026_11_28_completion/official_alternatives/tax_code_print.html": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+    "docs/normative_evidence/2026_11_28_completion/official_alternatives/tax_code_print.paragraphs.json": "2f8e24dbd4a18f6c693dc85cbc509e9309796ea9ace655143c311c603ae2f3dc",
+    "docs/normative_evidence/2026_11_28_completion/official_sources/order284_rada.html": "8dc7f930b42c6537e7f8aba2bcc2eb903c36bc1d3a3671d9725ee8312f1baf8e",
+    "docs/normative_evidence/2026_11_28_completion/official_sources/order284_rada.paragraphs.json": "d93097c200ba809ad2e8a725619af3eed036d0011fc51d0f757462c1f974e2bc",
+    "docs/normative_evidence/2026_11_28_completion/official_sources/order4_print.html": "89f6b9ce5db9c52751c4a47cff7b609735abe4201eabfc35989e1d05f88c1229",
+    "docs/normative_evidence/2026_11_28_completion/official_sources/order4_print.paragraphs.json": "210ba129a15875fb0662032ce820df4e3da260c7428212f984c6c06968821fd7",
+    "docs/normative_evidence/2026_12_08_completion/existing_form_binding/205_existing_implementation_evidence.json": "069ed8ae408816d48790908878b2f604f2c5d719e95cfc43102f2286726c5c4e",
+    "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/README.md": "f69a933a1e8488003ae2a6ed953e7b6b6de1d9627037faea9da81a156b1c6957",
+    "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/coverage.json": "13f340cbc14b5ae66ccb9116941f61da50d93a4543461f0abbcd213e8de18846",
+    "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/field_candidates.csv": "8de2a9d78507782e8195796a82f63c4455ab8e85fddc23d7b3082c60a57a156e",
+    "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/field_candidates.json": "613910ee9247499465c82f889aeecab19334f726611ed9c4c33c8c7af024d2e4",
+    "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/r12h_review_package.json": "c055d3b465fdf82cb932616b613950dd83ef863d2e0ef0dca17a63b4430cdab9",
+    "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/source_manifest.json": "f1325235d1de42e5801d7975c7dfad1b444a68277ac0b231815ba67d6017378c",
+    "docs/normative_evidence/2026_12_08_completion/reporting_source_integration/205_psp_projection_overlay.json": "97243dff10eae8e927ce0c9e63c07a890346241c065512549cf33b06c198c62c",
+    "docs/normative_evidence/2026_12_08_completion/reporting_source_integration/validation.json": "78b5199f6e71b73db62e65bb5b178605f51b11d35cfa81f099bb9e853b52969b",
+    "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/README.md": "1545b6ebd5e4f0c1d6e8e8103655cbb897f6cff7cd5f4aefbcf2555c343112f1",
+    "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/acceptance_checks.json": "f89f420e1b175b90e9e9cc610061c4d1a9b1a7bdfbff6c2bedccb41dfbf8f77a",
+    "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/accounting_law_article8_official_quote.json": "6d4f892a8a32db6c1bc2f9ab7f96196e991c6b2ce5f571a09da9d5b4f67cf321",
+    "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/accounting_organisation_zir.html": "d7c3b5aef8fb94b8873de30ddd3cd1ae71d21c07f3ec19be2d6d2629ece0ef8e",
+    "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/acquisition.json": "9bb55c614832b0c23c809a09b4ec098d0fb9ba4a2aadfd396397665e58c96f61",
+    "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/available_channels.json": "1848cc1d93cdf2ae8563ee9f6fe5fda73c55158f1135fd9fd1a7f58729ebba1e",
+    "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/czo_qualified_providers.html": "08c160c985084ec4458166dc0881285174977a62a221abe52afb869b5f3eaff6",
+    "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/czo_verify.html": "e2b62fbbb772693a3871c484bdce72707e8c718ea302ee71374e92f5fffaa609",
+    "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/normative_paragraphs.json": "a2cbbce16ecb57ff08a59e2ed9bbf82d2e98d3176d46474fa45fcffe32ede3e0",
+    "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/r12h_evidence_register.json": "bbb31a041e99eda0488795e61fc90f5f29cd5b4cf262f0523258f4d8f724a4f2",
+    "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/review_decision_template.json": "a7b332c650dbb509f4da02a4165256e793675b399749f63292634b6a5aa31dd5",
+    "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/source_manifest.json": "ca9723a918094237b291e7049531b36853ad48c0cd7d6fdd1a83a70d03a3f645",
+    "docs/phase13_10_tax_policy_corrections_acceptance_2026_12_07.md": "5e13e969e277613c7ee5e79dd6263cc5278280e56c5487ebdc4311c334888023",
+    "docs/phase13_15_final_acceptance_matrix.md": "a15b47615d67f5fe27cbbfdf1848455e4fce96f1ff3a7d52e2f4ba7b46bd5371",
+    "docs/phase13_d6_workplace_evidence_20261212.md": "40da0874065864568f183c065d72c0ac26d101d590311f088cc40404d7f2f066",
+    "docs/phase13_r12h_independent_source_acceptance.md": "ae1b245bbf0c83772f12bb392f7ba640fc75d1739e51fe55e225b4c210d6a2ee",
+    "tests/hr/test_payroll_d5_database_field_projection_postgresql.py": "e9d027c4101cea3b6231fac27050a19e69f459bbd6614a3aef2f2ec2a617e954",
+    "tests/hr/test_payroll_d5_regulatory_review_bridge_postgresql.py": "1fae44eabb2427aa640d54468021adbae2b92c5368995c7a48bd5ebe06b9b622",
+    "tests/hr/test_payroll_d5_source_history_binding_postgresql.py": "7ee217bbbd4339734ce06b71880b0de44444d2a1f82d891de687798b51a16048",
+    "tests/hr/test_payroll_d6_evidence_postgresql.py": "f81089a08c45b6680ffb5dccbebe9b6a877a65527364d2cba7798d9542ac5524",
+    "tests/hr/test_payroll_d6_workplace_evidence.py": "9d85ba1ae13320a97ec21fc62c32426e40e8caf99b5abcc961ffa612622522b9",
+    "tests/hr/test_payroll_d6_workplace_evidence_postgresql.py": "47b2bb22ef31747b0c27d1f19af0052f54664f1e5b3740a31bbb0d95abeff901",
+    "tests/hr/test_payroll_external_receipt_access_postgresql.py": "8267f95749f367d5018b3f4b53d10e600cccd35fa86f8183d517fc49de49a1e9",
+    "tests/hr/test_payroll_external_receipt_concurrency.py": "79efd5782b7c8f9675bacff720749321573349071e511641cbb35176a02e7ed7",
+    "tests/hr/test_payroll_external_receipt_consistency_postgresql.py": "66e44303403ce7ab50f014914f49c8779e4cfa816c10c45c0b11d13755816df3",
+    "tests/hr/test_payroll_external_receipt_lifecycle_postgresql.py": "dec0251a34039bc70c51ad290418bdbfb1b8b19adf6bddee118ed56fbb7bacbd",
+    "tests/hr/test_payroll_external_receipt_protected_lock_postgresql.py": "52146bf3aa09dded225db861994e960d03a1d319fd92c6e72173cfc206312e1c",
+    "tests/hr/test_payroll_external_receipt_tenant_reader_postgresql.py": "ef82fde395c69e6a9e0f2080dfee7f860e68ca6ee82dd89a42aa5a5479c2d6de",
+    "tests/hr/test_payroll_payment_tax_external_binding.py": "56a878ae0aaa50f95213b0205241ad9b81888c71ca5fa3c8af8534a2e47b462a",
+    "tests/hr/test_payroll_payment_tax_external_signature.py": "7cea5968bda8f5c17df589bb4b9c046acf917030f830bdcf934e1de3a75ffe81",
+    "tests/hr/test_payroll_payment_tax_receipt_registry.py": "32a8775a39732ee35faa3e9164e146d38835079da5f660257bf081745a0c78f6",
+    "tests/hr/test_payroll_receipt_authenticated_channel.py": "124aecfd521fd6ed5980af8ee83f102e1dd59faa92450cd30fb9a83339b99f8a",
+    "tests/hr/test_payroll_receipt_dedicated_login_postgresql.py": "950b9705457b1bc67d7f46d8cd233f06ed2f7c4a73a53fe5f0a624219e87418f",
+    "tests/hr/test_payroll_receipt_jwt_http_boundary.py": "16fdedec99a6ff08d781eab00fd3ee4ffbe8fc113885a1925422830d9b7e3fb3",
+    "tests/hr/test_payroll_receipt_live_jwt_postgresql.py": "dfbe4ee591c46e49f54e15068878ab8ce64769a4c2d6067eae5526f6851c735c",
+    "tests/hr/test_payroll_receipt_protected_reader_postgresql.py": "a35ac7c204ad28da253255eba3791df08dbb4bfd0834828d33dedfa473c93155",
+    "tests/hr/test_payroll_regulatory_4df_independent_provenance_postgresql.py": "1ba15e1329ba2cbdde7a719053c26566627a5a293c51f1228bc7c7cef2ec7e30",
+    "tests/hr/test_payroll_regulatory_4df_paid_bridge_postgresql.py": "4806d2336f1c7e0c586a9f4340c8afe18ac1a355e6c2f008b27a3842be229661",
+    "tests/hr/test_payroll_regulatory_4df_termination_postgresql.py": "5e801832129295166b4af715dfcf1b4021e806673e11504e7891a7b5b3db8373",
+    "tests/hr/test_payroll_regulatory_4df_termination_proof.py": "6e81788dc4e544038171096cd5d9b6bb244f747b1c00bf512147e661bd2ef8d4",
+    "tests/hr/test_payroll_regulatory_d1_completeness_postgresql.py": "e647fbd546829d5c6e788cf003040b4ed98b8fa487b87521f4c4acd73a154064",
+    "tests/hr/test_payroll_regulatory_d1_dated_sources_postgresql.py": "a9eb50d7c4deb07aff78dffc118792de5102287f381af75a3566c8775bf776ab",
+    "tests/hr/test_payroll_regulatory_d1_positive_sources_postgresql.py": "ec7718171b3e8aa37b6a304085354a7a9d37f039dad1140b40dc3efea33033f9",
+    "tests/hr/test_payroll_regulatory_d6_live_hr_binding_postgresql.py": "ba36da3967fed354a8467fa6ccdaf8508475ae6b54dc7baa5f88a5a13601f0cc",
+    "tests/hr/test_payroll_regulatory_d6_physical_intervals.py": "4538adfec2cd93aac717f671c9ce1c47d16feb5ab02f5836bbfe3cc29dfac548",
+    "tests/hr/test_payroll_regulatory_d6_physical_postgresql.py": "b1fb08fb5538252381891f9e54cd9470ed98b253f6cc7426104c580e50fd74a6",
+    "tests/hr/test_payroll_regulatory_form_document.py": "f908b2b5551b1cb38cb1de1b8bbfbee235f848c5a25d8918ff198056730f843a",
+    "tests/hr/test_payroll_regulatory_form_fields.py": "e1e9ac539499115f3aaa15cbe42059661d85500382fddc7396a95758b46ec81a",
+    "tests/hr/test_payroll_regulatory_native_psp_4df.py": "abe1a46f34adaa41444859918410d9a86e5c8c10afff56b4b0bf293e3fa2b50f",
+    "tests/hr/test_payroll_regulatory_native_psp_4df_postgresql.py": "045a946bff69dd191ae33a2344165ff7d93066d3e79bfacf55dd2b390269d9eb",
+    "tests/hr/test_payroll_regulatory_personnel_projection.py": "91b0bffea285a2ebed8b2fadeb1a4ce0755f1e78c4092b6269573bd71ab25e91",
+    "tests/hr/test_payroll_regulatory_personnel_projection_postgresql.py": "79fb2f82503d32c21bf84f098ae6d6720c85ccc353a4097cac4bf688e30a77a4",
+    "tests/hr/test_payroll_regulatory_withholding_source_reconciliation.py": "f7d242752cf927f5571a849d411de2f39624aa8032765448b54aff54d5098ddd",
+    "tests/hr/test_payroll_regulatory_withholding_source_reconciliation_postgresql.py": "cedce62f29534ca72a245c492a9e3c20e33c4816800377bc615186bf0c220fa7"
+  },
+  "existing_evidence": "docs/normative_evidence/2026_12_08_completion/existing_form_binding/205_existing_implementation_evidence.json",
+  "field_count": 205,
+  "forms": {
+    "4df": {
+      "archive_url": "https://tax.gov.ua/data/material/000/357/453385/j0500111.arj",
+      "code": "J0510411",
+      "count": 93,
+      "pdf": "docs/normative_evidence/2026_11_13/forms/J0510411.pdf",
+      "workbook": "docs/normative_evidence/2026_11_13/forms/4df.xlsx",
+      "workbook_url": "https://mof.gov.ua/storage/files/1_1_5_%20%20%D0%AE%D0%9E_4%D0%94%D0%A4_%D0%9C%D0%A4%D0%A3(1).xlsx",
+      "xsd": "app/data/payroll_forms/2026_11/J0510411.xsd"
+    },
+    "d1": {
+      "archive_url": "https://tax.gov.ua/data/material/000/357/453385/j0500111.arj",
+      "code": "J0510111",
+      "count": 46,
+      "pdf": "docs/normative_evidence/2026_11_13/forms/J0510111.pdf",
+      "workbook": "docs/normative_evidence/2026_11_13/forms/d1.xlsx",
+      "workbook_url": "https://mof.gov.ua/storage/files/1_1_2_%20%D0%AE%D0%9E_%D0%941%20%D0%9C%D0%A4%D0%A3(1).xlsx",
+      "xsd": "app/data/payroll_forms/2026_11/J0510111.xsd"
+    },
+    "d5": {
+      "archive_url": "https://tax.gov.ua/data/material/000/357/453385/j0500111.arj",
+      "code": "J0510511",
+      "count": 35,
+      "pdf": "docs/normative_evidence/2026_11_13/forms/J0510511.pdf",
+      "workbook": "docs/normative_evidence/2026_11_13/forms/d5.xlsx",
+      "workbook_url": "https://mof.gov.ua/storage/files/1_1_6_%20%D0%AE%D0%9E_%D0%945_%D0%9C%D0%A4%D0%A3(1).xlsx",
+      "xsd": "app/data/payroll_forms/2026_11/J0510511.xsd"
+    },
+    "d6": {
+      "archive_url": "https://tax.gov.ua/data/material/000/357/453385/j0500111.arj",
+      "code": "J0510611",
+      "count": 31,
+      "pdf": "docs/normative_evidence/2026_11_13/forms/J0510611.pdf",
+      "workbook": "docs/normative_evidence/2026_11_13/forms/d6.xlsx",
+      "workbook_url": "https://mof.gov.ua/storage/files/1_1_7_%20%D0%AE%D0%9E_%D0%946_%D0%9C%D0%A4%D0%A3(1).xlsx",
+      "xsd": "app/data/payroll_forms/2026_11/J0510611.xsd"
+    }
+  },
+  "historical_rule_exceptions": {
+    "d6:rows:T1RXXXXG16": "docs/phase13_d6_workplace_evidence_20261212.md"
+  },
+  "historical_sha256": {
+    "app/schemas/payroll_d6_evidence.py": [
+      "19e800d0efbaa8738c7091cb7b9e3d9e5cae95297ed5641f718dd538f54ee270"
+    ],
+    "app/services/payroll_d6_evidence_service.py": [
+      "437cbcabebef20213c5d7b3b1c432966d149d170cbb19dbd00c6dabad3f2eef1"
+    ],
+    "app/services/payroll_regulatory_d5_d6_workflow.py": [
+      "2f12bb2e2fb6f050d63c144490b01602a0129d1e9da41970c3ad6af7c1b61c40",
+      "bfa143231aa4a4de56996433ffd920c58b06eec00eb8a7aad03e84bd796407a9"
+    ],
+    "app/services/payroll_regulatory_form_document.py": [
+      "65f144e030152d0807ddd846630a8f2931be8304c606f5b81228d7b9a1cf82b1"
+    ],
+    "app/services/payroll_regulatory_form_fields.py": [
+      "22183934a599196d9b0c82c400dcdddfcc94acf2ffe321e6786545e30119f043",
+      "8eb4a3994a39b9ef47726fc008cf0e7a961fce63e7254062fb56562723314305"
+    ]
+  },
+  "integration": "docs/normative_evidence/2026_12_08_completion/reporting_source_integration/205_psp_projection_overlay.json",
+  "normalized_source": "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/source_manifest.json",
+  "office_scope": "205 retained official legal-entity physical fields; original preview technical transformations and explicit incomplete sources",
+  "official_generation": "BLOCKED",
+  "originals": {
+    "accounting_organisation_zir": {
+      "path": "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/accounting_organisation_zir.html",
+      "sha256": "d7c3b5aef8fb94b8873de30ddd3cd1ae71d21c07f3ec19be2d6d2629ece0ef8e",
+      "url": "https://zir.tax.gov.ua/main/bz/view/?id=42638&src=ques"
+    },
+    "czo_qualified_providers": {
+      "path": "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/czo_qualified_providers.html",
+      "sha256": "08c160c985084ec4458166dc0881285174977a62a221abe52afb869b5f3eaff6",
+      "url": "https://czo.gov.ua/ca-registry"
+    },
+    "czo_verify": {
+      "path": "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/czo_verify.html",
+      "sha256": "e2b62fbbb772693a3871c484bdce72707e8c718ea302ee71374e92f5fffaa609",
+      "url": "https://czo.gov.ua/verify"
+    },
+    "order243_retained": {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order243_print.html",
+      "sha256": "320ba3b67fe8512cb0dc93658b3ab5e7b404e43204e7b58537621be83a0bc1bd",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0751-26/print"
+    },
+    "order284_retained": {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/order284_rada.html",
+      "sha256": "8dc7f930b42c6537e7f8aba2bcc2eb903c36bc1d3a3671d9725ee8312f1baf8e",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0780-26"
+    },
+    "order4": {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/order4_print.html",
+      "sha256": "89f6b9ce5db9c52751c4a47cff7b609735abe4201eabfc35989e1d05f88c1229",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/print"
+    },
+    "order4_20260717_retained": {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/order4_print.html",
+      "sha256": "89f6b9ce5db9c52751c4a47cff7b609735abe4201eabfc35989e1d05f88c1229",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/print"
+    },
+    "tax_code": {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/tax_code_print.html",
+      "sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+      "url": "https://zakon.rada.gov.ua/laws/show/2755-17/print"
+    }
+  },
+  "pending_independent_review": 205,
+  "postgres_executed_by_this_check": false,
+  "prepared_for": "2026-12-12",
+  "primary_form_label_only": 14,
+  "r12h": "OPEN",
+  "r12h_requirements": 7,
+  "receipt_register": "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/r12h_evidence_register.json",
+  "schema": "ERP_UNSIGNED_REVIEW_V1",
+  "signed_decision_template": "docs/normative_evidence/2026_12_08_completion/reviewer_legal_boundary/review_decision_template.json",
+  "symbols_to_review": [
+    {
+      "current_line": 114,
+      "path": "app/services/payroll_d6_evidence_service.py",
+      "prior_line": 111,
+      "symbol": "period_evidence"
+    },
+    {
+      "current_line": 392,
+      "path": "app/services/payroll_regulatory_d5_d6_workflow.py",
+      "prior_line": 392,
+      "symbol": "build_verified_d5_d6_workflow"
+    },
+    {
+      "current_line": 28,
+      "path": "app/services/payroll_regulatory_form_document.py",
+      "prior_line": 28,
+      "symbol": "_header"
+    },
+    {
+      "current_line": 72,
+      "path": "app/services/payroll_regulatory_form_document.py",
+      "prior_line": 72,
+      "symbol": "build_original_form_preview"
+    },
+    {
+      "current_line": 166,
+      "path": "app/services/payroll_regulatory_form_fields.py",
+      "prior_line": 73,
+      "symbol": "map_review_row"
+    }
+  ],
+  "unsigned_templates_sha256": {
+    "evidence_receipt.csv": "210e339253079138b2563dca5a1a9e61640f42b10a2666e66da396b6030d09fc",
+    "field_review.csv": "812dbc0281be0ac3a13a4cd4a3d4a1ccd46f45d5bc3bf318be8416ebaab34425"
+  }
+}

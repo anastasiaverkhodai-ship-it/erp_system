@@ -70,34 +70,19 @@ def _integer(value, field, lower, upper):
     return str(value)
 
 
-def map_review_row(kind, values, *, reporting_month, report_type='original',
-                   correction_kind=None, source_company_id=None, prior_termination_proof=None):
-    """Map semantic row fields to official XML tags without writing a report.
+def _normalize_row_cells(kind, values, *, days, partial=False):
+    """Use one contract for full rows and incomplete internal evidence.
 
-    Returns unresolved normative dependencies explicitly. A caller-supplied
-    category/basis code is never upgraded to an independently approved code.
-    Unknown keys fail, rather than silently dropping payroll information.
+    Partial results carry missing keys and never satisfy report-level validation.
     """
-    if prior_termination_proof is not None and kind != '4df':
-        raise FormFieldError('Prior termination proof applies only to 4DF')
-    first = _date(reporting_month + '-01', 'reporting_month') if type(reporting_month) is str else None
-    if first is None or first < date(2026, 7, 1):
-        raise FormFieldError('Version 11 requires a reporting month from July 2026')
-    if type(report_type) is not str or report_type not in {'original', 'new', 'correction'}:
-        raise FormFieldError('Invalid report type')
-    if kind == 'd1' and report_type == 'correction':
-        if type(correction_kind) is not str or correction_kind not in {'details', 'amounts'}:
-            raise FormFieldError('D1 correction requires an explicit details or amounts mechanism')
-    elif correction_kind is not None:
-        raise FormFieldError('Correction mechanism only applies to an amended D1')
     fields = [f for f in field_contract(kind)['fields'] if f['section'] == 'rows']
     allowed = {f['key'] for f in fields}
     if type(values) is not dict or set(values) - allowed:
         raise FormFieldError('Unknown semantic row fields')
     normalized = {}
-    verified_dependencies = {}
+    missing = []
     dependencies = {'ERP_SOURCE_BINDING', 'REPORT_RECONCILIATION'}
-    days = monthrange(first.year, first.month)[1]
+
     optional = {'optional_text', 'conditional_text', 'optional_date', 'optional_money',
                 'optional_days', 'conditional_integer', 'conditional_minutes',
                 'conditional_binary', 'accrual_type', 'tax_relief_code',
@@ -107,12 +92,19 @@ def map_review_row(kind, values, *, reporting_month, report_type='original',
         value = values.get(key)
         if value is None:
             if rule not in optional:
-                raise FormFieldError('Missing required field: ' + key)
+                if not partial:
+                    raise FormFieldError('Missing required field: ' + key)
+                missing.append(key)
             continue
         if rule in {'historical_only', 'military_only'}:
             raise FormFieldError('Outside supported payroll scope: ' + key)
         if rule in {'money', 'optional_money'}:
             output = _money(value, key)
+        elif kind == 'd6' and key == 'seasonal':
+            # Override only the retained 2026-11 field ledger's binary hint.
+            # The pinned SeazonColumn extends DGSEAZON (1, 2, 3).
+            output = _integer(value, key, 1, 3)
+            dependencies.add('D6_SEASONAL_CODE_MEANING_AND_APPLICABILITY')
         elif rule in {'binary', 'conditional_binary', 'correction'}:
             output = _integer(value, key, 0, 1)
         elif rule == 'gender':
@@ -168,6 +160,32 @@ def map_review_row(kind, values, *, reporting_month, report_type='original',
                     raise FormFieldError('Invalid code format: ' + key)
                 dependencies.add('DATED_DICTIONARY:' + rule)
         normalized[f['xml_tag']] = output
+    return normalized, dependencies, missing
+
+
+def map_review_row(kind, values, *, reporting_month, report_type='original',
+                   correction_kind=None, source_company_id=None, prior_termination_proof=None):
+    """Map semantic row fields to official XML tags without writing a report.
+
+    Returns unresolved normative dependencies explicitly. A caller-supplied
+    category/basis code is never upgraded to an independently approved code.
+    Unknown keys fail, rather than silently dropping payroll information.
+    """
+    if prior_termination_proof is not None and kind != '4df':
+        raise FormFieldError('Prior termination proof applies only to 4DF')
+    first = _date(reporting_month + '-01', 'reporting_month') if type(reporting_month) is str else None
+    if first is None or first < date(2026, 7, 1):
+        raise FormFieldError('Version 11 requires a reporting month from July 2026')
+    if type(report_type) is not str or report_type not in {'original', 'new', 'correction'}:
+        raise FormFieldError('Invalid report type')
+    if kind == 'd1' and report_type == 'correction':
+        if type(correction_kind) is not str or correction_kind not in {'details', 'amounts'}:
+            raise FormFieldError('D1 correction requires an explicit details or amounts mechanism')
+    elif correction_kind is not None:
+        raise FormFieldError('Correction mechanism only applies to an amended D1')
+    days = monthrange(first.year, first.month)[1]
+    normalized, dependencies, _ = _normalize_row_cells(kind, values, days=days)
+    verified_dependencies = {}
     marker = values.get('correction_marker')
     if report_type == 'original' and marker is not None:
         raise FormFieldError('Original report must not contain a correction marker')

@@ -47,16 +47,24 @@ async def batch_engine(recovery_engine):
     yield recovery_engine
 
 
-async def seed_batch(db):
+async def seed_batch(db, *, before_finalization=None):
     c = await seed_two_months(db, paid=True, initial_claim=True)
     assert [row.amount for row in c.payments] == [D('3379.52')] * 2
     c.bank = await db.scalar(select(BankAccount).where(BankAccount.company_id==c.company.id))
+    november=PayrollPeriod(company_id=c.company.id,year=2026,month=11,start_date=date(2026,11,1),end_date=date(2026,11,30),status='draft',created_by=c.creator.id)
+    db.add(november);await db.flush()
+    db.add(AccountingPeriod(company_id=c.company.id,year=2026,month=11,start_date=november.start_date,end_date=november.end_date,status='open',is_locked=False));await db.flush()
+    if before_finalization is not None:
+        await before_finalization(db, c, november)
+    # A prior advance must truly precede recognition. An ordinary advance
+    # after a reviewed debt cannot bypass the collection guard.
+    assessed = date(2026, 11, 19) if before_finalization else ON
     statement = await doc(db,c,issued=date(2026,9,1),received=date(2026,9,1),valid_from=date(2026,9,1),
                           content=b'SYNTHETIC signed withdrawal from September')
     c.claim = await withdraw(db,c,statement,c.claim)
     await approve(db,c,c.claim,month=date(2026,9,1))
     await db.commit()
-    requests = await request_psp_recalculation(db,company_id=c.company.id,data=command(c),actor_id=c.creator.id)
+    requests = await request_psp_recalculation(db,company_id=c.company.id,data=dict(command(c),correction_date=assessed),actor_id=c.creator.id)
     await apply_psp_recalculation(db,company_id=c.company.id,anchor_request_id=requests[0].id,actor_id=c.reviewer.id)
     await db.commit()
     account = Account(company_id=c.company.id,code='377PSP',name='SYNTHETIC PSP account',account_type='asset',
@@ -79,7 +87,7 @@ async def seed_batch(db):
         collection_base_mode='remaining_taxable_post_tax_income'))
     c.case = await request_recovery_case(db,company_id=c.company.id,data=RecoveryCaseCreate(
         employee_id=c.employee.id,kind='pcu_169_4_4',recalculation_anchor_request_id=requests[0].id,
-        assessed_on=ON,actual_withholding_evidence_ids=receipts,authority_evidence_id=c.authority.id,
+        assessed_on=assessed,actual_withholding_evidence_ids=receipts,authority_evidence_id=c.authority.id,
         reason='SYNTHETIC complete actual PSP underpayment and documentary source',request_key='SYNTHETIC-BATCH-CASE'),
         actor_id=c.creator.id)
     await db.commit()
@@ -87,8 +95,7 @@ async def seed_batch(db):
         review_reference='SYNTHETIC independent debt and accounting review'),actor_id=c.reviewer.id)
     await db.commit()
     assert c.case.principal_amount == D('599.04')
-    period=PayrollPeriod(company_id=c.company.id,year=2026,month=11,start_date=date(2026,11,1),end_date=date(2026,11,30),status='draft',created_by=c.creator.id)
-    db.add(period);await db.flush()
+    period = november
     inp=PayrollInput(company_id=c.company.id,payroll_period_id=period.id,employment_contract_id=c.contract.id,monthly_norm_minutes=10560,scheduled_minutes=1920,worked_minutes=1920,created_by=c.creator.id)
     db.add(inp);await db.flush()
     rate=await db.scalar(select(EmployeeSalaryRate).where(EmployeeSalaryRate.company_id==c.company.id,EmployeeSalaryRate.employment_contract_id==c.contract.id))
@@ -96,7 +103,6 @@ async def seed_batch(db):
     await db.flush();period.status='finalized';period.finalized_by=c.creator.id;period.finalized_at=datetime.now(UTC);await db.flush()
     calc=await calculate_payroll_input(db,company_id=c.company.id,payroll_input_id=inp.id,calculated_by=c.creator.id,minimum_wage_context={'full_time_norm_minutes':10560,'norm_reference':'SYNTHETIC genuine reviewed November calendar'})
     result=await assess(db,c,calc);assert result.net_amount==D('3080')
-    db.add(AccountingPeriod(company_id=c.company.id,year=2026,month=11,start_date=period.start_date,end_date=period.end_date,status='open',is_locked=False));await db.flush()
     await generate_and_post_payroll_journal_entry(db,company_id=c.company.id,payroll_calculation_id=calc.id,created_by=c.creator.id,posting_date=period.end_date);await db.commit()
     c.income_id = calc.id
     return c
