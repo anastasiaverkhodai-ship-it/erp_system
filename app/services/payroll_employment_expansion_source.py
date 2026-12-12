@@ -114,4 +114,9 @@ async def capture_employment_expansion(db,*,company_id,data):
         old_sources=old_sources,reconstructed_statutory=replayed,fresh_salary_sources=fresh_sources,
         disbursements=[snapshot_row(row) for row in disbursements],
         remittances=[snapshot_row(row) for row in remittances],remittance_journals=[snapshot_row(row) for row in remittance_journals],remittance_lines=[snapshot_row(row) for row in remittance_lines]))
+    if data.recovery_basis is not None:
+        from app.services.payroll_employment_recovery import capture_basis
+        basis = await capture_basis(db, company_id=company_id, employee_id=employee_id,
+            source=source, request=data)
+        source = dict(source, schema='payroll-employment-expansion-source-v2', recovery_basis=basis)
     return originals,period,fresh,source

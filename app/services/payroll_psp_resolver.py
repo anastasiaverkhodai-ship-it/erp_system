@@ -73,6 +73,7 @@ class DocumentKind(str, Enum):
     SPOUSE_DEATH = 'spouse_death_certificate'
     CHILD_MEDICAL = 'child_under16_moh_conclusion'
     CHILD_PENSION = 'child_pension_certificate'
+    CHILD_RELINQUISHMENT = 'child_relinquishment_evidence'
     CHILD_MSEC = 'child16_18_msec'
     CHORNOBYL = 'chornobyl_qualified_certificate_or_award'
     STUDENT = 'study_and_no_budget_scholarship_certificate'
@@ -105,6 +106,7 @@ class VerifiedDocument:
 class EventKind(str, Enum):
     CHILD_DEATH = 'child_death'
     PARENT_RIGHTS_LOST = 'parent_rights_lost'
+    CHILD_RELINQUISHED = 'child_relinquished'
     CHILD_STATE_MAINTENANCE = 'child_state_maintenance'
     CHILD_CADET_STATE_MAINTENANCE = 'child_cadet_state_maintenance'
     STATUS_LOST = 'status_lost'
@@ -320,6 +322,27 @@ def _event_loss(claim: VerifiedClaim, ground: VerifiedGround, month: date) -> tu
     return False, loss_this_month
 
 
+def _transition_proof(child: VerifiedChild, month: date, birthday: date, end: date) -> tuple[str, str]:
+    """Order 1227 §5(2). No day-count proration or inferred validity.
+
+    Require both age-specific proofs with explicit overlapping coverage on
+    the birthday. This is a conservative evidence test, not a statutory
+    submission deadline. No extrapolation to a new medical form.
+    """
+    def covering(kind: DocumentKind, start: date, through: date) -> str:
+        eligible = (doc for doc in child.documents if doc.kind == kind
+                    and doc.received_on <= start
+                    and doc.valid_from is not None and doc.valid_from <= start
+                    and doc.valid_to is not None and doc.valid_to >= through)
+        chosen = min(eligible, key=lambda doc: (doc.received_on, doc.id), default=None)
+        if chosen is None:
+            raise PSPBlocked('UNVERIFIED_CHILD_MEDICAL_TRANSITION_MONTH', child.key)
+        return chosen.id
+
+    return (covering(DocumentKind.CHILD_MEDICAL, month, birthday),
+            covering(DocumentKind.CHILD_PENSION, birthday, end))
+
+
 def _eligible_children(claim: VerifiedClaim, ground: VerifiedGround, month: date, end: date):
     by_key = {child.key: child for child in claim.children}
     keys = ground.child_keys or tuple(by_key)
@@ -340,8 +363,8 @@ def _eligible_children(claim: VerifiedClaim, ground: VerifiedGround, month: date
                 continue
             if event.kind == EventKind.CHILD_DEATH and event.occurred_on.year < month.year:
                 removed = True
-            if event.kind in {EventKind.PARENT_RIGHTS_LOST, EventKind.CHILD_STATE_MAINTENANCE,
-                              EventKind.CHILD_CADET_STATE_MAINTENANCE}:
+            if event.kind in {EventKind.PARENT_RIGHTS_LOST, EventKind.CHILD_RELINQUISHED,
+                              EventKind.CHILD_STATE_MAINTENANCE, EventKind.CHILD_CADET_STATE_MAINTENANCE}:
                 removed = True
             if event.kind == EventKind.CHILD_DISABILITY_ENDED and ground.category == Category.DISABLED_CHILD:
                 raise PSPBlocked('UNCLASSIFIED_CHILD_DISABILITY_END_MONTH', key)
@@ -350,18 +373,20 @@ def _eligible_children(claim: VerifiedClaim, ground: VerifiedGround, month: date
         required = [frozenset({DocumentKind.BIRTH_OR_PARENTAGE})]
         if child.relationship in {'guardian', 'trustee'}:
             required.append(frozenset({DocumentKind.GUARDIANSHIP}))
+        transition = None
         if ground.category == Category.DISABLED_CHILD:
             sixteenth = child.born_on.replace(year=child.born_on.year + 16)
-            # A sixteenth birthday changes the documentary branch. Exact
-            # midmonth replacement timing needs a source rule, never a guess.
             if _month(sixteenth) == month and sixteenth.day != 1:
-                raise PSPBlocked('UNVERIFIED_CHILD_MEDICAL_TRANSITION_MONTH', key)
-            required.append(frozenset({DocumentKind.CHILD_MEDICAL}) if end < sixteenth else
-                            frozenset({DocumentKind.CHILD_PENSION, DocumentKind.CHILD_MSEC}))
+                transition = sixteenth
+            else:
+                required.append(frozenset({DocumentKind.CHILD_MEDICAL}) if end < sixteenth else
+                                frozenset({DocumentKind.CHILD_PENSION, DocumentKind.CHILD_MSEC}))
         birthday18 = date(child.born_on.year + 18, child.born_on.month,
                           min(child.born_on.day, monthrange(child.born_on.year + 18, child.born_on.month)[1]))
         available, ids = _documents(child.documents, subject=key, end=end, required=tuple(required),
                                     eighteenth_birthday=birthday18)
+        if transition is not None:
+            ids = tuple(sorted((*ids, *_transition_proof(child, month, transition, end))))
         if available:
             result.append((child, ids))
     return result

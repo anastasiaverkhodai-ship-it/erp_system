@@ -110,7 +110,7 @@ async def apply_employment_expansion(db,*,company_id,request_id,actor_id):
             await calculate_payroll_statutory_result(db,company_id=company_id,payroll_calculation_id=calc.id,actor_user_id=actor_id)
         for old,new in replacements:
             after=await load_financial_snapshot(db,company_id=company_id,calculation_id=new.id)
-            if after.personal_income_tax > before[old.id].personal_income_tax:
+            if after.personal_income_tax > before[old.id].personal_income_tax and data.recovery_basis is None:
                 raise Error('EMPLOYMENT_PIT_UNDERPAYMENT_REQUIRES_NATIVE_RECOVERY_ADAPTER')
             journal=await build_sick_difference_journal(db,company_id=company_id,replacement_calculation_id=new.id,
                 original=before[old.id],replacement=after,correction_date=data.correction_date,actor_id=actor_id,source_kind='employment')
@@ -123,9 +123,10 @@ async def apply_employment_expansion(db,*,company_id,request_id,actor_id):
         for calc in fresh:
             await generate_and_post_payroll_journal_entry(db,company_id=company_id,payroll_calculation_id=calc.id,
                 created_by=actor_id,posting_date=data.correction_date)
-        # A positive PIT difference is accrual only. Neither this function nor
-        # the source record calls it collected/repaid; payout requires its own
-        # independently verified 169.4.4 recovery/reservation adapter.
+        if data.recovery_basis is not None:
+            from app.services.payroll_employment_recovery import recognize_debt
+            await recognize_debt(db, company_id=company_id, request=request, actor_id=actor_id)
+        # Only the actual later collection event can settle the employee debt.
         return application
 
 

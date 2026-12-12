@@ -1,0 +1,68 @@
+{
+  "sources": [
+    {
+      "url": "https://www.pfu.gov.ua/km/374318-pro-rozrahunok-serednoyi-zarobitnoyi-platy-dlya-obchyslennya-vyplat-po-tymchasovij-nepratsezdatnosti/",
+      "retrieved_at": "2026-12-08T09:20:44.637839+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.pfu.gov.ua/vl/227604-likarnyanyj-za-sumisnytstvom-poryadok-oplaty/",
+      "retrieved_at": "2026-12-08T09:20:44.922320+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.pfu.gov.ua/vn/416967-vneseno-zmino-do-poryadku-obchyslennya-serednoyi-zarobitnoyi-platy/",
+      "retrieved_at": "2026-12-08T09:20:45.115345+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "url": "https://www.pfu.gov.ua/lg/363439-yak-obchyslyty-likarnyani-sumisnykam/",
+      "retrieved_at": "2026-12-08T09:20:45.307113+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "approval": "PENDING_INDEPENDENT_REVIEW",
+  "reviewed_on": "2026-12-08",
+  "fresh_downloads_succeeded": 0,
+  "retained_1266_sha256": "b8e78e2973dac5274992d7614517327aa07e54fc2b965dee5806ae6d7bbc210f",
+  "rada_attempts": [
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF",
+      "mechanism": "web.open",
+      "result": "JavaScript verification page; no fresh statutory original"
+    },
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF/print",
+      "mechanism": "web.open",
+      "result": "Internal Error"
+    }
+  ],
+  "web_reader_sources": [
+    {
+      "url": "https://www.pfu.gov.ua/km/374318-pro-rozrahunok-serednoyi-zarobitnoyi-platy-dlya-obchyslennya-vyplat-po-tymchasovij-nepratsezdatnosti/",
+      "published_on": "2026-10-13",
+      "read_on": "2026-12-08",
+      "result": "Official web reader text inspected; full HTML not downloaded",
+      "supports": "Separate actual reference periods, monthly combined wages; does not determine mixed replacement allocation or January absent-period ceiling."
+    },
+    {
+      "url": "https://rv.tax.gov.ua/media-ark/news-ark/965725.html",
+      "read_on": "2026-12-08",
+      "result": "Official search excerpt inspected",
+      "supports": "2025 ordinary USC maximum base: 20 x 8000 = 160000; no absent-reference sick-pay interpretation."
+    },
+    {
+      "url": "https://www.pfu.gov.ua/od/306073-pro-zminu-rozmiru-minimalnoyi-zarobitnoyi-platy/",
+      "published_on": "2026-01-12",
+      "read_on": "2026-12-08",
+      "result": "Official search text inspected",
+      "supports": "2026 minimum 8647 and ordinary USC maximum 172940 from January 1; does not override p4 reference month."
+    },
+    {
+      "url": "https://zir.tax.gov.ua/main/bz/view/?id=43964&src=ques",
+      "read_on": "2026-12-08",
+      "result": "Official search text inspected",
+      "supports": "2026 budget art32 ordinary twenty minimum wages; separate military fifteen-wage rule outside scope."
+    }
+  ]
+}

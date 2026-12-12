@@ -1,0 +1,30 @@
+{
+  "verified_on": "2026-12-12",
+  "applicable_tax_year": 2026,
+  "classification": "VERIFIED_CANDIDATE",
+  "approval": false,
+  "tax_code_crosscheck": "https://tax.gov.ua/nk/rozdil-iv--podatok-na-dohodi-fizichnih-o/",
+  "sources": [
+    {
+      "path": "docs/normative_evidence/2026_12_12_completion/psp_child/data_sk155.html",
+      "url": "https://data.rada.gov.ua/ogd/zak/perv/text/d95712.htm",
+      "kind": "RADA_OPEN_DATA_HTML",
+      "version": "СКУ 2947-III. Ст. 155 ч. 3. У переліку змін до № 4824-IX від 25.03.2026 включно. Дату публікації консолідованої редакції у файлі не зазначено.",
+      "sha256": "bc3d26866b252f85fd0aebf5eb7b9db76cf62f5363180fa379bc8ad4a9c4892f"
+    },
+    {
+      "path": "docs/normative_evidence/2026_12_07_completion/psp_matrix/tax_code_retained_20261128.html",
+      "url": "https://zakon.rada.gov.ua/laws/show/2755-17/print",
+      "kind": "RETAINED_RADA_HTML",
+      "version": "ПКУ 2755-VI. Ст.169. Збережена редакція 28.11.2026.",
+      "sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129"
+    },
+    {
+      "path": "docs/normative_evidence/2026_12_07_completion/psp_matrix/order1227_dps.web_extract.txt",
+      "url": "https://www.tax.gov.ua/zakonodavstvo/podatkove-zakonodavstvo/postanovi-kabinetu-ministr/print-53786.html",
+      "kind": "RETAINED_BROWSER_EXTRACT_NOT_RAW_HTML",
+      "version": "Постанова КМУ 1227 від 29.12.2010. Чинна з 01.01.2011. Оприлюднено на сайті ДПС 15.01.2012.",
+      "sha256": "190aad35fbf1ff64772f9902b6d4ed05c33173f0f99d8153326bca3fb9e4bb53"
+    }
+  ]
+}

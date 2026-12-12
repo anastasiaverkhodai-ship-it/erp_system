@@ -267,6 +267,9 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
     from app.services.payroll_sick_child_care_service import validate_child_care, CHILD_CARE_CASE_CODES
     care = await validate_child_care(db, company_id=company_id, evidence=evidence, leave=leave)
     benefit_case = CHILD_CARE_CASE_CODES[care.category] if care else 'ORDINARY_TEMPORARY_INCAPACITY'
+    percent = service_percentage(evidence.total_service_months, evidence.service_days, evidence.entitlement)
+    if care and care.chornobyl_child_document:
+        percent = D(100)
     if _preview_replacement_of is not None:
         previous_care = previous_evidence.child_care
         if bool(previous_care) != bool(care) or (care and (
@@ -313,7 +316,8 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         basis['limit_reference_end'] = first.reference_period_end or date.fromisoformat(first.insurance_assessment['limit_reference_end'])
     else:
         from app.services.payroll_sick_initial_basis import initial_sick_basis
-        basis=await initial_sick_basis(db,company_id=company_id,contract=contract,leave=leave,evidence=evidence)
+        basis=await initial_sick_basis(db,company_id=company_id,contract=contract,leave=leave,
+            evidence=evidence, _verified_percent=percent)
     secondary_joint_months = None
     secondary_salary_snapshot = None
     if contract.employment_kind == 'internal_secondary' and basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary','first_day_minimum_wage','documented_no_earnings_minimum_wage'}:
@@ -391,6 +395,17 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
             external_assessment=(prior[0][0].insurance_assessment or {}).get('external_employment')
             if not external_assessment or external_assessment.get('packet') != packet.model_dump(mode='json'):
                 raise PayrollSickLeaveDerivationError('Continuation lacks the original reviewed external basis')
+            # Recheck the retained source-only proof without recomputing a new
+            # benefit or rewriting the pre-extension continuation format.
+            months = external_assessment.get('monthly_basis')
+            if not isinstance(months, list) or not months or not isinstance(months[0], dict):
+                raise PayrollSickLeaveDerivationError('Missing external monthly source history')
+            if 'monthly_source_proof' in months[0] or any(c.case_month for c in packet.certificates):
+                from app.services.payroll_external_replacement_proof import external_replacement_proof
+                from app.services.payroll_sick_replacement_limits import REPLACEMENT_METHODS
+                if basis['basis_method'] in REPLACEMENT_METHODS and (
+                        len(months) != 1 or months[0].get('monthly_source_proof') != external_replacement_proof(basis, packet)):
+                    raise PayrollSickLeaveDerivationError('External replacement monthly proof differs from reviewed sources')
         else:
             external_assessment=dict(packet=packet.model_dump(mode='json'),
                 monthly_basis=external_monthly_basis(basis,packet))
@@ -399,9 +414,6 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
     if version == RULE_VERSION and not prior:
         from app.services.payroll_sick_initial_basis import cap_sick_reference_basis
         cap_sick_reference_basis(basis)
-    percent = service_percentage(evidence.total_service_months,evidence.service_days,evidence.entitlement)
-    if care and care.chornobyl_child_document:
-        percent = D(100)
     limited = evidence.recent_service_months < 6
     days = (leave.end_date-leave.start_date).days+1
     employer_days = max(0,(min(leave.end_date,evidence.case_start+timedelta(days=4))-leave.start_date).days+1)
@@ -457,6 +469,19 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
                 month = next_month
         allocation = allocate_sick_days(start=leave.start_date, end=leave.end_date,
             case_start=evidence.case_start, daily=daily, maximum=maximum_reference_base, previous=spent, employer_paid_days=0 if care else 5)
+        if (version == FIRST_DAY_VERSION and evidence.case_start.month == 1
+                and basis['reference_period_start'] is None):
+            from app.services.payroll_sick_replacement_limits import require_january_reference_invariance
+            require_january_reference_invariance(amount=basis['eligible_earnings'], limited=limited,
+                percent=percent)
+            # A previous contract can consume part of the shared monthly
+            # ceiling. Equal standalone daily amounts do not prove that the
+            # actual certificate still has the same dated payment schedule.
+            alternate = allocate_sick_days(start=leave.start_date, end=leave.end_date,
+                case_start=evidence.case_start, daily=daily, maximum=maximum_contribution_base(evidence.case_start),
+                previous=spent, employer_paid_days=0 if care else 5)
+            if alternate != allocation:
+                raise PayrollSickLeaveDerivationError('January shared monthly ceiling needs verified allocation')
     sources = list(basis['sources'])+[dict(source_type='insurance_service_evidence',source_id=evidence.id,
         source_reference=evidence.document_reference[:255],earnings_amount=D(0),eligible_days=D(0))]
     row, preview_sources = await calculate_sick_leave_pay(db,company_id=company_id,leave_request_id=leave.id,

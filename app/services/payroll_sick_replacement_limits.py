@@ -153,16 +153,18 @@ def monthly_replacement_proof(*, own_basis, contract_id, other_jobs):
         raise Error('Unverified replacement monthly source proof: ' + str(exc)) from exc
 
 
-def require_january_reference_invariance(*, amount, limited):
+def require_january_reference_invariance(*, amount, limited, percent=100):
     """Accept only the same daily/monthly output under both possible ceilings.
 
     No-reference-period January's legal reference month remains unresolved.
     Equality establishes an unaffected supported amount, not a chosen rule.
     The 31-day comparison includes continuations for the same case.
     """
-    old_daily, old_max = daily_benefit(earnings=amount, days=D('30.44'), percent=D(100),
+    if isinstance(percent, bool) or percent not in (50, 60, 70, 100):
+        raise Error('Verified statutory sick-pay percentage required')
+    old_daily, old_max = daily_benefit(earnings=amount, days=D('30.44'), percent=D(percent),
                                      reference_end=date(2025, 12, 31), limited=limited)
-    new_daily, new_max = daily_benefit(earnings=amount, days=D('30.44'), percent=D(100),
+    new_daily, new_max = daily_benefit(earnings=amount, days=D('30.44'), percent=D(percent),
                                      reference_end=date(2026, 1, 1), limited=limited)
     if old_daily != new_daily or min(old_daily * 31, old_max) != min(new_daily * 31, new_max):
         raise Error('High first-day January benefit requires verified maximum-base treatment')

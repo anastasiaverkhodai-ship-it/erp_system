@@ -53,6 +53,8 @@ class InsuranceEvidenceCreate(BaseModel):
                        *[c.case_average_document for c in packet.certificates]]
             if any(document and document.issued_on>self.issued_on for document in documents):
                 raise ValueError('Other-employer document was issued after the evidence packet')
+            if any(c.case_month and c.case_month.received_on > self.issued_on for c in packet.certificates):
+                raise ValueError('Other-employer case-month evidence was received after the packet')
             if self.child_care and packet.medical_case_reference!=self.child_care.medical_case_reference:
                 raise ValueError('Care and external employment must identify the same medical case')
         if self.short_earnings:

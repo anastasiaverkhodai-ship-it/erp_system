@@ -77,7 +77,7 @@ async def _financial_setup(db, case, *, paid, ended_on):
             case.payments.append(payment)
 
 
-async def seed_two_months(db, *, paid, months=((9,30),(10,31)), ended_on=None):
+async def seed_two_months(db, *, paid, months=((9,30),(10,31)), ended_on=None, initial_claim=False):
     case = await setup_case(db)
     case.contract.start_date = date(2026, 9, 1)  # initial fixture fact before any frozen income exists
     case.contract.work_arrangement = 'part_time'
@@ -112,7 +112,16 @@ async def seed_two_months(db, *, paid, months=((9,30),(10,31)), ended_on=None):
                               (Component.UNIFIED_SOCIAL_CONTRIBUTION,'.22')):
         await create_statutory_rate(db, company_id=case.company.id, component=component, rate=D(amount),
             effective_from=date(2026,9,1), effective_to=None, actor_user_id=case.creator.id)
+    if initial_claim:
+        case.company.edrpou='12345678'
+        case.employee.tax_number='1234567890'
+        application = await doc(db,case,issued=date(2026,9,1),received=date(2026,9,1))
+        case.claim = await register_claim(db,case,application)
+        await approve(db,case,case.claim)
     await _financial_setup(db,case,paid=paid,ended_on=ended_on)
+    if initial_claim:
+        await db.commit()
+        return case
     # Freeze the original no-claim payroll before the later claim is received.
     # Deferred source guards must still reject stale facts within one transaction.
     await db.commit()

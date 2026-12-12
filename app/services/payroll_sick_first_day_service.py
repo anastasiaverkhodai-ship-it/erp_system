@@ -7,7 +7,7 @@ from app.services.employment_event_service import employment_state_on
 from app.services.payroll_sick_leave_service import PayrollSickLeaveDerivationError
 
 
-async def first_day_salary_basis(db, *, company_id, contract, case_start, limited, _documented_empty_reference=None, _completed_reference=False, _minimum_wage_evidence=None):
+async def first_day_salary_basis(db, *, company_id, contract, case_start, limited, _documented_empty_reference=None, _completed_reference=False, _minimum_wage_evidence=None, _verified_percent=100):
     state = await employment_state_on(db, company_id=company_id, contract_id=contract.id, on_date=case_start)
     if not state['employed'] or (_documented_empty_reference is None and state['terms']['start_date'] != case_start.isoformat()):
         raise PayrollSickLeaveDerivationError('Replacement salary requires incapacity on the employment start date')
@@ -49,7 +49,7 @@ async def first_day_salary_basis(db, *, company_id, contract, case_start, limite
     # either maximum gives exactly the same daily and monthly result.
     if _documented_empty_reference is None and case_start.month == 1:
         from app.services.payroll_sick_replacement_limits import require_january_reference_invariance
-        require_january_reference_invariance(amount=rate.amount,limited=limited)
+        require_january_reference_invariance(amount=rate.amount, limited=limited, percent=_verified_percent)
     limit_reference_end = _documented_empty_reference[1] if _documented_empty_reference else case_start.replace(day=1) - timedelta(days=1)
     return dict(reference_period_start=_documented_empty_reference[0] if _documented_empty_reference else None,
         reference_period_end=_documented_empty_reference[1] if _documented_empty_reference else None,

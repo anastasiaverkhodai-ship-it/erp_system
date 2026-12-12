@@ -38,6 +38,10 @@ def external_monthly_basis(basis, packet):
     if basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary','first_day_minimum_wage','documented_no_earnings_minimum_wage'}:
         if any(c.case_average_daily is None for c in packet.certificates):
             raise PayrollSickLeaveDerivationError('External first-day replacement requires documented other-job case averages')
+        from app.services.payroll_external_replacement_proof import external_replacement_proof
+        proof = external_replacement_proof(basis, packet)
+        if any(m['observed_comparison'] == 'ABOVE_MAXIMUM' for m in proof['actual_months']):
+            raise PayrollSickLeaveDerivationError('Documented external wages exceed the month maximum and need verified allocation')
         own=D(basis['eligible_earnings'])/D(basis['eligible_days'])
         others=sum((c.case_average_daily for c in packet.certificates),D(0))
         maximum=maximum_contribution_base(basis['limit_reference_end'])
@@ -49,7 +53,7 @@ def external_monthly_basis(basis, packet):
         return [dict(scope='first_day_documented_separate_averages' if basis['reference_period_start'] is None else 'documented_no_earnings_separate_averages',
             own_monthly_salary=str(basis['eligible_earnings']),own_daily_average=str(own),
             other_job_daily_averages=str(others),maximum=str(maximum),
-            limit_reference_end=basis['limit_reference_end'].isoformat())]
+            limit_reference_end=basis['limit_reference_end'].isoformat(), monthly_source_proof=proof)]
     if basis['reference_period_start'] is None:
         raise PayrollSickLeaveDerivationError('External first-day replacement requires a reviewed combined salary basis')
     groups={}

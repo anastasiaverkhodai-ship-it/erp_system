@@ -11,21 +11,40 @@ from app.services.payroll_paid_income_components import load_component_sources,c
 from app.services.payroll_psp_recovery_paid_plan import recovery_paid_residual
 
 
-def debt_earning_target(case,review,chain):
-    targets=[]
+def debt_earning_target(case, review, chain):
+    """Retain every signed correction, with no assumed payment ordering."""
+    targets = []
+    principal = D(0)
+    seen = set()
     for member in case.source_snapshot['members']:
         for revision in member['revisions']:
-            delta=money(revision['replacement_financial']['personal_income_tax'])-money(revision['original_financial']['personal_income_tax'])
-            if delta:
-                targets.append((member,revision,delta))
-    if len(targets)!=1 or targets[0][2]!=money(case.principal_amount) or targets[0][2]<=0:
-        raise PaidIncomeError('Multi-target recovery requires explicit reviewed principal attribution before paid-income allocation')
-    member,revision,delta=targets[0]
-    return dict(case_id=case.id,review_id=review.id,revision_id=revision['id'],
-        original_calculation_id=revision['original_calculation_id'],replacement_calculation_id=revision['replacement_calculation_id'],
-        payroll_period_id=member['request']['payroll_period_id'],principal_assessed=format(delta,'.2f'),
-        actual_withholding_evidence_ids=case.payload['actual_withholding_evidence_ids'],
-        same_income=revision['replacement_calculation_id'] in chain)
+            delta = (money(revision['replacement_financial']['personal_income_tax'])
+                     - money(revision['original_financial']['personal_income_tax']))
+            if not delta:
+                continue
+            if revision['id'] in seen:
+                raise PaidIncomeError('Multi-target recovery has a duplicate revision')
+            seen.add(revision['id'])
+            principal += delta
+            targets.append(dict(revision_id=revision['id'],
+                original_calculation_id=revision['original_calculation_id'],
+                replacement_calculation_id=revision['replacement_calculation_id'],
+                payroll_period_id=member['request']['payroll_period_id'],
+                principal_assessed=format(delta, '.2f'),
+                same_income=revision['replacement_calculation_id'] in chain))
+    if not targets or principal <= 0 or principal != money(case.principal_amount):
+        raise PaidIncomeError('Multi-target recovery must reconcile to the complete reviewed debt')
+    common = dict(case_id=case.id, review_id=review.id,
+                  actual_withholding_evidence_ids=case.payload['actual_withholding_evidence_ids'])
+    if len(targets) == 1:
+        return dict(common, **targets[0])
+    # A payment from a separate earning cannot affect that earning's own PIT.
+    # Preserve the reviewed net batch without assigning a partial collection to
+    # specific old months. Mixed current/historical debt requires a real split.
+    if any(item['same_income'] for item in targets):
+        raise PaidIncomeError('Multi-target recovery from a corrected earning needs explicit attribution')
+    return dict(common, scope='other_earnings_batch_v1', revisions=targets,
+                principal_assessed=format(principal, '.2f'), same_income=False)
 
 
 async def _remap_slices(db,*,company_id,calculation,old_calculation_id,slices,current_sources):
@@ -127,6 +146,12 @@ def verify_recovery_paid_math(proof,*,event_source):
     try:
         if proof['schema']!='psp-recovery-paid-source-v1':raise ValueError
         payload=event_source['payload'];plan=event_source['plan']
+        if 'case' in event_source:
+            from types import SimpleNamespace
+            target = debt_earning_target(SimpleNamespace(**event_source['case']),
+                SimpleNamespace(**event_source['review']), proof['financial_lineage_ids'])
+            if target != proof['debt_target']:
+                raise ValueError('Frozen debt does not match the reviewed corrections')
         expected=recovery_paid_residual(**proof['monthly_source'],previous=proof['previous_allocations'],
             principal=payload['principal'],penalty=payload['penalty'],same_income=proof['debt_target']['same_income'],cash=plan['cash_after'])
         from app.services.payroll_paid_income_components import verify_component_evidence

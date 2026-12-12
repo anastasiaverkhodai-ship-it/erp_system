@@ -21,6 +21,8 @@ async def require_recovery_settlement(db,*,company_id,employee_id,payment_date,e
   record=positive_batches.setdefault(key,{'ids':set(),'principal':D(0)})
   record['ids'].update(r.id for r in rows)
   record['principal']+=sum((D(r.replacement_financial['personal_income_tax'])-D(r.original_financial['personal_income_tax']) for r in rows),D(0))
+ from app.services.payroll_employment_recovery import employment_batches
+ positive_batches.update(await employment_batches(db, company_id=company_id, employee_id=employee_id, as_of=payment_date))
  for batch in positive_batches.values():
   if batch['principal']<=0:continue
   matching=[(c,r) for c,r in reviewed if {x['id'] for m in c.source_snapshot['members'] for x in m['revisions']}==batch['ids']]

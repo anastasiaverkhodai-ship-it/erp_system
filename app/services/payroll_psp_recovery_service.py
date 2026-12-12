@@ -8,6 +8,7 @@ from app.models.account import Account
 from app.models.journal_entry import JournalEntry,JournalEntryStatus
 from app.models.journal_entry_line import JournalEntryLine
 from app.schemas.payroll_psp_recovery import RecoveryCaseCreate
+from app.schemas.payroll_employment_expansion import EmploymentRecoveryCaseCreate
 from app.services.payroll_psp_recovery_source import document_source,verified_evidence,capture_case
 from app.services.payroll_psp_recovery_plan import RecoveryError as Error,RecoveryKind,AssessedDebt,RecoveryEvent,position
 from app.services.payroll_tax_policy_correction_source import snapshot_row,source_hash,canonical
@@ -62,11 +63,16 @@ async def request_recovery_case(db,*,company_id,data,actor_id):
  db.add(row);await db.flush();return row
 
 
+def _stored_command(payload):
+ model = EmploymentRecoveryCaseCreate if payload.get('source_kind') == 'employment_expansion' else RecoveryCaseCreate
+ return model.model_validate(payload)
+
+
 async def _reviewed_case(db,*,company_id,case_id):
  case=await case_record(db,company_id=company_id,case_id=case_id)
  review=await db.scalar(select(Review).where(Review.company_id==company_id,Review.case_id==case.id))
  if review is None or review.reviewed_by==case.created_by or review.reviewed_fingerprint!=case.fingerprint or review.reviewed_source_sha256!=case.source_sha256:raise Error('Exact independent native recovery review required')
- debt,source,authority=await capture_case(db,company_id=company_id,data=RecoveryCaseCreate.model_validate(case.payload),frozen_claim_context=case.source_snapshot['claim_context'])
+ debt,source,authority=await capture_case(db,company_id=company_id,data=_stored_command(case.payload),frozen_claim_context=case.source_snapshot['claim_context'])
  if source!=case.source_snapshot or source_hash(source)!=case.source_sha256 or (debt.principal,debt.penalty)!=(case.principal_amount,case.penalty_amount):raise Error('Recovery financial/documentary source changed')
  journal=await db.scalar(select(JournalEntry).where(JournalEntry.company_id==company_id,JournalEntry.id==review.recognition_journal_id))
  if journal is None or journal.status!='posted' or journal.reversal_of_id is not None:raise Error('Actual reviewed debt reclassification is missing or reversed')
@@ -81,7 +87,7 @@ async def review_recovery_case(db,*,company_id,case_id,data,actor_id):
   if old.reviewed_by!=actor_id or old.review_reference!=data.review_reference:raise Error('Recovery independent review cannot be reassigned')
   await _reviewed_case(db,company_id=company_id,case_id=case.id);return old
  if actor_id==case.created_by:raise Error('Independent recovery reviewer required')
- debt,source,authority=await capture_case(db,company_id=company_id,data=RecoveryCaseCreate.model_validate(case.payload))
+ debt,source,authority=await capture_case(db,company_id=company_id,data=_stored_command(case.payload))
  if source!=case.source_snapshot or source_hash(source)!=case.source_sha256:raise Error('Sources changed before recovery review')
  async with db.begin_nested():
   receivable=await db.scalar(select(Account).where(Account.company_id==company_id,Account.id==authority.employee_receivable_account_id))

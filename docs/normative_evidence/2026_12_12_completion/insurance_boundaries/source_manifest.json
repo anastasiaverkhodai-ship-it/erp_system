@@ -1,0 +1,107 @@
+{
+  "checked_on": "2026-12-12",
+  "status": "PENDING_INDEPENDENT_REVIEW",
+  "fresh_consolidated_1266": false,
+  "retained": [
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF",
+      "retained_path": "docs/normative_evidence/2026_11_28_completion/official_sources/insurance1266.html",
+      "sha256": "b8e78e2973dac5274992d7614517327aa07e54fc2b965dee5806ae6d7bbc210f",
+      "excerpt_path": "docs/normative_evidence/2026_12_08_completion/salary_boundaries/insurance1266.selected_paragraphs.json",
+      "excerpt_sha256": "25a9cc4e456b109342f569fe6d0b7368da9c53ba963918fbb967b772f83497a1",
+      "anchors": [
+        "n29",
+        "n30",
+        "n73",
+        "n74",
+        "n75",
+        "n147",
+        "n76",
+        "n77",
+        "n129",
+        "n148",
+        "n130"
+      ]
+    },
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/4695-20/print",
+      "retained_path": "docs/normative_evidence/2026_11_28_completion/budget_sources/budget2026_print.html",
+      "sha256": "3d8297b85da5be014d7b61d995f679ce81d6da2f18bf36e0651bd0dc0623839d",
+      "excerpt_path": "docs/normative_evidence/2026_12_08_completion/salary_boundaries/budget2026.selected_paragraphs.json",
+      "excerpt_sha256": "a3899852ed3287dbd79ecfca68b28d41960569924ac6c607fa91f74df9001bb3",
+      "anchors": [
+        "n33",
+        "n165",
+        "n166",
+        "n167"
+      ]
+    },
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/533-2026-%D0%BF/print",
+      "retained_path": "docs/normative_evidence/2026_11_30_completion/child_care_sources/amendment533_print.html",
+      "sha256": "fa3e2b02475c1980a0ce4e41b88194389ba1d700757c6ec71a4417fbb37ce33e",
+      "effective_date": "2026-05-01"
+    }
+  ],
+  "direct_retrieval": {
+    "historical529": {
+      "source_url": "https://novgadm.cg.gov.ua/archive/semenivka/index.php?id=164659&tp=page",
+      "checked_on": "2026-12-12",
+      "sha256": null,
+      "retrieval": "NOT_DOWNLOADED",
+      "error": "HTTP Error 403: Forbidden",
+      "web_text_consulted": true,
+      "publication_date": "2015-11-13"
+    },
+    "pfu_533": {
+      "source_url": "https://www.pfu.gov.ua/tr/296056-z-1-travnya-2026-roku-zminyvsya-poryadok-obchyslennya-serednoyi-zarobitnoyi-platy-dlya-sotsialnyh-vyplat/",
+      "checked_on": "2026-12-12",
+      "sha256": null,
+      "retrieval": "NOT_DOWNLOADED",
+      "error": "HTTP Error 403: Forbidden",
+      "web_text_consulted": true,
+      "publication_date": "2026-05-14"
+    },
+    "pfu_2026": {
+      "source_url": "https://www.pfu.gov.ua/lg/373573-osoblyvosti-nadannya-dopomogy-po-tymchasovij-nepratsezdatnosti-zalezhno-vid-strahovogo-stazhu/",
+      "checked_on": "2026-12-12",
+      "sha256": null,
+      "retrieval": "NOT_DOWNLOADED",
+      "error": "HTTP Error 403: Forbidden",
+      "web_text_consulted": true,
+      "publication_date": null
+    },
+    "pfu_december": {
+      "source_url": "https://www.pfu.gov.ua/vn/420573-vypadky-obmezhennya-rozmiru-dopomogy-po-tymchasovij-nepratsezdatnosti-dopomogy-po-vagitnosti-i-pologah/",
+      "checked_on": "2026-12-12",
+      "sha256": null,
+      "retrieval": "NOT_DOWNLOADED",
+      "error": "HTTP Error 403: Forbidden",
+      "web_text_consulted": true,
+      "publication_date": "2026-12-02"
+    },
+    "pfu_october": {
+      "source_url": "https://www.pfu.gov.ua/km/374318-pro-rozrahunok-serednoyi-zarobitnoyi-platy-dlya-obchyslennya-vyplat-po-tymchasovij-nepratsezdatnosti/",
+      "checked_on": "2026-12-12",
+      "sha256": null,
+      "retrieval": "NOT_DOWNLOADED",
+      "error": "HTTP Error 403: Forbidden",
+      "web_text_consulted": true,
+      "publication_date": "2026-10-13"
+    },
+    "rada_1266": {
+      "source_url": "https://zakon.rada.gov.ua/laws/show/1266-2001-%D0%BF/print",
+      "checked_on": "2026-12-12",
+      "sha256": null,
+      "retrieval": "NOT_DOWNLOADED",
+      "error": "HTTP Error 405: Not Allowed"
+    },
+    "rada_533": {
+      "source_url": "https://zakon.rada.gov.ua/laws/show/533-2026-%D0%BF/print",
+      "checked_on": "2026-12-12",
+      "sha256": null,
+      "retrieval": "NOT_DOWNLOADED",
+      "error": "HTTP Error 405: Not Allowed"
+    }
+  }
+}

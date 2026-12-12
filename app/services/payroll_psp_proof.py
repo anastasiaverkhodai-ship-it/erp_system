@@ -7,7 +7,7 @@ import json
 
 from app.schemas.payroll_psp import PSPDocumentCreate, PSPClaimCreate
 from app.services.payroll_psp_resolver import (VerifiedClaim, VerifiedChild, VerifiedGround, VerifiedDocument,
-                          VerifiedEvent, DocumentKind, PSPBlocked)
+                          VerifiedEvent, DocumentKind, EventKind, PSPBlocked)
 
 MAX_DOCUMENT_BYTES = 8 * 1024 * 1024
 
@@ -85,11 +85,38 @@ def claim_document_ids(data: PSPClaimCreate):
         [*facts.grounds, *facts.children, *facts.events] for identifier in group.document_ids)})
 
 
+def _check_child_event_proof(data: PSPClaimCreate, rows):
+    """PCU 169.3.3. A verified past event, never a unilateral declaration.
+
+    The native document records a specific child's effective event date in
+    valid_from. Issuance and receipt are separate facts. The reviewer must
+    verify its evidentiary value before the claim can affect payroll.
+    """
+    by_id = {row.id: row for row in rows}
+    children = {child.key: child for child in data.facts.children}
+    for event in data.facts.events:
+        if event.kind != EventKind.CHILD_RELINQUISHED:
+            continue
+        child = children.get(event.subject_key)
+        if (event.category is not None or event.subject_key == 'employee'
+                or child is None or child.relationship != 'parent' or child.born_on > event.occurred_on):
+            raise PSPBlocked('CHILD_RELINQUISHMENT_REQUIRES_IDENTIFIED_PARENT_AND_CHILD')
+        for identifier in event.document_ids:
+            doc = by_id[identifier]
+            if (doc.document_kind != DocumentKind.CHILD_RELINQUISHMENT.value
+                    or doc.source_kind not in {'uploaded_copy', 'paper_archive'}
+                    or not (doc.document_number or '').strip()
+                    or doc.subject_key != event.subject_key or doc.valid_from != event.occurred_on
+                    or doc.issued_on < event.occurred_on or doc.received_on > data.received_on):
+                raise PSPBlocked('CHILD_RELINQUISHMENT_REQUIRES_DATED_NATIVE_PROOF')
+
+
 def claim_document_manifest(data, rows, *, company_id, employee_id):
     wanted = claim_document_ids(data)
     if (len(rows) != len(wanted) or sorted(row.id for row in rows) != wanted
             or any(row.company_id != company_id or row.employee_id != employee_id for row in rows)):
         raise PSPBlocked('DOCUMENT_MEMBERSHIP_OR_OWNERSHIP_MISMATCH')
+    _check_child_event_proof(data, rows)
     return dict(schema='psp-document-manifest-v1', company_id=company_id, employee_id=employee_id,
                 documents=[document_manifest_entry(row) for row in sorted(rows, key=lambda row: row.id)])
 

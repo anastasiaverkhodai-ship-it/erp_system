@@ -60,6 +60,9 @@ async def verified_evidence(db,*,company_id,employee_id,evidence_id,kind=None):
 
 
 async def capture_case(db,*,company_id,data,frozen_claim_context=None):
+ if getattr(data, 'source_kind', None) == 'employment_expansion':
+  from app.services.payroll_employment_recovery import capture_case_source
+  return await capture_case_source(db, company_id=company_id, data=data)
  company=await db.get(Company,company_id)
  if company is None or not company.edrpou:raise Error('Native employer identity required')
  employer_key='UA:'+company.edrpou

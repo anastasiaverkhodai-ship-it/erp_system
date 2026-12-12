@@ -2,7 +2,7 @@
 from app.services.payroll_average_history_service import derive_leave_average_history
 from app.services.payroll_insurance_evidence_service import PayrollInsuranceEvidenceError
 
-async def initial_sick_basis(db, *, company_id, contract, leave, evidence):
+async def initial_sick_basis(db, *, company_id, contract, leave, evidence, _verified_percent=100):
     limited=evidence.recent_service_months<6
     if evidence.excluded_reference is not None:
         from app.services.payroll_excluded_insurance_reference_service import excluded_reference_basis
@@ -13,7 +13,7 @@ async def initial_sick_basis(db, *, company_id, contract, leave, evidence):
     elif evidence.case_start == contract.start_date:
         from app.services.payroll_sick_first_day_service import first_day_salary_basis
         basis = await first_day_salary_basis(db, company_id=company_id, contract=contract,
-            case_start=evidence.case_start, limited=limited,
+            case_start=evidence.case_start, limited=limited, _verified_percent=_verified_percent,
             _minimum_wage_evidence=evidence if evidence.minimum_salary is not None else None)
     else:
         exclusions=()
