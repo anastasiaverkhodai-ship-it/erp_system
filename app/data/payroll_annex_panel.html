@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Підготовка Д1, Д5 та Д6 · ERP</title>
+<style nonce="__NONCE__">
+* {box-sizing:border-box}
+:root {
+  color-scheme:light;
+  font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:#182f42;
+  background:#f6f5f0;
+  --ink:#142d40;
+  --muted:#4e6370;
+  --rule:#d8dfdf;
+  --accent:#006b56;
+  --mint:#e3f5ed;
+}
+body,h1,h2,h3,p {margin:0}
+[hidden] {display:none!important}
+main,header>div {width:min(100%,1030px);margin-inline:auto;padding:20px 24px}
+header {background:var(--ink);color:#fff;border-bottom:4px solid #26997d}
+header>div {padding-block:21px 23px}
+.brand,.line,.actions {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand,.line {justify-content:space-between}
+.brand {color:#b4edda;font-size:.81rem;font-weight:680;letter-spacing:.045em}
+#company {font-size:.9rem;letter-spacing:normal;color:#e8f4f4;overflow-wrap:anywhere}
+h1 {font-size:clamp(1.6rem,4vw,2.1rem);line-height:1.15;letter-spacing:-.03em;margin:15px 0 9px}
+.warning {display:flex;align-items:baseline;gap:7px 12px;flex-wrap:wrap;font-size:.9rem;color:#deeaef}
+.warning strong {color:#794109;background:#ffe8bc;border-radius:4px;padding:3px 8px;font-size:.81rem}
+h2 {display:flex;align-items:baseline;gap:10px;font-size:1.11rem;line-height:1.3}
+h3 {font-size:.98rem;margin-bottom:10px}
+.step {font-size:.81rem;font-weight:740;font-variant-numeric:tabular-nums;color:var(--accent);background:var(--mint);padding:4px 8px;border-radius:5px}
+section,#login {background:#fff;border:1px solid var(--rule);border-radius:12px;padding:20px;margin-bottom:16px;box-shadow:0 2px 3px #142d4005}
+#login {max-width:435px;margin:6vh auto 24px;padding:26px;box-shadow:0 6px 26px #142d4009}
+#login h2 {font-size:1.26rem;margin-bottom:5px}
+#login label,#signin {margin-top:15px}
+#signin {width:100%}
+.pad {margin-top:14px}
+.split {padding-top:16px;margin-top:16px;border-top:1px solid var(--rule)}
+.help,#listNote,#dependencies {color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+#evidence,#summary,#receipt {font-weight:550;overflow-wrap:anywhere;white-space:pre-line}
+#dependencies,#listNote {white-space:pre-line}
+#dependencies ul,#dependencies ol {margin:7px 0;padding-inline-start:20px}
+#message:not(:empty) {padding:11px 15px;border:1px solid #abd4c7;border-radius:8px;background:#edf9f4;color:#005947;font-size:.94rem;margin-bottom:15px;overflow-wrap:anywhere}
+#message.error:not(:empty),#message[data-error="true"]:not(:empty) {background:#fff1ed;color:#8c2c1f;border-color:#efb8ab}
+.grid,.supplement,#filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 18px;align-items:end}
+#filters {grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.triple {grid-template-columns:repeat(3,minmax(0,1fr))}
+.supplement {grid-template-columns:minmax(6rem,1fr) repeat(2,minmax(0,2fr));border-top:1px solid var(--rule);padding-block:12px}
+.supplement strong {align-self:center;overflow-wrap:anywhere;font-size:.92rem}
+#rows:not(:empty) {margin-top:14px;max-height:24rem;overflow:auto;overscroll-behavior:contain;padding:2px 7px}
+label {display:block;font-size:.9rem;font-weight:620;min-width:0}
+label span {font-weight:440;color:var(--muted)}
+input,select,button {border-radius:7px;font:inherit;min-height:42px}
+input,select {display:block;width:100%;min-width:0;max-width:100%;margin-top:5px;color:var(--ink);background:#fff;border:1px solid #9db0b9;padding:9px 11px;font-weight:440}
+input::placeholder {color:#647782}
+select {text-overflow:ellipsis}
+button {border:1px solid #7fae9f;background:#fff;color:var(--accent);font-size:.91rem;line-height:1.25;font-weight:660;cursor:pointer;padding:9px 15px}
+button:hover:enabled {background:#eaf6f1;border-color:var(--accent)}
+.primary {color:white;background:var(--accent);border-color:var(--accent)}
+.primary:hover:enabled {background:#005141;border-color:#005141}
+button:disabled,input:disabled,select:disabled {cursor:not-allowed;opacity:.56}
+:focus-visible {outline:3px solid #1c74af;outline-offset:3px}
+#logout {min-height:34px;padding:5px 13px;color:var(--muted);border-color:var(--rule)}
+#correction {max-width:18rem}
+.hash {background:#f4f7f6;color:var(--muted);font-size:.83rem;padding:10px 12px;border-radius:7px;min-width:0}
+code,#trusted {font: .85rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}
+code {display:block;overflow-wrap:anywhere;white-space:normal;color:var(--ink);margin-top:3px;user-select:all}
+#trusted {overflow-x:auto}
+#retained {border-top:3px solid var(--accent)}
+@media(max-width:680px) {
+ main,header>div {padding:15px}
+ #login,section {padding:16px}
+ #login {margin-top:20px}
+ #filters,.grid,.supplement {grid-template-columns:minmax(0,1fr);gap:10px}
+ #correction {max-width:100%}
+ .actions>button {flex:1 1 11rem}
+ input,select {font-size:1rem}
+ #rows:not(:empty) {max-height:25rem}
+ #trusted {font-size:1rem}
+}
+#message.error {color:#852520;background:#fff2ef;border-color:#dfa596}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="brand"><span>ERP / ЗАРПЛАТА / ЗВІТНІСТЬ</span><span id="company"></span></div>
+<h1>Підготовка Д1, Д5 та Д6</h1>
+<p class="warning"><strong>Не для подання</strong>Внутрішня перевірка первинних додатків. Офіційне формування заблоковано.</p>
+</div>
+</header>
+<main>
+<div id="message" role="status" aria-live="polite" tabindex="-1"></div>
+<form id="login" method="post">
+<h2>Вхід до ERP</h2>
+<p class="help">Увійдіть з обліковим записом, який має доступ до звітності цієї компанії.</p>
+<label>Електронна пошта<input id="email" name="email" type="email" autocomplete="username" required></label>
+<label>Пароль<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+<button id="signin" class="primary" type="submit" disabled>Увійти</button>
+<noscript>Для роботи з додатками увімкніть JavaScript у браузері.</noscript>
+</form>
+<div id="workspace" hidden>
+<section>
+<div class="line"><h2><span class="step">01</span>Додаток і період</h2><button id="logout" type="button">Вийти</button></div>
+<form id="filters" class="pad" method="get">
+<label>Додаток<select id="kind" required>
+<option value="d1">Д1 · Нарахування ЄСВ</option>
+<option value="d5">Д5 · Трудові відносини</option>
+<option value="d6">Д6 · Спеціальний стаж</option>
+</select></label>
+<label>Звітний місяць<input id="month" type="month" min="2026-07" required placeholder="РРРР-ММ" pattern="[0-9]{4}-(0[1-9]|1[0-2])"></label>
+<button id="find" type="submit" class="primary">Знайти чернетки</button>
+</form>
+<p class="help pad">Оберіть завершений календарний місяць від липня 2026 року.</p>
+</section>
+<section id="drafts" hidden>
+<div class="line"><h2><span class="step">02</span>Джерела та чернетка XML</h2>
+<button id="create" type="button">Створити чернетку</button></div>
+<p class="help pad">Для знімка джерел і для XML потрібні дві окремі чернетки одного додатка за той самий місяць.</p>
+<div class="grid pad">
+<label>Чернетка для знімка джерел<select id="source" required></select></label>
+<label>Чернетка для XML<select id="target" required></select></label>
+</div>
+<p id="listNote" class="pad"></p>
+<label class="pad">Номер знімка коригування Д1 <span>· лише якщо зарплату коригували</span>
+<input id="correction" type="number" step="1" min="1" max="2147483647" inputmode="numeric"></label>
+<div class="actions pad">
+<button id="capture" type="button">Зберегти знімок</button>
+<button id="requirements" type="button" class="primary">Перевірити джерела</button>
+</div>
+<p class="help pad">Якщо знімок уже є, одразу перевірте джерела.</p>
+</section>
+<section id="editor" hidden>
+<h2><span class="step">03</span>Дані додатка</h2>
+<div id="evidence" class="pad"></div>
+<div class="hash pad">Контрольна сума звірки джерел · SHA-256<code id="comparison"></code></div>
+<form id="header" method="post" autocomplete="off">
+<div id="rows"></div>
+<div class="split">
+<h3>Реквізити документа</h3>
+<div class="grid triple">
+<label>Дата заповнення<input id="filing" type="date" required></label>
+<label>Код органу ДПС<input id="office" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="4 цифри" required></label>
+<label>Номер документа<input id="number" type="number" value="1" min="1" max="999999" step="1" inputmode="numeric" required></label>
+</div>
+</div>
+<div class="split">
+<h3>Підписанти</h3>
+<p class="help">Вкажіть реквізити з перевірених джерел. Якщо зазначаєте бухгалтера, заповніть обидва поля. Повноваження перевіряють окремо.</p>
+<div class="grid pad">
+<label>ПІБ керівника<input id="directorName" type="text" maxlength="255" required></label>
+<label>Податковий номер або паспорт керівника<input id="directorId" type="text" maxlength="10" required></label>
+<label>ПІБ бухгалтера <span>· за наявності</span><input id="accountantName" type="text" maxlength="255"></label>
+<label>Податковий номер або паспорт бухгалтера<input id="accountantId" type="text" maxlength="10"></label>
+</div>
+</div>
+<div class="actions split"><button id="preview" type="submit" class="primary">Підготувати попередній перегляд</button></div>
+</form>
+</section>
+<section id="review" hidden>
+<h2><span class="step">04</span>Перевірка перед збереженням</h2>
+<div id="summary" class="pad"></div>
+<div id="dependencies" class="pad"></div>
+<div class="hash pad">Контрольна сума архіву · SHA-256<code id="sha"></code></div>
+<p class="help pad">Збережіть окремо обидві контрольні суми з кроків 03 і 04 у довіреному журналі поза архівом. Для кожної вкажіть додаток, місяць і призначення.</p>
+<div class="actions pad"><button id="save" type="button" class="primary">Зберегти незмінний архів</button></div>
+</section>
+<section id="retained" hidden>
+<h2><span class="step">05</span>Архів і повторна звірка</h2>
+<div id="receipt" class="pad"></div>
+<div class="actions pad"><button id="xml" type="button">Завантажити XML</button><button id="packet" type="button">Завантажити пакет JSON</button></div>
+<p class="help pad">Файли містять персональні дані. Зберігайте їх у захищеному сховищі компанії.</p>
+<div class="split">
+<h3>Незалежна перевірка</h3>
+<p class="help">Звірте контрольну суму джерел із записом у довіреному журналі. Для перевірки архіву візьміть його суму з того самого журналу.</p>
+<label class="pad">Контрольна сума архіву з журналу · SHA-256
+<input id="trusted" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" pattern="[0-9a-f]{64}" placeholder="64 символи"></label>
+<div class="actions pad"><button id="replay" type="button" class="primary">Повторно звірити архів</button></div>
+</div>
+</section>
+</div>
+</main>
+<script nonce="__NONCE__">__SCRIPT__</script>
+</body>
+</html>

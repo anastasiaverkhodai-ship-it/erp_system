@@ -1,0 +1,130 @@
+{
+  "base_commit": "eccc331a63e750168f02acebbef7588b086c3232",
+  "browser": {
+    "errors": 0,
+    "failed": 0,
+    "forms": [
+      "d1",
+      "d5",
+      "d6"
+    ],
+    "harness_sha256": [
+      "adea7fd185b318a659daf567f3254e5cf0f50946aff9124380f9a85977ca4738",
+      "267b42316173a2518e5670ffc951bb2cd756dbe192ffba986fc9fba69957a6dd"
+    ],
+    "ids_sha256": "75cf0f26ea6346da5a6a4ae33f765881ab0298bb194781485e09bcfca8ab1690",
+    "junit_sha256": "1329100531c5ac9b4ae1bc2a6fa9c1872cff80b066609531ae2e14d58021ca2c",
+    "listed_separately": true,
+    "passed": 3,
+    "setup": "Disposable Chrome profile. All pages routed to a private socket with real application and isolated synthetic database. Temporary test login and browser fixture excluded from repository.",
+    "skipped": 0,
+    "steps": [
+      "Login and select existing source month",
+      "Create separate source and XML revisions",
+      "Capture and verify native sources",
+      "Build preview and invalidate after edit",
+      "Cancel then save",
+      "Replay using separate expected digest",
+      "Download and verify both private artifacts",
+      "Refresh selector and sign out",
+      "Read back archive and verify actor, scope, hashes and blocked status in PostgreSQL"
+    ],
+    "subtests": 0,
+    "viewports": [
+      375,
+      392,
+      1280
+    ],
+    "warnings": 92
+  },
+  "date": "2026-12-13",
+  "isolated_postgresql": {
+    "alembic_check": "PASS",
+    "head": "p13annex261213",
+    "network_listener": false,
+    "private_socket": true,
+    "production_accessed": false,
+    "temporary_clusters_removed": true,
+    "version": "16.15"
+  },
+  "pytest": {
+    "distinct_across_three_packages": {
+      "credited_for_final_acceptance": 0,
+      "offline": 4610,
+      "postgresql": 77,
+      "prior_packages_only": 68,
+      "total": 4687
+    },
+    "full_phase_postgresql_rerun": false,
+    "hr_offline": {
+      "errors": 0,
+      "failed": 0,
+      "ids_sha256": "d60caffef49073275c61e682cd0cb39b2209b1381e23ad4b98150e5aa1f6e8ac",
+      "junit_sha256": "ea8b96aab88013641b4c35a15ae3c28341bfe3db8ce22983712cd5cdbd3048fd",
+      "modules": 336,
+      "passed": 4610,
+      "skipped": 0,
+      "subtests": 28,
+      "warnings": 2
+    },
+    "isolated_postgresql": {
+      "cases": [
+        "test_draft_list_never_crosses_company_scope[d1]",
+        "test_draft_list_never_crosses_company_scope[d5]",
+        "test_draft_list_never_crosses_company_scope[d6]",
+        "test_native_annex_from_personnel_snapshot_to_immutable_xml[d1]",
+        "test_native_annex_from_personnel_snapshot_to_immutable_xml[d5]",
+        "test_native_annex_from_personnel_snapshot_to_immutable_xml[d6]",
+        "test_annex_api_authorization_replay_and_private_downloads[d1-original]",
+        "test_annex_api_authorization_replay_and_private_downloads[d6-successor]",
+        "test_personnel_api_exposes_counts_only_for_matching_sources"
+      ],
+      "errors": 0,
+      "failed": 0,
+      "ids_sha256": "62e49b177d032f6cd34cb27abf85698d6c5456e38ef257ed3c8fca696a3c0ac7",
+      "junit_sha256": "1a2c224723881e9b239d4975e2046846f9a384d4c04568616c4f0f1a1355df17",
+      "passed": 9,
+      "skipped": 0,
+      "subtests": 0,
+      "warnings": 399
+    },
+    "previous_1393": {
+      "credited_as_current": 0,
+      "rerun_in_this_package": 0,
+      "rerun_on": "6fb897656e99b68144a918034be93978fca6f32c"
+    },
+    "targeted_already_included": {
+      "errors": 0,
+      "failed": 0,
+      "ids_sha256": "87c0b422566cd412c78729a7db57abc9bb5006c2b5ab923c0c667c23580fdaf6",
+      "junit_sha256": "4f01fbac2249ca4832f138b320214e8d81315127708ceba9033b74b1aa909157",
+      "passed": 5,
+      "skipped": 0,
+      "subtests": 0
+    },
+    "unique_cases": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 4619,
+      "skipped": 0
+    }
+  },
+  "release": {
+    "official_generation": "BLOCKED",
+    "phase13": "OPEN",
+    "production_deployed": false,
+    "real_decisions_created": 0,
+    "registry_changed": false,
+    "template_outstanding_fields": 205,
+    "template_outstanding_r12h": 7
+  },
+  "scope": "Phase 13.14 original D1/D5/D6 panel and company-scoped draft list. No migration or production deployment.",
+  "tested_files": {
+    "app/api/v1/payroll_annex_panel.py": "1a28264032e6c16273299b96dd40e845307adbbfea549a38716f9e447fbe82fe",
+    "app/data/payroll_annex_panel.html": "c86ed47180076eb177df4ffe5a9a32394f56092f7535c6f6072e1abf5b914d3a",
+    "app/data/payroll_annex_panel.js": "0fc23421aadbfde53af3cca3151152bc323c264052c27dec1c7ba2bd73d2be39",
+    "app/main.py": "5cadf8e6fc8fef2c3191c609cabf832d79e4c17e27aea3c8c069dc17ed6544ef",
+    "tests/hr/test_payroll_annex_panel.py": "c7e6d61beff7bba66548cc365628b5ae48620748e45a460a134662dd3fd99915",
+    "tests/hr/test_payroll_annex_panel_postgresql.py": "c7dcde7d7833dbe79e13c517d24a560d80a55eff3c56da5fa60f0b493ccf8f96"
+  }
+}
