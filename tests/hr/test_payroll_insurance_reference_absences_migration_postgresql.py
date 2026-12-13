@@ -24,8 +24,12 @@ async def test_reference_absences_real_migration_preserves_history():
     owner = make_url(os.environ['ERP_TEST_OBSERVER_DATABASE_URL'])
     assert re.fullmatch(r'erp_r3_copy_[0-9a-f]{16}', runtime.database or '')
     assert owner.database == runtime.database and owner.username == 'anastasia'
-    assert runtime.host in ('localhost','127.0.0.1','::1')
-    assert owner.host in (None,'localhost','127.0.0.1','::1')
+    if "host" in runtime.query:
+        from payroll_migrated_evidence_fixtures import require_private_socket
+        require_private_socket(runtime, owner)
+    else:
+        assert runtime.host in ('localhost','127.0.0.1','::1')
+        assert owner.host in (None,'localhost','127.0.0.1','::1')
     path = Path('alembic/versions/p13ref261207_reference_absences.py')
     spec = importlib.util.spec_from_file_location('reference_absences_migration', path)
     migration = importlib.util.module_from_spec(spec)

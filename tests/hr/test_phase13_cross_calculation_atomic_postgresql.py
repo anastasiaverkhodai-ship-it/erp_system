@@ -83,6 +83,11 @@ def require_disposable_database():
 
     url = make_url(raw)
 
+    if "host" in url.query:
+        from payroll_migrated_evidence_fixtures import require_private_socket
+        require_private_socket(url, make_url(os.environ["ERP_TEST_OBSERVER_DATABASE_URL"]))
+        return raw
+
     if (
         url.username != "erp_user"
         or url.host not in {"127.0.0.1", "localhost"}

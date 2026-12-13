@@ -86,7 +86,11 @@ def isolated_url():
         url.database or "",
     ), "Refusing to use the original ERP database"
 
-    assert url.host in ("localhost", "127.0.0.1", "::1")
+    if "host" in url.query:
+        from payroll_migrated_evidence_fixtures import require_private_socket
+        require_private_socket(url, make_url(os.environ["ERP_MIGRATION_DATABASE_URL"]))
+    else:
+        assert url.host in ("localhost", "127.0.0.1", "::1")
 
     return str(settings.database_url)
 

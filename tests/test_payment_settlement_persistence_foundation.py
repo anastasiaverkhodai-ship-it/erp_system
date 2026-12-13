@@ -2,6 +2,7 @@ from sqlalchemy import (
     CheckConstraint,
     ForeignKeyConstraint,
     Index,
+    Integer,
     UniqueConstraint,
 )
 
@@ -83,6 +84,7 @@ def test_payment_table_contract():
         "company_id",
         "bank_account_id",
         "cash_desk_id",
+        "cash_account_id_snapshot",
         "counterparty_id",
         "contract_id",
         "number",
@@ -100,6 +102,22 @@ def test_payment_table_contract():
         "cancelled_by",
         "cancelled_at",
     }
+
+
+def test_cash_account_snapshot_contract_matches_migration_c054():
+    snapshot = Payment.__table__.c.cash_account_id_snapshot
+    assert isinstance(snapshot.type, Integer)
+    assert snapshot.nullable and snapshot.server_default is None
+    fk, = snapshot.foreign_keys
+    assert fk.target_fullname == "accounts.id"
+    assert fk.constraint.name == "fk_payment_cash_account_snapshot"
+    assert fk.ondelete == "RESTRICT"
+    rule, = (c for c in Payment.__table__.constraints
+             if isinstance(c, CheckConstraint) and c.name == "ck_payment_cash_snapshot_source")
+    assert " ".join(str(rule.sqltext).split()) == (
+        "(cash_desk_id IS NOT NULL OR cash_account_id_snapshot IS NULL) AND "
+        "(bank_account_id IS NULL OR cash_account_id_snapshot IS NULL)"
+    )
 
 
 def test_payment_has_no_warehouse_or_gl_source_fields():

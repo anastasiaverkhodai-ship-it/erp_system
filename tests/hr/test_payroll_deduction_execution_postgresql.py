@@ -128,7 +128,7 @@ async def protect(engine):
             await setup_engine.dispose()
 
 
-async def authorize(db, company, user, contract, claim_amount=D(1000), migrated=False):
+async def authorize(db, company, user, contract, claim_amount=D(1000), migrated=False, *, effective_from=date(2026,9,1)):
     verifier = User(**minimal_kwargs(User, dict(email=f'verifier-{company.id}@example.test',password_hash='unused',first_name='Verifier',last_name='Test')))
     role = Role(name=f'deduction-manager-{company.id}')
     permission = await db.scalar(select(Permission).where(Permission.name=='employees.manage'))
@@ -140,7 +140,7 @@ async def authorize(db, company, user, contract, claim_amount=D(1000), migrated=
     db.add_all([UserCompanyRole(company_id=company.id,user_id=uid,role_id=role.id,is_active=True) for uid in (user.id,verifier.id)])
     instruction = PayrollDeductionInstruction(company_id=company.id,employment_contract_id=contract.id,
         deduction_type='enforcement',method='fixed',fixed_amount=D(1000),priority=1,currency_code='UAH',
-        effective_from=date(2026,9,1),request_key='claim',created_by=user.id,created_at=datetime.now(timezone.utc))
+        effective_from=effective_from,request_key='claim',created_by=user.id,created_at=datetime.now(timezone.utc))
     db.add(instruction);await db.flush()
     db.add(PayrollDeductionLegalEvidence(company_id=company.id,payroll_deduction_instruction_id=instruction.id,
         legal_category='enforcement_other',document_reference='Verified order',verification_status='verified',
@@ -163,12 +163,12 @@ async def authorize(db, company, user, contract, claim_amount=D(1000), migrated=
         db.add(approval);await db.flush()
     beneficiary = await create_beneficiary(db,company_id=company.id,instruction_id=instruction.id,actor_id=user.id,
         data=DeductionBeneficiaryCreate(request_key='recipient',recipient_name='Executor',recipient_identifier='TEST-ID',iban=IBAN,
-            settlement_kind='recipient_payment',account_id=account.id,document_reference='Verified bank details',valid_from=date(2026,9,1)))
+            settlement_kind='recipient_payment',account_id=account.id,document_reference='Verified bank details',valid_from=effective_from))
     await verify_beneficiary(db,company_id=company.id,beneficiary_id=beneficiary.id,actor_id=verifier.id)
     claim = await create_assessment(db,company_id=company.id,actor_id=user.id,data=AssessmentCreate(
-        instruction_id=instruction.id,beneficiary_id=beneficiary.id,rule_approval_id=approval.id,reference='New September claim; no duplicated carry',
+        instruction_id=instruction.id,beneficiary_id=beneficiary.id,rule_approval_id=approval.id,reference='New dated claim; no duplicated carry',
         request_key='assessment',amount=claim_amount,priority=1,priority_reference='Verified enforcement order',
-        individual_limit_percentage=D(20),effective_from=date(2026,9,1)))
+        individual_limit_percentage=D(20),effective_from=effective_from))
     return beneficiary,claim
 
 

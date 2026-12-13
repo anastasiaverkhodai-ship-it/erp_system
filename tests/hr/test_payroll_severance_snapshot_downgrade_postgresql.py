@@ -25,7 +25,11 @@ def test_empty_severance_snapshot_downgrade_and_restore(empty_migration_database
             r"erp_r3_copy_[0-9a-f]{16}",
             url.database or "",
         )
-        assert url.host in ("localhost", "127.0.0.1", "::1")
+        if "host" in url.query:
+            from payroll_migrated_evidence_fixtures import require_private_socket
+            require_private_socket(url, make_url(os.environ["ERP_MIGRATION_DATABASE_URL"]))
+        else:
+            assert url.host in ("localhost", "127.0.0.1", "::1")
 
     assert configured.database == environment.database
 

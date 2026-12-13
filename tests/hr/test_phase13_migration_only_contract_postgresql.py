@@ -31,9 +31,13 @@ async def test_migration_only_tables_are_preserved():
         url.database or "",
     )
     assert url.username == "erp_user"
-    assert url.host in (
-        "localhost", "127.0.0.1", "::1"
-    )
+    if "host" in url.query:
+        from payroll_migrated_evidence_fixtures import require_private_socket
+        require_private_socket(url, make_url(os.environ["ERP_TEST_OBSERVER_DATABASE_URL"]))
+    else:
+        assert url.host in (
+            "localhost", "127.0.0.1", "::1"
+        )
 
     engine = create_async_engine(url)
 

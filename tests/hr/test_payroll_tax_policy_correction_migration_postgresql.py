@@ -38,10 +38,14 @@ def _urls():
     assert re.fullmatch(r"erp_r3_copy_[0-9a-f]{16}", runtime.database or "")
     assert runtime.database == owner.database
     assert runtime.username == "erp_user" and owner.username == "anastasia"
-    assert runtime.host in ("localhost", "127.0.0.1", "::1")
-    assert owner.host in (None, "localhost", "127.0.0.1", "::1")
-    assert (runtime.port or 5432) == (owner.port or 5432) == 5432
-    assert not runtime.query and not owner.query
+    if "host" in runtime.query:
+        from payroll_migrated_evidence_fixtures import require_private_socket
+        require_private_socket(runtime, owner)
+    else:
+        assert runtime.host in ("localhost", "127.0.0.1", "::1")
+        assert owner.host in (None, "localhost", "127.0.0.1", "::1")
+        assert (runtime.port or 5432) == (owner.port or 5432) == 5432
+        assert not runtime.query and not owner.query
     return runtime.set(drivername="postgresql+asyncpg"), owner.set(drivername="postgresql+asyncpg")
 
 

@@ -49,10 +49,14 @@ async def employee_engine():
     observer = make_url(os.environ["ERP_TEST_OBSERVER_DATABASE_URL"])
     assert re.fullmatch(r"erp_r3_copy_[0-9a-f]{16}", runtime.database or "")
     assert observer.database == runtime.database
-    assert runtime.host in ("localhost", "127.0.0.1", "::1")
-    assert observer.host in (None, "localhost", "127.0.0.1", "::1")
-    assert (runtime.port or 5432) == (observer.port or 5432) == 5432
-    assert not runtime.query and not observer.query
+    if "host" in runtime.query:
+        from payroll_migrated_evidence_fixtures import require_private_socket
+        require_private_socket(runtime, observer)
+    else:
+        assert runtime.host in ("localhost", "127.0.0.1", "::1")
+        assert observer.host in (None, "localhost", "127.0.0.1", "::1")
+        assert (runtime.port or 5432) == (observer.port or 5432) == 5432
+        assert not runtime.query and not observer.query
     assert runtime.username == "erp_user" and observer.username == "anastasia"
     engine = create_async_engine(runtime.set(drivername="postgresql+asyncpg"),
         poolclass=NullPool, connect_args={"server_settings": {"search_path": "public"}})

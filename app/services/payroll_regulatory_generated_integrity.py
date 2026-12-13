@@ -5,6 +5,7 @@ A separate trusted mapping approval remains mandatory.
 """
 import hashlib
 import json
+from math import isfinite
 
 
 class RegulatoryGeneratedIntegrityError(ValueError):
@@ -19,6 +20,20 @@ KINDS = {
 }
 
 
+def _unique_keys(items):
+    result = dict(items)
+    if len(result) != len(items):
+        raise ValueError("Ambiguous statutory row")
+    return result
+
+
+def _finite(value):
+    result = float(value)
+    if not isfinite(result):
+        raise ValueError("Non-finite statutory value")
+    return result
+
+
 def validate_mapped_report_rows(
     *,
     report_kind,
@@ -26,42 +41,52 @@ def validate_mapped_report_rows(
     period_id,
     rows,
     approved_mapping_ids,
+    expected_source_ids=None,
 ):
-    if report_kind not in KINDS:
+    if type(report_kind) is not str or report_kind not in KINDS:
         raise RegulatoryGeneratedIntegrityError(
             "Unsupported report kind"
         )
+
+    if any(type(x) is not int or x <= 0 for x in (company_id, period_id)):
+        raise RegulatoryGeneratedIntegrityError("Invalid report scope")
 
     if not rows:
         raise RegulatoryGeneratedIntegrityError(
             "No statutory rows available"
         )
 
-    if not approved_mapping_ids:
+    if not approved_mapping_ids or any(
+        type(item) is not int or item <= 0 for item in approved_mapping_ids
+    ):
         raise RegulatoryGeneratedIntegrityError(
             "No independently approved normative mapping"
         )
 
     expected_prefix = KINDS[report_kind] + "_"
     seen = set()
+    source_digests = {}
     slices_by_source = {}
     previous_number = 0
     fingerprints = []
 
     for row in rows:
-        if row.company_id != company_id:
+        if type(row.company_id) is not int or row.company_id != company_id:
             raise RegulatoryGeneratedIntegrityError(
                 "Cross-company report row"
             )
 
-        if row.row_no != previous_number + 1:
+        if type(row.row_no) is not int or row.row_no != previous_number + 1:
             raise RegulatoryGeneratedIntegrityError(
                 "Non-contiguous report row numbering"
             )
         previous_number = row.row_no
 
         if (
-            not row.row_code.startswith(expected_prefix)
+            type(row.row_code) is not str
+            or not row.row_code.startswith(expected_prefix)
+            or not row.row_code.removeprefix(expected_prefix).strip()
+            or row.row_code != row.row_code.strip()
             or row.row_code == "SOURCE_EVIDENCE_V1"
             or row.row_code.endswith("_EVIDENCE_V1")
             or row.row_code.endswith("_REVIEWED_SOURCE_V1")
@@ -71,8 +96,12 @@ def validate_mapped_report_rows(
             )
 
         try:
-            payload = json.loads(row.payload_json)
-        except (ValueError, TypeError) as exc:
+            if type(row.payload_json) is not str:
+                raise ValueError("Expected text")
+            raw = row.payload_json.encode("utf-8")
+            payload = json.loads(row.payload_json, object_pairs_hook=_unique_keys,
+                                 parse_constant=_finite, parse_float=_finite)
+        except (ValueError, TypeError, RecursionError) as exc:
             raise RegulatoryGeneratedIntegrityError(
                 "Invalid statutory row payload"
             ) from exc
@@ -83,7 +112,9 @@ def validate_mapped_report_rows(
             )
 
         if (
-            payload.get("company_id") != company_id
+            type(payload.get("company_id")) is not int
+            or type(payload.get("payroll_period_id")) is not int
+            or payload.get("company_id") != company_id
             or payload.get("payroll_period_id") != period_id
             or payload.get("report_kind") != report_kind
         ):
@@ -109,9 +140,9 @@ def validate_mapped_report_rows(
         slice_number = payload.get("slice_number")
         slice_count = payload.get("slice_count")
 
-        if slice_number is None and slice_count is None:
+        if "slice_number" not in payload and "slice_count" not in payload:
             key = (row.row_code, source_id)
-            if key in seen:
+            if key in seen or key in slices_by_source:
                 raise RegulatoryGeneratedIntegrityError(
                     "Duplicate statutory row source"
                 )
@@ -130,6 +161,8 @@ def validate_mapped_report_rows(
             key = (row.row_code, source_id, slice_number)
 
             group_key = (row.row_code, source_id)
+            if group_key in seen:
+                raise RegulatoryGeneratedIntegrityError("Duplicate statutory row source")
             group = slices_by_source.setdefault(
                 group_key,
                 {"count": slice_count, "numbers": set()},
@@ -160,14 +193,22 @@ def validate_mapped_report_rows(
                 "Source fingerprint required"
             )
 
-        fingerprints.append(
-            hashlib.sha256(
-                row.payload_json.encode("utf-8")
-            ).hexdigest()
-        )
+        if source_digests.setdefault(source_id, source_fingerprint) != source_fingerprint:
+            raise RegulatoryGeneratedIntegrityError("Inconsistent source fingerprint")
+        fingerprints.append(hashlib.sha256(raw).hexdigest())
+
+    if not fingerprints:
+        raise RegulatoryGeneratedIntegrityError("No statutory rows available")
+    if expected_source_ids is not None:
+        expected = tuple(expected_source_ids)
+        if (any(type(i) is not int or i <= 0 for i in expected)
+                or len(expected) != len(set(expected)) or set(expected) != set(source_digests)):
+            raise RegulatoryGeneratedIntegrityError("Statutory source inventory mismatch")
 
     for group in slices_by_source.values():
-        if group["numbers"] != set(range(1, group["count"] + 1)):
+        # All numbers were bounded and unique. Do not allocate a range based
+        # on an untrusted count in the document.
+        if len(group["numbers"]) != group["count"]:
             raise RegulatoryGeneratedIntegrityError(
                 "Incomplete dated statutory slice sequence"
             )

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Підготовка Д1, Д5 та Д6 · ERP</title>
+<title>Підготовка та звірка Д1, 4ДФ, Д5 і Д6 · ERP</title>
 <style nonce="__NONCE__">
 * {box-sizing:border-box}
 :root {
@@ -106,6 +106,7 @@ code {display:block;overflow-wrap:anywhere;white-space:normal;color:var(--ink);m
 <div id="workspace" hidden>
 <section>
 <div class="line"><h2><span class="step">01</span>Додаток і період</h2><button id="logout" type="button">Вийти</button></div>
+<p class="help pad"><a href="#headerCheck">Звірити заголовок і підписантів Д1, 4ДФ, Д5 чи Д6</a> можна без пошуку чернетки.</p>
 <form id="filters" class="pad" method="get">
 <label>Додаток<select id="kind" required>
 <option value="d1">Д1 · Нарахування ЄСВ</option>
@@ -180,6 +181,29 @@ code {display:block;overflow-wrap:anywhere;white-space:normal;color:var(--ink);m
 <label class="pad">Контрольна сума архіву з журналу · SHA-256
 <input id="trusted" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" pattern="[0-9a-f]{64}" placeholder="64 символи"></label>
 <div class="actions pad"><button id="replay" type="button" class="primary">Повторно звірити архів</button></div>
+</div>
+</section>
+<section id="headerCheck" aria-labelledby="checkTitle" tabindex="-1">
+<h2 id="checkTitle">Звірка заголовка й підписантів</h2>
+<p class="help pad">Для Д1, 4ДФ, Д5 та Д6 введіть номер звіту в ERP. Візьміть з незалежного журналу SHA-256 збереженого архіву, а для 4ДФ — збереженого пакета 4ДФ.</p>
+<form id="headerFiles" method="post" autocomplete="off">
+<div class="grid pad">
+<label>Номер звіту в ERP<input id="checkReport" type="text" inputmode="numeric" pattern="[1-9][0-9]{0,9}" maxlength="10" required></label>
+<label>Контрольна сума з журналу · SHA-256<input id="checkTrusted" type="text" autocapitalize="off" spellcheck="false" maxlength="64" pattern="[0-9a-fA-F]{64}" placeholder="64 символи" required></label>
+<label>Витяг із реєстру у форматі JSON<input id="checkExtract" type="file" accept=".json,application/json" required></label>
+<label>Підтвердні документи з витягу<input id="checkDocuments" type="file" multiple required></label>
+</div>
+<p class="help pad">Оберіть від 1 до 16 документів. Обмеження для кожного файла, зокрема витягу, становить 4 МБ. Якщо один документ підтверджує кілька реквізитів, додайте його один раз.</p>
+<p class="help pad">Кнопка «Звірити реквізити» передасть вміст файлів до ERP без їхніх назв. Збіг даних не підтверджує справжність документів чи повноваження підписантів.</p>
+<div class="actions pad">
+<button id="checkHeaders" type="button" class="primary">Звірити реквізити</button>
+<button id="clearHeaders" type="button">Очистити звірку</button>
+</div>
+</form>
+<div id="headerResult" class="split" role="status" aria-live="polite" hidden>
+<p id="headerMatch"></p>
+<div class="hash pad">Контрольна сума звірки заголовка · SHA-256<code id="headerProof"></code></div>
+<p class="help pad">Перевірте повноваження підписантів і справжність доказів окремо. Офіційне формування заблоковано.</p>
 </div>
 </section>
 </div>

@@ -18,6 +18,10 @@ from app.schemas.payroll_annex_archive import (
 )
 from app.services import payroll_annex_native as native
 from app.services import payroll_annex_retention as storage
+from app.services.payroll_annex_header_check import HeaderCheck, compare_header
+from app.services.payroll_annex_movement_archive import (
+    MovementPreview, MovementReplay, preview_movement, reconcile_movement,
+)
 from app.services.payroll_annex_personnel_check import compare_personnel
 from app.services.payroll_regulatory_draft_archive import create_draft_archive
 
@@ -162,6 +166,24 @@ async def reconcile(company_id: Identifier, report_id: Identifier, data: Replay,
         db, company_id=company_id, report_id=report_id,
         trusted_sha256=data.trusted_sha256, **data.sources.inputs())
     return dict(_metadata(row), matched=matched)
+
+
+@router.post("/movement/preview")
+async def movement_preview(company_id: Identifier, report_id: Identifier, data: MovementPreview,
+                           db: Session, actor: Writer):
+    return await preview_movement(db, company_id=company_id, report_id=report_id, data=data)
+
+
+@router.post("/movement/reconcile")
+async def movement_replay(company_id: Identifier, report_id: Identifier, data: MovementReplay,
+                          db: Session, actor: Writer):
+    return await reconcile_movement(db, company_id=company_id, report_id=report_id, data=data)
+
+
+@router.post("/header-check")
+async def header_check(company_id: Identifier, report_id: Identifier, data: HeaderCheck,
+                       db: Session, actor: Writer):
+    return await compare_header(db, company_id=company_id, report_id=report_id, data=data)
 
 
 @router.post("/personnel")

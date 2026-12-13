@@ -41,7 +41,11 @@ async def test_additional_source_proof_empty_components_postgresql(employee_engi
     assert url.get_backend_name() == "postgresql"
     assert (url.database or "").startswith("erp_r3_copy_")
 
-    assert url.host in ("localhost", "127.0.0.1", "::1")
+    if "host" in url.query:
+        from payroll_migrated_evidence_fixtures import require_private_socket
+        require_private_socket(url, make_url(os.environ["ERP_TEST_OBSERVER_DATABASE_URL"]))
+    else:
+        assert url.host in ("localhost", "127.0.0.1", "::1")
     assert url.username == "erp_user"
 
     # Seed only the app-owned disposable fixture schema. Public migration

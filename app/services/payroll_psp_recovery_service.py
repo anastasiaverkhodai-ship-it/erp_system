@@ -134,22 +134,56 @@ async def recovery_position(db,*,company_id,case_id,as_of):
  case,review,debt,authority=await _reviewed_case(db,company_id=company_id,case_id=case_id)
  rows=list((await db.scalars(select(Event).where(Event.company_id==company_id,Event.case_id==case.id).order_by(Event.occurred_on,Event.id))).all())
  events=tuple(RecoveryEvent(e.id,e.kind,e.occurred_on,e.principal_amount,e.penalty_amount,e.source_sha256,e.reverses_id) for e in rows)
+ await _verify_recovery_postings(db,company_id=company_id,rows=rows,as_of=as_of)
+ return case,review,debt,rows,position(debt,events,as_of=as_of)
+
+
+async def _verify_recovery_postings(db, *, company_id, rows, as_of):
+ """Read the recorded legs directly, without refreshing or replacing pending ORM changes."""
+ from app.models.payroll_disbursement import PayrollDisbursement
+ reversed_ids = {row.reverses_id for row in rows if row.kind == 'reversal' and row.occurred_on <= as_of}
+ disclosures = {row.id for row in rows if row.kind == 'annual_transfer'}
  for row in rows:
-  if source_hash(row.source_snapshot)!=row.source_sha256:raise Error('Recovery event source hash mismatch')
-  annual_reversal = row.kind == 'reversal' and any(
-   original.id == row.reverses_id and original.kind == 'annual_transfer' for original in rows)
-  if row.kind == 'annual_transfer' or annual_reversal:
+  if source_hash(row.source_snapshot) != row.source_sha256:
+   raise Error('Recovery event source hash mismatch')
+  if row.kind == 'annual_transfer' or (row.kind == 'reversal' and row.reverses_id in disclosures):
    if row.journal_entry_id is not None or row.disbursement_id is not None:
     raise Error('Annual disclosure and reversal cannot create a journal or settlement')
-  else:
-   journal=await db.scalar(select(JournalEntry).where(JournalEntry.company_id==company_id,JournalEntry.id==row.journal_entry_id))
-   if journal is None or journal.status not in ('posted','reversed') or journal.entry_date!=row.occurred_on:raise Error('Actual recovery financial journal required')
-   if journal.status=='reversed' and row.kind!='reversal' and row.occurred_on<=as_of and not any(x.reverses_id==row.id and x.occurred_on<=as_of for x in rows):
-    reversal=await db.scalar(select(JournalEntry).where(JournalEntry.company_id==company_id,JournalEntry.reversal_of_id==journal.id,JournalEntry.status=='posted'))
-    if reversal is None or reversal.entry_date<=as_of:raise Error('Financial reversal requires corresponding recovery ledger reversal')
+   continue
+  journal = (await db.execute(select(JournalEntry.status, JournalEntry.entry_date).where(
+   JournalEntry.company_id == company_id, JournalEntry.id == row.journal_entry_id))).one_or_none()
+  if journal is None or journal.status not in ('posted','reversed') or journal.entry_date != row.occurred_on:
+   raise Error('Actual recovery financial journal required')
+  if (journal.status == 'reversed' and row.kind != 'reversal'
+      and row.occurred_on <= as_of and row.id not in reversed_ids):
+   reversal = (await db.execute(select(JournalEntry.entry_date).where(
+    JournalEntry.company_id == company_id, JournalEntry.reversal_of_id == row.journal_entry_id,
+    JournalEntry.status == 'posted'))).one_or_none()
+   if reversal is None or reversal.entry_date <= as_of:
+    raise Error('Financial reversal requires corresponding recovery ledger reversal')
   if row.disbursement_id is not None:
-   from app.models.payroll_disbursement import PayrollDisbursement
-   payment=await db.scalar(select(PayrollDisbursement).where(PayrollDisbursement.company_id==company_id,PayrollDisbursement.id==row.disbursement_id))
-   if payment is None or payment.confirmed_at is None:raise Error('Recovery collection has no real confirmed payroll settlement')
-   if payment.reversed_on and payment.reversed_on<=as_of and not any(x.reverses_id==row.id and x.occurred_on<=as_of for x in rows):raise Error('Payment reversal requires corresponding recovery reversal')
- return case,review,debt,rows,position(debt,events,as_of=as_of)
+   payment = (await db.execute(select(PayrollDisbursement.confirmed_at, PayrollDisbursement.reversed_on).where(
+    PayrollDisbursement.company_id == company_id,
+    PayrollDisbursement.id == row.disbursement_id))).one_or_none()
+   if payment is None or payment.confirmed_at is None:
+    raise Error('Recovery collection has no real confirmed payroll settlement')
+   if payment.reversed_on and payment.reversed_on <= as_of and row.id not in reversed_ids:
+    raise Error('Payment reversal requires corresponding recovery reversal')
+
+
+async def require_separate_deduction_payment(db, *, company_id, employee_id, payment_date,
+                                            disbursement_id=None):
+ """Reconcile earlier recoveries before a separate enforcement payment posts.
+
+ The regular settlement guard checks the outstanding amount. A zero balance in
+ that event stream alone does not establish that the collection and its payout
+ are still posted. A payment must also never belong to both workflows.
+ """
+ rows = (await db.execute(select(
+  Event.id, Event.kind, Event.occurred_on, Event.reverses_id, Event.journal_entry_id,
+  Event.disbursement_id, Event.source_snapshot, Event.source_sha256,
+ ).where(Event.company_id == company_id, Event.employee_id == employee_id,
+         Event.occurred_on <= payment_date).order_by(Event.occurred_on, Event.id))).all()
+ if disbursement_id is not None and any(row.disbursement_id == disbursement_id for row in rows):
+  raise Error('The same payment cannot fund PSP recovery and an enforcement deduction')
+ await _verify_recovery_postings(db, company_id=company_id, rows=rows, as_of=payment_date)

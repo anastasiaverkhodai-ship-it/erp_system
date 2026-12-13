@@ -51,12 +51,16 @@ async def prepare_disposable_snapshot_access(db):
     observer = make_url(os.environ["ERP_TEST_OBSERVER_DATABASE_URL"])
     assert os.environ.get("RUN_POSTGRES_E2E") == "1"
     assert re.fullmatch(r"erp_r3_copy_[0-9a-f]{16}", runtime.database or "")
-    assert runtime.host in ("localhost", "127.0.0.1", "::1")
-    assert observer.host in (None, "localhost", "127.0.0.1", "::1")
-    assert observer.database == runtime.database
-    assert (observer.port or 5432) == (runtime.port or 5432)
-    assert runtime.username == "erp_user" and observer.username == "anastasia"
-    assert not observer.query and not runtime.query
+    if "host" in runtime.query:
+        from payroll_migrated_evidence_fixtures import require_private_socket
+        require_private_socket(runtime, observer)
+    else:
+        assert runtime.host in ("localhost", "127.0.0.1", "::1")
+        assert observer.host in (None, "localhost", "127.0.0.1", "::1")
+        assert observer.database == runtime.database
+        assert (observer.port or 5432) == (runtime.port or 5432)
+        assert runtime.username == "erp_user" and observer.username == "anastasia"
+        assert not observer.query and not runtime.query
     assert await db.scalar(text("SELECT current_database()")) == runtime.database
     assert await db.scalar(text("SELECT current_user")) == "erp_user"
     schema = await db.scalar(text("SELECT current_schema()"))

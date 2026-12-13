@@ -3,6 +3,32 @@ import pytest_asyncio
 from contextlib import asynccontextmanager
 
 
+def require_private_socket(runtime, observer):
+    """Match both URLs and the actual socket before opening any connection."""
+    import os
+    import re
+    assert os.environ.get("RUN_POSTGRES_E2E") == "1"
+    assert re.fullmatch(r"erp_r3_copy_[0-9a-f]{16}", runtime.database or "")
+    assert runtime.username == "erp_user"
+    from pathlib import Path
+    import stat
+    directory = Path(os.environ["PGHOST"])
+    assert directory.is_absolute() and directory.resolve() == directory
+    assert re.fullmatch(r"p13cluster_[a-z0-9_]{8}", directory.name)
+    assert directory.is_dir() and directory.stat().st_uid == os.geteuid()
+    assert stat.S_IMODE(directory.stat().st_mode) == 0o700
+    assert os.environ["PGUSER"] == "anastasia" and os.environ["PGPORT"] == "55437"
+    assert os.environ["PGDATABASE"] == runtime.database
+    assert runtime.drivername == "postgresql+asyncpg"
+    assert runtime.host is runtime.port is runtime.password is None
+    assert runtime.query == {"host": str(directory), "port": "55437"}
+    assert observer == runtime.set(username="anastasia")
+    socket_path = directory / ".s.PGSQL.55437"
+    assert stat.S_ISSOCK(socket_path.lstat().st_mode)
+    assert socket_path.stat().st_uid == os.geteuid() and not socket_path.stat().st_mode & 0o077
+    return directory
+
+
 @asynccontextmanager
 async def migrated_evidence_context(profile="payroll", audit_label=None):
     """Explicit seed/row-lock ACLs on a fully migrated disposable database.
@@ -23,10 +49,14 @@ async def migrated_evidence_context(profile="payroll", audit_label=None):
     observer = make_url(os.environ["ERP_TEST_OBSERVER_DATABASE_URL"])
     assert re.fullmatch(r"erp_r3_copy_[0-9a-f]{16}", runtime.database or "")
     assert observer.database == runtime.database
-    assert runtime.host in ("localhost", "127.0.0.1", "::1")
-    assert observer.host in (None, "localhost", "127.0.0.1", "::1")
-    assert (runtime.port or 5432) == (observer.port or 5432) == 5432
-    assert not runtime.query and not observer.query
+    private = "host" in runtime.query
+    if private:
+        directory = require_private_socket(runtime, observer)
+    else:
+        assert runtime.host in ("localhost", "127.0.0.1", "::1")
+        assert observer.host in (None, "localhost", "127.0.0.1", "::1")
+        assert (runtime.port or 5432) == (observer.port or 5432) == 5432
+        assert not runtime.query and not observer.query
     assert runtime.username == "erp_user" and observer.username == "anastasia"
     engine = create_async_engine(runtime.set(drivername="postgresql+asyncpg"),
         poolclass=NullPool, connect_args={"server_settings": {"search_path": "public"}})
@@ -387,6 +417,12 @@ async def migrated_evidence_context(profile="payroll", audit_label=None):
         """))).all()
         return table_acl, sequence_acl
     async with owner.connect() as conn:
+        if private:
+            assert await conn.scalar(text("SHOW data_directory")) == str(directory / "pg")
+            assert await conn.scalar(text("SHOW listen_addresses")) == ""
+            assert await conn.scalar(text("SELECT inet_server_addr() IS NULL"))
+            assert await conn.scalar(text("SELECT current_database()")) == runtime.database
+            assert await conn.scalar(text("SELECT session_user")) == "anastasia"
         before = await acl_snapshot(conn)
     try:
         async with engine.connect() as conn:

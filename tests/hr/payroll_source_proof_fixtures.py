@@ -21,7 +21,11 @@ async def payroll_source_proof_engine(employee_engine):
     # the disposable schema; metadata.create_all alone does not install them.
     url = make_url(str(settings.database_url))
     assert os.environ.get("RUN_POSTGRES_E2E") == "1"
-    assert url.host in ("localhost", "127.0.0.1", "::1")
+    if "host" in url.query:
+        from payroll_migrated_evidence_fixtures import require_private_socket
+        require_private_socket(url, make_url(os.environ["ERP_TEST_OBSERVER_DATABASE_URL"]))
+    else:
+        assert url.host in ("localhost", "127.0.0.1", "::1")
     assert (url.database or "").startswith("erp_r3_copy_")
     assert url.username == "erp_user"
     path = Path(__file__).resolve().parents[2] / (

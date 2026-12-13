@@ -315,6 +315,9 @@ async def validate_payment_batch(db, *, company_id, employee_id, payment_date, a
         return False
     if batch.employee_id != employee_id or batch.payment_date != payment_date:
         raise DeductionExecutionError('Withholding payment identity mismatch')
+    from app.services.payroll_psp_recovery_service import require_separate_deduction_payment
+    await require_separate_deduction_payment(db, company_id=company_id, employee_id=employee_id,
+        payment_date=payment_date, disbursement_id=disbursement_id)
     model = PayrollAdvance if advance_id is not None else PayrollDisbursement
     payment = await db.scalar(select(model).where(model.company_id == company_id,
         model.id == (advance_id if advance_id is not None else disbursement_id)).execution_options(populate_existing=True))

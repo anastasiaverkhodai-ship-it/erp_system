@@ -58,6 +58,30 @@ async def test_public_shell_has_no_data_and_requires_fresh_login():
 
 
 @pytest.mark.asyncio
+async def test_header_check_has_its_own_scope_and_explicit_file_submission():
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="https://test") as api:
+        page = await api.get("/api/v1/companies/7/payroll-annexes/panel")
+    assert page.status_code == 200
+    panel = Panel()
+    panel.feed(page.text)
+    fields = panel.ids
+    assert fields["headerFiles"]["autocomplete"] == "off"
+    assert fields["checkReport"]["inputmode"] == "numeric"
+    assert fields["checkTrusted"]["maxlength"] == "64"
+    for key in ("checkExtract", "checkDocuments", "checkTrusted", "checkReport"):
+        assert "required" in fields[key] and "name" not in fields[key]
+    assert fields["checkExtract"]["type"] == fields["checkDocuments"]["type"] == "file"
+    assert "application/json" in fields["checkExtract"]["accept"]
+    assert "multiple" not in fields["checkExtract"] and "multiple" in fields["checkDocuments"]
+    assert fields["checkHeaders"]["type"] == fields["clearHeaders"]["type"] == "button"
+    assert "hidden" in fields["headerResult"] and fields["headerResult"]["role"] == "status"
+    assert "headerProof" in fields and "headerMatch" in fields and "4ДФ" in page.text
+    assert page.text.count("/annex-archive/header-check") == 1
+    for forbidden in ("file.name", "extractFile.name", "webkitRelativePath", "new FormData", "readAsDataURL"):
+        assert forbidden not in page.text
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("company", ["0", "-1", "unknown", "2147483648"])
 async def test_shell_rejects_invalid_company(company):
     async with AsyncClient(transport=ASGITransport(app=app), base_url="https://test") as api:

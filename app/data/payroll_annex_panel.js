@@ -16,6 +16,7 @@
   class PanelError extends Error {}
   let token = "", listing, info, preview, command, key, busy = false;
   let generation = 0;
+  let headerRevision = 0;
   let controller;
   const base = () => root + "/payroll-regulatory-reports/" + value("target") + "/annex-archive";
   const archived = () => listing?.drafts.some(row => row.id === Number(value("target")) && row.archived);
@@ -47,6 +48,7 @@
     generation++;
     if (controller) controller.abort();
     token = "";
+    clearHeaderFiles();
     resetList();
     el("filters").reset();
     el("login").reset();
@@ -238,7 +240,7 @@
     token = result.access_token;
     show("login", false);
     show("workspace", true);
-    notice("Виберіть форму і закритий місяць.");
+    notice("Виберіть форму й закритий місяць або перейдіть до звірки заголовка.");
   });
   act("filters", () => find());
   act("create", async () => {
@@ -290,6 +292,104 @@
     const result = await api(base() + "/native/reconcile", {...request(), trusted_sha256:value("trusted")});
     valid(result.matched === true, "Звірку не підтверджено.");
     notice("Пакет збігається з контрольним відбитком і повторно прочитаними джерелами ERP.");
+  });
+  function invalidateHeaderCheck() {
+    headerRevision++;
+    show("headerResult", false);
+    text("headerMatch", "");
+    text("headerProof", "");
+  }
+  function clearHeaderFiles() {
+    el("headerFiles").reset();
+    invalidateHeaderCheck();
+  }
+  async function fingerprint(bytes) {
+    return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", bytes)),
+      byte => byte.toString(16).padStart(2, "0")).join("");
+  }
+  async function fileEvidence(bytes, reference) {
+    // Chunks are multiples of three bytes, so padding occurs only in the last one.
+    const data = new Uint8Array(bytes), parts = [];
+    for (let i = 0; i < data.length; i += 12288) {
+      parts.push(btoa(String.fromCharCode(...data.subarray(i, i + 12288))));
+    }
+    return {reference, sha256:await fingerprint(bytes), content_base64:parts.join("")};
+  }
+  const formNames = new Map([["d1","Д1"], ["4df","4ДФ"], ["d5","Д5"], ["d6","Д6"]]);
+  function readRegister(bytes, report) {
+    let record;
+    try {
+      record = JSON.parse(new TextDecoder("utf-8", {fatal:true}).decode(bytes));
+    } catch {
+      throw new PanelError("Перевірте, чи витяг є файлом JSON у кодуванні UTF-8.");
+    }
+    valid(record?.version === "erp.annex.header.v1" && record.company_id === Number(match[1]) &&
+      record.report_id === report && formNames.has(record.kind) &&
+      Array.isArray(record.header_documents) && record.header_documents.length > 0 &&
+      record.director && (record.accountant === null || record.accountant?.document_sha256),
+      "Перевірте структуру витягу, компанію й номер звіту.");
+    return record;
+  }
+  el("headerFiles").addEventListener("submit", event => event.preventDefault());
+  for (const event of ["input", "change"]) el("headerFiles").addEventListener(event, invalidateHeaderCheck);
+  el("clearHeaders").addEventListener("click", () => { clearHeaderFiles(); notice(""); });
+  act("checkHeaders", async () => {
+    invalidateHeaderCheck();
+    valid(token && el("headerFiles").reportValidity(), "Заповніть поля звірки й оберіть файли.");
+    const turn = generation, revision = headerRevision;
+    const report = Number(value("checkReport")), trusted = value("checkTrusted").toLowerCase();
+    const extractFile = el("checkExtract").files[0], files = Array.from(el("checkDocuments").files);
+    const current = () => turn === generation && revision === headerRevision && token &&
+      value("checkReport") === String(report) && value("checkTrusted").toLowerCase() === trusted &&
+      el("checkExtract").files[0] === extractFile && el("checkDocuments").files.length === files.length &&
+      files.every((file, i) => file === el("checkDocuments").files[i]);
+    valid(Number.isInteger(report) && report > 0 && report <= 2147483647 && digest(trusted),
+      "Перевірте номер звіту та SHA-256 з журналу.");
+    valid(extractFile && files.length > 0 && files.length <= 16, "Оберіть витяг і від 1 до 16 документів.");
+    const all = [extractFile, ...files], limit = 32 * 1024 * 1024;
+    valid(all.every(file => file.size > 0 && file.size <= 4000000),
+      "Перевірте розмір файлів. Кожен має містити дані й бути не більшим за 4 МБ.");
+    const tooLarge = "Сумарний розмір пакета після кодування перевищує 32 МіБ.";
+    valid(all.reduce((sum, file) => sum + 4 * Math.ceil(file.size / 3), 0) <= limit, tooLarge);
+    const raw = await extractFile.arrayBuffer();
+    const register = readRegister(raw, report);
+    const expected = new Set([...register.header_documents, register.director.document_sha256]);
+    if (register.accountant) expected.add(register.accountant.document_sha256);
+    const missing = "Виберіть усі документи з витягу по одному разу, без інших файлів.";
+    valid(expected.size === files.length, missing);
+    const extract = await fileEvidence(raw, "register"), documents = [];
+    for (const file of files) {
+      if (!current()) return;
+      const item = await fileEvidence(await file.arrayBuffer(), "document-" + (documents.length + 1));
+      valid(item.sha256 !== extract.sha256 && expected.delete(item.sha256), missing);
+      documents.push(item);
+    }
+    const data = {trusted_sha256:trusted, extract, documents};
+    // All transmitted values are ASCII. Account for the full JSON envelope.
+    valid(JSON.stringify(data).length <= limit, tooLarge);
+    if (!current()) return;
+    const result = await api(root + "/payroll-regulatory-reports/" + report + "/annex-archive/header-check", data);
+    if (!current()) return;
+    const mismatch = "Звірку не підтверджено. Перевірте номер звіту, витяг і документи.";
+    valid(result?.status === "HEADER_SOURCE_MATCH" && result.company_id === Number(match[1]) &&
+      result.report_id === report && result.kind === register.kind &&
+      result.reporting_month === register.reporting_month && result.document_type === register.document_type &&
+      result.filing_date === register.filing_date && result.trusted_sha256 === trusted &&
+      result.extract_sha256 === extract.sha256 && digest(result.xml_sha256) && digest(result.comparison_sha256) &&
+      JSON.stringify(result.documents_sha256) === JSON.stringify(documents.map(doc => doc.sha256).sort()) &&
+      result.official_generation === "BLOCKED" && result.statutory_mapping_approved === false &&
+      result.regulator_accepted === false && result.signatory_authority_verified === false &&
+      result.issuer_authenticated === false, mismatch);
+    const canonical = Object.fromEntries(Object.keys(result).sort().filter(k => k !== "comparison_sha256")
+      .map(k => [k, result[k]]));
+    const actual = await fingerprint(new TextEncoder().encode(JSON.stringify(canonical)));
+    if (!current()) return;
+    valid(actual === result.comparison_sha256, mismatch);
+    text("headerMatch", formNames.get(result.kind) + " · звіт № " + report + " за " + result.reporting_month +
+      ". Дата заповнення " + result.filing_date + ". Заголовок і реквізити підписантів збігаються з витягом.");
+    text("headerProof", actual);
+    show("headerResult", true);
+    notice("");
   });
   for (const id of ["packet", "xml"]) act(id, async () => {
     const reply = await api(base() + (id === "xml" ? "/internal.xml" : "/packet"), null, true);

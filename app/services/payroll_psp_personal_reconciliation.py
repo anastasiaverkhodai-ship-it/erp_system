@@ -7,7 +7,7 @@ company financial records. Do not select only some of the available receipts.
 """
 from collections import Counter
 from decimal import Decimal as D
-from unicodedata import normalize
+from unicodedata import category, normalize
 
 from sqlalchemy import select, text
 
@@ -29,8 +29,11 @@ from app.services.payroll_tax_remittance_service import ROLES, recognized_tax, r
 
 
 def _reference(value):
-    # A conservative duplicate detector, never a rule for matching declarations.
-    return ''.join(normalize('NFKC', value).casefold().split())
+    # Only for collision detection. Keep the source, fingerprint and exact declaration
+    # match intact. Strip formatting before composition (e.g. a zero-width space
+    # between a letter and its combining mark must not hide a second use).
+    visible = ''.join(ch for ch in (value or '') if category(ch) != 'Cf')
+    return ''.join(normalize('NFKC', visible).casefold().split())
 
 
 async def _annual(db, case, events, state, as_of):
@@ -71,7 +74,8 @@ async def _receipts(db, case, annual, as_of):
     ).join(Document, (Document.company_id == Evidence.company_id) & (Document.id == Evidence.document_id))
       .where(Evidence.company_id == case.company_id, Evidence.kind == 'personal_repayment',
              Document.received_on <= as_of).order_by(Evidence.id))).all()
-    references = Counter(_reference(row[2]) for row in records if row[2])
+    # Missing identifiers are errors only for the case under review.
+    references = Counter(key for row in records if (key := _reference(row[2])))
     documents = Counter(tuple(row[3:]) for row in records)
     receipts = []
     used = set()
@@ -92,7 +96,9 @@ async def _receipts(db, case, annual, as_of):
         if facts.principal + facts.penalty <= 0:
             raise RecoveryError('A positive actual taxpayer payment is required')
         ref = _reference(facts.actual_budget_payment_reference)
-        if not ref or ref == _reference(annual.declaration_reference):
+        if not ref:
+            raise RecoveryError('A nonempty actual payment reference is required')
+        if ref == _reference(annual.declaration_reference):
             raise RecoveryError('A declaration number cannot replace the actual payment reference')
         if references[ref] != 1 or documents[tuple(row[3:])] != 1:
             raise RecoveryError('Duplicate personal transaction or document requires separate attribution')

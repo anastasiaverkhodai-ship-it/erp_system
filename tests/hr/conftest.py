@@ -27,7 +27,11 @@ def empty_migration_database(monkeypatch):
         r'erp_r3_copy_[0-9a-f]{16}',
         parent.database or '',
     )
-    assert parent.host in ('localhost', '127.0.0.1', '::1')
+    if "host" in parent.query:
+        from payroll_migrated_evidence_fixtures import require_private_socket
+        directory = require_private_socket(parent, make_url(os.environ["ERP_TEST_OBSERVER_DATABASE_URL"]))
+    else:
+        assert parent.host in ('localhost', '127.0.0.1', '::1')
     assert parent.username == 'erp_user'
     assert os.environ.get('USER') == 'anastasia'
 
@@ -59,6 +63,12 @@ def empty_migration_database(monkeypatch):
         )
         try:
             async with engine.connect() as connection:
+                if "host" in parent.query:
+                    assert await connection.scalar(text("SHOW data_directory")) == str(directory / "pg")
+                    assert await connection.scalar(text("SHOW listen_addresses")) == ""
+                    assert await connection.scalar(text("SELECT inet_server_addr() IS NULL"))
+                    assert await connection.scalar(text("SELECT session_user")) == "anastasia"
+                    assert await connection.scalar(text("SELECT current_database()")) == "postgres"
                 await connection.execute(text(command))
         finally:
             await engine.dispose()
@@ -71,6 +81,8 @@ def empty_migration_database(monkeypatch):
         ))
         created = True
 
+        if "host" in parent.query:
+            monkeypatch.setenv("PGDATABASE", name)
         monkeypatch.setenv('DATABASE_URL', application_target)
         monkeypatch.setattr(
             settings,

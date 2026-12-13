@@ -121,8 +121,12 @@ async def test_calendar_contract_migration_roundtrip_preserves_review():
     owner=make_url(os.environ['ERP_TEST_OBSERVER_DATABASE_URL'])
     assert re.fullmatch(r'erp_r3_copy_[0-9a-f]{16}',runtime.database or '')
     assert owner.database==runtime.database and owner.username=='anastasia'
-    assert runtime.host in ('localhost','127.0.0.1','::1')
-    assert owner.host in (None,'localhost','127.0.0.1','::1')
+    if "host" in runtime.query:
+        from payroll_migrated_evidence_fixtures import require_private_socket
+        require_private_socket(runtime, owner)
+    else:
+        assert runtime.host in ('localhost','127.0.0.1','::1')
+        assert owner.host in (None,'localhost','127.0.0.1','::1')
     engine=create_async_engine(owner,poolclass=NullPool)
     mod=migration()
     async def change(conn,operation):

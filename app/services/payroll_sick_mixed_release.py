@@ -12,7 +12,7 @@ from decimal import Decimal as D, ROUND_HALF_UP
 from sqlalchemy import select
 
 from app.models.employment_contract import EmploymentContract
-from app.models.payroll import PayrollCalculationLine
+from app.models.payroll import PayrollCalculation, PayrollCalculationLine, PayrollPeriod
 from app.models.payroll_insurance_evidence import PayrollInsuranceEvidence
 from app.models.payroll_sick_leave import PayrollSickLeaveCalculation
 from app.schemas.payroll_external_insurance_evidence import ExternalInsuranceEvidence
@@ -114,7 +114,6 @@ async def require_releasable_sick_source(db, source, *, sources=None):
     if contract.employment_kind == 'primary':
         if 'external_employment' in stored or 'internal_salary_basis' in stored:
             raise ValueError('Replacement employment kind changed after assessment')
-        return
     if sources is None:
         sources = await list_sick_leave_calculation_sources(
             db, company_id=co, sick_leave_calculation_id=source.id)
@@ -143,8 +142,10 @@ async def require_releasable_sick_source(db, source, *, sources=None):
             observations = [(date.fromisoformat(m['month']), D(m['observed_actual_earnings']))
                             for m in proof['actual_months']]
             _check_bound(D(proof['nominal_monthly_total']), ref, observations)
-        else:
+        elif contract.employment_kind != 'primary':
             raise ValueError('Unverified employment kind for replacement release')
+        from app.services.payroll_sick_joint_control import require_joint_replacement_schedule
+        await require_joint_replacement_schedule(db, source, evidence, basis)
     except (PayrollSickLeaveDerivationError, TypeError, KeyError, AttributeError, ArithmeticError) as exc:
         raise ValueError('Missing or inconsistent mixed replacement evidence') from exc
 
@@ -152,15 +153,25 @@ async def require_releasable_sick_source(db, source, *, sources=None):
 async def require_releasable_sick_payment(db, company_id, calculation_id, error_type):
     if calculation_id is None:
         return
-    sources = (await db.scalars(select(PayrollSickLeaveCalculation).join(PayrollCalculationLine,
+    from app.services.payroll_sick_accounting_service import sick_funding_for_calculation
+    replacement = await db.scalar(select(PayrollSickLeaveCalculation.id).join(PayrollCalculationLine,
         (PayrollCalculationLine.source_sick_leave_calculation_id == PayrollSickLeaveCalculation.id)
         & (PayrollCalculationLine.company_id == PayrollSickLeaveCalculation.company_id))
         .where(PayrollCalculationLine.company_id == company_id,
                PayrollCalculationLine.payroll_calculation_id == calculation_id,
                PayrollCalculationLine.line_type == 'sick_pay',
-               PayrollSickLeaveCalculation.rule_version == FIRST_DAY_VERSION))).all()
-    for source in sources:
-        try:
-            await require_releasable_sick_source(db, source)
-        except ValueError as exc:
-            raise error_type(str(exc)) from exc
+               PayrollSickLeaveCalculation.rule_version == FIRST_DAY_VERSION).limit(1))
+    if replacement is None:
+        return
+    pair = (await db.execute(select(PayrollCalculation, PayrollPeriod)
+        .join(PayrollPeriod, (PayrollPeriod.id == PayrollCalculation.payroll_period_id)
+              & (PayrollPeriod.company_id == PayrollCalculation.company_id))
+        .where(PayrollCalculation.id == calculation_id,
+               PayrollCalculation.company_id == company_id))).one_or_none()
+    if pair is None:
+        raise error_type('Missing payroll period for replacement payment')
+    try:
+        await sick_funding_for_calculation(db, company_id=company_id, calculation=pair[0],
+                                           period=pair[1], new_commitment=True)
+    except ValueError as exc:
+        raise error_type(str(exc)) from exc
