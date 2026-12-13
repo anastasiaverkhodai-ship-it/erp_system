@@ -1,0 +1,215 @@
+{
+  "as_of": "2026-12-13",
+  "scope": "LEGAL_ENTITY_4DF_PRE_2021_CORRECTION_ONLY",
+  "reviewer": null,
+  "approved": false,
+  "official_generation": "BLOCKED",
+  "documents": [
+    {
+      "path": "docs/normative_evidence/2026_12_13_completion/legacy_4df/pfu_2021.html.gz",
+      "sha256": "ca286d1775d5d56d45551ba38c3b0fd58db4f1538bed0d2b4d66b228d5e7389d",
+      "bytes": 21055,
+      "url": "https://www.pfu.gov.ua/km/355249-do-uvagy-strahuvalnykiv/",
+      "original_sha256": "2882dc10b026ca40038a3df58efe2c92acf5658ed8435896224eae3808876545",
+      "original_bytes": 108057,
+      "published": "2021-04-08",
+      "retrieved_utc": "2026-12-13T14:25:27.528870+00:00",
+      "encoding": "gzip",
+      "status": 200,
+      "role": "OFFICIAL_EXPLANATION"
+    },
+    {
+      "path": "docs/normative_evidence/2026_12_13_completion/legacy_4df/pfu_2025.html.gz",
+      "sha256": "9c5bc1774271f5323398d4edef3e4d34413b786e3486f5a674c0079c1de715cb",
+      "bytes": 19084,
+      "url": "https://www.pfu.gov.ua/od/303617-minfin-zatverdyv-novu-formu-ob-yednanoyi-zvitnosti-z-pdfo-ta-yesv/",
+      "original_sha256": "d284bb15b062d5a73fb4d49e9ec4069dc61c451e2e8f84909fcb57dc690e8a41",
+      "original_bytes": 86985,
+      "published": "2025-02-06",
+      "retrieved_utc": "2026-12-13T14:25:29.420972+00:00",
+      "encoding": "gzip",
+      "status": 200,
+      "role": "OFFICIAL_EXPLANATION"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order4_20250101_print.html",
+      "sha256": "1dea33a57b774f0dc6a1c1396b6834ec7f6021153df015b76236f3e10336802d",
+      "bytes": 987576,
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20250101/print",
+      "retrieved_utc": "2026-11-28T11:42:03.569135+00:00",
+      "edition": "2024-10-25",
+      "anchors": [
+        "n653"
+      ],
+      "index": {
+        "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order4_20250101_print.paragraphs.json",
+        "sha256": "898f19159b4738412958a51b6e80e1db7b1237e9edb8f4c5d3328ee4cbbb43df",
+        "bytes": 679338
+      },
+      "role": "RETAINED_STATUTORY_SOURCE"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order4_20260101_print.html",
+      "sha256": "0388988afedf9f82d08a1799935c8873549e7e3a93876b7a34e287a78c2b1762",
+      "bytes": 280326,
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20260101/print",
+      "retrieved_utc": "2026-11-28T11:42:05.188729+00:00",
+      "edition": "2025-02-06",
+      "anchors": [
+        "n1441"
+      ],
+      "index": {
+        "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order4_20260101_print.paragraphs.json",
+        "sha256": "3c9e86a00a9717d6aff30c57cc18aa9e623360c1adb5f0a71ca7ba6c4b4f5e00",
+        "bytes": 257583
+      },
+      "role": "RETAINED_STATUTORY_SOURCE"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order4_dated_print.html",
+      "sha256": "744f1fb5c908f87aebdfedeb570f7a674373d697632118710eff793209955a9f",
+      "bytes": 358367,
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20260717/print",
+      "retrieved_utc": "2026-11-28T11:42:00.313105+00:00",
+      "edition": "2026-07-17",
+      "anchors": [
+        "n9",
+        "n17",
+        "n1899",
+        "n1900",
+        "n1917",
+        "n1923",
+        "n1925",
+        "n1927",
+        "n1930",
+        "n1931",
+        "n1966",
+        "n1975"
+      ],
+      "index": {
+        "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order4_dated_print.paragraphs.json",
+        "sha256": "3e977f53555e621705d8443c208d59b2df260f4d8632a0a1922abad861370b11",
+        "bytes": 332952
+      },
+      "role": "RETAINED_STATUTORY_SOURCE"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order243_print.html",
+      "sha256": "320ba3b67fe8512cb0dc93658b3ab5e7b404e43204e7b58537621be83a0bc1bd",
+      "bytes": 350858,
+      "url": "https://zakon.rada.gov.ua/laws/show/z0751-26/print",
+      "retrieved_utc": "2026-11-28T11:42:00.312844+00:00",
+      "edition": "2026-07-17",
+      "anchors": [
+        "n25",
+        "n555"
+      ],
+      "index": {
+        "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order243_print.paragraphs.json",
+        "sha256": "25987520138965ecc194f6ae859819a45e2f61427124709902cf970a2775e9d5",
+        "bytes": 333527
+      },
+      "role": "RETAINED_STATUTORY_SOURCE"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/order284_rada.html",
+      "sha256": "8dc7f930b42c6537e7f8aba2bcc2eb903c36bc1d3a3671d9725ee8312f1baf8e",
+      "bytes": 79440,
+      "url": "https://zakon.rada.gov.ua/laws/show/z0780-26",
+      "retrieved_utc": "2026-11-28T11:39:30.201180+00:00",
+      "anchors": [
+        "n4"
+      ],
+      "index": {
+        "path": "docs/normative_evidence/2026_11_28_completion/official_sources/order284_rada.paragraphs.json",
+        "sha256": "d93097c200ba809ad2e8a725619af3eed036d0011fc51d0f757462c1f974e2bc",
+        "bytes": 20036
+      },
+      "role": "RETAINED_STATUTORY_SOURCE"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/tax_code_print.html",
+      "sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+      "bytes": 9495660,
+      "url": "https://zakon.rada.gov.ua/laws/show/2755-17/print",
+      "retrieved_utc": "2026-11-28T11:42:00.313237+00:00",
+      "anchors": [
+        "n1259",
+        "n2288"
+      ],
+      "index": {
+        "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/tax_code_print.paragraphs.json",
+        "sha256": "2f8e24dbd4a18f6c693dc85cbc509e9309796ea9ace655143c311c603ae2f3dc",
+        "bytes": 8153769
+      },
+      "role": "RETAINED_STATUTORY_SOURCE"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_13/forms/4df.xlsx",
+      "sha256": "776a04a466143ef34c5e07dd37a7cdf19d6f3c994ad826b0b9b55cf04aee36ca",
+      "bytes": 43599,
+      "url": "https://mof.gov.ua/storage/files/1_1_5_%20%20%D0%AE%D0%9E_4%D0%94%D0%A4_%D0%9C%D0%A4%D0%A3(1).xlsx",
+      "retrieved_on": "2026-11-13",
+      "role": "MOF_FORM",
+      "verified_cells": [
+        "F34",
+        "F35",
+        "C61",
+        "C62"
+      ],
+      "index": {
+        "path": "docs/normative_evidence/2026_11_13/forms/4df_cells.json",
+        "sha256": "62f1c0c45fb065c38c77fe24342669334bc0170e2c90aaf99b63837611633c5c",
+        "bytes": 19605
+      }
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_13/forms/j0500111.arj",
+      "sha256": "5eb42c6cf2f8f84c122c7ee2c471ebd06c9916db9c425f43b0b0b451ba45316f",
+      "bytes": 881813,
+      "url": "https://tax.gov.ua/data/material/000/357/453385/j0500111.arj",
+      "retrieved_on": "2026-11-13",
+      "role": "DPS_FORM_ARCHIVE",
+      "signature_verified": false,
+      "members": [
+        {
+          "path": "docs/normative_evidence/2026_11_13/forms/J0510411.pdf",
+          "sha256": "2088a7ebb08f4e09510d391c703920420f004ede4d8f9af1256d4f1023a3d776",
+          "bytes": 117009
+        },
+        {
+          "path": "app/data/payroll_forms/2026_11/J0510411.xsd",
+          "sha256": "fd4c7305bfd1fe1e5f5848f84be17a9bbb93d677c2f287b44133f30b28adcf27",
+          "bytes": 14249
+        }
+      ]
+    }
+  ],
+  "supplementary_inputs": [
+    {
+      "path": "app/data/payroll_forms/2026_11/field_contract.json",
+      "sha256": "0bdd53a23de2ee0837c64cfe9400427b844fe20097510031cfa9c75ef1ac7faa",
+      "bytes": 51510
+    },
+    {
+      "path": "app/data/payroll_forms/2026_11/common_types.xsd",
+      "sha256": "f53226747bda74c793f2fd9e9b55d55e5073219f866b2cd29c10e60ba340fef1",
+      "bytes": 126531
+    },
+    {
+      "path": "docs/normative_evidence/2026_12_13_completion/field_checks/fields.csv",
+      "sha256": "e626b8604388f52156bffb5c66879c22c4b3d99bcfd3b6d14ff78a65ea668149",
+      "bytes": 56932
+    },
+    {
+      "path": "docs/normative_evidence/2026_12_13_completion/legacy_4df/web_notes.json",
+      "sha256": "b41d038eeee215d9d843abe9a632d96895924208cf2e0fac437a37fdcb930705",
+      "bytes": 3999
+    },
+    {
+      "path": "docs/normative_evidence/2026_12_13_completion/legacy_4df/fields.csv",
+      "sha256": "94179e3a6feefd77ae0a5cb1025535c7440d2e1c4ea7bb8d324fd2dff6221e01",
+      "bytes": 10545
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "as_of": "2026-12-13",
+  "baseline": "ca411b5f439ea9bf17d6d0c29ae49676d7e90ac0",
+  "form_edition": "J0510111, J0510511, J0510611",
+  "effective_from": "2026-07-17",
+  "first_original_reporting_month": "2026-07",
+  "test_month": "2026-09",
+  "scope": "LEGAL_ENTITY_PRIVATE_EMPLOYMENT_CANDIDATES_ONLY",
+  "official_generation": "BLOCKED",
+  "independent_approvals": 0,
+  "retained_verified_artifacts": [
+    {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/order284_rada.html",
+      "source": "https://zakon.rada.gov.ua/laws/show/z0780-26",
+      "retrieved": "2026-11-28T11:39:30.201180+00:00",
+      "sha256": "8dc7f930b42c6537e7f8aba2bcc2eb903c36bc1d3a3671d9725ee8312f1baf8e"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/order4_print.html",
+      "source": "https://zakon.rada.gov.ua/laws/show/z0111-15/print",
+      "retrieved": "2026-11-28T11:39:30.468562+00:00",
+      "sha256": "89f6b9ce5db9c52751c4a47cff7b609735abe4201eabfc35989e1d05f88c1229"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_sources/pfu_effective.html",
+      "source": "https://www.pfu.gov.ua/kr/438643-pro-zminy-do-poryadku-podannya-ob-yednanoyi-zvitnosti-z-yesv-ta-pdfo/",
+      "retrieved": "2026-11-28T11:39:32.426722+00:00",
+      "sha256": "bfeb187885b3dc81ae0fd6f2c6fa5f8694728f044de0999984cc35d3b02a5910"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order243_print.html",
+      "source": "https://zakon.rada.gov.ua/laws/show/z0751-26/print",
+      "retrieved": "2026-11-28T11:42:00.312844+00:00",
+      "sha256": "320ba3b67fe8512cb0dc93658b3ab5e7b404e43204e7b58537621be83a0bc1bd"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/order4_dated_print.html",
+      "source": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20260717/print",
+      "retrieved": "2026-11-28T11:42:00.313105+00:00",
+      "sha256": "744f1fb5c908f87aebdfedeb570f7a674373d697632118710eff793209955a9f"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_28_completion/official_alternatives/usc_law_print.html",
+      "source": "https://zakon.rada.gov.ua/laws/show/2464-17/print",
+      "retrieved": "2026-11-28T11:42:00.318227+00:00",
+      "sha256": "1e7af76ec704213149a7b77bc9bc26095bb21c2d2c39a8defaa84e215e90902b"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_13/forms/d1.xlsx",
+      "source": "https://mof.gov.ua/storage/files/1_1_2_%20%D0%AE%D0%9E_%D0%941%20%D0%9C%D0%A4%D0%A3(1).xlsx",
+      "retrieved": "2026-11-13",
+      "sha256": "4e28ed28ef08ba02ccb61c055ac7e7f07b828b3bb91767f7d852082f47bb596c"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_13/forms/d5.xlsx",
+      "source": "https://mof.gov.ua/storage/files/1_1_6_%20%D0%AE%D0%9E_%D0%945_%D0%9C%D0%A4%D0%A3(1).xlsx",
+      "retrieved": "2026-11-13",
+      "sha256": "4beac22fe3c5da87483c142486883f3ad20c10562b88c0c0aaa81925e8ef04d7"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_13/forms/d6.xlsx",
+      "source": "https://mof.gov.ua/storage/files/1_1_7_%20%D0%AE%D0%9E_%D0%946_%D0%9C%D0%A4%D0%A3(1).xlsx",
+      "retrieved": "2026-11-13",
+      "sha256": "473208f89f4458c0252617489daea0deb79eb5a6e33655a5111c87e7bd74faaf"
+    },
+    {
+      "path": "app/data/payroll_forms/2026_11/J0510111.xsd",
+      "source": "https://tax.gov.ua/data/material/000/357/453385/j0500111.arj",
+      "source_archive_sha256": "5eb42c6cf2f8f84c122c7ee2c471ebd06c9916db9c425f43b0b0b451ba45316f",
+      "retrieved": "2026-11-13",
+      "sha256": "567d002432ea80527f62c488861a7bfc6901fbd177e01f080fb0b83bbd3f3aec"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_13/forms/J0510111.pdf",
+      "source": "https://tax.gov.ua/data/material/000/357/453385/j0500111.arj",
+      "source_archive_sha256": "5eb42c6cf2f8f84c122c7ee2c471ebd06c9916db9c425f43b0b0b451ba45316f",
+      "retrieved": "2026-11-13",
+      "sha256": "bb993691e510516aac289f28c2c24cf02b9e7936c1cbac47cb64c2254d5084c7"
+    },
+    {
+      "path": "app/data/payroll_forms/2026_11/J0510511.xsd",
+      "source": "https://tax.gov.ua/data/material/000/357/453385/j0500111.arj",
+      "source_archive_sha256": "5eb42c6cf2f8f84c122c7ee2c471ebd06c9916db9c425f43b0b0b451ba45316f",
+      "retrieved": "2026-11-13",
+      "sha256": "8e624643d369d75d44d7b64c95a0771a0e2cd40be0c3d36e4744937bf7e18400"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_13/forms/J0510511.pdf",
+      "source": "https://tax.gov.ua/data/material/000/357/453385/j0500111.arj",
+      "source_archive_sha256": "5eb42c6cf2f8f84c122c7ee2c471ebd06c9916db9c425f43b0b0b451ba45316f",
+      "retrieved": "2026-11-13",
+      "sha256": "327b319820bd9b8064ec7a29a9b1f17bc62c5b7e436d9e264a22127635cbcb36"
+    },
+    {
+      "path": "app/data/payroll_forms/2026_11/J0510611.xsd",
+      "source": "https://tax.gov.ua/data/material/000/357/453385/j0500111.arj",
+      "source_archive_sha256": "5eb42c6cf2f8f84c122c7ee2c471ebd06c9916db9c425f43b0b0b451ba45316f",
+      "retrieved": "2026-11-13",
+      "sha256": "a37449eda57ca8a69d5740f521e820b7e652e7268323c321f61fb0595fab48f3"
+    },
+    {
+      "path": "docs/normative_evidence/2026_11_13/forms/J0510611.pdf",
+      "source": "https://tax.gov.ua/data/material/000/357/453385/j0500111.arj",
+      "source_archive_sha256": "5eb42c6cf2f8f84c122c7ee2c471ebd06c9916db9c425f43b0b0b451ba45316f",
+      "retrieved": "2026-11-13",
+      "sha256": "f8353f09f7ee9b93f97b413335b7a85f156910c4c6171ad62b2556ff9758abed"
+    }
+  ],
+  "local_sha256": {
+    "docs/normative_evidence/2026_12_13_completion/field_checks/fields.json": "ddb99a03a174591e67ec99b48d512ece994be5c64e14204b8b61add13b8c3e51",
+    "docs/normative_evidence/2026_12_08_completion/field_mapping_candidates/field_candidates.json": "613910ee9247499465c82f889aeecab19334f726611ed9c4c33c8c7af024d2e4",
+    "docs/normative_evidence/2026_11_28_completion/official_sources/order4_print.paragraphs.json": "210ba129a15875fb0662032ce820df4e3da260c7428212f984c6c06968821fd7",
+    "docs/normative_evidence/2026_11_28_completion/official_alternatives/usc_law_print.paragraphs.json": "42d0557c42002c4b35236ab40f19af549fcd08548bc56aebad118af574642d87",
+    "docs/normative_evidence/2026_11_13/forms/d1_cells.json": "c9a9b2767154ef26c17bd96e16814448b07ff12ee0294bee120fa10d9c2db33c",
+    "docs/normative_evidence/2026_11_13/forms/d5_cells.json": "54c8ac9a81cbb59a9c4f3485deb2617c3a8cdc22577f5a9728cd4022ac5a6c02",
+    "docs/normative_evidence/2026_11_13/forms/d6_cells.json": "7c88d9e3f12ee2d516ed940a5beeb384e0f15f5ab20a622c640802c35f32b4f4"
+  },
+  "candidate_sha256": {
+    "app/services/payroll_regulatory_draft_replacement.py": "ceb8be8294869c636565790de6b4aa05dbf532975277d6b8adbc121445250800",
+    "tests/hr/test_payroll_regulatory_conditional_draft_postgresql.py": "c79f8728b12e994fcbca2f9f21384a9f43e60bf1beabf62079ec96d8dfc87a7a",
+    "tests/hr/test_payroll_regulatory_conditional_personnel_postgresql.py": "bbb92081f537fe9b8ff688929a9aaee2733e747c27530d8de37834710ce9a4aa",
+    "tests/hr/test_payroll_regulatory_draft_replacement_postgresql.py": "0b6c7948023f95b9d555e658f21d7fc96e0a57c3ea2060c5b6a082546f40cf87",
+    "docs/normative_evidence/2026_12_13_completion/conditional_fields/conditional_fields.csv": "4b2162eee55811ca8ee179b212c4398c5bebd457feadf0a34f3952c42426dfad"
+  },
+  "checked_via_web_no_original_bytes": [
+    {
+      "url": "https://zp.tax.gov.ua/media-ark/news-ark/1034118.html",
+      "published_on": "2026-07-27",
+      "finding": "ДПС. Перший місяць застосування нової форми для податкових агентів — юридичних осіб за наказом № 243 — липень 2026 року.",
+      "sha256": null
+    },
+    {
+      "url": "https://zp.tax.gov.ua/media-ark/news-ark/1053958.html",
+      "published_on": "2026-09-28",
+      "finding": "ДПС. Виправлення реквізитів після кінцевої дати відрізняється від виправлення суми ЄСВ. Зміни сум в уточнюючому потребують типів 2 і 3.",
+      "sha256": null
+    },
+    {
+      "url": "https://tr.tax.gov.ua/media-ark/news-ark/1039520.html",
+      "published_on": "2026-08-12",
+      "finding": "ДПС. Графа 19 Д1 та рядки 4.2 і 6.2 залишаються релевантними для коригувань раніше утриманих внесків.",
+      "direct_download_http_status": 403,
+      "sha256": null
+    },
+    {
+      "url": "https://tax.gov.ua/zakonodavstvo/ediniy-vnesok-na-zagalnoobovyazkove-/listi/66715.html",
+      "letter_date": "2016-02-10",
+      "finding": "Спільний лист ДФС та ПФУ № 4465/7/99-99-17-03-01-17. Утримання ЄСВ з доходу застрахованої особи скасовано зі звітного січня 2016 року. Лист пояснює історичну зміну, а не поточну форму.",
+      "direct_download_http_status": 403,
+      "sha256": null
+    }
+  ],
+  "unavailable_current_source": {
+    "url": "https://zakon.rada.gov.ua/laws/file/text/138/f438431n2134.docx",
+    "link_in_retained_html": "order4_print.html#n113",
+    "edition_anchor": "n676",
+    "direct_download_http_status": 405,
+    "sha256": null,
+    "issue": "Не отримано повної таблиці чинних кодів категорій застрахованої особи. Тестові коди не погоджені."
+  }
+}

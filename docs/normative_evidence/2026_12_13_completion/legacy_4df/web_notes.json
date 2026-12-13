@@ -1,0 +1,71 @@
+{
+  "kind": "ERP_REVIEW_NOTES_NO_OFFICIAL_BYTES",
+  "checked_on": "2026-12-13",
+  "documents": [
+    {
+      "url": "https://tax.gov.ua/zakonodavstvo/podatkove-zakonodavstvo/nakazi/63685.html",
+      "authority": "ДПС України",
+      "published": "2015-04-29",
+      "reference": "Наказ Мінфіну № 4 від 13.01.2015 у первісній редакції, пункти 1, 2 і 6. Прийнято форму № 1ДФ. Дата набрання чинності 01.04.2015. Перший розрахунок за I квартал 2015 року.",
+      "evidence": "official_publication_retrieved_as_web_text",
+      "http_file": 403
+    },
+    {
+      "url": "https://zir.tax.gov.ua/main/bz/view/?id=31502&src=ques",
+      "authority": "ДПС України, ЗІР",
+      "valid_until_exclusive": "2019-01-01",
+      "reference": "Архівний приклад за І квартал 2015 року. Однакові номери граф 4а і 4 у двох розділах 1ДФ мають різне значення. У розділі I стоїть ПДФО 1 735,20 грн. У розділі II відповідне значення ВЗ 180,00 грн. Звідси не випливає ПДФО для рядка ВЗ у розділі II. Лише історичне свідчення, не чинна консультація.",
+      "evidence": "archived_example_retrieved_as_web_text",
+      "http_file": 403
+    },
+    {
+      "url": "https://zak.tax.gov.ua/media-ark/news-ark/1054572.html",
+      "authority": "ГУ ДПС у Закарпатській області",
+      "published": "2026-09-29",
+      "reference": "Статті 50, 102 ПКУ. На дату подання уточнення потрібна чинна форма. Для юридичних осіб нова регулярна звітність за липень із 01.08.2026. Коригування поданої та прийнятої звітності до 2021 року належить до останнього місяця кварталу. У розділі I пропускаються графи 5а і 5. У розділі II потрібна повна заміна помилкового рядка.",
+      "evidence": "official_explanation_retrieved_as_web_text",
+      "http_file": 403
+    },
+    {
+      "url": "https://cv.tax.gov.ua/media-ark/news-ark/print-450353.html",
+      "authority": "ГУ ДПС у Чернівецькій області",
+      "published": "2021-01-28",
+      "reference": "Зміна форми за наказом № 773 від 15.12.2020. Чинність із 01.01.2021. Перша звітність за новою формою за I квартал 2021 року.",
+      "evidence": "official_explanation_retrieved_as_web_text"
+    },
+    {
+      "url": "https://zp.tax.gov.ua/media-ark/news-ark/462253.html",
+      "authority": "ГУ ДПС у Запорізькій області",
+      "published": "2021-04-08",
+      "reference": "У формі звітності за I квартал 2021 року запроваджено додаток 4ДФ. Для кожного кварталу показники розкривають за місяцями.",
+      "evidence": "official_explanation_retrieved_as_web_text"
+    }
+  ],
+  "missing_archives": [
+    {
+      "url": "https://tax.gov.ua/data/normativ/000/001/63685/Forma.xlsx",
+      "status": 403,
+      "sha256": null
+    },
+    {
+      "url": "https://tax.gov.ua/data/normativ/000/001/63685/Poryadok.docx",
+      "status": 403,
+      "sha256": null
+    },
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20150401/print",
+      "status": 405,
+      "sha256": null
+    },
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/z0111-15/ed20201231/print",
+      "status": 405,
+      "sha256": null
+    },
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/z1304-20/print",
+      "status": 405,
+      "sha256": null
+    }
+  ]
+}

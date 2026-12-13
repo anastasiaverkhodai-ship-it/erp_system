@@ -1,0 +1,393 @@
+{
+  "latest_observed": {
+    "PASS": 18,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "raw": {
+    "PASS": 18,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "runs": [
+    {
+      "label": "personnel_01",
+      "summary": "38a89d9306f5fab148cdd1390b129d0c91013b5641b60f6213a8bbe9c6f12317",
+      "junit": "ad6adb61caef5448e5ecc47c4cbe97b974ec8692fec4635445bebc24052f7ef8",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "160931d367e63442fbc117cec7950614fc116c3c4cf2287a9527fc7184afb357",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_regulatory_conditional_personnel_postgresql::test_d5_documented_internal_secondary_end",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_conditional_personnel_postgresql::test_d6_documented_minutes_and_identity[15.5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_conditional_personnel_postgresql::test_d6_documented_minutes_and_identity[15.001]",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "headers_01",
+      "summary": "d6cc036243943ec6055346754d775d0c57ad9eff084a5311c1ba978bfe38a684",
+      "junit": "605ec61da1a7feb436481c43b2d2d8bf2ea30aea2dd15ff4dda9bb32b3700c7b",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "e232d35913a967f0ec4f76c86020fa135abbf1445f11c4025fde35a90ae41bb1",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_regulatory_conditional_draft_postgresql::test_d1_separate_income_days_minimum_and_special_service",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_conditional_draft_postgresql::test_d5_civil_contract_declaration",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "replace_01",
+      "summary": "18d4d3e106c3d0f99f396a5f7b479c8ee6f6f131052c0582464e37cfadb2f337",
+      "junit": "ada9336379e12515841e3c96fd806c0218ba9bfb97d1c2a158914d324c9ab563",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 10,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "ddbae1421db276ba7cd7288371fc58ceffc5bfcb706382283f15083b25f2f2d0",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_regulatory_draft_replacement_postgresql::test_exact_row_pair_and_conditional_header[new-d1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_draft_replacement_postgresql::test_exact_row_pair_and_conditional_header[new-d5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_draft_replacement_postgresql::test_exact_row_pair_and_conditional_header[new-d6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_draft_replacement_postgresql::test_exact_row_pair_and_conditional_header[correction-d1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_draft_replacement_postgresql::test_exact_row_pair_and_conditional_header[correction-d5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_draft_replacement_postgresql::test_exact_row_pair_and_conditional_header[correction-d6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_draft_replacement_postgresql::test_exact_row_pair_and_conditional_header[successor-d1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_draft_replacement_postgresql::test_exact_row_pair_and_conditional_header[successor-d5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_draft_replacement_postgresql::test_exact_row_pair_and_conditional_header[successor-d6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_draft_replacement_postgresql::test_d1_deadline_and_signed_change",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "legacy_01",
+      "summary": "e25efc420d865ba2f6a5fe095c705bc0d029da25b18ea85cb4c701b4927e3a4d",
+      "junit": "b2b1d87989b3779227e4011e5520748429576e2a0fe4e643df7767ef80226a19",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "d99b8827a001560b6f7cce77ae0cf76ef1e9cfdd6b0080a945a97cc0cc35dbbd",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_regulatory_legacy_4df_postgresql::test_twelve_dated_levy_cells_and_resealed_replacements",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_legacy_4df_postgresql::test_quarter_edges_and_absent_pit_not_replaced_with_levy_or_zero",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_regulatory_legacy_4df_postgresql::test_missing_or_contradictory_legacy_evidence_never_generates_a_report",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "categories": {
+    "PRESERVED_VALUE": 159,
+    "DRAFT_REPLACEMENT": 12,
+    "DRAFT_DECLARATION": 10,
+    "OUTSIDE_CURRENT_PRIVATE_PAYROLL": 3,
+    "HISTORICAL_4DF": 12,
+    "NATIVE_PERSONNEL": 9
+  },
+  "files_sha256": {
+    "tests/hr/test_payroll_regulatory_conditional_personnel_postgresql.py": "bbb92081f537fe9b8ff688929a9aaee2733e747c27530d8de37834710ce9a4aa",
+    "tests/hr/test_payroll_regulatory_conditional_draft_postgresql.py": "c79f8728b12e994fcbca2f9f21384a9f43e60bf1beabf62079ec96d8dfc87a7a",
+    "tests/hr/test_payroll_regulatory_draft_replacement_postgresql.py": "0b6c7948023f95b9d555e658f21d7fc96e0a57c3ea2060c5b6a082546f40cf87",
+    "app/services/payroll_regulatory_draft_replacement.py": "ceb8be8294869c636565790de6b4aa05dbf532975277d6b8adbc121445250800",
+    "tests/hr/test_payroll_regulatory_legacy_4df_postgresql.py": "b6cdc9b9877e862f99ed3b970a8f6ed15bafe1da518b4f1606a613b377269abc",
+    "app/services/payroll_regulatory_legacy_4df.py": "92d4a5f4fcac484994297bd054971c4503284444d750772d59db2beff65ff8e7"
+  },
+  "matrix_sha256": "397862ccffdcee1a21eb17c4f5ea2f7c149a153254241f4deb0ad6304d2c473c",
+  "accepted_fields": 0,
+  "unresolved_r12h": 7,
+  "official_generation": "BLOCKED",
+  "unsigned_manifest_sha256": "64196225c47cd617465ee23f764a761727c2c5922c0cccf99eabf3d4234b8893",
+  "related_evidence": {
+    "docs/normative_evidence/2026_12_13_completion/conditional_fields/README.md": "f5f816b3767a16fa7ac39fc9d9e302c6a2037913c1be32aba2bbaa5f9cd1fb6d",
+    "docs/normative_evidence/2026_12_13_completion/conditional_fields/conditional_fields.csv": "4b2162eee55811ca8ee179b212c4398c5bebd457feadf0a34f3952c42426dfad",
+    "docs/normative_evidence/2026_12_13_completion/conditional_fields/source_manifest.json": "fc722ab50995f56e6edd225cbfd5060b424c5cd7120d13e663a93d401d00e85f",
+    "docs/normative_evidence/2026_12_13_completion/field_checks/README.md": "01af1af041e4e74f835a8a02666d5b172dddb47e2e8d1502d126d2b74ecb1377",
+    "docs/normative_evidence/2026_12_13_completion/field_checks/candidate_files.json": "a6bbb5e0f0ff530af3a1b55adbe361aec26a0c7d409f6dfeef892a4c8b6ec5e4",
+    "docs/normative_evidence/2026_12_13_completion/field_checks/fields.csv": "e626b8604388f52156bffb5c66879c22c4b3d99bcfd3b6d14ff78a65ea668149",
+    "docs/normative_evidence/2026_12_13_completion/field_checks/fields.json": "ddb99a03a174591e67ec99b48d512ece994be5c64e14204b8b61add13b8c3e51",
+    "docs/normative_evidence/2026_12_13_completion/field_checks/hr_regression.json": "a38cc0587bf0c622a893e325c9f7e6f5f717bbd7b37bd3061e07cbe0c2c5b9b8",
+    "docs/normative_evidence/2026_12_13_completion/field_checks/runs.json": "4a0ea106fee516eceed6ff8fdf66e016daf1af0c195a25edffd8881e54703fdb",
+    "docs/normative_evidence/2026_12_13_completion/legacy_4df/README.md": "2ff3cd7398b749ef2cc58ee68d9566d912f6fa4a0a578ce9ad227a14cb370985",
+    "docs/normative_evidence/2026_12_13_completion/legacy_4df/fields.csv": "94179e3a6feefd77ae0a5cb1025535c7440d2e1c4ea7bb8d324fd2dff6221e01",
+    "docs/normative_evidence/2026_12_13_completion/legacy_4df/pfu_2021.html.gz": "ca286d1775d5d56d45551ba38c3b0fd58db4f1538bed0d2b4d66b228d5e7389d",
+    "docs/normative_evidence/2026_12_13_completion/legacy_4df/pfu_2025.html.gz": "9c5bc1774271f5323398d4edef3e4d34413b786e3486f5a674c0079c1de715cb",
+    "docs/normative_evidence/2026_12_13_completion/legacy_4df/source_manifest.json": "bc0b8166d35e9b7275f6fa767cfdd29add49700d559daa1ae0bcb2f1429f64b9",
+    "docs/normative_evidence/2026_12_13_completion/legacy_4df/web_notes.json": "b41d038eeee215d9d843abe9a632d96895924208cf2e0fac437a37fdcb930705",
+    "docs/normative_evidence/2026_12_13_completion/r12h_handoff/README.md": "e5999d5fa0e20b26d90f654580c3fa71b60e316e35f50a32c9a4483166b26c40",
+    "docs/normative_evidence/2026_12_13_completion/r12h_handoff/TL-UA-DSTU.sha2": "cfbd4bd0201be68eada78e7029e43d41ffbd27421e0d5ce8e436c637d568a4dc",
+    "docs/normative_evidence/2026_12_13_completion/r12h_handoff/TL-UA-DSTU.xml.gz": "4274c64bcd33de7b7b561c10576e012340fdad95033af6c9fe436ccb5b611dd1",
+    "docs/normative_evidence/2026_12_13_completion/r12h_handoff/TL-UA.sha2": "cd70e07157197f6262c0f297838696f5a75914797d0eb4081be69e940947fef5",
+    "docs/normative_evidence/2026_12_13_completion/r12h_handoff/TL-UA.xml.gz": "e1aca1e42a91a3c34b6b5be685a418079de503a1399ea02de06710774b6fde09",
+    "docs/normative_evidence/2026_12_13_completion/r12h_handoff/czo_crl_index.html.gz": "c90f3235a6d15c0382c2631a2f428411b6827f47ddb4b123804d92d5c1aa41be",
+    "docs/normative_evidence/2026_12_13_completion/r12h_handoff/czo_trusted_list.html.gz": "32dc612a1fd41d6c4e8df81ca5c7a90336b871648a993f65d197251ea150d8d2",
+    "docs/normative_evidence/2026_12_13_completion/r12h_handoff/nbu_banks.html.gz": "a73807e306ed28a6c4e80f448a8eacb3551fcf4e440171341f324ce07516ddec",
+    "docs/normative_evidence/2026_12_13_completion/r12h_handoff/nbu_nonbanks.html.gz": "580fbfffb7fc5c42e7150d0389c7c7412b6ba03e2d09ea56f1ea101a3a919f48",
+    "docs/normative_evidence/2026_12_13_completion/r12h_handoff/nbu_payments.html.gz": "717d1cda0797865a1030fd9268165c652a71f2a4fda11758a1ec9a716b9ef554",
+    "docs/normative_evidence/2026_12_13_completion/r12h_handoff/public_sources.json": "b0614e0e5b9b55351f02008b448be2c4b2f2f05b1c469943efdbb20e64203fae"
+  }
+}
