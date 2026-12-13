@@ -187,15 +187,15 @@ async def capture_regulatory_artifact_source(db, *, company_id, payroll_period_i
             EmploymentEvent.effective_date.between(period.start_date,period.end_date),
             ~select(reverse.id).where(reverse.company_id == company_id,
                 reverse.reversal_of_id == EmploymentEvent.id).exists()).order_by(EmploymentEvent.id))).all())
-        # Multiple employment episodes need separate physical rows; never flatten.
-        hires = [event for event in events if event.event_type == 'hire']
-        ends = [event for event in events if event.event_type == 'termination']
-        for name, kind, expected_dates in [('hire','hire',[row.start_date for row in own_contracts
-                    if period.start_date <= row.start_date <= period.end_date]),
-                ('termination','termination',[row.end_date for row in own_contracts if row.end_date is not None
-                    and period.start_date <= row.end_date <= period.end_date])]:
-            actual = [event for event in events if event.event_type == kind]
-            if sorted(event.effective_date for event in actual) != sorted(expected_dates) or len(actual)>1:
+        # Matching the date alone could borrow another contract's order.
+        # Multiple episodes of the same kind require separate physical rows.
+        for kind, field in (('hire', 'start_date'), ('termination', 'end_date')):
+            expected = [(contract.id, day) for contract in own_contracts
+                        if (day := getattr(contract, field)) is not None
+                        and period.start_date <= day <= period.end_date]
+            actual = [(event.employment_contract_id, event.effective_date)
+                      for event in events if event.event_type == kind]
+            if sorted(actual) != sorted(expected) or len(actual) > 1:
                 raise RegulatoryArtifactError('Native employment dates require complete unambiguous event projection')
         employment_events.extend(snapshot_row(row) for row in events)
     identities = await attach_persisted_4df_taxpayer_identities(db,company_id=company_id,

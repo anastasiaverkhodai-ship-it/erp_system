@@ -23,7 +23,7 @@ pytestmark=[pytest.mark.asyncio,pytest.mark.skipif(os.getenv('RUN_POSTGRES_E2E')
 START,END=date(2026,9,1),date(2026,9,30)
 
 
-async def seed_month(db, *, peers=False, claim=True):
+async def seed_month(db, *, peers=False, claim=True, peer_hire=False):
     case=await setup_case(db)
     case.contract.employment_kind='primary'
     case.contract.work_arrangement='part_time'
@@ -31,15 +31,21 @@ async def seed_month(db, *, peers=False, claim=True):
     if peers:
         peer=EmploymentContract(company_id=case.company.id,employee_id=case.employee.id,
             contract_number='SYNTHETIC-PSP-PEER',contract_type='standard',employment_kind='internal_secondary',
-            work_arrangement='part_time',start_date=date(2026,1,1),status='active',created_by=case.creator.id)
+            work_arrangement='part_time',start_date=START if peer_hire else date(2026,1,1),status='active',created_by=case.creator.id)
         db.add(peer);await db.flush();case.contracts.append(peer)
+        if peer_hire:
+            from app.services.employment_event_service import create_employment_event
+            from test_employment_events import event
+            case.hire = await create_employment_event(db, company_id=case.company.id,
+                contract_id=peer.id, data=event('hire', START, 'SYNTHETIC-ARTIFACT-HIRE'),
+                created_by=case.creator.id)
     period=PayrollPeriod(company_id=case.company.id,year=2026,month=9,start_date=START,end_date=END,
         status='draft',created_by=case.creator.id)
     db.add(period);await db.flush();case.period=period;inputs=[]
     for contract in case.contracts:
         minutes=960 if peers else 1920
         rate=EmployeeSalaryRate(company_id=case.company.id,employment_contract_id=contract.id,
-            rate_type='monthly',amount=22000,currency_code='UAH',effective_from=date(2026,1,1),created_by=case.creator.id)
+            rate_type='monthly',amount=22000,currency_code='UAH',effective_from=contract.start_date if peer_hire else date(2026,1,1),created_by=case.creator.id)
         source=PayrollInput(company_id=case.company.id,payroll_period_id=period.id,employment_contract_id=contract.id,
             monthly_norm_minutes=10560,scheduled_minutes=minutes,worked_minutes=minutes,created_by=case.creator.id)
         db.add_all([rate,source]);await db.flush()

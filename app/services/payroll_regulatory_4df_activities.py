@@ -254,3 +254,45 @@ async def review_retained_activities(db, *, company_id, artifact_id, current, pr
                 official_generation='BLOCKED', status='INTERNAL_CANDIDATE_NOT_FOR_FILING',
                 statutory_mapping_approved=False,
                 retained_xml_sha256=native.xml_sha256, unresolved_dependencies=sorted(unresolved))
+
+
+def _match_projection(candidate, expected):
+    # A caller can rewrite both the cells and their local digest. Use the
+    # original source documents and receipt, not a hash supplied in the draft.
+    try:
+        valid = (type(candidate) is dict and candidate == expected
+                 and source_hash(candidate) == source_hash(expected))
+    except (ValueError, TypeError, ArithmeticError, RecursionError):
+        valid = False
+    _require(valid, 'Activity projection differs from its documented sources')
+
+
+def verify_activity_projection(candidate, current, *, employer, period, reference,
+                               report_type='original', quarter=None, previous=None,
+                               previous_reference=None, receipt=None, receipt_sha256=None):
+    """Check a candidate from source documents, including pre-2021 corrections."""
+    expected = project_activities(current, employer=employer, period=period,
+        reference=reference, report_type=report_type, quarter=quarter, previous=previous,
+        previous_reference=previous_reference, receipt=receipt, receipt_sha256=receipt_sha256)
+    _match_projection(candidate, expected)
+    return True
+
+
+async def verify_retained_activity_review(db, *, company_id, artifact_id, candidate, current,
+                                          previous=None, receipt=None, receipt_sha256=None):
+    """Recheck a returned internal candidate against retained data and evidence.
+
+    A successful comparison confers no approval. Historical-only corrections
+    have a separate document boundary and cannot reuse modern payroll XML.
+    """
+    expected = await review_retained_activities(db, company_id=company_id, artifact_id=artifact_id,
+        current=current, previous=previous, receipt=receipt, receipt_sha256=receipt_sha256)
+    _require(type(candidate) is dict and candidate.keys() == expected.keys(),
+             'Activity review structure mismatch')
+    _match_projection(candidate['projection'], expected['projection'])
+    _require(type(candidate['xml']) is type(expected['xml']) and candidate['xml'] == expected['xml'],
+             'Activity review XML differs from retained document and sources')
+    def metadata(value):
+        return {k: v for k, v in value.items() if k not in ('projection', 'xml')}
+    _match_projection(metadata(candidate), metadata(expected))
+    return True

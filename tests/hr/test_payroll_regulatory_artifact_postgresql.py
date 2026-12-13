@@ -41,8 +41,8 @@ async def artifact_engine(psp_engine):
     yield psp_engine
 
 
-async def setup(db, *, paid=True, combined=False):
-    case=await seed_month(db,peers=True,claim=not combined)
+async def setup(db, *, paid=True, combined=False, peer_hire=False):
+    case=await seed_month(db,peers=True,claim=not combined,peer_hire=peer_hire)
     case.company.edrpou='98765432'
     case.company.name='SYNTHETIC <Company> & «Native XML»'
     case.employee.tax_number='0012345678'

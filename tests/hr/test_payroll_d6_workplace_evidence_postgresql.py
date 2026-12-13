@@ -1,6 +1,7 @@
 """SYNTHETIC PostgreSQL evidence, independent correction and old hash replay."""
 import os
 from copy import deepcopy
+from datetime import date
 from types import SimpleNamespace
 
 import pytest
@@ -44,6 +45,17 @@ async def test_later_reviewed_order_and_season_preserve_old_d6_fingerprint(perso
         original = deepcopy(record.payload)
         assert not set(original['intervals'][0]) & {'attestation', 'seasonal_production'}
         previous = await project_documented_personnel(db, **scope)
+        before, = previous['rows']
+        assert previous['form_code'] == 'J0510611' and previous['reporting_month'] == '2026-09'
+        workplace_tags = ('T1RXXXXG14S', 'T1RXXXXG15D', 'T1RXXXXG16')
+        assert set(workplace_tags).isdisjoint(before['physical_xml_candidates'])
+        for tag in workplace_tags:
+            forged = deepcopy(previous)
+            forged['rows'][0]['physical_xml_candidates'][tag] = 'UNSUPPORTED'
+            del forged['packet_sha256']
+            forged['packet_sha256'] = digest(forged)
+            with pytest.raises(FormFieldError, match='current native evidence'):
+                await verify_documented_personnel(db, packet=forged, **scope)
         data = request(contract, calc, 'SYNTHETIC-documented-workplace', previous=record.id).model_dump(mode='json')
         data['intervals'][0].update(basis_code_candidate='ЗПЗ013А1', **documents(code))
         amendment = D6EvidenceCreate.model_validate(data)
@@ -60,6 +72,26 @@ async def test_later_reviewed_order_and_season_preserve_old_d6_fingerprint(perso
         assert row['physical_xml_candidates']['T1RXXXXG14S'] == '00057/А'
         assert row['physical_xml_candidates']['T1RXXXXG15D'] == '31082026'
         assert row['physical_xml_candidates']['T1RXXXXG16'] == str(code)
+        await db.refresh(next_record)
+        assert packet['form_code'] == 'J0510611' and packet['reporting_month'] == '2026-09'
+        assert row['source_proof']['evidence_id'] == next_record.id
+        interval, = next_record.payload['intervals']
+        order, season = interval['attestation'], interval['seasonal_production']
+        for document in (order, season):
+            assert document['valid_from'] <= interval['start_date'] <= interval['end_date'] <= document['valid_to']
+        expected = {
+            'T1RXXXXG14S': order['order_number'],
+            'T1RXXXXG15D': date.fromisoformat(order['order_date']).strftime('%d%m%Y'),
+            'T1RXXXXG16': str(season['code_candidate']),
+        }
+        for tag, value in expected.items():
+            assert row['physical_xml_candidates'][tag] == value
+            forged = deepcopy(packet)
+            del forged['rows'][0]['physical_xml_candidates'][tag]
+            del forged['packet_sha256']
+            forged['packet_sha256'] = digest(forged)
+            with pytest.raises(FormFieldError, match='current native evidence'):
+                await verify_documented_personnel(db, packet=forged, **scope)
         refs = row['source_proof']['workplace_documents']
         for key, value in documents(code).items():
             assert refs[key] == dict(json_pointer='/intervals/0/' + key, sha256=digest(value))

@@ -22,11 +22,31 @@ def payload():
 def retained():
     packet=project_native_4df(**inputs())
     render=preview(packet);xml=render.pop('xml')
-    source=dict(company_id=1,payroll_period_id=3,report_kind='4df',original_packet=packet)
-    request=payload()
+    data=RegulatoryArtifactCreate.model_validate(payload())
+    data.header.director_name='SYNTHETIC reviewer'
+    request=dict(report_id=4,**data.model_dump(mode='json'))
+    declared=data.header.model_dump(mode='json',exclude_none=True)
+    reference=declared.pop('source_reference')
+    header=dict(declared,company_name='SYNTHETIC employer',company_tax_number='00123456',
+        employment_count=1,civil_contract_count=0)
+    provenance={key:dict(status='OPERATOR_DECLARATION_PENDING_AUTHORITY',source_reference=reference)
+        for key in (*declared,'tax_office_code')}
+    provenance.update(company_name=dict(status='NATIVE_COMPANY_SNAPSHOT',company_id=1),
+        company_tax_number=dict(status='NATIVE_COMPANY_SNAPSHOT',company_id=1),
+        employment_count=dict(status='NATIVE_CLASSIFIED_PAYROLL_EMPLOYEE_COUNT',employee_ids=[2]),
+        civil_contract_count=dict(status='ZERO_WITHIN_SUPPORTED_STANDARD_PAYROLL_SCOPE_ONLY'))
+    source=dict(schema='payroll-regulatory-artifact-source-v1',company_id=1,payroll_period_id=3,
+        report_kind='4df',original_packet=packet,reporting_month='2026-09',
+        period=dict(id=3,start_date='2026-09-01',end_date='2026-09-30',status='finalized'),
+        company=dict(id=1,name=header['company_name'],edrpou=header['company_tax_number']),
+        employee_ids=[2],identity_reviews=[dict(id=3,company_id=1,employee_id=2,identity_kind='rnokpp',
+            tax_number='0012345678',review_status='verified',valid_from='2026-01-01',valid_to=None,
+            created_by=8,reviewed_by=9,reviewed_at='2026-09-29T10:00:00+00:00')],
+        header=header,header_provenance=provenance,membership='COMPLETE_STORED_COMPANY_PAYROLL_MONTH',
+        official_generation='BLOCKED',statutory_mapping_approved=False)
     row=SimpleNamespace(id=9,company_id=1,payroll_period_id=3,report_id=4,report_kind='4df',version=1,
         document_type='original',previous_artifact_id=None,previous_sha256=None,
-        request=request,request_sha256=source_hash(request),source_snapshot=source,source_sha256=source_hash(source),
+        request_key=data.request_key,request=request,request_sha256=source_hash(request),source_snapshot=source,source_sha256=source_hash(source),
         xml_bytes=xml,xml_sha256=sha256(xml).hexdigest(),status='internal_review_only')
     row.manifest=dict(schema='payroll-internal-xml-artifact-v1',**{key:getattr(row,key) for key in (
         'company_id','payroll_period_id','report_id','report_kind','version','document_type','previous_artifact_id',

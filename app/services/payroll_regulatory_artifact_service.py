@@ -17,6 +17,10 @@ from app.services.payroll_regulatory_artifact_source import (
 from app.services.payroll_regulatory_4df_native_document import build_native_4df_preview
 from app.services.payroll_regulatory_4df_native_projection import project_4df_replacement, verify_packet
 from app.schemas.payroll_regulatory_artifact import RegulatoryArtifactCreate
+from app.services.payroll_regulatory_artifact_financial import (
+    verify_retained_financial, verify_retained_replacement,
+)
+from app.services.payroll_regulatory_artifact_header import verify_retained_header
 
 
 def _verify_xml_period_and_type(row):
@@ -62,9 +66,19 @@ def _verify_xml_period_and_type(row):
                 raise RegulatoryArtifactError(error)
         if pending:
             raise RegulatoryArtifactError(error)
+    return root
 
 
 def verify_retained_artifact(row):
+    try:
+        return _verify_retained_artifact(row)
+    except RegulatoryArtifactError:
+        raise
+    except (AttributeError, KeyError, TypeError, ValueError, ArithmeticError) as exc:
+        raise RegulatoryArtifactError('Malformed retained internal artifact') from exc
+
+
+def _verify_retained_artifact(row):
     if (row.status != 'internal_review_only' or row.report_kind != '4df'
             or sha256(bytes(row.xml_bytes)).hexdigest() != row.xml_sha256
             or source_hash(row.source_snapshot) != row.source_sha256
@@ -90,7 +104,9 @@ def verify_retained_artifact(row):
         raise RegulatoryArtifactError('Retained artifact envelope mismatch')
     verify_packet(row.source_snapshot['original_packet'])
     verify_packet(row.manifest['emitted_packet'])
-    _verify_xml_period_and_type(row)
+    root = _verify_xml_period_and_type(row)
+    verify_retained_financial(row, root)
+    verify_retained_header(row, root)
     return row
 
 
@@ -124,6 +140,7 @@ async def read_regulatory_artifact(db, *, company_id, artifact_id):
         if (predecessor.artifact_sha256 != current.previous_sha256 or predecessor.version+1 != current.version
                 or predecessor.payroll_period_id != row.payroll_period_id or predecessor.report_kind != row.report_kind):
             raise RegulatoryArtifactError('Retained artifact chain mismatch')
+        verify_retained_replacement(predecessor, current)
         seen.add(predecessor.id)
         current = predecessor
     return row
