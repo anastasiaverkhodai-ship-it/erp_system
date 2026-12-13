@@ -304,3 +304,5 @@ from app.models.payroll_personnel_reporting_fact import PayrollPersonnelReportin
 
 from app.models.payroll_mapping_review import PayrollMappingReviewEvent
 from app.models.payroll_product_review import PayrollProductReviewEvent
+
+from app.models.payroll_annex_archive import PayrollAnnexArchive

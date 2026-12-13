@@ -1,0 +1,233 @@
+{
+  "base_commit": "d0b28f4be997b6414ec1c47de7816faf4111fda0",
+  "date": "2026-12-13",
+  "isolated_postgresql": {
+    "catalog_after": {
+      "rows": 973,
+      "sha256": "12b1e1eafbfabe4b8cd77ce7ff17a7bb170c0a95bf27a0bd409e6922e476d64b"
+    },
+    "catalog_before": {
+      "rows": 973,
+      "sha256": "12b1e1eafbfabe4b8cd77ce7ff17a7bb170c0a95bf27a0bd409e6922e476d64b"
+    },
+    "catalog_comparison": "tables/sequences and ACL, trigger definitions, ERP routines and ACL",
+    "deployment_note": "Existing source-table read and row-lock privileges are prerequisites. Temporary column grants in a rolled-back isolated test transaction. No fixture grants on archive objects. Test-only RBAC grants confined to separate disposable cluster. Verify site privileges before rollout.",
+    "head": "p13annex261213",
+    "migration": [
+      "upgrade head",
+      "check",
+      "downgrade p13profiles261213 while empty",
+      "upgrade head",
+      "check"
+    ],
+    "network_listener": false,
+    "private_socket": true,
+    "production_accessed": false,
+    "refused_downgrade_with_annex_history": true,
+    "refused_downgrade_with_review_history": true,
+    "synthetic_company_events_retained": 4,
+    "synthetic_product_events_retained": 1,
+    "synthetic_profile_changes_retained": 2,
+    "temporary_clusters_removed": true,
+    "xid_guards_equal": true
+  },
+  "limits": [
+    "Original documents and paired replacements only. Supplied facts are not issuer verification.",
+    "Current personnel comparison is not proof of historic personnel data.",
+    "No change to the approved mapping registry."
+  ],
+  "pytest": {
+    "full_phase_postgresql_rerun": false,
+    "hr_offline": {
+      "errors": 0,
+      "failed": 0,
+      "ids_sha256": "9011bde3d31d37f5fcd2dfc85266264131a354267263acd01395ea64cac2e1e1",
+      "junit_sha256": "1d3f35abad4d114cf694095a118dd4e8ca4c53de0225e4356066c2284ab800fc",
+      "modules": 334,
+      "passed": 4568,
+      "previous_4434_offline_ids_rerun": 4434,
+      "skipped": 0,
+      "subtests": 28,
+      "warnings": 2
+    },
+    "initial_targeted_included_in_hr": {
+      "errors": 0,
+      "failed": 0,
+      "ids_sha256": "08b77edfd22b4d1e42a58224ac6e3a15d3f8b22ae3fbd5493c0457cde012a054",
+      "junit_sha256": "707d234b6e1bfbab3704c93a5564ec1bb845b39af40dcfa3a797ab12d4b5cba6",
+      "passed": 67,
+      "skipped": 0,
+      "subtests": 0
+    },
+    "isolated_postgresql": {
+      "annex": {
+        "errors": 0,
+        "failed": 0,
+        "ids_sha256": "c7bddece41f73c12a5f78854c0b0738daa293b136984f2c893e87511ae3676c5",
+        "junit_sha256": "1ead220dd2083071f028a18382fad40f4b03bfbc6a55d708b2380d0f1c89198e",
+        "passed": 26,
+        "skipped": 0,
+        "subtests": 0,
+        "warnings": 290
+      },
+      "cases": [
+        "test_annex_api_authorization_replay_and_private_downloads[d1-original]",
+        "test_annex_api_authorization_replay_and_private_downloads[d6-successor]",
+        "test_archive_preserves_conditional_cells_and_omissions[d1]",
+        "test_archive_preserves_conditional_cells_and_omissions[d5]",
+        "test_combined_product_grants_revocation_and_scope_specific_history",
+        "test_commit_replay_unchanged_draft_and_scope[correction-d1]",
+        "test_commit_replay_unchanged_draft_and_scope[correction-d5]",
+        "test_commit_replay_unchanged_draft_and_scope[correction-d6]",
+        "test_commit_replay_unchanged_draft_and_scope[new-d1]",
+        "test_commit_replay_unchanged_draft_and_scope[new-d5]",
+        "test_commit_replay_unchanged_draft_and_scope[new-d6]",
+        "test_commit_replay_unchanged_draft_and_scope[original-d1]",
+        "test_commit_replay_unchanged_draft_and_scope[original-d5]",
+        "test_commit_replay_unchanged_draft_and_scope[original-d6]",
+        "test_commit_replay_unchanged_draft_and_scope[successor-d1]",
+        "test_commit_replay_unchanged_draft_and_scope[successor-d5]",
+        "test_commit_replay_unchanged_draft_and_scope[successor-d6]",
+        "test_company_admin_cannot_enroll_nonmembers_or_ineligible_users",
+        "test_company_grants_require_both_layers_with_no_product_fallback",
+        "test_current_coverage_uses_latest_effective_decision_per_company_month_and_field",
+        "test_db_rejects_rehashed_xml_that_disagrees_with_real_native_rows",
+        "test_direct_sql_cannot_overwrite_history_or_bypass_active_policy",
+        "test_direct_sql_product_role_and_immutable_history_guards",
+        "test_direct_sql_rejects_resealed_false_scope_status_and_xml[d1]",
+        "test_direct_sql_rejects_resealed_false_scope_status_and_xml[d5]",
+        "test_direct_sql_rejects_resealed_false_scope_status_and_xml[d6]",
+        "test_exact_replay_and_substitution[correction-d1]",
+        "test_exact_replay_and_substitution[correction-d5]",
+        "test_exact_replay_and_substitution[correction-d6]",
+        "test_exact_replay_and_substitution[new-d1]",
+        "test_exact_replay_and_substitution[new-d5]",
+        "test_exact_replay_and_substitution[new-d6]",
+        "test_exact_replay_and_substitution[original-d1]",
+        "test_exact_replay_and_substitution[original-d5]",
+        "test_exact_replay_and_substitution[original-d6]",
+        "test_exact_replay_and_substitution[successor-d1]",
+        "test_exact_replay_and_substitution[successor-d5]",
+        "test_exact_replay_and_substitution[successor-d6]",
+        "test_explicit_205_field_scope_and_later_rejection_are_separate_events",
+        "test_full_company_membership_and_atomic_failure[different_request]",
+        "test_full_company_membership_and_atomic_failure[identity_foreign]",
+        "test_full_company_membership_and_atomic_failure[identity_omitted]",
+        "test_full_company_membership_and_atomic_failure[missing_contract]",
+        "test_full_company_membership_and_atomic_failure[wrong_company]",
+        "test_full_company_membership_and_atomic_failure[wrong_report_kind]",
+        "test_general_company_role_routes_cannot_grant_review_profiles",
+        "test_history_blocks_alembic_downgrade_and_is_readable_after_failure",
+        "test_invalid_claims_and_missing_written_bytes_leave_no_decisions",
+        "test_migrated_annex_runtime_access_and_history_preservation",
+        "test_parallel_retries_and_actor_cannot_be_substituted",
+        "test_parallel_retries_produce_one_retained_artifact",
+        "test_payment_reversal_creates_append_only_exact_old_new_correction_and_historical_retry",
+        "test_personnel_api_exposes_counts_only_for_matching_sources",
+        "test_policy_restore_keeps_both_methods_and_prevents_stale_oral_writes",
+        "test_product_mode_retries_revision_and_manager_privacy",
+        "test_profile_admin_is_scoped_revision_checked_and_audited[False]",
+        "test_profile_admin_is_scoped_revision_checked_and_audited[True]",
+        "test_profile_templates_and_no_implicit_product_access",
+        "test_real_full_month_artifact_retains_exact_bytes_sources_and_retries[False-False]",
+        "test_real_full_month_artifact_retains_exact_bytes_sources_and_retries[True-False]",
+        "test_real_full_month_artifact_retains_exact_bytes_sources_and_retries[True-True]",
+        "test_real_jwt_company_permissions_and_inactive_membership",
+        "test_retained_original_against_separate_personnel_draft[d1]",
+        "test_retained_original_against_separate_personnel_draft[d5]",
+        "test_retained_original_against_separate_personnel_draft[d6]",
+        "test_role_separation_on_isolated_copy",
+        "test_source_drift_retains_exact_history_and_distinct_new_revision",
+        "test_v11_coverage_checks_form_date_separately_from_historical_income_and_rule"
+      ],
+      "migrated_role": {
+        "errors": 0,
+        "failed": 0,
+        "ids_sha256": "551b75eff2af8cc25dd5c8b5b99f80d4e1daa7f45a921be5189c0c834e09b61a",
+        "junit_sha256": "ab7cd57556aeef32cb8b83ec4290609a3d0c02a125b67ba76cc954ff95e02dcb",
+        "passed": 1,
+        "skipped": 0,
+        "subtests": 0,
+        "warnings": 7
+      },
+      "regression": {
+        "errors": 0,
+        "failed": 0,
+        "ids_sha256": "0b9a653ad828929449d3dfed5c2ee99d17248778dfb89e7e24df92fbecaf4e6a",
+        "junit_sha256": "3c709b1216d9b51ba3e050fa89a0056a2b48f9b3ead25be996afcbc1d0f64513",
+        "passed": 27,
+        "repeated_controls_already_counted_in_annex": 3,
+        "skipped": 0,
+        "subtests": 0,
+        "warnings": 241
+      },
+      "review": {
+        "errors": 0,
+        "failed": 0,
+        "ids_sha256": "b7d376398526f2f91d90f00939b2d9aa5d4998bbce486772756266e7a20b9b10",
+        "junit_sha256": "20efc144c43b11ed4ae5877d80bd82292125a3f8364554147ff7bf757f94f45d",
+        "passed": 16,
+        "skipped": 0,
+        "subtests": 0,
+        "warnings": 405
+      },
+      "role_separation": {
+        "errors": 0,
+        "failed": 0,
+        "ids_sha256": "049c4320b8abe35c0a83b03a60c76034eeef62dbef81d1b8fd632dd97e0881dc",
+        "junit_sha256": "48b81020630fe675f5aa4d4a1dee7d35735a09ae04fa88cf7200aee93c8efb71",
+        "passed": 1,
+        "skipped": 0,
+        "subtests": 0
+      },
+      "unique": 68
+    },
+    "previous_1393": {
+      "credited_as_current": 0,
+      "rerun_in_this_package": 0,
+      "rerun_on": "6fb897656e99b68144a918034be93978fca6f32c"
+    },
+    "prior_results_counted": 0,
+    "unique_cases": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 4636,
+      "skipped": 0
+    }
+  },
+  "release": {
+    "official_generation": "BLOCKED",
+    "phase13": "OPEN",
+    "production_deployed": false,
+    "real_decisions_created": 0,
+    "registry_changed": false
+  },
+  "scope": "Phase 13.14 internal archive, replay and current personnel comparison only. Clean export plus files hashed below. No deployment.",
+  "separate_checks": {
+    "browser": [
+      "PASS product and company isolation, default product oral, four rights, local private draft, observer",
+      "PASS login, 2 modes, oral, written, history, logout, mobile, text escaping, CSP, coverage, manager permissions",
+      "PASS persisted changes from the browser"
+    ],
+    "independent_review_manifest_sha256": "40afac02111c01a65b76089f5aefd3e0cfb4ab097e2225b789e76d278e9ea902",
+    "unsigned_template_evidence_pending": 7,
+    "unsigned_template_fields_pending": 205
+  },
+  "tested_files": {
+    "alembic/versions/p13annex261213_annex_archives.py": "616293051e83a0abae8bc9af31c13b53d3f9fc4659da01fcc50df1a77f29e1ee",
+    "app/api/v1/payroll_annex_archives.py": "7a841bb325ff85d48033df7d6d401a3fb7f35f417b31e615c2517bd9b659e0bb",
+    "app/main.py": "7328dcb7c480d4174b820be7d08b9b9ea6f6874a593d5780953b01c5c1d02660",
+    "app/models/__init__.py": "ab21eb1cd5038d4cff06fef3b48197f425303b2c2e8c308891e0c3fcdb27b54c",
+    "app/models/payroll_annex_archive.py": "2d93d100a65616cc145daca384ab1ed0b5b1663b9d9931cef266ac570c65a184",
+    "app/schemas/payroll_annex_archive.py": "e9c5712a31887b0be7a9f885d847fbcbb9fe52123300d83c8d1e05b44cde02cc",
+    "app/services/payroll_annex_personnel_check.py": "7b2de6678ff9b3e817ffed673cdee6fe5ac6e456d6970344fcab4a76348dd70d",
+    "app/services/payroll_annex_retention.py": "abcf9a6848eaf46ef2ee91c8f9444dd2921325477cd6a2b4ad76fca6489fd0a3",
+    "tests/hr/test_payroll_annex_api_postgresql.py": "116329908cc557ca192fee5e75a56f4dd8717933b79f218f88c6a4257be0b0c8",
+    "tests/hr/test_payroll_annex_controls_postgresql.py": "f99f272a58d857bf83190b29b657d8c886a137bef490c26621a09435f0ffcf6b",
+    "tests/hr/test_payroll_annex_migrated_postgresql.py": "eeac3c42e6b8b31c4c45d40e19a0c2ee090499b34645da8c10db8dcd8378acb2",
+    "tests/hr/test_payroll_annex_personnel_check.py": "745ddb4045dcd2a7aa261399972261b83c8da3cbf1248a7b9718eb820f16e6c6",
+    "tests/hr/test_payroll_annex_personnel_check_postgresql.py": "b0fdde978d5c650ea530568589037754b0c7bcda66413204118217055a518877",
+    "tests/hr/test_payroll_annex_retention.py": "bf6a0f6532e4ec36dc165725b4861a1c0279442570d6a7d79776715ad76a2733",
+    "tests/hr/test_payroll_annex_retention_postgresql.py": "82a032ecdffee0c2725bcd3d88660c3aaae18ecd52b83d4a42a0ee91851bf8fc"
+  }
+}
