@@ -1,0 +1,155 @@
+{
+  "latest_observed": {
+    "PASS": 3,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "raw": {
+    "PASS": 3,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "runs": [
+    {
+      "label": "annex_gate",
+      "summary": "b36c34e1a8db7e0c7a0106899c04fc22c54177ff290179b7a0b9bc42d2db4976",
+      "junit": "5878258975ee4d2e370326228bb11c7af4f625d8e144d4f72688de4a7c903df4",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "52b9814fd5e3d4ca196c3ea1cd0720a4a1a584e481bdc80814ea749775d95611",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_order4_annexes_postgresql::test_september_draft_rejects_unlisted_or_expired_codes[d1-valid0-invalid0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_order4_annexes_postgresql::test_september_draft_rejects_unlisted_or_expired_codes[d6-valid1-invalid1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_order4_annexes_postgresql::test_relief_pairs_in_4df_and_no_incompatible_replacement",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "units": {
+    "annex_unit": {
+      "junit": "5e8a4fd862d0d48bcd3436c8db29ca11e3c439c99bde97d01c267c801ade22f4",
+      "counts": {
+        "PASS": 76,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "nonpass": {}
+    },
+    "end_units": {
+      "junit": "da5c05b89be23d577849c9815890e233593467163bb4efc93b1af2826c4b4f67",
+      "counts": {
+        "PASS": 4424,
+        "FAIL": 10,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "nonpass": {
+        "tests.hr.test_payroll_independent_review_bundle::test_review_graph_is_reproducible_and_has_no_decisions": "failure",
+        "tests.hr.test_payroll_review_return::test_empty_review_and_reordering_do_not_create_approval": "failure",
+        "tests.hr.test_payroll_review_return::test_substitution_fails_closed[<lambda>0]": "failure",
+        "tests.hr.test_payroll_review_return::test_substitution_fails_closed[<lambda>1]": "failure",
+        "tests.hr.test_payroll_review_return::test_substitution_fails_closed[<lambda>2]": "failure",
+        "tests.hr.test_payroll_review_return::test_substitution_fails_closed[<lambda>3]": "failure",
+        "tests.hr.test_payroll_review_return::test_substitution_fails_closed[<lambda>4]": "failure",
+        "tests.hr.test_payroll_review_return::test_changed_template_generation_is_rejected": "failure",
+        "tests.hr.test_payroll_review_return::test_approval_claim_requires_auditable_bytes_and_never_activates": "failure",
+        "tests.hr.test_payroll_review_return::test_evidence_without_document_does_not_count_as_verified": "failure"
+      }
+    },
+    "reviewfix": {
+      "junit": "46298418ebf39927e2b85b70c28ea629508e3926e4ec44bf48e437e1e4b653c6",
+      "counts": {
+        "PASS": 17,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "nonpass": {}
+    },
+    "last_units": {
+      "junit": "19cd93f5755bafd108a59bd9d7fad0f967cb1c77a96e13f46c9f868f7db35510",
+      "counts": {
+        "PASS": 4434,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "nonpass": {}
+    }
+  },
+  "files_sha256": {
+    "app/data/payroll_forms/2026_11/order4_v11_codes.json": "ede22267189b63eed317c3fe744e31870246e93aca44527f907e1a53bb3acfc3",
+    "app/services/payroll_regulatory_form_fields.py": "fec4163568452ab7af2ea4260240c5aa630e4a2f34b8a250bc695ad84878b820",
+    "tests/hr/test_payroll_order4_annexes_postgresql.py": "1384d815745bf0e9eb24754a62a3da19061347f07103051f599f3e6a6f871ba9",
+    "scripts/verify_phase13_review_bundle.py": "420d05a3c925ed676acdd9be538099ffe188b269d62128fea70f67134b0c4be1"
+  },
+  "review_sha256": "40afac02111c01a65b76089f5aefd3e0cfb4ab097e2225b789e76d278e9ea902",
+  "approvals": 0,
+  "r12h_open": 7,
+  "official_generation": "BLOCKED"
+}

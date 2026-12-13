@@ -1,0 +1,53 @@
+{
+  "edition_url": "https://zakon.rada.gov.ua/laws/show/z0111-15/print",
+  "index_sha256": "2e08e2eae5d969dd8dc61491267a80683f3ef8b83d6f7dc2d6ba95d4c652ac2c",
+  "row_count": 358,
+  "publisher_html_sha256": "89f6b9ce5db9c52751c4a47cff7b609735abe4201eabfc35989e1d05f88c1229",
+  "mapping_source_sha256": "613910ee9247499465c82f889aeecab19334f726611ed9c4c33c8c7af024d2e4",
+  "authority": "Міністерство фінансів України",
+  "publisher": "Верховна Рада України",
+  "scope": "reference only",
+  "approved": false,
+  "books": [
+    {
+      "annex": 1,
+      "url": "https://zakon.rada.gov.ua/laws/file/text/138/f438431n2134.docx",
+      "file": "f438431n2134.docx",
+      "sha256": "f2af3104b9a945e68204164cfd1e477a6196607cff45c5e61c32920ecfd76967",
+      "bytes": 62976,
+      "retrieved": "2026-12-13",
+      "document_edition": "2026-07-17",
+      "physical_rows_per_table": [
+        178
+      ]
+    },
+    {
+      "annex": 2,
+      "url": "https://zakon.rada.gov.ua/laws/file/text/138/f438431n2135.docx",
+      "file": "f438431n2135.docx",
+      "sha256": "e7ed356fd0fbdd680728d075b73a234afcbb5b7c68ca7b440c4f183bcbd7f87c",
+      "bytes": 68260,
+      "retrieved": "2026-12-13",
+      "document_edition": "2026-07-17",
+      "physical_rows_per_table": [
+        160,
+        7,
+        5,
+        2,
+        5
+      ]
+    },
+    {
+      "annex": 3,
+      "url": "https://zakon.rada.gov.ua/laws/file/text/138/f438431n2136.docx",
+      "file": "f438431n2136.docx",
+      "sha256": "1145482884d81f19fba54aa04ab040c6d173a6f675c74de18cbde3bde320c731",
+      "bytes": 48565,
+      "retrieved": "2026-12-13",
+      "document_edition": "2026-07-17",
+      "physical_rows_per_table": [
+        112
+      ]
+    }
+  ]
+}

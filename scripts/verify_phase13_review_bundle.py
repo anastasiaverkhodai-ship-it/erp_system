@@ -11,7 +11,8 @@ import xml.etree.ElementTree as ET
 
 
 BASE = "docs/normative_evidence/2026_12_08_completion/"
-TARGET = "docs/normative_evidence/2026_12_12_completion/independent_review/"
+CURRENT = "docs/normative_evidence/2026_12_13_completion/"
+TARGET = CURRENT + "independent_review/"
 CANDIDATES = BASE + "field_mapping_candidates/"
 LEGAL = BASE + "reviewer_legal_boundary/"
 EARLIER = BASE + "existing_form_binding/205_existing_implementation_evidence.json"
@@ -333,6 +334,24 @@ def compile_bundle(root):
                  and isinstance(n.target, ast.Name) and n.target.id == "APPROVED_MAPPINGS"]
     require(len(approvals) == 1 and ast.literal_eval(approvals[0].value) == (),
             "Mapping registry changed. Reassess, never auto-approve")
+    # Keep the prior unsigned packet intact. Bind the new packet to the
+    # published source files and the current, still-unapproved code catalog.
+    annex_path = CURRENT + "order4_annexes/"
+    annex = src.json(annex_path + "manifest.json")
+    catalog = src.json("app/data/payroll_forms/2026_11/order4_v11_codes.json")
+    require(annex["approved"] is False and len(annex["books"]) == 3 and
+            {b["annex"] for b in annex["books"]} == {1, 2, 3} and
+            {b["file"]: b["sha256"] for b in annex["books"]} == catalog["source_sha256"] and
+            annex["index_sha256"] == catalog["reference_index_sha256"],
+            "Unverified Order 4 reference catalog")
+    for book in annex["books"]:
+        src.pin(annex_path + book["file"], book["sha256"])
+    src.pin(annex_path + "rows.csv", annex["index_sha256"])
+    for item in ("extended_fields/coverage.csv", "legacy_4df/fields.csv",
+                 "conditional_fields/conditional_fields.csv", "r12h_handoff/README.md"):
+        src.read(CURRENT + item)
+    for service in ("draft_replacement", "legacy_4df"):
+        src.read("app/services/payroll_regulatory_" + service + ".py")
     provisions, official = verify_public_sources(src, m, boundary, normative)
     forms = verify_forms(src, c["fields"], m)
     matrix, moves = audit_rows(src, c["fields"], first["fields"], second["rows"], flat, provisions, r12)
@@ -350,7 +369,7 @@ def compile_bundle(root):
                 for index, item in enumerate(evidence["items"])]
     outputs = {"field_review.csv": csv_bytes(matrix), "evidence_receipt.csv": csv_bytes(receipts)}
     index = dict(historical_rule_exceptions={D6_SEASON: D6_NOTE}, schema="ERP_UNSIGNED_REVIEW_V1", baseline_date="2026-12-08", office_scope=c["scope"],
-        prepared_for="2026-12-12", forms=forms, field_count=len(matrix), pending_independent_review=len(matrix),
+        prepared_for="2026-12-13", forms=forms, field_count=len(matrix), pending_independent_review=len(matrix),
         primary_form_label_only=len(scope["primary_form_label_only_rows"]), approval_count=0, official_generation="BLOCKED",
         r12h="OPEN", r12h_requirements=len(receipts), postgres_executed_by_this_check=False,
         originals=official, normalized_source=LEGAL + "source_manifest.json",

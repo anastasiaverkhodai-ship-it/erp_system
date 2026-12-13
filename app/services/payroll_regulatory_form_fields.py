@@ -163,6 +163,37 @@ def _normalize_row_cells(kind, values, *, days, partial=False):
     return normalized, dependencies, missing
 
 
+ANNEX_SHA256 = "ede22267189b63eed317c3fe744e31870246e93aca44527f907e1a53bb3acfc3"
+
+
+def _check_annex_codes(kind, values, first):
+    # Addition to the pinned v11 contract. A listed code is not proof of
+    # individual entitlement, employer status, work conditions or tax treatment.
+    if kind == 'd5':
+        return
+    try:
+        raw = (ROOT / 'order4_v11_codes.json').read_bytes()
+    except OSError as exc:
+        raise FormFieldError('Order 4 annex catalog unavailable') from exc
+    if sha256(raw).hexdigest() != ANNEX_SHA256:
+        raise FormFieldError('Order 4 annex fingerprint mismatch')
+    codes = json.loads(raw)
+    if kind == 'd1':
+        if values['insured_category'] not in codes['insured_category']:
+            raise FormFieldError('Unknown D1 insured category in Order 4')
+    elif kind == 'd6':
+        if values['special_service_code'] not in codes['special_service_code']:
+            raise FormFieldError('Unknown or expired D6 basis in Order 4')
+    elif kind == '4df':
+        income = values['income_code']
+        relief = values.get('tax_relief_code')
+        if income not in codes['income_code'] or codes['income_code'][income] > first.isoformat():
+            raise FormFieldError('Unknown or expired 4DF income in Order 4')
+        if relief is not None and (income != codes['relief_income']
+                or relief not in codes['tax_relief_code'] or codes['tax_relief_code'][relief] > first.isoformat()):
+            raise FormFieldError('Incompatible 4DF income and PSP code in Order 4')
+
+
 def map_review_row(kind, values, *, reporting_month, report_type='original',
                    correction_kind=None, source_company_id=None, prior_termination_proof=None):
     """Map semantic row fields to official XML tags without writing a report.
@@ -191,6 +222,12 @@ def map_review_row(kind, values, *, reporting_month, report_type='original',
         raise FormFieldError('Original report must not contain a correction marker')
     if report_type != 'original' and marker is None and kind != 'd1':
         raise FormFieldError('Correction row requires an explicit insertion/deletion marker')
+    # A deletion must reproduce a retained accepted row, even if it
+    # contained an erroneous code. Its provenance still requires review.
+    if marker != 1:
+        _check_annex_codes(kind, values, first)
+    elif kind != 'd5':
+        dependencies.add('ACCEPTED_ROW_FOR_EXCLUSION')
     if kind == 'd1':
         income_days = monthrange(values['income_year'], values['income_month'])[1]
         if any(values.get(k, 0) is not None and values.get(k, 0) > income_days

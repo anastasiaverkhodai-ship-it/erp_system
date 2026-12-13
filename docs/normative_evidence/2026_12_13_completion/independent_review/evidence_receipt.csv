@@ -1,0 +1,8 @@
+﻿id,evidence_pointer,owner_role,baseline_status,assigned_owner_ref,issuer_authority_ref,private_archive_ref,document_sha256,scope_and_dates,verification_ref,reviewer_ref,decision,signed_decision_sha256
+REVIEWER,/items/0,Company head/project owner,NO_NAMED_REVIEWER_IN_REVIEWED_PACKAGE,,,,,,,,,
+ISSUER_ID,/items/1,Issuer authorised officer + company treasury,NOT_PROVIDED_IN_REVIEWED_PACKAGE,,,,,,,,,
+PAYROLL_SOURCE,/items/2,Employer accounting responsible person + actual external issuer,NOT_PROVIDED_IN_REVIEWED_PACKAGE,,,,,,,,,
+CASH_SETTLEMENT,/items/3,Company treasury + actual bank/payment provider,NOT_PROVIDED_IN_REVIEWED_PACKAGE,,,,,,,,,
+RECONCILIATION,/items/4,Independent accounting reviewer,NOT_INDEPENDENTLY_APPROVED,,,,,,,,,
+MAPPING205,/items/5,Independent competent normative reviewer + independent code reviewer,PENDING_APPROVAL,,,,,,,,,
+OPS,/items/6,Deployment/security owner,NOT_REVALIDATED_NO_PRODUCTION_ACCESS,,,,,,,,,
