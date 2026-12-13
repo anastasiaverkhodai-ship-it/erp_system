@@ -107,3 +107,32 @@ class PersonnelCheck(StrictInput):
     personnel_report_id: Positive
     trusted_sha256: Digest
     correction_snapshot_id: Positive | None = None
+
+
+class NativeScope(StrictInput):
+    personnel_report_id: Positive
+    correction_snapshot_id: Positive | None = None
+
+
+class D1Supplement(StrictInput):
+    row_no: int = Field(ge=1, le=10000)
+    row_sha256: Digest
+    insured_category: str = Field(pattern=r"^[1-9][0-9]{0,2}$")
+    special_service: int = Field(ge=0, le=1)
+
+
+class NativePreview(NativeScope):
+    comparison_sha256: Digest
+    declaration: Row
+    tax_office_code: Code
+    document_number: int = Field(default=1, ge=1, le=999999)
+    supplements: list[D1Supplement] = Field(default_factory=list, max_length=10000)
+
+
+class NativeSave(NativePreview):
+    request_key: Key
+    expected_archive_sha256: Digest
+
+
+class NativeReplay(NativePreview):
+    trusted_sha256: Digest

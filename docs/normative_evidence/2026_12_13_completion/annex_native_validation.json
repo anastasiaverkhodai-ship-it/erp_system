@@ -1,0 +1,140 @@
+{
+  "base_commit": "06e1183e78d4252d51c71c6d565e7c83d728107d",
+  "date": "2026-12-13",
+  "isolated_postgresql": {
+    "alembic_check": "PASS",
+    "head": "p13annex261213",
+    "network_listener": false,
+    "private_socket": true,
+    "production_accessed": false,
+    "scope": "Isolated schema integration plus restricted archive insert on migrated public schema using temporary grants on existing sources, as described in annex_retention_validation.json.",
+    "temporary_clusters_removed": true,
+    "version": "16.15"
+  },
+  "limits": [
+    "Original documents only. No official generation or authority verification.",
+    "D1 single attributable salary base per calculation only, no inferred category or special service marker.",
+    "Current personnel and snapshot digest, not a reconstruction of past personnel facts.",
+    "Explicit capture and preview in API, no new browser panel."
+  ],
+  "pytest": {
+    "distinct_across_two_packages": {
+      "credited_for_final_acceptance": 0,
+      "earlier_package_only": 41,
+      "offline": 4605,
+      "postgresql": 74,
+      "total": 4679
+    },
+    "full_phase_postgresql_rerun": false,
+    "hr_offline": {
+      "errors": 0,
+      "failed": 0,
+      "ids_sha256": "e898a2da7f3f19286920cfbbf25e73e577dc45fd7d6fc7a12daacef12805c5f3",
+      "junit_sha256": "dc686e65853a5fecc99dff70534e3116ab1455b6b5a43d58cf785776c42c4658",
+      "modules": 335,
+      "passed": 4605,
+      "previous_4568_offline_ids_rerun": 4568,
+      "skipped": 0,
+      "subtests": 28,
+      "warnings": 2
+    },
+    "initial_targeted_included_in_hr": {
+      "errors": 0,
+      "failed": 0,
+      "ids_sha256": "166c2d5e3ef356073925a67613649e2d5f6af02df6eb60ed656d1bc000e2c160",
+      "junit_sha256": "2b65067c1028baac0b894c6b856afe0def0b394838638c40c2a87a2553ac0784",
+      "passed": 37,
+      "skipped": 0,
+      "subtests": 0
+    },
+    "isolated_postgresql": {
+      "annex_regression_before_capture_route": {
+        "errors": 0,
+        "failed": 0,
+        "ids_sha256": "9f928b70de9ccbb6e2b140298aae347b837ff1f2c7dfd4b807d71e256722a6c5",
+        "junit_sha256": "f1806bad4e00da997422cf7e178eddce6ad5648fb96b5b6ff3af80c51bc02c57",
+        "passed": 33,
+        "skipped": 0,
+        "subtests": 0,
+        "warnings": 513
+      },
+      "cases": [
+        "test_two_contracts_one_employee_bound_to_distinct_d1_rows",
+        "test_missing_d6_basis_cannot_be_filled_from_an_unverified_code",
+        "test_failure_after_insert_rolls_back_archive_but_keeps_hr_snapshot",
+        "test_native_annex_from_personnel_snapshot_to_immutable_xml[d1]",
+        "test_native_annex_from_personnel_snapshot_to_immutable_xml[d5]",
+        "test_native_annex_from_personnel_snapshot_to_immutable_xml[d6]",
+        "test_annex_api_authorization_replay_and_private_downloads[d1-original]",
+        "test_annex_api_authorization_replay_and_private_downloads[d6-successor]",
+        "test_personnel_api_exposes_counts_only_for_matching_sources",
+        "test_retained_original_against_separate_personnel_draft[d1]",
+        "test_retained_original_against_separate_personnel_draft[d5]",
+        "test_retained_original_against_separate_personnel_draft[d6]",
+        "test_history_blocks_alembic_downgrade_and_is_readable_after_failure",
+        "test_archive_preserves_conditional_cells_and_omissions[d1]",
+        "test_archive_preserves_conditional_cells_and_omissions[d5]",
+        "test_commit_replay_unchanged_draft_and_scope[original-d1]",
+        "test_commit_replay_unchanged_draft_and_scope[original-d5]",
+        "test_commit_replay_unchanged_draft_and_scope[original-d6]",
+        "test_commit_replay_unchanged_draft_and_scope[new-d1]",
+        "test_commit_replay_unchanged_draft_and_scope[new-d5]",
+        "test_commit_replay_unchanged_draft_and_scope[new-d6]",
+        "test_commit_replay_unchanged_draft_and_scope[correction-d1]",
+        "test_commit_replay_unchanged_draft_and_scope[correction-d5]",
+        "test_commit_replay_unchanged_draft_and_scope[correction-d6]",
+        "test_commit_replay_unchanged_draft_and_scope[successor-d1]",
+        "test_commit_replay_unchanged_draft_and_scope[successor-d5]",
+        "test_commit_replay_unchanged_draft_and_scope[successor-d6]",
+        "test_parallel_retries_and_actor_cannot_be_substituted",
+        "test_direct_sql_rejects_resealed_false_scope_status_and_xml[d1]",
+        "test_direct_sql_rejects_resealed_false_scope_status_and_xml[d5]",
+        "test_direct_sql_rejects_resealed_false_scope_status_and_xml[d6]",
+        "test_source_drift_retains_exact_history_and_distinct_new_revision",
+        "test_migrated_annex_runtime_access_and_history_preservation"
+      ],
+      "final_three_api_flows_with_capture": {
+        "errors": 0,
+        "failed": 0,
+        "ids_sha256": "bcef22127d3f650f6e91cf316e33b5cf56ae2c33a312f4820688a50abdd7f5fa",
+        "junit_sha256": "18a21ce66e85af513bb3df71fa392e4db02c3a11fb924cee6574884d436302fc",
+        "passed": 3,
+        "replaced_pre_capture_results": 3,
+        "skipped": 0,
+        "subtests": 0,
+        "warnings": 208
+      },
+      "unique": 33
+    },
+    "previous_1393": {
+      "credited_as_current": 0,
+      "rerun_in_this_package": 0,
+      "rerun_on": "6fb897656e99b68144a918034be93978fca6f32c"
+    },
+    "unique_cases": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 4638,
+      "skipped": 0
+    }
+  },
+  "release": {
+    "official_generation": "BLOCKED",
+    "phase13": "OPEN",
+    "production_deployed": false,
+    "real_decisions_created": 0,
+    "registry_changed": false,
+    "template_outstanding_fields": 205,
+    "template_outstanding_r12h": 7
+  },
+  "scope": "Phase 13.14 native source capture and original drafts from payroll and personnel snapshots. No new migration, no deployment.",
+  "tested_files": {
+    "app/api/v1/payroll_annex_archives.py": "a859b8926ea9d9c306678ca055833e9775a6ce912c69e577ec3264bf465f867a",
+    "app/schemas/payroll_annex_archive.py": "8182633bca15804798731f5bd9ffe192f94f2f569a1329d7bed10511c9dea538",
+    "app/services/payroll_annex_native.py": "133e97a3c558c99e788782a64c2084c22c3d7d3b62f8750616764847e37a3913",
+    "app/services/payroll_annex_retention.py": "bac792508e6680e18dc69ab8ef160384d48edc06abfdea71a74008c0d6d507ca",
+    "tests/hr/test_payroll_annex_native.py": "dbf7e67216675fba2c90723b2c319d5f07779f27b0e0c9bf792ebb4e7240f165",
+    "tests/hr/test_payroll_annex_native_controls_postgresql.py": "2643eee4f98422b2a88770470b26d0d96c1af8acd0a0981774d5d27293fab196",
+    "tests/hr/test_payroll_annex_native_postgresql.py": "dd9e60cd51eb3b55cf7b0f1e94d012bd960efb07af40d5e2b5a43530016a2a4f"
+  }
+}

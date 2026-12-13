@@ -13,7 +13,10 @@ from app.api.permissions import require_company_permission
 from app.core.database import get_db
 from app.models.company import Company
 from app.models.user import User
-from app.schemas.payroll_annex_archive import PersonnelCheck, Preview, Replay, SaveArchive
+from app.schemas.payroll_annex_archive import (
+    NativePreview, NativeReplay, NativeSave, NativeScope, PersonnelCheck, Preview, Replay, SaveArchive,
+)
+from app.services import payroll_annex_native as native
 from app.services import payroll_annex_retention as storage
 from app.services.payroll_annex_personnel_check import compare_personnel
 from app.services.payroll_regulatory_draft_archive import create_draft_archive
@@ -166,3 +169,49 @@ async def personnel(company_id: Identifier, report_id: Identifier,
                     data: PersonnelCheck, db: Session, actor: Writer):
     return await compare_personnel(db, company_id=company_id, source_report_id=report_id,
                                    **data.model_dump())
+
+
+@router.post("/native/capture")
+async def native_capture(company_id: Identifier, report_id: Identifier, data: NativeScope,
+                         db: Session, actor: Writer):
+    try:
+        result = await native.capture(db, company_id=company_id, report_id=report_id, data=data)
+        await db.commit()
+        return result
+    except Exception:
+        await db.rollback()
+        raise
+
+
+@router.post("/native/requirements")
+async def native_requirements(company_id: Identifier, report_id: Identifier, data: NativeScope,
+                              db: Session, actor: Writer):
+    return await native.requirements(db, company_id=company_id, report_id=report_id, data=data)
+
+
+@router.post("/native/preview")
+async def native_preview(company_id: Identifier, report_id: Identifier, data: NativePreview,
+                         db: Session, actor: Writer):
+    draft, checks = await native.preview(db, company_id=company_id, report_id=report_id, data=data)
+    return dict(_summary(draft.content, draft.archive_sha256), **checks)
+
+
+@router.post("/native/save", status_code=201)
+async def native_save(company_id: Identifier, report_id: Identifier, data: NativeSave,
+                      db: Session, actor: Writer):
+    try:
+        row, checks = await native.save(db, company_id=company_id, report_id=report_id,
+                                        actor_id=actor.id, data=data)
+        result = dict(_metadata(row), **checks)
+        await db.commit()
+        return result
+    except Exception:
+        await db.rollback()
+        raise
+
+
+@router.post("/native/reconcile")
+async def native_reconcile(company_id: Identifier, report_id: Identifier, data: NativeReplay,
+                           db: Session, actor: Writer):
+    row, checks = await native.replay(db, company_id=company_id, report_id=report_id, data=data)
+    return dict(_metadata(row), **checks)

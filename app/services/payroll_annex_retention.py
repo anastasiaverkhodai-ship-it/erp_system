@@ -186,7 +186,17 @@ async def require_empty_draft(db, *, company_id, report_id):
         company_id=company_id, payroll_regulatory_report_id=report_id).limit(1)))
 
 
-async def retain(db, *, actor_id, request_key, expected_archive_sha256, company_id, report_id, **sources):
+def _source_digest(sources, native_comparison_sha256):
+    # Separate an ERP-derived request from a manual submission of identical
+    # XML fields. The comparison covers the original snapshot and current facts.
+    if native_comparison_sha256 is None:
+        return request_digest(sources)
+    return request_digest({"schema": "annex-native-request-v1", "sources": sources,
+                           "comparison_sha256": _digest(native_comparison_sha256)})
+
+
+async def retain(db, *, actor_id, request_key, expected_archive_sha256, company_id, report_id,
+                 native_comparison_sha256=None, **sources):
     """Lock in payroll order, render from validated inputs and insert once. Caller commits."""
     for value in (company_id, report_id, actor_id):
         _positive(value)
@@ -194,7 +204,7 @@ async def retain(db, *, actor_id, request_key, expected_archive_sha256, company_
     _check(type(request_key) is str and re.fullmatch(r"[A-Za-z0-9_.:-]{8,120}", request_key))
     _check(not (db.new or db.dirty or db.deleted))
     sources = dict(sources, company_id=company_id, report_id=report_id)
-    fingerprint = request_digest(sources)
+    fingerprint = _source_digest(sources, native_comparison_sha256)
     company = await db.scalar(select(Company.id).where(
         Company.id == company_id, Company.is_active.is_(True)).with_for_update())
     if not company:
@@ -226,10 +236,11 @@ async def retain(db, *, actor_id, request_key, expected_archive_sha256, company_
     return row
 
 
-async def _replay(db, row, company_id, trusted_sha256, sources):
+async def _replay(db, row, company_id, trusted_sha256, sources, native_comparison_sha256=None):
     _check(row.archive_sha256 == _digest(trusted_sha256))
     current = dict(sources, company_id=company_id)
-    _check(row.report_id == current.get("report_id") and row.request_sha256 == request_digest(current))
+    _check(row.report_id == current.get("report_id")
+           and row.request_sha256 == _source_digest(current, native_comparison_sha256))
     await require_empty_draft(db, company_id=company_id, report_id=row.report_id)
     return await verify_draft_archive(db, content=bytes(row.content), trusted_sha256=trusted_sha256,
                                       **current)
@@ -240,7 +251,9 @@ async def reconcile(db, *, company_id, archive_id, trusted_sha256, **sources):
     return await _replay(db, row, company_id, trusted_sha256, sources)
 
 
-async def reconcile_by_report(db, *, company_id, report_id, trusted_sha256, **sources):
+async def reconcile_by_report(db, *, company_id, report_id, trusted_sha256,
+                              native_comparison_sha256=None, **sources):
     row = await load(db, company_id=company_id, report_id=report_id)
-    matched = await _replay(db, row, company_id, trusted_sha256, dict(sources, report_id=report_id))
+    matched = await _replay(db, row, company_id, trusted_sha256, dict(sources, report_id=report_id),
+                            native_comparison_sha256)
     return row, matched
