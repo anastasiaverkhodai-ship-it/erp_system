@@ -326,6 +326,8 @@ async def create_payroll_disbursement(
                 raise PayrollDisbursementSourceStateError('Disbursement cannot precede deduction reversal')
             payable_ceiling = Decimal(statutory.net_amount)
 
+    from app.services.payroll_sick_mixed_release import require_releasable_sick_payment
+    await require_releasable_sick_payment(db, company_id, calculation.id, PayrollDisbursementSourceStateError)
     from app.services.payroll_sick_financial_sources import sick_settlement_chain
     settlement_calculation_ids = await sick_settlement_chain(db,
         company_id=company_id, calculation_id=calculation.id)
@@ -540,6 +542,9 @@ async def generate_and_post_payroll_disbursement_journal(
             "Payroll disbursement not found"
         )
 
+    from app.services.payroll_sick_mixed_release import require_releasable_sick_payment
+    await require_releasable_sick_payment(db, company_id, disbursement.payroll_calculation_id,
+                                          PayrollDisbursementSourceStateError)
     if (disbursement.bank_account_id is None) == (
         disbursement.cash_desk_id is None
     ):

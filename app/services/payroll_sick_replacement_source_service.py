@@ -26,6 +26,11 @@ async def materialize_sick_replacement(db, *, company_id, original_calculation_i
         _calendar_change=calendar_change,_calendar_request_id=calendar_request_id,
         _correction_evidence_ids=correction_evidence_ids,
     )
+    from app.services.payroll_sick_mixed_release import require_releasable_sick_source
+    try:
+        await require_releasable_sick_source(db, row, sources=sources)
+    except ValueError as exc:
+        raise PayrollSickLeaveConflictError(str(exc)) from exc
     row.revision = original.revision + 1
     row.supersedes_id = original.id
     async with db.begin_nested():

@@ -418,7 +418,7 @@ async def generate_and_post_payroll_journal_entry(
     from app.services.payroll_sick_accounting_service import sick_funding_for_calculation
     try:
         sick_employer, sick_insurer = await sick_funding_for_calculation(db,
-            company_id=company_id, calculation=calculation, period=period)
+            company_id=company_id, calculation=calculation, period=period, new_commitment=True)
     except ValueError as exc:
         raise PayrollAccountingReconciliationError(str(exc)) from exc
     roles = _payroll_roles()

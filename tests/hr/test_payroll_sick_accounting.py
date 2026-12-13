@@ -21,7 +21,7 @@ from app.services.payroll_accounting_service import (
 pytestmark=[pytest.mark.asyncio,pytest.mark.skipif(os.getenv('RUN_POSTGRES_E2E')!='1',reason='PostgreSQL required')]
 
 
-async def sick_accounting_setup(db, *, child_care=False, external=False, short_period=False, excluded_reference=False, minimum_salary=False):
+async def sick_accounting_setup(db, *, child_care=False, external=False, short_period=False, excluded_reference=False, minimum_salary=False, external_peak=None):
     care=None
     if child_care:
         from test_payroll_sick_child_care import care_payload
@@ -46,6 +46,11 @@ async def sick_accounting_setup(db, *, child_care=False, external=False, short_p
             values['child_care']=care
         if external:
             values['external_employment']['case_start']='2026-09-01'
+            if external_peak is not None:
+                cert = values['external_employment']['certificates'][0]
+                cert['months'][0]['contribution_bearing_earnings'] = str(external_peak)
+                total = sum(D(item['contribution_bearing_earnings']) for item in cert['months'])
+                cert['case_average_daily'] = str((total / 365).quantize(D('0.0001')))
         await db.flush()
         evidence=await create_insurance_evidence(db,company_id=company.id,data=InsuranceEvidenceCreate(**values),created_by=user.id)
     elif short_period:

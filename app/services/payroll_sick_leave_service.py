@@ -465,6 +465,8 @@ async def derive_sick_pay_lines(
         if Decimal((leave.end_date - leave.start_date).days + 1) != row.sick_days:
             raise PayrollSickLeaveDerivationError('Leave dates changed after calculation; use a correction')
         try:
+            from app.services.payroll_sick_mixed_release import require_releasable_sick_source
+            await require_releasable_sick_source(db, row)
             allocated_days, allocated_amount = sick_period_amount(row, leave, period.start_date, period.end_date)
         except ValueError as exc:
             raise PayrollSickLeaveDerivationError(str(exc)) from exc

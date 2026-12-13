@@ -9,7 +9,7 @@ from app.services.payroll_leave_allocation import allocate_leave_amount
 from app.services.payroll_sick_allocation import DATED_ALLOCATION_VERSIONS, sick_period_amount
 
 
-async def sick_funding_for_calculation(db, *, company_id, calculation, period):
+async def sick_funding_for_calculation(db, *, company_id, calculation, period, new_commitment=False):
     lines = list((await db.scalars(select(PayrollCalculationLine).where(
         PayrollCalculationLine.company_id == company_id,
         PayrollCalculationLine.payroll_calculation_id == calculation.id,
@@ -31,6 +31,9 @@ async def sick_funding_for_calculation(db, *, company_id, calculation, period):
         source, leave = pair
         if leave.status != 'approved' or leave.leave_type != 'sick' or line.currency_code != 'UAH':
             raise ValueError('Sick payroll source must be approved in UAH')
+        if new_commitment:
+            from app.services.payroll_sick_mixed_release import require_releasable_sick_source
+            await require_releasable_sick_source(db, source)
         days, total = sick_period_amount(source, leave, period.start_date, period.end_date)
         if D(days) != line.quantity or total != line.amount or days <= 0:
             raise ValueError('Sick payroll line does not reconcile to its dated funding source')

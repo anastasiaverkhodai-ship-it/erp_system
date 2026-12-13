@@ -99,7 +99,7 @@ async def register_insurance_funding(db, *, company_id, data, created_by):
         accruals = await recognized_sick_chain(db, company_id=company_id, calculation_id=calculation.id,
             as_of=receipt.entry_date, error_type=InsuranceFundingError)
         try:
-            _, entitled=await sick_funding_for_calculation(db,company_id=company_id,calculation=calculation,period=period)
+            _, entitled=await sick_funding_for_calculation(db,company_id=company_id,calculation=calculation,period=period,new_commitment=True)
         except ValueError as exc:
             raise InsuranceFundingError(str(exc)) from exc
         recognized=sum((x.debit-x.credit for accrual in accruals for x in accrual.lines if x.account_id==receivable),D(0))
