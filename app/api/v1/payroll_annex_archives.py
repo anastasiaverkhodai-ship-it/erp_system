@@ -19,6 +19,7 @@ from app.schemas.payroll_annex_archive import (
 from app.services import payroll_annex_native as native
 from app.services import payroll_annex_retention as storage
 from app.services.payroll_annex_header_check import HeaderCheck, compare_header
+from app.services.payroll_annex_history import HistoryPreview, HistoryReplay, compare_history
 from app.services.payroll_annex_movement_archive import (
     MovementPreview, MovementReplay, preview_movement, reconcile_movement,
 )
@@ -237,3 +238,15 @@ async def native_reconcile(company_id: Identifier, report_id: Identifier, data: 
                            db: Session, actor: Writer):
     row, checks = await native.replay(db, company_id=company_id, report_id=report_id, data=data)
     return dict(_metadata(row), **checks)
+
+
+@router.post("/history/preview")
+async def history_preview(company_id: Identifier, report_id: Identifier, data: HistoryPreview,
+                          db: Session, actor: Writer):
+    return await compare_history(db, company_id=company_id, report_id=report_id, data=data)
+
+
+@router.post("/history/reconcile")
+async def history_reconcile(company_id: Identifier, report_id: Identifier, data: HistoryReplay,
+                            db: Session, actor: Writer):
+    return await compare_history(db, company_id=company_id, report_id=report_id, data=data)

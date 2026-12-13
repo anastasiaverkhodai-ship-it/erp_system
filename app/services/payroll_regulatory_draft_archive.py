@@ -11,6 +11,7 @@ from hmac import compare_digest
 import json
 import re
 
+from app.services.payroll_annex_d1_amounts import check_detail_balances
 from app.services.payroll_regulatory_draft_preview import draft_preview
 from app.services.payroll_regulatory_draft_replacement import draft_replacement_preview
 from app.services.payroll_regulatory_form_fields import CONTRACT_SHA256, FormFieldError
@@ -48,6 +49,8 @@ async def create_draft_archive(db, **sources) -> DraftArchive:
         preview = await draft_preview(db, **sources)
     else:
         preview = await draft_replacement_preview(db, report_type=mode, **sources)
+        if kind == "d1" and mode == "correction":
+            check_detail_balances(sources["original"]["rows"], sources["rows"])
 
     code = FORMS[kind]
     status = "INTERNAL_PREVIEW_NOT_FOR_FILING" if original else "INTERNAL_CANDIDATE_NOT_FOR_FILING"

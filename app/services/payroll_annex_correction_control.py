@@ -8,9 +8,10 @@ from asyncio import to_thread
 from hmac import compare_digest
 import xml.etree.ElementTree as ET
 
+from app.services.payroll_annex_d1_amounts import amount_changes, check_detail_balances
 from app.services.payroll_annex_retention import request_digest, require_empty_draft
 from app.services.payroll_regulatory_draft_preview import draft_preview
-from app.services.payroll_regulatory_draft_replacement import _check, _lineage, _totals
+from app.services.payroll_regulatory_draft_replacement import _changes, _check, _lineage, _totals
 from app.services.payroll_regulatory_form_document import _elements, build_original_form_preview
 from app.services.payroll_regulatory_form_fields import field_contract, map_review_row
 from app.services.payroll_regulatory_xsd_contract import form_structure, validate_electronic_structure
@@ -32,7 +33,7 @@ def _index(document):
 
 
 def _movements(kind, action, report_type, month, previous, draft, before, after):
-    old, new = _index(previous), _index(draft) if after else {}
+    old, new = _index(previous) if before else {}, _index(draft) if after else {}
     adding = action == "add"
     full, unchanged, source = (new, old, after) if adding else (old, new, before)
     _check(unchanged.keys() < full.keys(), "Expected an exact one-direction change")
@@ -57,10 +58,30 @@ def _render(kind, mode, action, original, previous, draft, rows, receipt, deadli
     _check(original["reporting_month"] == month, "The original belongs to another month")
     current = ET.fromstring(draft["xml"])
     lineage = _lineage(kind, month, mode, original, previous, current, receipt, deadline, succession)
-    changed, positions, dependencies = _movements(
-        kind, action, mode, month, previous, draft, original["rows"], rows)
-    # When all rows are removed the draft provided only a checked header.
-    totals, signed = _totals(kind, previous, draft if rows else {"totals": {}}, changed)
+    return _render_delta(kind, mode, action, original, previous, draft, rows, lineage, succession)
+
+
+def _render_delta(kind, mode, action, original, previous, draft, rows, lineage, succession=None):
+    """Render from the last effective inventory. The caller verifies the document history."""
+    month = draft["draft_scope"]["reporting_month"]
+    current = ET.fromstring(draft["xml"])
+    before = original["rows"]
+    if action == "amounts":
+        _check(kind == "d1" and mode == "correction", "Late D1 amount differences only")
+        changed, positions, dependencies, totals, signed = amount_changes(month, before, rows, previous, draft)
+    else:
+        if action == "replace":
+            _check(len(before) == len(rows) > 0, "Complete aligned inventories required")
+            changed, positions, dependencies = _changes(kind, mode, month, before, rows)
+            if kind == "d1" and mode == "correction":
+                check_detail_balances(before, rows)
+        else:
+            _check(action in ("add", "remove") and not (kind == "d1" and mode == "correction"),
+                   "Invalid movement mechanism")
+            changed, positions, dependencies = _movements(
+                kind, action, mode, month, previous, draft, before, rows)
+        # When all rows are removed the draft provided only a checked header.
+        totals, signed = _totals(kind, previous, draft if rows else {"totals": {}}, changed)
     current.find("DECLARHEAD/C_DOC_STAN").text = "2" if mode == "new" else "3"
     body = current.find("DECLARBODY")
     headers = {f["xml_tag"] for f in field_contract(kind)["fields"] if f["section"] == "header"}
@@ -85,8 +106,8 @@ def _render(kind, mode, action, original, previous, draft, rows, receipt, deadli
                          "CORRECTION_HEADER_AND_TOTALS_APPROVAL", "INDEPENDENT_SIGNING_AUTHORITY_REVIEW"})
     return dict(validation, status="INTERNAL_CANDIDATE_NOT_FOR_FILING", regulator_accepted=False,
                 draft_scope=draft["draft_scope"], report_type=mode, action=action,
-                original_positions=positions if action == "remove" else [],
-                revised_positions=positions if action == "add" else [],
+                original_positions=positions if action != "add" else [],
+                revised_positions=positions if action != "remove" else [],
                 original_count=len(original["rows"]), revised_count=len(rows), row_count=len(changed),
                 physical_totals=totals, signed_reconciliation=signed, source_proof=lineage, xml=xml,
                 input_sha256=request_digest([draft["input_sha256"], lineage, mode, action, original, rows]),
