@@ -3,6 +3,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.permissions import require_company_permission
+from app.services.payroll_review_profiles import reserved_role
 from app.core.database import get_db
 from app.models.role import Role
 from app.models.user import User
@@ -132,6 +133,12 @@ async def add_company_user(
             detail="Role not found",
         )
 
+    if await reserved_role(db, role):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Use scoped review profile administration",
+        )
+
     # 3. Перевіряємо доступ User → Company
     access_result = await db.execute(
         select(user_companies).where(
@@ -241,6 +248,12 @@ async def update_company_user_role(
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Role not found",
+        )
+
+    if await reserved_role(db, role):
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Use scoped review profile administration",
         )
 
     existing_roles_result = await db.execute(

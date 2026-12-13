@@ -303,3 +303,4 @@ from app.models.payroll_employment_expansion import PayrollEmploymentExpansionRe
 from app.models.payroll_personnel_reporting_fact import PayrollPersonnelReportingFact, PayrollPersonnelReportingFactReview
 
 from app.models.payroll_mapping_review import PayrollMappingReviewEvent
+from app.models.payroll_product_review import PayrollProductReviewEvent

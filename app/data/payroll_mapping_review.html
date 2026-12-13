@@ -34,6 +34,18 @@ button:disabled {opacity:.55;cursor:default}
 .gap {margin-top:12px}
 .banner {font-size:.86rem;font-weight:650;border-radius:5px;background:#ffeac4;color:#74470a;padding:5px 9px}
 .mode {color:var(--green);font-weight:bold}
+#rights {display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:7px;list-style:none;padding:0;margin:12px 0}
+#rights li {padding:8px 11px;background:#f2f5f7;border-radius:6px;border-left:3px solid #b0bec6}
+#rights li.allowed {background:#e5f6f2;border-color:var(--green);color:#005d54}
+#rights li.restricted {background:#fff5e3;border-color:#c7800c;color:#794505}
+#rights strong {display:block;font-size:.9rem}
+#context {font-weight:600}
+#profileAdmin details {border:0;padding:0}
+#profileAdmin summary {font-size:1.07rem}
+#profileName {overflow-wrap:anywhere}
+#profileEditor .check {border:1px solid var(--line);border-radius:7px;padding:10px}
+#profileEditor .check:has(input:checked) {background:#e5f6f2}
+#profileEditor small {display:block;color:#455f70}
 #message:not(:empty) {padding:10px 15px;border:1px solid #97c2bc;background:#e7f7f3;color:#065448;border-radius:6px;margin-bottom:16px}
 #message.error:not(:empty) {background:#fff0ed;color:#922c20;border-color:#ffc2b9}
 code,li,#message {overflow-wrap:anywhere}
@@ -69,7 +81,7 @@ details p {margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
 <div id="message" role="status" tabindex="-1"></div>
 <section id="signin">
 <h2>Вхід до ERP</h2>
-<p class="small">Використайте обліковий запис із доступом до цієї компанії.</p>
+<p id="signinHint" class="small">Використайте обліковий запис із доступом до цього журналу.</p>
 <form id="login" method="post">
 <label class="gap">Електронна пошта<input name="email" type="email" autocomplete="username" required></label>
 <label class="gap">Пароль<input name="password" type="password" autocomplete="current-password" required></label>
@@ -79,7 +91,30 @@ details p {margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
 </section>
 <div id="workspace" hidden>
 <section>
-<div class="row"><h2>Порядок погодження</h2><button id="logout" type="button">Вийти</button></div>
+<div class="row"><h2>Ваші права доступу</h2><button id="logout" type="button">Вийти</button></div>
+<p id="context"></p>
+<ul id="rights" aria-label="Доступні операції"></ul>
+<p class="small" id="rightsNote"></p>
+</section>
+<section id="profileAdmin" hidden>
+<details>
+<summary>Керування профілями доступу</summary>
+<p class="small gap">Профілі поєднуються лише в цьому журналі. Режим погодження та права в інших журналах не змінюються.</p>
+<form id="profileLookup" method="post" class="row gap" autocomplete="off">
+<label>Номер користувача ERP<input id="profileUser" inputmode="numeric" pattern="[1-9][0-9]{0,9}" maxlength="10" required></label>
+<button id="profileLoad" type="submit">Завантажити профілі</button>
+</form>
+<form id="profileEditor" method="post" class="gap" autocomplete="off" hidden>
+<h3 id="profileName"></h3>
+<div id="profileOptions" class="grid"></div>
+<p class="small gap">Зніміть позначку, щоб відкликати профіль. Без вибраних профілів буде відкликано всі чотири призначення цього журналу.</p>
+<label class="gap">Причина зміни прав<textarea id="profileReason" minlength="3" maxlength="500" required rows="2"></textarea></label>
+<button id="profileSave" type="submit" class="gap">Зберегти профілі</button>
+</form>
+</details>
+</section>
+<section>
+<h2>Порядок погодження</h2>
 <p class="mode" id="current"></p>
 <p class="small gap">Код перевіреної версії <code id="commit"></code><br>SHA-256 маніфесту <code id="manifest"></code></p>
 <form id="policy" method="post" class="gap" hidden>
@@ -90,17 +125,17 @@ details p {margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
 <option value="oral_or_written">Усне або письмове погодження</option>
 </select></label>
 <label class="gap">Причина зміни<textarea name="reason" minlength="3" maxlength="3000" rows="2" required></textarea></label>
-<div class="row gap"><p class="small">Зміна стосується нових записів компанії. Історія залишається доступною.</p>
+<div class="row gap"><p class="small">Зміна стосується нових записів цього журналу. Історія залишається доступною.</p>
 <button type="submit">Змінити режим</button></div>
 </form>
 </section>
 <section id="coverage" hidden>
 <h2>Стан перевірки за формами</h2>
-<p class="small">Для кожного поля показано останнє рішення за вибраним місяцем доходу та датою дії правила. Зміна режиму не скасовує попередніх рішень.</p>
+<p class="small">Для кожного поля показано останнє рішення за місяцем доходу та датою застосування форми. <span id="formDate"></span> Зміна режиму не скасовує попередніх рішень.</p>
 <form id="period" method="get" class="gap">
 <div class="grid">
 <label>Місяць доходу<input type="month" name="income_month" placeholder="РРРР-ММ" pattern="[0-9]{4}-(0[1-9]|1[0-2])" required></label>
-<label>Дата застосування правила<input type="date" name="effective_on" required></label>
+<label>Дата застосування форми<input type="date" name="effective_on" required></label>
 </div>
 <button type="submit" class="gap">Перевірити покриття</button>
 </form>
@@ -109,10 +144,15 @@ details p {margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
 <section id="entry" hidden>
 <h2>Рішення рецензента</h2>
 <p class="small">Зафіксуйте фактичний висновок. Для кожної групи полів з однаковим рішенням, строком дії та підставою створіть окремий запис.</p>
+<div id="draftImport" class="gap" hidden>
+<label>Дані рецензента з локальної чернетки JSON (за бажанням)
+<input type="file" id="draftFile" accept=".json,application/json" disabled></label>
+<p class="small">Браузер прочитає лише ПІБ, ідентифікатор, роль та підтвердження компетентності. Файл залишається на пристрої. Перевірте дані перед реєстрацією рішення.</p>
+</div>
 <form method="post" id="decision" autocomplete="off">
 <div class="grid gap">
 <label>Спосіб погодження<select name="method" required>
-<option value="written">Письмове</option><option value="oral" disabled>Усне</option>
+<option value="written" disabled hidden>Письмове</option><option value="oral" disabled hidden>Усне</option>
 </select></label>
 <label>Рішення<select name="decision" required>
 <option value="">Оберіть рішення</option><option value="approve">Погоджено</option><option value="reject">Відхилено</option>
@@ -168,6 +208,11 @@ const login = byId('login'), policy = byId('policy'), decision = byId('decision'
 const input = decision.elements, file = byId('file');
 const path = location.pathname.match(/^\/api\/v1\/companies\/([1-9]\d*)\/payroll-mapping-review\/panel\/?$/);
 const base = location.pathname.replace(/\/panel\/?$/, '');
+const product = base === '/api/v1/phase13/payroll-mapping-review' && /\/panel\/?$/.test(location.pathname);
+const scope = product ? 'phase13_product' : 'company';
+const companyId = path ? Number(path[1]) : null;
+const context = product ? 'Блок 13 · Приймання програми' : 'Компанія №' + companyId;
+const flags = ['can_read','can_record','can_set_policy','can_oral','can_written'];
 const modes = {written_only:'Лише письмове погодження', oral_or_written:'Усне або письмове погодження'};
 const channels = {oral:'Усне', written:'Письмове'};
 const results = {approve:'Погоджено', reject:'Відхилено'};
@@ -185,9 +230,17 @@ function notice(message, error=false) {
 }
 function resetSession() {
   token = ''; state = null; cursor = null;
+  resetProfiles();
   retries.clear(); selected.clear();
   login.reset(); policy.reset(); decision.reset(); period.reset();
-  for (const id of ['fields','total','history','current','commit','manifest','totals','historyScope']) byId(id).replaceChildren();
+  for (const id of ['fields','total','history','current','commit','manifest','totals','formDate','historyScope','rights','rightsNote','context','attest']) byId(id).replaceChildren();
+  for (const opt of input.method.options) opt.disabled = opt.hidden = true;
+  input.method.selectedIndex = -1;
+  for (const opt of policy.elements.mode.options) opt.disabled = false;
+  byId('more').hidden = byId('document').hidden = file.disabled = true;
+  byId('draftImport').hidden = byId('draftFile').disabled = true;
+  byId('draftFile').value = '';
+  file.required = false;
   byId('signin').hidden = false;
   byId('workspace').hidden = true;
   byId('entry').hidden = byId('coverage').hidden = policy.hidden = true;
@@ -219,7 +272,10 @@ async function api(url, data, auth=true) {
       resetSession();
       throw new PanelError(auth ? 'Сеанс завершився. Увійдіть знову.' : 'Перевірте пошту і пароль.');
     }
-    if (reply.status === 403) throw new PanelError('Бракує прав у цій компанії.');
+    if (reply.status === 403) {
+      resetSession();
+      throw new PanelError('Бракує прав для цієї дії в обраному журналі. Перевірте доступ і увійдіть знову.');
+    }
     if (reply.status === 409) {
       const problem = await reply.json().catch(() => ({}));
       throw new PanelError(typeof problem.detail === 'string' ? problem.detail :
@@ -228,9 +284,137 @@ async function api(url, data, auth=true) {
     if (reply.status === 422 || reply.status === 400) throw new PanelError('Перевірте обов’язкові дані, період та повноваження рецензента.');
     throw new PanelError('Сервер не підтвердив операцію. Перевірте журнал перед повторною спробою.');
   }
-  return auth && data ? null : reply.json();
+  const result = await reply.json();
+  if (auth && data && !sameContext(result)) {
+    resetSession();
+    throw new PanelError('Не вдалося звірити журнал у відповіді. Перевірте історію перед повторною спробою.');
+  }
+  return result;
+}
+function sameContext(data) {
+  return data.scope === scope && data.company_id === companyId;
+}
+const profileLabels = {
+  observer:['Спостерігач','Переглядає висновки та стан перевірки.'],
+  oral:['Реєстратор усних рішень','Переглядає та записує усні висновки, якщо дозволяє режим.'],
+  written:['Реєстратор письмових рішень','Переглядає та записує висновки за підписаним документом.'],
+  manager:['Керівник режиму','Змінює порядок погодження. Для перегляду висновків потрібен додатковий профіль.']
+};
+let profileData = null;
+function clearProfile() {
+  profileData = null;
+  byId('profileEditor').hidden = true;
+  byId('profileName').textContent = byId('profileReason').value = '';
+  byId('profileOptions').replaceChildren();
+}
+function resetProfiles(active=false) {
+  clearProfile();
+  byId('profileUser').value = '';
+  byId('profileAdmin').querySelector('details').open = false;
+  byId('profileAdmin').hidden = !active;
+}
+function profileId() {
+  const value = byId('profileUser').value;
+  if (state?.can_manage_profiles !== true || !/^[1-9][0-9]{0,9}$/.test(value) || Number(value) > 2147483647)
+    throw new PanelError('Перевірте доступ і номер користувача ERP.');
+  return Number(value);
+}
+function checkedProfile(data, id) {
+  const valid = values => Array.isArray(values) && new Set(values).size === values.length &&
+    values.every(k => typeof k === 'string' && Object.hasOwn(profileLabels,k));
+  if (!data || !sameContext(data) || data.user_id !== id || profileId() !== id ||
+      typeof data.display_name !== 'string' || !data.display_name.trim() ||
+      typeof data.revision !== 'string' || !/^[a-f0-9]{64}$/.test(data.revision) ||
+      !valid(data.profiles) || !valid(data.eligible)) {
+    throw new PanelError('Не вдалося звірити журнал, користувача або версію профілів.');
+  }
+  return data;
+}
+async function loadProfile(id) {
+  clearProfile();
+  const data = checkedProfile(await api(base + '/profiles/' + id),id);
+  profileData = data;
+  byId('profileName').textContent = data.display_name + ' · №' + id + ' · ' + context;
+  for (const [key,[name,description]] of Object.entries(profileLabels)) {
+    const label = document.createElement('label');
+    label.className = 'check';
+    const box = document.createElement('input');
+    box.type = 'checkbox'; box.value = key; box.checked = data.profiles.includes(key);
+    const eligible = data.eligible.includes(key);
+    box.disabled = !eligible && !box.checked;
+    if (!eligible) box.addEventListener('change', () => { box.disabled = !box.checked; });
+    const text = document.createElement('span');
+    const note = document.createElement('small');
+    note.textContent = description + (eligible ? '' : box.checked ? ' Доступне лише відкликання.' : ' Призначення недоступне.');
+    text.append(name,note); label.append(box,text);
+    byId('profileOptions').append(label);
+  }
+  byId('profileEditor').hidden = false;
+}
+byId('profileUser').addEventListener('input',clearProfile);
+byId('profileLookup').addEventListener('submit', event => {
+  event.preventDefault();
+  run(() => loadProfile(profileId()));
+});
+byId('profileEditor').addEventListener('submit', event => {
+  event.preventDefault();
+  run(async () => {
+    const id = profileId();
+    if (!profileData || profileData.user_id !== id) throw new PanelError('Завантажте актуальні профілі користувача.');
+    const reason = byId('profileReason').value.trim();
+    if ([...reason].length < 3 || reason.length > 500) throw new PanelError('Вкажіть причину зміни прав від 3 до 500 символів.');
+    const profiles = Array.from(byId('profileOptions').querySelectorAll('input:checked'), el => el.value);
+    const old = profileData.profiles;
+    if (profiles.some(k => !old.includes(k) && !profileData.eligible.includes(k)))
+      throw new PanelError('Перевірте доступні профілі.');
+    const names = keys => keys.map(k => profileLabels[k][0]).join(', ') || 'немає';
+    const added = profiles.filter(k => !old.includes(k)), removed = old.filter(k => !profiles.includes(k));
+    if (!added.length && !removed.length) throw new PanelError('Профілі не змінилися.');
+    if (!confirm(context + '. ' + profileData.display_name + ' (№' + id + ').\nДодати — ' +
+        names(added) + '.\nВідкликати — ' + names(removed) + '.\nЗберегти зміни?')) return;
+    const body = {profiles,expected_revision:profileData.revision,reason};
+    clearProfile();
+    const saved = checkedProfile(await api(base + '/profiles/' + id,body),id);
+    await loadProfile(id);
+    if (saved.revision !== profileData.revision || profiles.length !== profileData.profiles.length ||
+        profiles.some(k => !profileData.profiles.includes(k)))
+      throw new PanelError('Профілі змінилися під час збереження. Перевірте актуальний перелік.');
+    notice('Профілі доступу збережено й повторно перевірено.');
+  });
+});
+function allowed(method) {
+  if (!state?.can_read || !state.can_record) return false;
+  if (method === 'oral') return state.can_oral && state.mode === 'oral_or_written';
+  return method === 'written' && state.can_written;
+}
+function renderRights() {
+  byId('context').textContent = context + (product ? ' · Без прив’язки до компанії' : ' · Журнал компанії');
+  const list = byId('rights');
+  list.replaceChildren();
+  function add(id, title, enabled, restricted=false) {
+    const item = document.createElement('li');
+    item.id = id;
+    item.className = 'small' + (enabled ? ' allowed' : restricted ? ' restricted' : '');
+    const name = document.createElement('strong');
+    name.textContent = title;
+    item.append(name, enabled ? 'Дозволено' : restricted ? 'Обмежено режимом' : 'Немає права');
+    list.append(item);
+  }
+  add('readRight','Перегляд висновків',state.can_read);
+  add('oralRight','Запис усного рішення',allowed('oral'),state.can_oral && state.mode === 'written_only');
+  add('writtenRight','Запис письмового рішення',allowed('written'));
+  add('policyRight','Зміна режиму',state.can_set_policy);
+  byId('rightsNote').textContent = product
+    ? 'Ці права стосуються лише перевірки правил програми. Права в окремих компаніях визначаються незалежно.'
+    : 'Ці права діють лише у вибраній компанії. Доступ до перевірки самої програми надається окремо.';
 }
 function methodChanged() {
+  if (!allowed(input.method.value)) {
+    byId('document').hidden = file.disabled = true;
+    file.required = input.personal_attestation.checked = false;
+    file.value = byId('attest').textContent = '';
+    return;
+  }
   const oral = input.method.value === 'oral';
   byId('document').hidden = file.disabled = oral;
   file.required = !oral;
@@ -254,6 +438,7 @@ function updateCount(rows) {
     '. Вибрано з усіх форм — ' + selected.size + '. Зміна фільтра зберігає вибір.';
 }
 function renderFields() {
+  if (!allowed('oral') && !allowed('written')) return;
   const rows = visible();
   const panel = byId('fields');
   panel.replaceChildren();
@@ -276,9 +461,14 @@ function renderFields() {
   updateCount(rows);
 }
 function appendEvents(items) {
+  if (!items.every(sameContext)) {
+    resetSession();
+    throw new PanelError('Отримано записи іншого журналу. Зверніться до адміністратора.');
+  }
   const list = byId('history');
   if (!items.length && !list.childElementCount) list.textContent = 'Записів ще немає.';
   for (const event of items) {
+    if (!state.can_read && event.kind !== 'policy') continue;
     const details = document.createElement('details');
     const title = document.createElement('summary');
     const p = event.payload;
@@ -308,23 +498,34 @@ function appendEvents(items) {
 }
 async function refresh() {
   const fresh = await api(base);
-  if (String(fresh.company_id) !== path[1] || !Object.hasOwn(modes,fresh.mode)) {
-    throw new PanelError('Невідповідні дані компанії або режиму.');
+  if (!sameContext(fresh) || !Object.hasOwn(modes,fresh.mode) ||
+      !flags.every(k => typeof fresh[k] === 'boolean')) {
+    throw new PanelError('Не вдалося підтвердити журнал, режим або права доступу.');
   }
   state = fresh;
+  resetProfiles(state.can_manage_profiles === true);
+  renderRights();
   byId('current').textContent = modes[state.mode];
   byId('commit').textContent = state.reviewed_commit;
   byId('manifest').textContent = state.manifest_sha256;
-  byId('entry').hidden = byId('coverage').hidden = state.can_record !== true;
+  byId('formDate').textContent = 'Ця редакція діє з ' +
+    state.form_effective_from.split('-').reverse().join('.') + '.';
+  byId('entry').hidden = !allowed('oral') && !allowed('written');
+  byId('coverage').hidden = !state.can_read;
+  byId('draftImport').hidden = byId('draftFile').disabled = !product || byId('entry').hidden;
+  byId('draftFile').value = '';
+  byId('fields').replaceChildren();
+  byId('total').replaceChildren();
   byId('totals').replaceChildren();
-  byId('historyScope').textContent = state.can_record
+  byId('historyScope').textContent = state.can_read
     ? 'Спочатку показано найновіші записи. Зміни режиму та рішення зберігаються окремо.'
-    : 'Вам доступні лише налаштування компанії та історія режимів. Для перегляду й реєстрації висновків потрібне право керування працівниками.';
+    : 'Вам доступні лише налаштування та історія зміни режимів. Для перегляду висновків потрібне окреме право.';
   policy.hidden = state.can_set_policy !== true;
   for (const opt of policy.elements.mode.options) opt.disabled = opt.value === state.mode;
-  input.method.querySelector('[value=oral]').disabled = state.mode !== 'oral_or_written';
+  for (const opt of input.method.options) opt.disabled = opt.hidden = !allowed(opt.value);
   input.review_date.max = nowKyiv.format(new Date());
   selected.clear(); decision.reset(); policy.reset(); retries.clear();
+  input.method.value = allowed('oral') ? 'oral' : allowed('written') ? 'written' : '';
   methodChanged(); renderFields();
   byId('history').replaceChildren(); appendEvents(state.events);
   byId('signin').hidden = true;
@@ -349,7 +550,7 @@ async function save(route, body, documentBytes=null) {
   await api(base + route,body);
   try {
     await refresh();
-    notice('Запис збережено в журналі компанії. Офіційне формування залишається заблокованим.');
+    notice('Запис збережено в журналі. Офіційне формування залишається заблокованим.');
   } catch {
     resetSession();
     notice('Сервер підтвердив запис. Увійдіть знову, щоб переглянути журнал.',true);
@@ -361,6 +562,11 @@ function renderCoverage(data) {
   const counts = c => 'Погоджено ' + c.approve + ', відхилено ' + c.reject + ', без рішення ' + c.pending;
   const total = document.createElement('p');
   total.className = 'mode';
+  if (!data.form_applicable) {
+    total.textContent = 'На вибрану дату ця редакція ще не діяла. Перевірте попередню редакцію форми.';
+    box.replaceChildren(total);
+    return;
+  }
   total.textContent = counts(data.counts);
   box.replaceChildren(total);
   for (const [prefix,name] of Object.entries(forms)) {
@@ -390,12 +596,15 @@ period.addEventListener('submit', event => {
   event.preventDefault();
   run(async () => {
     byId('totals').replaceChildren();
+    if (!state?.can_read) throw new PanelError('Немає права переглядати висновки.');
     const params = new URLSearchParams(new FormData(period));
     const data = await api(base + '/coverage?' + params);
-    if (data.company_id !== state.company_id || data.income_month !== params.get('income_month') ||
+    if (!sameContext(data) || data.income_month !== params.get('income_month') ||
         data.effective_on !== params.get('effective_on') || data.manifest_sha256 !== state.manifest_sha256 ||
+        data.form_effective_from !== state.form_effective_from ||
+        data.form_applicable !== (data.effective_on >= state.form_effective_from) ||
         data.reviewed_commit !== state.reviewed_commit || data.official_generation !== 'BLOCKED') {
-      throw new PanelError('Оновіть сторінку та перевірте компанію, період і версію матеріалів.');
+      throw new PanelError('Оновіть сторінку та перевірте журнал, період і версію матеріалів.');
     }
     renderCoverage(data);
   });
@@ -418,18 +627,58 @@ window.addEventListener('pagehide',resetSession);
 policy.addEventListener('submit', event => {
   event.preventDefault();
   run(async () => {
+    if (!state?.can_set_policy) throw new PanelError('Немає права змінювати режим.');
     const mode = policy.elements.mode.value;
-    if (!confirm('Компанія №' + state.company_id + '. Змінити режим на «' + modes[mode] +
+    if (!confirm(context + '. Змінити режим на «' + modes[mode] +
         '»? Незбережені дані форми буде очищено.')) return;
     await save('/policy',{mode,reason:policy.elements.reason.value.trim()});
   });
 });
 input.method.addEventListener('change',methodChanged);
+const identityFields = ['reviewer_name','reviewer_ref','role','competence_ref'];
+function clearAttestations() {
+  input.independence_confirmed.checked = input.personal_attestation.checked = false;
+}
+for (const key of [...identityFields,'authority_ref']) {
+  input[key].addEventListener('input',clearAttestations);
+}
+byId('draftFile').addEventListener('change', event => {
+  const draftFile = event.target.files[0];
+  event.target.value = '';
+  if (!draftFile || !product || (!allowed('oral') && !allowed('written'))) return;
+  run(async () => {
+    const current = state;
+    const invalid = new PanelError('Перевірте формат чернетки, версію пакета та чотири реквізити рецензента.');
+    if (!draftFile.size || draftFile.size > 16384) throw invalid;
+    let draft;
+    try {
+      const raw = new TextDecoder('utf-8',{fatal:true}).decode(await draftFile.arrayBuffer());
+      draft = JSON.parse(raw);
+      // The exact flat schema permits eight string keys, each occurring just once.
+      if ((raw.replace(/"(?:\\.|[^"\\])*"/g,'').match(/:/g) || []).length !== 8) throw invalid;
+    } catch { throw invalid; }
+    if (state !== current || !draft || typeof draft !== 'object' ||
+        Object.keys(draft).length !== 8 || draft.scope !== 'phase13_product' || draft.status !== 'DRAFT' ||
+        draft.manifest_sha256 !== state.manifest_sha256 || draft.reviewed_commit !== state.reviewed_commit)
+      throw invalid;
+    for (const key of identityFields) {
+      const value = draft[key];
+      if (!Object.hasOwn(draft,key) || typeof value !== 'string' || /[\u0000-\u001f\u007f]/.test(value) ||
+          [...value.trim()].length < Math.max(1,input[key].minLength) || value.length > input[key].maxLength)
+        throw invalid;
+    }
+    clearAttestations();
+    file.value = '';
+    for (const key of identityFields) input[key].value = draft[key].trim();
+    notice('З чернетки заповнено чотири реквізити. Перевірте рецензента й окремо вкажіть його фактичний висновок.');
+  });
+});
 byId('search').addEventListener('keydown', event => {
   if (event.key === 'Enter') event.preventDefault();
 });
 for (const id of ['formFilter','search','chosenOnly']) byId(id).addEventListener('input',renderFields);
 byId('add').addEventListener('click', () => {
+  if (!allowed('oral') && !allowed('written')) return;
   const added = visible().filter(x => !selected.has(x.review_id));
   if (added.length && confirm('Додати до вибору всі показані поля? Кількість нових полів — ' + added.length + '.')) {
     for (const row of added) selected.add(row.review_id);
@@ -439,12 +688,17 @@ byId('add').addEventListener('click', () => {
 byId('clear').addEventListener('click', () => {selected.clear();renderFields();});
 byId('more').addEventListener('click', () => run(async () => {
   const older = await api(base + '?before_id=' + cursor);
-  if (older.company_id !== state.company_id) throw new PanelError('Перевірте компанію.');
+  if (!sameContext(older) || older.can_manage_profiles !== state.can_manage_profiles || flags.some(k => older[k] !== state[k]) ||
+      older.mode !== state.mode || older.policy_id !== state.policy_id) {
+    resetSession();
+    throw new PanelError('Журнал, режим або права змінилися. Увійдіть знову.');
+  }
   appendEvents(older.events);
 }));
 decision.addEventListener('submit', event => {
   event.preventDefault();
   run(async () => {
+    if (!allowed(input.method.value)) throw new PanelError('Спосіб недоступний у цьому журналі.');
     if (!selected.size) throw new PanelError('Виберіть поля, які перевірив рецензент.');
     const months = input.months.value.trim().split(/[,\s]+/);
     if (months.length > 120 || new Set(months).size !== months.length ||
@@ -471,16 +725,19 @@ decision.addEventListener('submit', event => {
       bytes = new Uint8Array(await original.arrayBuffer());
       body.signed_decision_sha256 = await hash(bytes);
     }
-    if (!confirm('Компанія №' + state.company_id + '. ' + channels[body.method] + ' рішення — «' +
+    if (!confirm(context + '. ' + channels[body.method] + ' рішення — «' +
         results[body.decision] + '». Усього вибрано полів — ' + body.field_ids.length +
         '. Зареєструвати незмінний запис у журналі?')) return;
     await save('/decisions',body,bytes);
   });
 });
-if (path && window.isSecureContext && crypto.subtle && crypto.randomUUID) {
-  byId('company').textContent += ' / КОМПАНІЯ №' + path[1];
+if ((path || product) && window.isSecureContext && crypto.subtle && crypto.randomUUID) {
+  byId('company').textContent += product ? ' / ПРИЙМАННЯ ПРОГРАМИ' : ' / КОМПАНІЯ №' + companyId;
+  byId('signinHint').textContent = product
+    ? 'Увійдіть для перевірки правил програми без прив’язки до компанії.'
+    : 'Використайте обліковий запис із доступом до цієї компанії.';
   login.querySelector('button').disabled = false;
-} else notice('Відкрийте сторінку компанії через HTTPS у сучасному браузері.',true);
+} else notice('Відкрийте журнал через HTTPS у сучасному браузері.',true);
 })();
 </script>
 </body>

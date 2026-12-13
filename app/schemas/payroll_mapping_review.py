@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 from pydantic import (
     BaseModel, ConfigDict, Field, StrictBool, StringConstraints,
-    field_validator, model_validator,
+    computed_field, field_validator, model_validator,
 )
 
 
@@ -104,10 +104,29 @@ class ReviewEventRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: int
-    company_id: int
+    company_id: int | None = None
     actor_id: int
     kind: Literal["policy", "oral", "written"]
     mode: Mode
     policy_id: int | None
     payload: dict
     created_at: datetime
+
+    @computed_field
+    @property
+    def scope(self) -> Literal["phase13_product", "company"]:
+        return "phase13_product" if self.company_id is None else "company"
+
+
+class ProfileSelection(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+    profiles: list[Literal["manager", "observer", "oral", "written"]] = Field(max_length=4)
+    expected_revision: str = Field(pattern=r"^[a-f0-9]{64}$")
+    reason: str = Field(min_length=3, max_length=500)
+
+    @model_validator(mode="after")
+    def check_selection(self):
+        if len(set(self.profiles)) != len(self.profiles) or "\0" in self.reason:
+            raise ValueError("Invalid profile selection")
+        return self

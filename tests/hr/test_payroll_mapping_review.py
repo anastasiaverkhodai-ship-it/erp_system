@@ -1,6 +1,7 @@
 """Independent decision channels use the same explicit field inventory."""
 
 from base64 import b64encode
+from datetime import date
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -94,6 +95,25 @@ def test_changed_packet_is_unavailable_even_if_the_file_looks_valid(tmp_path):
 
 
 @pytest.mark.asyncio
+async def test_coverage_before_pinned_form_date_does_not_read_decisions():
+    result = await reviews.coverage(None, 71, "2020-06", date(2026, 7, 16))
+    assert result["form_effective_from"] == date(2026, 7, 17)
+    assert result["form_applicable"] is False
+    assert result["counts"] == {"approve": 0, "reject": 0, "pending": 205}
+    assert all(r["decision"] == "pending" and r["event_id"] is r["method"] is None
+               for r in result["fields"])
+
+
+@pytest.mark.parametrize("dates", [[], ["20260717"], ["2026-07-17", "2026-07-18"], [None]])
+def test_packet_requires_one_canonical_form_date(monkeypatch, dates):
+    rows = [{"review_id": str(i), "label": "test", "form_effective_from": day}
+            for i, day in enumerate(dates)]
+    monkeypatch.setattr(reviews.csv, "DictReader", lambda stream: iter(rows))
+    with pytest.raises(reviews.CandidateUnavailable):
+        reviews.catalog()
+
+
+@pytest.mark.asyncio
 async def test_public_shell_has_no_company_data_and_uses_a_fresh_nonce():
     app = FastAPI()
     app.include_router(router, prefix="/api/v1")
@@ -112,3 +132,49 @@ async def test_public_shell_has_no_company_data_and_uses_a_fresh_nonce():
         assert (await client.get(url)).status_code == 401
         assert (await client.post(url + "/decisions", content=b"{}", headers={
             "Content-Length": "11485760"})).status_code == 413
+
+
+def test_profile_scope_requires_explicit_grants_and_admin_rights():
+    methods = set(reviews.METHODS.values())
+    policy = reviews.SET_POLICY
+    read = reviews.READ_DECISION
+    admin = reviews.MANAGE_PROFILES
+    user_admin = {"users.read", "users.update"}
+    assert reviews.profile_rights(methods, product=True) == set()
+    assert reviews.profile_rights(methods | {read}, product=True) == methods | {read}
+    assert reviews.profile_rights(methods | {read, policy}, product=False) == set()
+    assert reviews.profile_rights(user_admin | {policy}, product=True) == {admin, policy}
+    assert reviews.profile_rights({"users.update", policy}, product=True) == {policy}
+    assert reviews.profile_rights(user_admin | {policy}, product=False) == set()
+    assert reviews.profile_rights(user_admin | {policy, "companies.update"}, product=False) == {admin, policy}
+    assert reviews.profile_rights({admin, "employees.manage", "companies.update"}, product=True) == set()
+
+
+@pytest.mark.parametrize("changes", [
+    {"profiles": ["oral", "oral"]}, {"profiles": ["admin"]}, {"profiles": ["users.update"]},
+    {"company_id": 1}, {"actor_id": 7}, {"expected_revision": "a" * 63},
+    {"reason": "  "}, {"reason": "bad\0reason"},
+])
+def test_profile_change_is_not_a_generic_grant(changes):
+    from app.schemas.payroll_mapping_review import ProfileSelection
+
+    attrs = dict(profiles=["oral", "observer"], reason="Test configuration", expected_revision="a" * 64)
+    with pytest.raises(ValidationError):
+        ProfileSelection(**dict(attrs, **changes))
+
+
+@pytest.mark.asyncio
+async def test_product_and_company_paths_have_distinct_documentation_and_no_public_decisions():
+    app = FastAPI()
+    app.include_router(router, prefix="/api/v1")
+    spec = app.openapi()["paths"]
+    product = "/api/v1/phase13/payroll-mapping-review"
+    company = "/api/v1/companies/{company_id}/payroll-mapping-review"
+    assert spec[product]["get"]["operationId"] != spec[company]["get"]["operationId"]
+    assert not any(p["name"] == "company_id" for p in spec[product]["get"]["parameters"])
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="https://test") as client:
+        shell = await client.get(product + "/panel")
+        assert shell.status_code == 200 and reviews.MANIFEST not in shell.text
+        assert 'id="profileAdmin" hidden' in shell.text
+        for tail in ("", "/coverage", "/profiles/1"):
+            assert (await client.get(product + tail)).status_code == 401

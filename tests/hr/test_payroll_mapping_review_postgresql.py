@@ -56,7 +56,11 @@ async def seed(db):
     db.add_all(people)
     await db.flush()
     owner, clerk, outsider = people
-    for permission_name, member in (("companies.update", owner), ("employees.manage", clerk)):
+    for permission_name, member in (
+        ("companies.update", owner), ("employees.manage", clerk),
+        ("mapping_review.policy", owner), ("mapping_review.read", clerk),
+        ("mapping_review.oral", clerk), ("mapping_review.written", clerk),
+    ):
         permission = await db.scalar(select(Permission).filter_by(name=permission_name))
         if permission is None:
             permission = Permission(name=permission_name)
@@ -358,3 +362,43 @@ async def test_current_coverage_uses_latest_effective_decision_per_company_month
     await coverage(c.clerk, path, (0, 0, 205), income_month="2026-08")
     await coverage(c.outsider, c.other_url + "/coverage", (0, 0, 205))
     assert not registry.APPROVED_MAPPINGS
+
+
+async def test_v11_coverage_checks_form_date_separately_from_historical_income_and_rule(review):
+    c = review
+    both = await enable(c)
+    assert both["form_effective_from"] == "2026-07-17"
+    field = "4df:section_ii:R0207G03A"
+    scope = dict(income_months=["2020-06"], field_ids=[field], applicable_from="2020-01-01")
+    original = await post(c, decision(both, **scope))
+    assert original["payload"]["applicable_from"] == "2020-01-01"
+
+    async def check(day, expected, event=None, month="2020-06"):
+        response = await c.http.get(c.url + "/coverage", headers=c.clerk,
+                                    params={"income_month": month, "effective_on": day})
+        assert response.status_code == 200, response.text
+        result = response.json()
+        assert result["form_effective_from"] == both["form_effective_from"]
+        assert result["form_applicable"] is (day >= "2026-07-17")
+        assert result["income_month"] == month and result["effective_on"] == day
+        assert result["official_generation"] == "BLOCKED" and not result["registry_updated"]
+        assert result["counts"] == {
+            "approve": int(expected == "approve"), "reject": int(expected == "reject"),
+            "pending": 205 if event is None else 204,
+        }
+        row, = [r for r in result["fields"] if r["review_id"] == field]
+        assert row["decision"] == expected
+        assert row["event_id"] == (event["id"] if event else None)
+        assert row["method"] == (event["kind"] if event else None)
+
+    await check("2026-07-16", "pending")
+    await check("2026-07-17", "approve", original)
+    await check("2026-07-17", "pending", month="2020-09")
+    objection = await post(c, decision(both, "written", decision="reject", **scope))
+    await check("2026-07-16", "pending")
+    await check("2026-07-17", "reject", objection)
+    corrected = await post(c, decision(both, **dict(scope, applicable_from="2026-07-18")))
+    await check("2026-07-17", "reject", objection)
+    await check("2026-07-18", "approve", corrected)
+    assert [row["id"] for row in (await state(c))["events"]] == [
+        corrected["id"], objection["id"], original["id"], both["policy_id"]]

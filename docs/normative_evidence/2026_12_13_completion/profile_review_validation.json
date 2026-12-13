@@ -1,0 +1,198 @@
+{
+  "base_commit": "2d9f2ff7a61ea50c7f88e22732325bf885ea6a87",
+  "date": "2026-12-13",
+  "isolated_postgresql": {
+    "catalog_after": {
+      "rows": 968,
+      "sha256": "9e05a437d22abe071ba2836bcc00b1ca2b82ab37c4a4d1fe5845e8d36657d1ad"
+    },
+    "catalog_before": {
+      "rows": 968,
+      "sha256": "9e05a437d22abe071ba2836bcc00b1ca2b82ab37c4a4d1fe5845e8d36657d1ad"
+    },
+    "catalog_comparison": "tables/sequences and ACL, trigger definitions, ERP routines and ACL",
+    "deployment_note": "Fresh isolated ERP application role lacked access to pre-existing RBAC tables. Test-only fixture privileges for users, roles and memberships were confined to the disposable cluster. No base permission grants in this migration. Validate actual application access independently before rollout.",
+    "head": "p13profiles261213",
+    "migration": [
+      "upgrade head",
+      "check",
+      "downgrade p13review261213 before profile assignments",
+      "upgrade head",
+      "check"
+    ],
+    "network_listener": false,
+    "private_socket": true,
+    "production_accessed": false,
+    "refused_downgrade_with_history": true,
+    "synthetic_company_events_retained": 4,
+    "synthetic_product_events_retained": 1,
+    "synthetic_profile_changes_retained": 2,
+    "temporary_clusters_removed": true,
+    "xid_guards_equal": true
+  },
+  "modes": {
+    "automatic_user_grants": 0,
+    "company": "written_only",
+    "product": "oral_or_written",
+    "separate_journals": true
+  },
+  "pytest": {
+    "full_phase_postgresql_rerun": false,
+    "hr_offline": {
+      "errors": 0,
+      "failed": 0,
+      "ids_sha256": "daf9fc38eeb5cc4652a06734b36ca06c4996a3f6b65f0e26b5aaffd15a215d57",
+      "junit_sha256": "e4c00a53f5877851472520454a94670bb214ee792455656ecd1618d56012286d",
+      "modules": 332,
+      "passed": 4501,
+      "previous_4434_offline_ids_rerun": 4434,
+      "skipped": 0,
+      "subtests": 28,
+      "warnings": 2
+    },
+    "initial_targeted_included_in_hr": {
+      "errors": 0,
+      "failed": 0,
+      "ids_sha256": "56d96b596a50f77e6a764726945857f618dd2e6544d30cf0a7fef519a387b1c2",
+      "junit_sha256": "3adff87e39366cc0f1e28bd805e95b6b004e78d070bbc890434a0ae57eec5f32",
+      "passed": 57,
+      "skipped": 0,
+      "subtests": 0
+    },
+    "isolated_postgresql": {
+      "cases": [
+        "test_role_separation_on_isolated_copy",
+        "test_real_jwt_company_permissions_and_inactive_membership",
+        "test_policy_restore_keeps_both_methods_and_prevents_stale_oral_writes",
+        "test_invalid_claims_and_missing_written_bytes_leave_no_decisions",
+        "test_direct_sql_cannot_overwrite_history_or_bypass_active_policy",
+        "test_explicit_205_field_scope_and_later_rejection_are_separate_events",
+        "test_current_coverage_uses_latest_effective_decision_per_company_month_and_field",
+        "test_v11_coverage_checks_form_date_separately_from_historical_income_and_rule",
+        "test_profile_templates_and_no_implicit_product_access",
+        "test_product_mode_retries_revision_and_manager_privacy",
+        "test_combined_product_grants_revocation_and_scope_specific_history",
+        "test_company_grants_require_both_layers_with_no_product_fallback",
+        "test_direct_sql_product_role_and_immutable_history_guards",
+        "test_profile_admin_is_scoped_revision_checked_and_audited[True]",
+        "test_profile_admin_is_scoped_revision_checked_and_audited[False]",
+        "test_company_admin_cannot_enroll_nonmembers_or_ineligible_users",
+        "test_general_company_role_routes_cannot_grant_review_profiles",
+        "test_exact_replay_and_substitution[original-d1]",
+        "test_exact_replay_and_substitution[original-d5]",
+        "test_exact_replay_and_substitution[original-d6]",
+        "test_exact_replay_and_substitution[new-d1]",
+        "test_exact_replay_and_substitution[new-d5]",
+        "test_exact_replay_and_substitution[new-d6]",
+        "test_exact_replay_and_substitution[correction-d1]",
+        "test_exact_replay_and_substitution[correction-d5]",
+        "test_exact_replay_and_substitution[correction-d6]",
+        "test_exact_replay_and_substitution[successor-d1]",
+        "test_exact_replay_and_substitution[successor-d5]",
+        "test_exact_replay_and_substitution[successor-d6]",
+        "test_original_draft_physical_header_and_totals[d1]",
+        "test_original_draft_physical_header_and_totals[d5]",
+        "test_original_draft_physical_header_and_totals[d6]",
+        "test_exact_row_pair_and_conditional_header[new-d1]",
+        "test_exact_row_pair_and_conditional_header[new-d5]",
+        "test_exact_row_pair_and_conditional_header[new-d6]",
+        "test_exact_row_pair_and_conditional_header[correction-d1]",
+        "test_exact_row_pair_and_conditional_header[correction-d5]",
+        "test_exact_row_pair_and_conditional_header[correction-d6]",
+        "test_exact_row_pair_and_conditional_header[successor-d1]",
+        "test_exact_row_pair_and_conditional_header[successor-d5]",
+        "test_exact_row_pair_and_conditional_header[successor-d6]",
+        "test_d1_deadline_and_signed_change"
+      ],
+      "review": {
+        "errors": 0,
+        "failed": 0,
+        "ids_sha256": "b7d376398526f2f91d90f00939b2d9aa5d4998bbce486772756266e7a20b9b10",
+        "junit_sha256": "4dab541be4d5e8bd377774d9c44b371ccc53e0582be73e358714ba8402c172db",
+        "passed": 16,
+        "skipped": 0,
+        "subtests": 0,
+        "warnings": 405
+      },
+      "role_separation": {
+        "errors": 0,
+        "failed": 0,
+        "ids_sha256": "049c4320b8abe35c0a83b03a60c76034eeef62dbef81d1b8fd632dd97e0881dc",
+        "junit_sha256": "1847386dbca7796b7a93766f9fd5cda0df6ff00d4705ef9869a205ae3be3d2bc",
+        "passed": 1,
+        "skipped": 0,
+        "subtests": 0
+      },
+      "xml_replay": {
+        "errors": 0,
+        "failed": 0,
+        "ids_sha256": "bfd2a1d44965b0e606bb4d08d9e7400dc7343b48ff5de5581425928b069d87b7",
+        "junit_sha256": "5b91cbc54c502ec22b3e06e94440eb8ddeb3ed83e854356bbaa0ce7fe6e916cd",
+        "passed": 25,
+        "skipped": 0,
+        "subtests": 0,
+        "warnings": 175
+      }
+    },
+    "profile_and_rbac": {
+      "additional": 23,
+      "already_in_hr": 42,
+      "errors": 0,
+      "failed": 0,
+      "ids_sha256": "dc0b148c3febf76d46b6cdcb62cb8577ca52dbf41efb315e2250c5713d1350c2",
+      "junit_sha256": "cce728e632628c793ae933e3277b924c829ddce1857a9d00fc21805f5d0f0cdb",
+      "passed": 65,
+      "skipped": 0,
+      "subtests": 0
+    },
+    "unique_cases": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 4566,
+      "skipped": 0
+    }
+  },
+  "release": {
+    "official_generation": "BLOCKED",
+    "phase13": "OPEN",
+    "production_deployed": false,
+    "real_decisions_created": 0,
+    "registry_changed": false
+  },
+  "scope": "Phase 13.14 profiles, product review and internal D1/D5/D6 XML reproducibility, clean export plus matching code and tests. Not full acceptance.",
+  "separate_checks": {
+    "browser": [
+      "PASS product and company isolation, default product oral, four rights, local private draft, observer",
+      "PASS login, 2 modes, oral, written, history, logout, mobile, text escaping, CSP, coverage, manager permissions",
+      "PASS persisted changes from the browser",
+      "Profile grant and revocation as a scoped administrator. Both changes confirmed by readback."
+    ],
+    "independent_review_manifest_sha256": "40afac02111c01a65b76089f5aefd3e0cfb4ab097e2225b789e76d278e9ea902",
+    "offline_workbook_export_unittest": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 17,
+      "skipped": 0,
+      "source": "review_working_copy/test_export.py in clean export"
+    },
+    "unsigned_template_evidence_pending": 7,
+    "unsigned_template_fields_pending": 205
+  },
+  "tested_files": {
+    "alembic/versions/p13profiles261213_review_profiles.py": "88e88c638dc50ff8479e309718ad41c895c38716d362ecfd67c69a674489cd3c",
+    "app/api/v1/company_users.py": "c6ac5101a4005c0e5eb4d0d56e392477d5a18c8f6c5f4a54664682b16acd8309",
+    "app/api/v1/payroll_mapping_review.py": "54a0cc7623bba7721fc5bda992aef0aa129f75e43711ad8c6dbece5dbb0f4aa8",
+    "app/data/payroll_mapping_review.html": "71d96b4e82be7bb13a481424a945cd8d96e1acc4a77c5c887d8781d1fd65ffc6",
+    "app/models/__init__.py": "11561a8d0ca87066dbc051f910a25e14bcf36e286b21cc9557b591be8082e24b",
+    "app/models/payroll_product_review.py": "090302c5dd597475840b19904892e404931e690ea02b932865d01613e16879a3",
+    "app/schemas/payroll_mapping_review.py": "c902fcbd0947da11c461bd89a8f3266ae0513d33249225bd2eeddbf8734520cc",
+    "app/services/payroll_mapping_review_service.py": "222ca40ac9e41215c67e680b55f4610695d17bc724efaf527fced90949f79dc5",
+    "app/services/payroll_regulatory_draft_archive.py": "a526d0b2cf76448110a5e9c281be021363032a94077a73520fe3578672e21ed5",
+    "app/services/payroll_review_profiles.py": "e2037d9d51c4e6abf9ee96663430faa88b3acfb83acbb68428a986f0742519fc",
+    "tests/hr/test_payroll_mapping_review.py": "7c8a67e9020fff0de1e4836ba2ad774169760e060048934c6b4bc2be397beb30",
+    "tests/hr/test_payroll_mapping_review_postgresql.py": "1348ad1f1974b91081f9bdc147fd3e9b7b3a24838ef788f3b4c1bdbc8ccbcdf7",
+    "tests/hr/test_payroll_regulatory_draft_archive.py": "d9dbf3f1337ff288bb1bb630c9dbd31fba8d5bebbdcb952405cf54ce6e65fe71",
+    "tests/hr/test_payroll_regulatory_draft_archive_postgresql.py": "7e0102cda4f4c4c55be52b3594c4f6f2039ce2b722354e58322742367c88244d",
+    "tests/hr/test_payroll_review_profiles_postgresql.py": "e5ae365c786dcd0bbab27c800737a6a0537adce6c39e941f31804be32dff7bd6"
+  }
+}
