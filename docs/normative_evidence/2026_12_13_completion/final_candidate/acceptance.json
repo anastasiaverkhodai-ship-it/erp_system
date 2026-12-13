@@ -1,0 +1,1480 @@
+{
+  "tested_commit": "6fb897656e99b68144a918034be93978fca6f32c",
+  "baseline": "ca411b5f439ea9bf17d6d0c29ae49676d7e90ac0",
+  "package_commits": [
+    "243e82ec8736d432c92acf4272f29d5f98865396",
+    "597af0653ceec1b9707a3d646d1345ed2c2a36cb",
+    "de3bd0ce4faf9cd192bd5bbb88fb58d136ee7e35",
+    "6fb897656e99b68144a918034be93978fca6f32c"
+  ],
+  "phase13": "OPEN",
+  "phase13_15": "REGRESSION_PASS_ACCEPTANCE_OPEN",
+  "scope": "tests/hr",
+  "source_submission": "tracked code only, no workstation overlays",
+  "source_file_count": 2634,
+  "source_sha256": "4d969ff67f872810a7d5224ab38eb0effe9eb8fad13da6d471c1bbb6b9b8215b",
+  "inventory_sha256": "4ae2f0c942617c6d0eeb323b49a704c706d465f3c1adcaebbf86f08b76e83f6a",
+  "final_ids_sha256": "4ae2f0c942617c6d0eeb323b49a704c706d465f3c1adcaebbf86f08b76e83f6a",
+  "unique_modules": 674,
+  "counts": {
+    "PASS": 5934,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "offline": 4434,
+  "isolated_db_cases": 1500,
+  "subtests_excluded_from_total": 28,
+  "carried_forward": 0,
+  "recovery_sha256": "ebfa990bf993a174d9b7d11365f1d03088dbb18e888ef837a20e91ba32755e27",
+  "archive_sha256": "9d269f873e83e79f90d0ee7904e183b5ebd391186d8175eebb0868b96670afe2",
+  "retained_4df_sha256": "8c7c0c5b5aa7950f7c8edafb66d838e4ba02896a96e65c12d2e6174691190466",
+  "selected_prior_tests": {
+    "all_5854_sha256": "e89a9435610aadd76360d112026d0b1195654a68b2882cae76bd663e22cd45d1",
+    "prior_4461_sha256": "e05fc8ac0f1ce98b735f430218121ed3a5996106d4548a93f9e3c8679648d50f",
+    "source_summary_sha256": "46b1e4fd3e63e69b8dd9f1d992f659d11e6f87d6e17a7fb2c5cd94dca0d46bc4",
+    "count": 1393,
+    "modules": 323,
+    "changed_test_modules": [
+      "tests/hr/test_payroll_psp_recovery_batch_postgresql.py",
+      "tests/hr/test_payroll_sick_accounting.py"
+    ],
+    "id_set_sha256": "5cd2e2ff4dc8e8cf8f1e5fc1245ea0610e1fb3de3a9ce43bc09d2c272249bea8",
+    "retested": 1393,
+    "missing": [],
+    "previous_catalog": {
+      "rows": 951,
+      "sha256": "46b16dcacad2b7fc840e78da56956d3ee7120afcf57b02a5e211e41e91e3bab5"
+    },
+    "earlier_migration": "p13xmlsrc261212",
+    "equivalence": "Not presumed. Migration and source changed. No historic result credited."
+  },
+  "active_environment": {
+    "python": "3.12.6 (v3.12.6:a4a2d2b0d85, Sep  6 2024, 16:08:03) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "packages": {
+      "asyncpg": "0.31.0",
+      "sqlalchemy": "2.0.52",
+      "alembic": "1.19.1",
+      "pytest": "9.1.1",
+      "pytest-asyncio": "1.4.0"
+    },
+    "private_server": "PostgreSQL 16.15",
+    "requirements": "4e8e11d42769b773ebe58cbd9135216185e92a1ae7027cbdaa40a29eaf166cdc",
+    "pytest_ini": "7e697448035d809b11c0bb6162864eae9f6edea262808160457e6c18514449a3",
+    "alembic_ini": "95b51ec94e40fb4b8f20b3b0cc3967f24341713a5857a9838ea326f863494394"
+  },
+  "migration": {
+    "status": "PASS",
+    "stages": [
+      {
+        "stage": "initdb",
+        "exit": 0
+      },
+      {
+        "stage": "start",
+        "exit": 0
+      },
+      {
+        "stage": "identity",
+        "exit": 0
+      },
+      {
+        "stage": "isolation_roles",
+        "exit": 0
+      },
+      {
+        "stage": "target",
+        "exit": 0
+      },
+      {
+        "stage": "upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "head",
+        "exit": 0
+      },
+      {
+        "stage": "schema",
+        "exit": 0
+      },
+      {
+        "stage": "xid_before",
+        "exit": 0
+      },
+      {
+        "stage": "xid_before_hooks",
+        "exit": 0
+      },
+      {
+        "stage": "before",
+        "exit": 0
+      },
+      {
+        "stage": "downgrade",
+        "exit": 0
+      },
+      {
+        "stage": "down_head",
+        "exit": 0
+      },
+      {
+        "stage": "restore",
+        "exit": 0
+      },
+      {
+        "stage": "restored_schema",
+        "exit": 0
+      },
+      {
+        "stage": "xid_after",
+        "exit": 0
+      },
+      {
+        "stage": "xid_after_hooks",
+        "exit": 0
+      },
+      {
+        "stage": "after",
+        "exit": 0
+      },
+      {
+        "stage": "restore_head",
+        "exit": 0
+      },
+      {
+        "stage": "role_separation",
+        "exit": 0
+      },
+      {
+        "stage": "shutdown",
+        "exit": 0
+      }
+    ],
+    "production_accessed": false,
+    "private_socket": true,
+    "network_listener": false,
+    "database": "erp_r3_copy_ea5d2046b2eb4737",
+    "head": "p13mixed261213",
+    "xid_before": {
+      "columns": [
+        [
+          "payroll_calculations",
+          "history_creation_xid",
+          "xid8",
+          false,
+          null
+        ],
+        [
+          "payroll_inputs",
+          "history_epoch",
+          "bigint",
+          true,
+          "0"
+        ],
+        [
+          "payroll_inputs",
+          "history_sealed",
+          "boolean",
+          true,
+          "false"
+        ],
+        [
+          "payroll_sick_leave_calculations",
+          "history_creation_xid",
+          "bigint",
+          true,
+          "txid_current()"
+        ]
+      ],
+      "triggers": [
+        [
+          "payroll_calculation_lines",
+          "trg_calculation_initial_lines",
+          "O",
+          "payroll_guard_initial_line_insert",
+          true,
+          true
+        ],
+        [
+          "payroll_calculations",
+          "trg_calculation_freeze_input",
+          "O",
+          "payroll_freeze_input_on_calculation",
+          true,
+          true
+        ]
+      ]
+    },
+    "before": {
+      "rows": 951,
+      "sha256": "fb31f5f68cb818918a7fbb6fc8281806fb094eb81c43ceb779e587e9147ad5ef"
+    },
+    "xid_after": {
+      "columns": [
+        [
+          "payroll_calculations",
+          "history_creation_xid",
+          "xid8",
+          false,
+          null
+        ],
+        [
+          "payroll_inputs",
+          "history_epoch",
+          "bigint",
+          true,
+          "0"
+        ],
+        [
+          "payroll_inputs",
+          "history_sealed",
+          "boolean",
+          true,
+          "false"
+        ],
+        [
+          "payroll_sick_leave_calculations",
+          "history_creation_xid",
+          "bigint",
+          true,
+          "txid_current()"
+        ]
+      ],
+      "triggers": [
+        [
+          "payroll_calculation_lines",
+          "trg_calculation_initial_lines",
+          "O",
+          "payroll_guard_initial_line_insert",
+          true,
+          true
+        ],
+        [
+          "payroll_calculations",
+          "trg_calculation_freeze_input",
+          "O",
+          "payroll_freeze_input_on_calculation",
+          true,
+          true
+        ]
+      ]
+    },
+    "after": {
+      "rows": 951,
+      "sha256": "fb31f5f68cb818918a7fbb6fc8281806fb094eb81c43ceb779e587e9147ad5ef"
+    },
+    "passed": [
+      "test_role_separation_on_isolated_copy"
+    ],
+    "cleanup": true
+  },
+  "test_role_conditions": {
+    "vm01": {
+      "private_socket": true,
+      "network_listener": false,
+      "default_acl": "0|0|0",
+      "fixture": {
+        "stage": "fixture_only",
+        "database": "erp_r3_copy_013c8258262840bc",
+        "head": "p13mixed261213",
+        "mode": "membership",
+        "grants": [
+          "GRANT SELECT ON TABLE public.companies TO erp_user",
+          "GRANT INSERT ON TABLE public.companies TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.companies_id_seq TO erp_user",
+          "GRANT UPDATE (id) ON TABLE public.companies TO erp_user",
+          "GRANT SELECT ON TABLE public.users TO erp_user",
+          "GRANT INSERT ON TABLE public.users TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.users_id_seq TO erp_user",
+          "GRANT SELECT ON TABLE public.employees TO erp_user",
+          "GRANT INSERT ON TABLE public.employees TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.employees_id_seq TO erp_user",
+          "GRANT SELECT ON TABLE public.employment_contracts TO erp_user",
+          "GRANT INSERT ON TABLE public.employment_contracts TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.employment_contracts_id_seq TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_periods TO erp_user",
+          "GRANT INSERT ON TABLE public.payroll_periods TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.payroll_periods_id_seq TO erp_user",
+          "GRANT SELECT ON TABLE public.employee_salary_rates TO erp_user",
+          "GRANT INSERT ON TABLE public.employee_salary_rates TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.employee_salary_rates_id_seq TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_inputs TO erp_user",
+          "GRANT INSERT ON TABLE public.payroll_inputs TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.payroll_inputs_id_seq TO erp_user",
+          "GRANT UPDATE (history_sealed, history_epoch) ON TABLE public.payroll_inputs TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_input_salary_slices TO erp_user",
+          "GRANT INSERT ON TABLE public.payroll_input_salary_slices TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.payroll_input_salary_slices_id_seq TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_calculations TO erp_user",
+          "GRANT INSERT ON TABLE public.payroll_calculations TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.payroll_calculations_id_seq TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_calculation_lines TO erp_user",
+          "GRANT INSERT ON TABLE public.payroll_calculation_lines TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.payroll_calculation_lines_id_seq TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_supplements TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_corrections TO erp_user",
+          "GRANT SELECT ON TABLE public.employment_schedule_assignments TO erp_user",
+          "GRANT SELECT ON TABLE public.attendance_records TO erp_user",
+          "GRANT SELECT ON TABLE public.work_schedules TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_vacation_calculations TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_sick_leave_calculations TO erp_user",
+          "GRANT SELECT ON TABLE public.leave_requests TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_leave_compensations TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_leave_compensation_reversals TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_termination_severances TO erp_user"
+        ],
+        "truncation_acl": {
+          "payroll_input_salary_slices": true,
+          "payroll_calculation_lines": true,
+          "payroll_statutory_line_sources": false
+        },
+        "membership_baseline_ready": true,
+        "disposal": "stop and discard cluster immediately after suite"
+      }
+    },
+    "vf01": {
+      "private_socket": true,
+      "network_listener": false,
+      "fixture": {
+        "stage": "fixture_only",
+        "database": "erp_r3_copy_d9257a9efc57476f",
+        "head": "p13mixed261213",
+        "mode": "freeze",
+        "grants": [
+          "GRANT SELECT ON TABLE public.companies TO erp_user",
+          "GRANT INSERT ON TABLE public.companies TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.companies_id_seq TO erp_user",
+          "GRANT UPDATE (id) ON TABLE public.companies TO erp_user",
+          "GRANT SELECT ON TABLE public.users TO erp_user",
+          "GRANT INSERT ON TABLE public.users TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.users_id_seq TO erp_user",
+          "GRANT SELECT ON TABLE public.employees TO erp_user",
+          "GRANT INSERT ON TABLE public.employees TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.employees_id_seq TO erp_user",
+          "GRANT SELECT ON TABLE public.employment_contracts TO erp_user",
+          "GRANT INSERT ON TABLE public.employment_contracts TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.employment_contracts_id_seq TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_periods TO erp_user",
+          "GRANT INSERT ON TABLE public.payroll_periods TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.payroll_periods_id_seq TO erp_user",
+          "GRANT UPDATE (year) ON TABLE public.payroll_periods TO erp_user",
+          "GRANT SELECT ON TABLE public.employee_salary_rates TO erp_user",
+          "GRANT INSERT ON TABLE public.employee_salary_rates TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.employee_salary_rates_id_seq TO erp_user",
+          "GRANT UPDATE (amount) ON TABLE public.employee_salary_rates TO erp_user",
+          "GRANT DELETE ON TABLE public.employee_salary_rates TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_inputs TO erp_user",
+          "GRANT INSERT ON TABLE public.payroll_inputs TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.payroll_inputs_id_seq TO erp_user",
+          "GRANT UPDATE (history_sealed, history_epoch, worked_minutes) ON TABLE public.payroll_inputs TO erp_user",
+          "GRANT DELETE ON TABLE public.payroll_inputs TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_input_salary_slices TO erp_user",
+          "GRANT INSERT ON TABLE public.payroll_input_salary_slices TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.payroll_input_salary_slices_id_seq TO erp_user",
+          "GRANT UPDATE (salary_rate_amount, worked_minutes, payroll_input_id, company_id) ON TABLE public.payroll_input_salary_slices TO erp_user",
+          "GRANT DELETE ON TABLE public.payroll_input_salary_slices TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_calculations TO erp_user",
+          "GRANT INSERT ON TABLE public.payroll_calculations TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.payroll_calculations_id_seq TO erp_user",
+          "GRANT UPDATE (gross_amount) ON TABLE public.payroll_calculations TO erp_user",
+          "GRANT DELETE ON TABLE public.payroll_calculations TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_calculation_lines TO erp_user",
+          "GRANT INSERT ON TABLE public.payroll_calculation_lines TO erp_user",
+          "GRANT USAGE ON SEQUENCE public.payroll_calculation_lines_id_seq TO erp_user",
+          "GRANT UPDATE (amount) ON TABLE public.payroll_calculation_lines TO erp_user",
+          "GRANT DELETE ON TABLE public.payroll_calculation_lines TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_supplements TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_corrections TO erp_user",
+          "GRANT SELECT ON TABLE public.employment_schedule_assignments TO erp_user",
+          "GRANT SELECT ON TABLE public.attendance_records TO erp_user",
+          "GRANT SELECT ON TABLE public.work_schedules TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_vacation_calculations TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_sick_leave_calculations TO erp_user",
+          "GRANT SELECT ON TABLE public.leave_requests TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_leave_compensations TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_leave_compensation_reversals TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_termination_severances TO erp_user",
+          "GRANT SELECT ON TABLE public.alembic_version TO erp_user",
+          "GRANT SELECT ON TABLE public.journal_entries TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_deduction_results TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_disbursements TO erp_user",
+          "GRANT SELECT ON TABLE public.payroll_statutory_line_sources TO erp_user"
+        ],
+        "truncation_acl": {
+          "payroll_input_salary_slices": false,
+          "payroll_calculation_lines": false,
+          "payroll_statutory_line_sources": false
+        },
+        "membership_baseline_ready": false,
+        "disposal": "stop and discard cluster immediately after suite"
+      }
+    },
+    "vd01": {
+      "private_socket": true,
+      "network_listener": "IPv4 loopback, one disposable role and database, SCRAM only"
+    }
+  },
+  "previous_nonpassing": [
+    {
+      "label": "mixed_a01",
+      "counts": {
+        "PASS": 13,
+        "FAIL": 0,
+        "ERROR": 1,
+        "SKIP": 0
+      },
+      "summary_sha256": "b87210c16d37512e53a3b849b3df5759241ea7a7098878535f6eb67eeac92f6f",
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 1
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "invalid": [
+        {
+          "key_sha256": "d295c4378d1caaedaa956b3da89ae1463795c5b1202363862e3a0804ec50869c",
+          "status": "ERROR"
+        }
+      ]
+    },
+    {
+      "label": "mixed_a03",
+      "counts": {
+        "PASS": 8,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "summary_sha256": "3aa847ee58009ace2f47e686b18d6aaecd1e423c59733ad4d7ef81e0ab6f0411",
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 1
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "invalid": [
+        {
+          "key_sha256": "91ec0606c8b78f588872f78d27e344ca3e12301bcc916b89035552b487cf2df1",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "label": "limit_final_20261213_01",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "summary_sha256": "5405a3bb98fd1bd155c1fb54459db1919b49dacd9d1abd13e775645031b4a8b2",
+      "stages": [
+        {
+          "stage": "limit_final_20261213_01_upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "limit_final_20261213_01_schema",
+          "exit": 0
+        },
+        {
+          "stage": "limit_final_20261213_01",
+          "exit": 4
+        }
+      ],
+      "invalid": []
+    },
+    {
+      "label": "expiry_pre",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "summary_sha256": "47ee7951d1eba8caccbb2bd54f95617845e0e6fc1d606d301268228bb5e865c7",
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 1
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "invalid": [
+        {
+          "key_sha256": "12edfd33261b5988574836ce46bf7dc8456a6c67638b898c14faa325ffba3da7",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "label": "fm01",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "summary_sha256": "78623a7269ae89b515bb6f35ce05fa9e7893f288af824867be5e9e64127396af",
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "empty",
+          "exit": 0
+        },
+        {
+          "stage": "initial_acl",
+          "exit": 0
+        },
+        {
+          "stage": "trigger_fixture",
+          "exit": 0
+        },
+        {
+          "stage": "fixture_acl",
+          "exit": 0
+        },
+        {
+          "stage": "setup",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 1
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "invalid": [
+        {
+          "key_sha256": "f0e5c35012ec1515fc5ffc4fe8a649be8333701c85f229f46a77936770f81c3d",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "label": "final13_20261213_r0",
+      "counts": {
+        "PASS": 11,
+        "FAIL": 0,
+        "ERROR": 1,
+        "SKIP": 0
+      },
+      "summary_sha256": "ed7133c079da7963f441b11f03c6bdcb2b26622c2703b2ac8a4ddb425146327f",
+      "stages": [
+        {
+          "stage": "final13_20261213_r0_upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "final13_20261213_r0_schema",
+          "exit": 0
+        },
+        {
+          "stage": "final13_20261213_r0",
+          "exit": 1
+        }
+      ],
+      "invalid": [
+        {
+          "key_sha256": "e0042dc0999f018e49b4cea1e8e1a4501724969d945a8e6f8eddab0ce475b58b",
+          "status": "ERROR"
+        }
+      ]
+    },
+    {
+      "label": "final13_20261213_r1",
+      "counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "ERROR": 1,
+        "SKIP": 0
+      },
+      "summary_sha256": "ffad9bfb4a49baa98e789efe9369e9997ad4c279629d4f364884471500959438",
+      "stages": [
+        {
+          "stage": "final13_20261213_r1_upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "final13_20261213_r1_schema",
+          "exit": 0
+        },
+        {
+          "stage": "final13_20261213_r1",
+          "exit": 1
+        }
+      ],
+      "invalid": [
+        {
+          "key_sha256": "ab482e73353fb9409a8d6c542aaaa1b9da2154ce600f3dde494001c5f9a060a1",
+          "status": "ERROR"
+        }
+      ]
+    },
+    {
+      "label": "final13_20261213_r2",
+      "counts": {
+        "PASS": 23,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "summary_sha256": "d2d470251766424993781b855487ee10461ad4c0d331fddeceb147132ba2cee3",
+      "stages": [
+        {
+          "stage": "final13_20261213_r2_upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "final13_20261213_r2_schema",
+          "exit": 0
+        },
+        {
+          "stage": "final13_20261213_r2",
+          "exit": 1
+        }
+      ],
+      "invalid": [
+        {
+          "key_sha256": "3d7a4d777280d2c575418586eb5426cbcc1442d758e971205851d2ea1378fd63",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "label": "end_units",
+      "junit": "da5c05b89be23d577849c9815890e233593467163bb4efc93b1af2826c4b4f67",
+      "counts": {
+        "PASS": 4424,
+        "FAIL": 10,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "invalid": [
+        {
+          "key_sha256": "712721c2bc5d7ae715930f306df5e7a43f0f150aac9ee1c524b1355836e9ec88",
+          "status": "FAIL"
+        },
+        {
+          "key_sha256": "7f2ee1f0744f89334d78537922a9c400cefab679be12e55c7668ef8aa039e0ef",
+          "status": "FAIL"
+        },
+        {
+          "key_sha256": "9c9d289332c00a1e852af798af883942df6efc4330c0438c9072cc4bee61f2f1",
+          "status": "FAIL"
+        },
+        {
+          "key_sha256": "92beb9a93290c5c3d2e163efa159e7259d7ddac1ae8e3ccd60918466b3db4666",
+          "status": "FAIL"
+        },
+        {
+          "key_sha256": "2b453775b74d5b46246f14b7397226957048d01dd573256b12b0657b5a16cb7c",
+          "status": "FAIL"
+        },
+        {
+          "key_sha256": "56a8d288f5b080f59fa324b7dd5c8aff6c3c8dc5019869033d9a73709c60f19d",
+          "status": "FAIL"
+        },
+        {
+          "key_sha256": "225ea5cb693b9ddbe0e3b40badd1ea26b1cdd273e4cd67e8ecd6b0890bcf10bd",
+          "status": "FAIL"
+        },
+        {
+          "key_sha256": "29c1414477451faec693c08fbec35d16abc719dc9aced89a517a960c86d189dc",
+          "status": "FAIL"
+        },
+        {
+          "key_sha256": "a4ba4ec13c65e32bad4fbf20221441aa9e3f3ae3484f151d44886a6e7c1dc32e",
+          "status": "FAIL"
+        },
+        {
+          "key_sha256": "7478d3533cdcbe37f8431df9ff0b5c2b1f5f8447a62798d59c8db66e6077b7de",
+          "status": "FAIL"
+        }
+      ]
+    }
+  ],
+  "production_accessed": false,
+  "production_deployment": "NOT_AUTHORIZED_OR_EXECUTED",
+  "protected_file_count": 119,
+  "retained_unrelated_files": 2515,
+  "review_manifest_sha256": "40afac02111c01a65b76089f5aefd3e0cfb4ab097e2225b789e76d278e9ea902",
+  "official_generation": "BLOCKED",
+  "approved_mappings": 0,
+  "r12h_open": 7,
+  "tests": [
+    {
+      "label": "last_units",
+      "environment": "offline",
+      "counts": {
+        "PASS": 4434,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 0,
+      "ids_sha256": "d7f475f0f8cc03985ab1a4d2feed6a20cf6f3db690f46f71f90d6dc0545c659a",
+      "junit": "19cd93f5755bafd108a59bd9d7fad0f967cb1c77a96e13f46c9f868f7db35510",
+      "subtests": 28
+    },
+    {
+      "label": "vr01",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 0,
+      "ids_sha256": "049c4320b8abe35c0a83b03a60c76034eeef62dbef81d1b8fd632dd97e0881dc",
+      "junit": "280e11995a606398cbfdc55c3d674bab41e0bdf63971f3b64aec0da1818aab5c",
+      "summary": "3c468cd548e25eac78215bfb335e0b5c32be4c0f61aa21e3be079deab72600b7",
+      "log_sha256": "b55e3964fe4f7284de74686d27b00bb12462ea7b499eabe3caf7613fc3e5f418"
+    },
+    {
+      "label": "cand01_r12d",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 3,
+      "ids_sha256": "28ee53e9d61f21e1ff7d499edaa9a61479ba24833c27795fc68c86f2f891717c",
+      "junit": "e10071950980cabd2e7da0a1d34b4606131150b9f8333d395abfe40c9dd04ce5",
+      "summary": "34efa24e6e2dbe861769d170565cd311e2897c1a834ce641091f068377556c64"
+    },
+    {
+      "label": "cand01_r12e",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 12,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 12,
+      "ids_sha256": "83792f57762690a50147b9a135c4863838a55917368bdba490d376cc220f8338",
+      "junit": "7953c45b681c227498cc39a4a156e08232f3a2a52cb2274db1a4f2e667441352",
+      "summary": "34efa24e6e2dbe861769d170565cd311e2897c1a834ce641091f068377556c64"
+    },
+    {
+      "label": "cand01_r12f",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 11,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 11,
+      "ids_sha256": "c680029f286621fa8cd9769d60324f577263ba443bec7752d116f85cde57247a",
+      "junit": "ec068099ef94a50615c50d8c187038dbc6dd006557744248413d912bdcbcae90",
+      "summary": "34efa24e6e2dbe861769d170565cd311e2897c1a834ce641091f068377556c64"
+    },
+    {
+      "label": "cand01_tenant_01",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 16,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 16,
+      "ids_sha256": "1d2b9a1b1d4207b80f459bdeb32b209a6a65b99f29bfe319bc13a521250330b0",
+      "junit": "be10c550c7f648cf8d51ee58d114547f643e782b518e2cac79daa9e500a4823b",
+      "summary": "34efa24e6e2dbe861769d170565cd311e2897c1a834ce641091f068377556c64"
+    },
+    {
+      "label": "cand01_receipt_access",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 9,
+      "ids_sha256": "a6c985a25f7cf966967bc14893bc8e4218e6e2b24bb13ad55c5c82179160b5df",
+      "junit": "1070f582de7a274f04554e6c545d8bd9133295426fdc0ff22292c90841a2bc43",
+      "summary": "34efa24e6e2dbe861769d170565cd311e2897c1a834ce641091f068377556c64"
+    },
+    {
+      "label": "cand01_receipt_lock",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 9,
+      "ids_sha256": "babef1c26a91b740b40d7dde54043cc61a0d92e8d6d79486fefbb4ebd3a887fb",
+      "junit": "35f308212740da9d471b34dce1d8b3036280ef7efa4c29c7bc10da5fd093516e",
+      "summary": "34efa24e6e2dbe861769d170565cd311e2897c1a834ce641091f068377556c64"
+    },
+    {
+      "label": "cand01_receipt_reader",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 13,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 13,
+      "ids_sha256": "7379bb7e6722e124b5fd9424a5c0a276fe9694665d00bb69167333a8cba3c891",
+      "junit": "208aa0b765c10e82442b60b6ed5a5ad99d65e75f987f8f87aeb7c3880c706b1e",
+      "summary": "34efa24e6e2dbe861769d170565cd311e2897c1a834ce641091f068377556c64"
+    },
+    {
+      "label": "cand01_receipt_jwt",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 2,
+      "ids_sha256": "a99125aa82f5d5b9feca31f48b54ac94d995467c48b74aafe7f7305c142f6ae4",
+      "junit": "adfd1973c44fa0ca92c8868e0a93a6686ccac693c0ed786a3375b2097d4886dd",
+      "summary": "34efa24e6e2dbe861769d170565cd311e2897c1a834ce641091f068377556c64"
+    },
+    {
+      "label": "vd01",
+      "environment": "private PostgreSQL loopback with SCRAM",
+      "counts": {
+        "PASS": 14,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 14,
+      "ids_sha256": "6df11fa16782f8b16d2864240f2d502de9bfed1e37e159784cf02ce7cd721333",
+      "summary": "26f9b0dbe4e5ac1921cd09b62b4e7bccf41052dcdde838ce42e4408d486858e8",
+      "junit": "bda718a182542dde98d5c1f4df349a37f89b69b5a53d57a71050fa975b7c2a78",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "vf01",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 12,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 12,
+      "ids_sha256": "9d5246613b0fb2a191bf835494ca74070caf4bfc18b6a7dabddf4ba51beb1a3b",
+      "summary": "43462f77cc1985d9b1c6eb5202d3c35182fe8914f863dd8270239600b049d837",
+      "junit": "0f4a9d29840b78f67ba8cf85182e1c4abf5015031789f8086945e8198989a517",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "vm01",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 3,
+      "ids_sha256": "82907bcdd3d175ed9f9630769196054eaaba5177a7b5f51833e6c3cbb4b4fa9c",
+      "summary": "f54a6bdaa8e22349e56eeb92cf7cbd9b958c31372b74d6b7ac5c12515a5b8864",
+      "junit": "3055fa1578304b9f97c9146f6f2c621c17e04fb2fba8c864d6d8f4c17a0e709a",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "v0",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 174,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 151,
+      "ids_sha256": "51262dfa8e38f3d21d03fa2f45d402023a6bab026a5c0a38d9053a70d16422a6",
+      "summary": "6a8ab1e11fccb20a3d2552f0619a1064f8aa5dc586c7905e1d5cd135588552c6",
+      "junit": "bb8a3efc3d5d057fa06a29a51abd87f86ccc644010bea0f9814b6d2447d84d29",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "v1",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 160,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 145,
+      "ids_sha256": "036021ef968598772737724d67a6a741f3c32c6a809f1ce00944beb54d2e8c4a",
+      "summary": "0f573667d7c6ec48746255ceac2fd14da35354705ebcadea955d072a5051a77e",
+      "junit": "f49072247ef2d4b2f35eff77c449622ce49e53e2fa007a2d71f449417f6f814d",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "v2",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 166,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 146,
+      "ids_sha256": "e6567204d0d4a4dcb98b7f4066894d04f2dff30c9efa6a292d3e4d106855c86a",
+      "summary": "836a170b3a45dd265b000df1404c71b1edccd43bb2857c45a0c624f531d5218a",
+      "junit": "92c0abbd5a7dad8aec701b9fa6afba89f8a7e1791db57acb646bc0f1a472239b",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "v3",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 165,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 144,
+      "ids_sha256": "4acf36ecbf167bad9660371f5294a119a2ed45216127890b435a29806a19594f",
+      "summary": "b939a81885a4a7a212110177587a95cb7ae0f53e7d2b0943b3e0a4b4b251f016",
+      "junit": "69dcdee2b3b08c74ba29b7a6c7fcd7f2d4447d7d7c556823ec7061311f053b8a",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "v4",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 164,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 150,
+      "ids_sha256": "5a2c75396850902f7a61897a1dad97ba5af2327eab8372a2b241e5ba9b055857",
+      "summary": "fab0aabca48e68ac20e5ba4a3517d4d62629ee42fbeea1c09580848e8aaf1134",
+      "junit": "2ac6d4678f8f3cef25620e1c541d76eae66868a73b78d0356c5e475c5c842bf6",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "v5",
+      "environment": "private PostgreSQL socket",
+      "counts": {
+        "PASS": 165,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 155,
+      "ids_sha256": "e58a2a561f4efdfe77a3a8567122e33e6c5b1698c437fd346cbf6843b1478209",
+      "summary": "84e93a9733c80ae5e23254c2021f01881349c878e8d694775f218ba2b397f0cb",
+      "junit": "5df4ecb2a9a3446b830bcd3b5f2e44102f1a07b867e3b24e2c156306755dc422",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u0",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 22,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 22,
+      "ids_sha256": "49c1e301aa4a656275cc1881215c23597a17b06a8b47ae5a379338d075fb5b02",
+      "summary": "c50c7a0a3e4c2268d7a2af474b51d48909a9014da7150c8f5698407723a5af68",
+      "junit": "323d562ba790a2530da9e8b6f4aae72497da28b949d0065d399d05924d65460e",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u1",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 35,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 35,
+      "ids_sha256": "4cc9bef45495f96cc54fa6f35c2516c9674343d6fd05c64b39d459ba06fc5865",
+      "summary": "ef242c8ee817e4d0c63228ae9ec9623c8e806792da33f9a25297a09e62fb8ba1",
+      "junit": "91d7a4e481b43c4e1581de15e6aa6d3bd9a4ef67cc15b4ae41c733ee91777f78",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u2",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 45,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 45,
+      "ids_sha256": "1de8f18eafa0d1058d59ff66ffbfcaec8e518a07627440649adc79727be25692",
+      "summary": "94ad00c5f8655bb0f5e71912656ea4f836505355a316cff405392e1c1c7b025b",
+      "junit": "6692d46861b9e6f68135bc110ec2f78aa46bf52c1043a8422d509caf3ceae2f7",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u3",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 51,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 51,
+      "ids_sha256": "7b6e30f2c76f4cf20732049fd3537aa098e7ec4c69d3e3f37b4ef16ce12f5d40",
+      "summary": "80eb0da5b97c45066bfe6cc88cbd7a8840bd639b6446005921abea8e1703ee24",
+      "junit": "99551a3ce09e8d09f218313cfe09021fd2c674367bea1c861c9ee0800e7cbcd3",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u4",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 5,
+      "ids_sha256": "ab132cbd6e5dd339adb5cb797849f6ddcc1698d50ca3ef1649e3f740f40b935c",
+      "summary": "1676f09a2a81e8ac2cc012923195959ab015b4074d62e4762a1d987ed534b1c5",
+      "junit": "b769bc6db85d10133a94e4630211263cba0fe1051249a5ee9dafab3de937f7cc",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u5",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 24,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 24,
+      "ids_sha256": "f8722736e1c7896ef064971006a1edb4663f5865ba753fc764c34c1daf8ec9fd",
+      "summary": "ea77dee68041251f63149b35c082abf8bb7979e1547f893020715835bed03899",
+      "junit": "be7b20be656e3400ab7b7d6c420f510b1b43b1e83fddec80c3b75146b48fa297",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u6",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 2,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 2,
+      "ids_sha256": "b51164f501f110c96251461e8dbb21e2edaad1940f5e0f0cbed29b8852188d8f",
+      "summary": "1801c1ef1387a316a5760c3bcbe9b84ca9fa20dd1f163323eeadfcd738f14cf8",
+      "junit": "f29cb26cd28e3cb848e8fcbe6cef9324a0d4b16e709748293e6c06955be91000",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u7",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 16,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 16,
+      "ids_sha256": "4db69e23da66d3bc3be49fe92e68b304d85ecdae58de18d1567f47a708f605bc",
+      "summary": "68d9dc2742322ed64942ee64203eceab0f9514b3d18c617bcbea9cfdde514fc3",
+      "junit": "571d0aa4ac6294811b4c23dbb36173aa309e5691e380b2ae6bb84d927e676fb3",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u8",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 9,
+      "ids_sha256": "2dfdf27b2a13b2cd57918faf36054af473c7188859c82bd65971f86327c896bf",
+      "summary": "2e8b60cd7d7e7e68d9ef4c0abdbfd7d9837102aa50ee97b458af22e94a543179",
+      "junit": "11789df36318a802cc13334e3eb81be599c5501bfedefcab7f272b83b6a81095",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u9",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 66,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 66,
+      "ids_sha256": "ac6f4e90f4d828fa0bb2db40ec3276be2bb30d9d58329143abc8ee4ed113f41a",
+      "summary": "08f7a7729870c58c1efe365009767723da9d0e50bfbeb654c2d26b734af36564",
+      "junit": "ff02c3fd6c2c5fcb4dee1cceb2334957459a6563814109d600cbb1134f743581",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u10",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 45,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 45,
+      "ids_sha256": "80d87422d64dadb1c0ed1b3f119045b8cb49a30b10cb49a61421cacd6b4bb4b4",
+      "summary": "dd092bfaaae95fe8e39bf57db0d95775aa338043c81dc563855beb1348380d58",
+      "junit": "0b29df418377bbca5357f803acc6c7b689043b7ef23e5236bc4caba370afb01d",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u11",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 5,
+      "ids_sha256": "6d3f7d8f13d9b0bc6c963981ae5282a759187aa636ce4993e79d3921fb267cf3",
+      "summary": "1ffbea0a10d4e877172fbcb0cbe40e03b580045b39aba437d8ada9c491ab08f5",
+      "junit": "38f0819801ba4703b424a30c6077d154ddfda609023b4f026979927d4ccabe65",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u12",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 5,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 5,
+      "ids_sha256": "15ac579ac0cccbbcc5b3144e5e77cd684a22c95964652cfa4e015027faee112b",
+      "summary": "d1427a5e720ac0167ff6f4c777bad8d1a0123b3a9fde5d3b6ec9a2d8a8ae6669",
+      "junit": "192705319e6118556f4edef720427c9b7788e080b7a9ff03f442a42517ab23fb",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u13",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 6,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 6,
+      "ids_sha256": "319c3d661a0ed0baab9e93794a8dcbc1e3bc8bca6b1b50eb0043a53e5cbb6929",
+      "summary": "025fcc3b020a8cb2019cc1288e0a8a6e4668fd90103c416af0a8d6aaf2cc42fd",
+      "junit": "baabf11af55731b3c3a618ce7da04f44d34d5e900fd3a259dd2ee5da406d931f",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u14",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 24,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 24,
+      "ids_sha256": "d1413834b20601193d328e11fa19787b7c4113251a76ded77122850aad37ad4f",
+      "summary": "78dda2addf95ebabb57abc7873e802768b07ebc0d513e587de1127dde742ed64",
+      "junit": "b20eebd6f8fba60431d29e103653b4d19d2e4ff0df792bcb3855db0610ef96d5",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u15",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 1,
+      "ids_sha256": "fb75e6abb4a1e886d9bebd514322b04ca0ca1227b3d125b84c62299983736999",
+      "summary": "6228e5bb6726a838df649c5ba8d677cdf72bcafb09d811d04f6957e0bc2b3ac4",
+      "junit": "c58cbbf4d833f87a8d8a2356f2e5dc29445a09faa032b4b566c80096eb09cc0c",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u16",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 30,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 30,
+      "ids_sha256": "1a748ab9939b771f5205d7dbd9254c9ba031f8ae8961c2a5f136735cfdc93308",
+      "summary": "8ac5dea00ee99c4638e4aa91208f84dc4555dd9a6457c151683e7e2b0163a08d",
+      "junit": "e6c9383880ce17c27d647c4dd0d0eeb4ff6ed5204687eef0b4fc38e4f4053f67",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_u17",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 6,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 6,
+      "ids_sha256": "0c2e8691043ef23063e08341a3f941300fbb22249df1e8a9a279a4c4bc40724d",
+      "summary": "0d73fdf0e8520ca8f69ab4c5a017e003126cc75554aae283eabe3df5d174b75c",
+      "junit": "d51c6f4824f49d642f388682b21869ea90016dfd963f38e6ad296fe087019a69",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_uprobe",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 1,
+      "ids_sha256": "e2c237f736a57b17cd125669f50b1543faa4ac647e1a4da900452106449b3c54",
+      "summary": "3801c08fbaf62f1f1726862ad639af9167c140dc3ee1a2dd5611e27c2756d060",
+      "junit": "a76c376198ed5375deaf92189382b85162829c8d408a7f8491c5a915cb9c9d29",
+      "cleanup": true,
+      "production_accessed": false
+    },
+    {
+      "label": "final13_20261213_umore",
+      "environment": "isolated PostgreSQL template0",
+      "counts": {
+        "PASS": 3,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "previous_1393": 0,
+      "ids_sha256": "a35d5cd46403f8e0778016cc011cff88c19b41e6445163f85727dcc064a18271",
+      "summary": "4ef47e28882eb0e6a031e4318511b52096bd279649969b262c5ddbfa16879233",
+      "junit": "5be642e2478f1049d050166cfeebc6c6bdeb43d4db621ab803456b9c665ddd1c",
+      "cleanup": true,
+      "production_accessed": false
+    }
+  ],
+  "warnings": [
+    "Alembic xid8 reflection. Four history columns and two trigger bindings checked separately.",
+    "No suppression of failure or skip counts. Runtime and dependency deprecation warnings remain in raw logs."
+  ],
+  "proof_files": {
+    "cases.csv": "3a37f6153035a0ab23acb90c4d72e1697fc82ce5eecb6805836012015eae4481",
+    "modules.csv": "e624f3d1b087798e423716fdccc089fee7c79c47f817ec097499847384f580d5",
+    "source_changes.csv": "8b3ce7b20b9f040785d626b1bb86266f0ca4e91f3a691eeb881774fd3ef74589",
+    "field_replay.csv": "600d89ada648ee9c638247b7661065646f7cb6c080130707a0f483663d93339b"
+  }
+}

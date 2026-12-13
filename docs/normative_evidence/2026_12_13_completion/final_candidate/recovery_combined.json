@@ -1,0 +1,114 @@
+{
+  "tested_commit": "6fb897656e99b68144a918034be93978fca6f32c",
+  "isolated": true,
+  "role": "erp_user",
+  "production_accessed": false,
+  "scope": "separate acceptance outside tests/hr",
+  "probe_sha256": "d1d56b564f8c13a5baea088edd1dcc56b1588220689a0422b4c6a95f3ca2c0e6",
+  "log_sha256": "1931bfb4d06979010c7e76d9738ffddf2e2ff34a14d862357bd6904c4f68e6ce",
+  "final_attempt": {
+    "label": "overlap01",
+    "summary": "07b6841d47fff9dd02060f30b21955400786ab7cd6f3c38917b08aca50bb415d",
+    "junit": "9cef62c5d3d7ad5fa8893c274c57d2129ec05a2cd83d483e84f1a9b9b855c78e",
+    "postgres": "socket only disposable cluster",
+    "production_accessed": false,
+    "cleanup": true,
+    "status": "PASS",
+    "counts": {
+      "PASS": 3,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stages": [
+      {
+        "stage": "initdb",
+        "exit": 0
+      },
+      {
+        "stage": "start",
+        "exit": 0
+      },
+      {
+        "stage": "identity",
+        "exit": 0
+      },
+      {
+        "stage": "isolation_roles",
+        "exit": 0
+      },
+      {
+        "stage": "target",
+        "exit": 0
+      },
+      {
+        "stage": "upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "head",
+        "exit": 0
+      },
+      {
+        "stage": "schema",
+        "exit": 0
+      },
+      {
+        "stage": "unprivileged",
+        "exit": 0
+      },
+      {
+        "stage": "suite",
+        "exit": 0
+      },
+      {
+        "stage": "shutdown",
+        "exit": 0
+      }
+    ],
+    "candidate_manifest_sha256": null,
+    "cases": [
+      {
+        "id": "docs.normative_evidence.2026_12_13_completion.final_candidate.replay_recovery::test_two_month_debt_and_enforcement[1]",
+        "status": "PASS"
+      },
+      {
+        "id": "docs.normative_evidence.2026_12_13_completion.final_candidate.replay_recovery::test_two_month_debt_and_enforcement[2]",
+        "status": "PASS"
+      },
+      {
+        "id": "docs.normative_evidence.2026_12_13_completion.final_candidate.replay_recovery::test_two_month_debt_and_enforcement[0]",
+        "status": "PASS"
+      }
+    ]
+  },
+  "expected": [
+    {
+      "effective": 1,
+      "orders": 2,
+      "debt_before": "599.04",
+      "debt_after": "599.04",
+      "new_cash": "0.00",
+      "withheld": "0.00",
+      "events": 0
+    },
+    {
+      "effective": 2,
+      "orders": 2,
+      "debt_before": "599.04",
+      "debt_after": "599.04",
+      "new_cash": "0.00",
+      "withheld": "0.00",
+      "events": 0
+    },
+    {
+      "effective": 0,
+      "orders": 2,
+      "debt_before": "599.04",
+      "debt_after": "499.04",
+      "new_cash": "2980.00",
+      "withheld": "100.00",
+      "events": 1
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "tested_commit": "6fb897656e99b68144a918034be93978fca6f32c",
+  "isolated": true,
+  "role": "erp_user",
+  "production_accessed": false,
+  "scope": "separate acceptance outside tests/hr",
+  "probe_sha256": "d38875da50ec4c0b830a4f0158006f421d48e0cd722dbf3856f44461dce4327f",
+  "log_sha256": "4063b8d77ae502b3c50912dcf9a8af91dbd4f5281247185770b455ca3b5e16c9",
+  "original_attempt": {
+    "label": "binding01",
+    "summary": "5f450ed2b78afcb3621411262795976b4ad7c22f9824024da3ff6335b824e4fd",
+    "junit": "10dec1e8cb1c38d58d7b084749dfea35fcdedcba3ee06a15f82522857901d1ed",
+    "postgres": "socket only disposable cluster",
+    "production_accessed": false,
+    "cleanup": true,
+    "status": "STOP",
+    "counts": {
+      "PASS": 2,
+      "FAIL": 1,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stages": [
+      {
+        "stage": "initdb",
+        "exit": 0
+      },
+      {
+        "stage": "start",
+        "exit": 0
+      },
+      {
+        "stage": "identity",
+        "exit": 0
+      },
+      {
+        "stage": "isolation_roles",
+        "exit": 0
+      },
+      {
+        "stage": "target",
+        "exit": 0
+      },
+      {
+        "stage": "upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "head",
+        "exit": 0
+      },
+      {
+        "stage": "schema",
+        "exit": 0
+      },
+      {
+        "stage": "unprivileged",
+        "exit": 0
+      },
+      {
+        "stage": "suite",
+        "exit": 1
+      },
+      {
+        "stage": "shutdown",
+        "exit": 0
+      }
+    ],
+    "candidate_manifest_sha256": null,
+    "cases": [
+      {
+        "id": "docs.normative_evidence.2026_12_13_completion.final_candidate.replay_4df::test_retained_cell_replay[original]",
+        "status": "PASS"
+      },
+      {
+        "id": "docs.normative_evidence.2026_12_13_completion.final_candidate.replay_4df::test_retained_cell_replay[hire]",
+        "status": "PASS"
+      },
+      {
+        "id": "docs.normative_evidence.2026_12_13_completion.final_candidate.replay_4df::test_retained_cell_replay[new]",
+        "status": "FAIL"
+      }
+    ]
+  },
+  "final_attempt": {
+    "label": "binding02",
+    "summary": "a93920705d2b86f4be1a4e8f8dcff1eae1aa3fe6dbea25fe511c1f142b5a9cc7",
+    "junit": "9f7a4e09c2e327f01800b5458575d05f6409ff1484e25a70064a8638e933c886",
+    "postgres": "socket only disposable cluster",
+    "production_accessed": false,
+    "cleanup": true,
+    "status": "PASS",
+    "counts": {
+      "PASS": 4,
+      "FAIL": 0,
+      "ERROR": 0,
+      "SKIP": 0
+    },
+    "stages": [
+      {
+        "stage": "initdb",
+        "exit": 0
+      },
+      {
+        "stage": "start",
+        "exit": 0
+      },
+      {
+        "stage": "identity",
+        "exit": 0
+      },
+      {
+        "stage": "isolation_roles",
+        "exit": 0
+      },
+      {
+        "stage": "target",
+        "exit": 0
+      },
+      {
+        "stage": "upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "head",
+        "exit": 0
+      },
+      {
+        "stage": "schema",
+        "exit": 0
+      },
+      {
+        "stage": "unprivileged",
+        "exit": 0
+      },
+      {
+        "stage": "suite",
+        "exit": 0
+      },
+      {
+        "stage": "shutdown",
+        "exit": 0
+      }
+    ],
+    "candidate_manifest_sha256": null,
+    "cases": [
+      {
+        "id": "docs.normative_evidence.2026_12_13_completion.final_candidate.replay_4df::test_retained_cell_replay[original]",
+        "status": "PASS"
+      },
+      {
+        "id": "docs.normative_evidence.2026_12_13_completion.final_candidate.replay_4df::test_retained_cell_replay[hire]",
+        "status": "PASS"
+      },
+      {
+        "id": "docs.normative_evidence.2026_12_13_completion.final_candidate.replay_4df::test_retained_cell_replay[new]",
+        "status": "PASS"
+      },
+      {
+        "id": "docs.normative_evidence.2026_12_13_completion.final_candidate.replay_4df::test_retained_cell_replay[correction]",
+        "status": "PASS"
+      }
+    ]
+  },
+  "earlier_failure": "R01G03 omission returns 22P02 for an empty numeric cell. The new probe checks this exact result and a separate numeric discrepancy of UAH 0.01.",
+  "cases": [
+    {
+      "review_id": "4df:header:HZ",
+      "document": "original",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:rows:T1RXXXXG06D",
+      "document": "hire",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:rows:T1RXXXXG07D",
+      "document": "hire",
+      "action": "insert",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:HBOS",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:HBUH",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:HFILL",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:HKATOTTG",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:HKBOS",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:HKBUH",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:HNAME",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:HNUM",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:HTIN",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:HZM",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:HZN",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:HZY",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:R00G01I",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:R00G02I",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:totals:R01G03",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "22P02",
+      "saved": false
+    },
+    {
+      "review_id": "4df:totals:R01G03",
+      "document": "new",
+      "action": "kopeck",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:totals:R01G03A",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "22P02",
+      "saved": false
+    },
+    {
+      "review_id": "4df:totals:R01G03A",
+      "document": "new",
+      "action": "kopeck",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:totals:R01G04",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "22P02",
+      "saved": false
+    },
+    {
+      "review_id": "4df:totals:R01G04",
+      "document": "new",
+      "action": "kopeck",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:totals:R01G04A",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "22P02",
+      "saved": false
+    },
+    {
+      "review_id": "4df:totals:R01G04A",
+      "document": "new",
+      "action": "kopeck",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:totals:R01G5",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "22P02",
+      "saved": false
+    },
+    {
+      "review_id": "4df:totals:R01G5",
+      "document": "new",
+      "action": "kopeck",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:totals:R01G5A",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "22P02",
+      "saved": false
+    },
+    {
+      "review_id": "4df:totals:R01G5A",
+      "document": "new",
+      "action": "kopeck",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:rows:T1RXXXXG02",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:rows:T1RXXXXG03",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:rows:T1RXXXXG03A",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:rows:T1RXXXXG04",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:rows:T1RXXXXG04A",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:rows:T1RXXXXG05",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:rows:T1RXXXXG08",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:rows:T1RXXXXG09",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:rows:T1RXXXXG5",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:rows:T1RXXXXG5A",
+      "document": "new",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    },
+    {
+      "review_id": "4df:header:HZU",
+      "document": "correction",
+      "action": "omit",
+      "service": "RegulatoryArtifactError",
+      "sqlstate": "P0001",
+      "saved": false
+    }
+  ]
+}

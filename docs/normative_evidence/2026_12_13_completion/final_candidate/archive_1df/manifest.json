@@ -1,0 +1,34 @@
+{
+  "issuer": "Міністерство фінансів України",
+  "publisher": "ДПС України",
+  "landing": "https://tax.gov.ua/zakonodavstvo/podatkove-zakonodavstvo/nakazi/63685.html",
+  "retrieved_on": "2026-12-13",
+  "order": "4",
+  "issued_on": "2015-01-13",
+  "effective_from": "2015-04-01",
+  "first_period": "2015-Q1",
+  "use": "archived original publication only",
+  "files": [
+    {
+      "path": "Forma.xlsx",
+      "bytes": 32330,
+      "sha256": "9c365e3355f0aa4edf2ebbd865a169f304f65320f38e3a369a0eb2167944edce",
+      "url": "https://tax.gov.ua/data/normativ/000/001/63685/Forma.xlsx",
+      "locator": "Розділ II, рядки 35 і 36, графи AE, AO, AZ і BI"
+    },
+    {
+      "path": "Poryadok.docx",
+      "bytes": 44072,
+      "sha256": "4109073ea314bb6d894a5b43b1df14a4ab828c2938fb70b51550b4706672d20f",
+      "url": "https://tax.gov.ua/data/normativ/000/001/63685/Poryadok.docx",
+      "locator": "Пункти 3.11 і 4.4"
+    },
+    {
+      "path": "Dodatok.doc",
+      "bytes": 238592,
+      "sha256": "69593df6985734142a028b235aa7dbb59d5d497eed5a48ba60f904335b092621",
+      "url": "https://tax.gov.ua/data/normativ/000/001/63685/Dodatok.doc",
+      "locator": "Історичний довідник ознак доходів, починаючи з ознаки 101"
+    }
+  ]
+}
