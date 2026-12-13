@@ -185,6 +185,14 @@ async def _allocate(db, company_id, employee_id, on, net, protected):
     return allocations, recipients
 
 
+async def require_unrestricted_deduction_account(db, company_id, bank_account_id):
+    """Use the identified account, not the label, GL code or a specific payment journal."""
+    from app.models.payroll_insurance_funding import PayrollInsuranceFunding as Funding
+    if bank_account_id is not None and await db.scalar(select(Funding.id).where(
+            Funding.company_id == company_id, Funding.bank_account_id == bank_account_id).limit(1)):
+        raise DeductionExecutionError('Insurance special account cannot settle an enforcement deduction')
+
+
 @serialized_payroll_mutation(DeductionExecutionError)
 async def execute_payment(db, *, company_id, data, actor_id):
     await _permission(db, company_id, actor_id)
@@ -198,6 +206,7 @@ async def execute_payment(db, *, company_id, data, actor_id):
         if journal is None or journal.status != 'posted':
             raise DeductionExecutionError('Existing withholding payment is not active')
         return old
+    await require_unrestricted_deduction_account(db, company_id, data.bank_account_id)
     async with db.begin_nested():
         with _prepare(db):
             if data.kind != 'opening' and data.opening_debt_id is not None:

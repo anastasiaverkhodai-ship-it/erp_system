@@ -9,7 +9,7 @@ from app.models.journal_entry import JournalEntry,JournalEntryStatus
 from app.models.journal_entry_line import JournalEntryLine
 from app.schemas.payroll_psp_recovery import RecoveryCaseCreate
 from app.schemas.payroll_employment_expansion import EmploymentRecoveryCaseCreate
-from app.services.payroll_psp_recovery_source import document_source,verified_evidence,capture_case
+from app.services.payroll_psp_recovery_source import document_covers,document_source,verified_evidence,capture_case
 from app.services.payroll_psp_recovery_plan import RecoveryError as Error,RecoveryKind,AssessedDebt,RecoveryEvent,position
 from app.services.payroll_tax_policy_correction_source import snapshot_row,source_hash,canonical
 from app.services.payroll_mutation_guard import serialized_payroll_mutation
@@ -37,6 +37,19 @@ async def register_recovery_evidence(db,*,company_id,employee_id,data,actor_id):
  facts=data.facts
  source_date=getattr(facts,'fully_repaid_on',None) or getattr(facts,'paid_on',None) or getattr(facts,'withholding_date',None)
  if source_date and source_date>doc.issued_on:raise Error('Document cannot prove a later financial event')
+ if facts.kind=='collection_authority' and facts.allocation is not None:
+  from app.models.payroll import PayrollCalculation
+  from app.models.employment_contract import EmploymentContract
+  split=facts.allocation
+  case=await case_record(db,company_id=company_id,case_id=split.case_id)
+  if (case.employee_id!=employee_id or case.kind!='pcu_169_4_4'
+     or split.collection_date<case.assessed_on or not document_covers(doc, split.collection_date)):
+   raise Error('Reviewed allocation date or owner does not match the ordinary debt')
+  if not await db.scalar(select(PayrollCalculation.id).join(EmploymentContract,
+       (EmploymentContract.id==PayrollCalculation.employment_contract_id)&(EmploymentContract.company_id==PayrollCalculation.company_id))
+       .where(PayrollCalculation.company_id==company_id, PayrollCalculation.id==split.income_calculation_id,
+              EmploymentContract.employee_id==employee_id)):
+   raise Error('Reviewed allocation must identify this employee income')
  if facts.kind=='employer_coverage':
   if doc.valid_from!=facts.violation_month:raise Error('Employer scope document must explicitly identify violation month')
  if facts.kind=='employer_repayment' and facts.fully_repaid_on is not None and facts.fully_repaid_on<facts.withdrawal_received_on:raise Error('Repayment chronology differs from actual withdrawal')

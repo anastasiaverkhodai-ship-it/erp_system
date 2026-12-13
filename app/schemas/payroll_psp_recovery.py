@@ -2,7 +2,7 @@
 from datetime import date
 from decimal import Decimal
 from typing import Annotated,Literal,Union
-from pydantic import BaseModel,ConfigDict,Field,model_validator,StrictBool
+from pydantic import BaseModel,ConfigDict,Field,model_validator,StrictBool,model_serializer,field_validator
 
 ID=Annotated[int,Field(gt=0,strict=True)]
 Money=Annotated[Decimal,Field(ge=0,max_digits=18,decimal_places=2,allow_inf_nan=False)]
@@ -20,6 +20,35 @@ class ActualWithholding(Strict):
  issuer_employer_key:EmployerKey
  source_transaction_references:list[str]=Field(min_length=1)
 
+class RevisionPrincipal(Strict):
+ revision_id:ID
+ principal:Money
+
+ @field_validator('principal', mode='before')
+ @classmethod
+ def exact(cls, value):
+  if isinstance(value, (bool, float)):
+   raise ValueError('Use an exact decimal amount for each reviewed revision')
+  return value
+
+ @model_serializer(mode='wrap')
+ def normalized(self, handler):
+  return dict(handler(self), principal=format(self.principal, '.2f'))
+
+
+class RecoveryAllocation(Strict):
+ case_id:ID
+ income_calculation_id:ID
+ collection_date:date
+ revisions:list[RevisionPrincipal]=Field(min_length=2)
+
+ @model_validator(mode='after')
+ def complete(self):
+  if len({r.revision_id for r in self.revisions}) != len(self.revisions) or not any(r.principal for r in self.revisions):
+   raise ValueError('Unique revision attribution with positive total required')
+  return self
+
+
 class CollectionAuthority(Strict):
  kind:Literal['collection_authority']
  applicable_from:date
@@ -32,9 +61,20 @@ class CollectionAuthority(Strict):
  penalty_liability_account_id:ID|None=None
  accounting_basis_reference:str=Field(min_length=10,max_length=2000)
  collection_base_mode:Literal['remaining_taxable_post_tax_income']
+ allocation:RecoveryAllocation|None=None
+
+ @model_serializer(mode='wrap')
+ def preserve_prior_document(self,handler):
+  facts=handler(self)
+  if self.allocation is None:
+   facts.pop('allocation',None)
+  return facts
 
  @model_validator(mode='after')
  def consistent(self):
+  if self.allocation and (self.allocation.collection_date < self.applicable_from or
+                          (self.applicable_to and self.allocation.collection_date > self.applicable_to)):
+   raise ValueError('Reviewed allocation date outside authority interval')
   if self.applicable_to and self.applicable_to<self.applicable_from:raise ValueError('Invalid authority interval')
   return self
 

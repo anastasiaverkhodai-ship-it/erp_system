@@ -1,0 +1,51 @@
+{
+  "checked_on": "2026-12-13",
+  "scope": "2026-09-15, 2026-09-16, 2026-09-30, 2026-10-01 synthetic payroll cases",
+  "law_1404_VIII": {
+    "url": "https://data.rada.gov.ua/ogd/zak/perv/text/d457901.htm",
+    "document_date": "2016-06-02",
+    "general_entry_into_force": "2016-10-05",
+    "entry_into_force_reference": "https://www.pfu.gov.ua/dn/2206-novovvedennya-v-poryadku-prymusovogo-styagnennya-borgu/",
+    "edition": "Consolidated source including 5062-IX dated 2026-11-11. No separate historical edition claimed.",
+    "raw_bytes": 755218,
+    "raw_sha256": "04d7a0b7b828a4161e88b85f00b74534add76cceb3c264785394a6e57738664d",
+    "gzip_file": "law1404_ogd.html.gz",
+    "gzip_sha256": "576b482d54ce3e7910889fd38b7778a661ed618096806e4bbaddf13ebe2992bf",
+    "paragraph_bytes": "UTF-8 original, from opening <a name=\"...\"></a> through first closing </p>, both included",
+    "paragraph_sha256": {
+      "n452": "923c1d5e3e173a09d939a91c0103d6167d2dc347fff9d6944e2d39b2360811dd",
+      "n459": "25b5c086edeb7951598877250a6c4441587adc2c9debc71b8e9646364e2cb27a",
+      "n460": "e7574de28d48f5a1bd6cbf79e7d6a565619f32938fa359543f42ee606e4d9b5d",
+      "n646": "13c00055df34e27b06e2ea476230f9f0dcfaf603d085e6aff80c9cb6a4a9fc8a",
+      "n648": "a0c54f4b420b52360fb7359bf77f987433e44ca45d5130e43f692101e1c5b126",
+      "n649": "52842ca812a2d6a1c0024805d72ffe7c700e665eade2c52f0206db1d1129fd03",
+      "n651": "34d4589092aaf350360a7da33971b0ca47dfd851d1b48666a9a53c85f590dfae",
+      "n654": "7ca41de5f936c33a1772ec981d2e692a4134fd8c32aeed7988349148702f9bab",
+      "n657": "93e32b8f151c52b69641e1e66af49bb103803354efaa78658c012751d9d4dc7f",
+      "n675": "9b65f902cc848ef7bace8d9d8621e21ce5d230d97d06670f5fa7b16b52fb7cfd",
+      "n678": "8c383189d53f4b509a6c20931600f5030f8e8712f52058530793990373bc958f",
+      "n728": "f0fa40106f3c01c586e91b4665b9f6590439b0be1f273c2da44d3242ae8d48fb",
+      "n1534": "ff1a59841713964dbeab6f5756d9fd011f77016888c11080a146404dad6307b6"
+    },
+    "historical_request": {
+      "url": "https://zakon.rada.gov.ua/laws/show/1404-19/ed20260915/print",
+      "http_status": 405,
+      "retained": false
+    }
+  },
+  "labour_code": {
+    "retained_source": "docs/normative_evidence/2026_11_28_completion/official_alternatives/labour_code_print.html",
+    "sha256": "7f077a8d712d818e167647dae6e08aac9db45a4cdf45ce4bef2e79140aed1e95",
+    "url": "https://zakon.rada.gov.ua/laws/show/322-08/print",
+    "crosscheck": "https://data.rada.gov.ua/ogd/zak/perv/text/d23605.htm",
+    "anchors": [
+      "n746",
+      "n747",
+      "n748",
+      "n749",
+      "n751",
+      "n752"
+    ]
+  },
+  "independent_approval": null
+}

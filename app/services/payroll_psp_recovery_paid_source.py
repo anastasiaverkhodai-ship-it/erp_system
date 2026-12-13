@@ -11,7 +11,7 @@ from app.services.payroll_paid_income_components import load_component_sources,c
 from app.services.payroll_psp_recovery_paid_plan import recovery_paid_residual
 
 
-def debt_earning_target(case, review, chain):
+def debt_earning_target(case, review, chain, *, collection=None, authority=None, prior=()):
     """Retain every signed correction, with no assumed payment ordering."""
     targets = []
     principal = D(0)
@@ -36,13 +36,41 @@ def debt_earning_target(case, review, chain):
         raise PaidIncomeError('Multi-target recovery must reconcile to the complete reviewed debt')
     common = dict(case_id=case.id, review_id=review.id,
                   actual_withholding_evidence_ids=case.payload['actual_withholding_evidence_ids'])
+    split = (authority or {}).get('allocation')
+    mixed = len(targets) > 1 and any(item['same_income'] for item in targets)
+    if split is not None and not mixed:
+        raise PaidIncomeError('Reviewed split cannot be applied to another income')
     if len(targets) == 1:
         return dict(common, **targets[0])
-    # A payment from a separate earning cannot affect that earning's own PIT.
-    # Preserve the reviewed net batch without assigning a partial collection to
-    # specific old months. Mixed current/historical debt requires a real split.
-    if any(item['same_income'] for item in targets):
-        raise PaidIncomeError('Multi-target recovery from a corrected earning needs explicit attribution')
+    if mixed:
+        # Exact allocations only. Never infer priority by member order. Any
+        # active earlier principal would need its own reviewed per-target
+        # history, so a net prior collection cannot fund this pathway.
+        reversed_ids = {row['reverses_id'] for row in prior if row['kind'] == 'reversal'}
+        if (not collection or not split or case.kind != 'pcu_169_4_4'
+                or split['case_id'] != case.id or split['income_calculation_id'] != chain[0]
+                or split['collection_date'] != str(collection['collection_date'])
+                or money(collection['penalty']) != 0
+                or any(row['kind'] == 'withholding' and row['id'] not in reversed_ids
+                       and money(row['principal_amount']) > 0 for row in prior)):
+            raise PaidIncomeError('Multi-target recovery requires a fresh reviewed allocation for this income')
+        items = split['revisions']
+        by_id = {row['revision_id']: money(row['principal']) for row in items}
+        if (len(items) != len(by_id) or set(by_id) != seen
+                or sum(by_id.values(), D(0)) != money(collection['principal'])
+                or any(not 0 <= by_id[t['revision_id']] <= money(t['principal_assessed']) for t in targets)):
+            raise PaidIncomeError('Reviewed split must match every positive revision and the collected principal')
+        own = D(0)
+        for t in targets:
+            amount = by_id[t['revision_id']]
+            t['principal_collected'] = format(amount, '.2f')
+            if t['same_income']:
+                own += amount
+        return dict(common, scope='reviewed_mixed_earnings_v1', revisions=targets,
+                    principal_assessed=format(principal, '.2f'), same_income=True,
+                    own_principal=format(own, '.2f'))
+    # The other-earnings route retains the net batch and makes no claim
+    # about the order in which old months are extinguished.
     return dict(common, scope='other_earnings_batch_v1', revisions=targets,
                 principal_assessed=format(principal, '.2f'), same_income=False)
 
@@ -86,14 +114,15 @@ def verify_prior_payment_after_advance(*, payment_body, previous, allocation, ad
         raise PaidIncomeError('Prior payment differs from native automatic advance gross and taxes')
 
 
-async def capture_recovery_paid_source(db,*,company_id,case,review,income,plan,data):
+async def capture_recovery_paid_source(db,*,company_id,case,review,income,plan,data,prior_events=()):
     """Capture before insertion of this Event and any paired cash Payment."""
     calculation=await db.get(PayrollCalculation,data.income_calculation_id)
     if calculation is None or calculation.company_id!=company_id:
         raise PaidIncomeError('Current native earning source is missing')
     period=await db.get(PayrollPeriod,calculation.payroll_period_id)
     chain=await sick_settlement_chain(db,company_id=company_id,calculation_id=calculation.id)
-    target=debt_earning_target(case,review,chain)
+    target=debt_earning_target(case,review,chain,collection=data.model_dump(mode='json'),
+        authority=income['authority']['facts'],prior=prior_events)
     current_sources=await load_component_sources(db,company_id=company_id,calculation=calculation,period=period)
     if any(row['income_type'] not in {'salary','supplement','minimum_wage'} or row['funding']!='employer' or row['accrual_month']!=period.start_date.strftime('%Y-%m') for row in current_sources):
         raise PaidIncomeError('Dated sick/leave or mixed income requires coordinated recovery component allocation')
@@ -189,7 +218,7 @@ async def capture_recovery_paid_source(db,*,company_id,case,review,income,plan,d
     reclassified=sum((money(r['allocated_principal']) for r in income['recognition']),D(0))
     monthly={key:format(money(value),'.2f') for key,value in dict(gross=income['statutory']['gross_amount'],pit=totals['pit'],levy=totals['levy'],reclassified_principal=reclassified).items()}
     result=recovery_paid_residual(**monthly,previous=prior,principal=plan.principal,penalty=plan.penalty,
-        same_income=target['same_income'],cash=plan.cash_after)
+        same_income=target['same_income'],cash=plan.cash_after,own_principal=target.get('own_principal'))
     evidence=component_evidence(sources=current_sources,previous=components,gross=result['allocation']['gross'])
     return canonical(dict(schema='psp-recovery-paid-source-v1',company_id=company_id,employee_id=case.employee_id,
         calculation_id=calculation.id,payroll_period_id=period.id,accrual_month=period.start_date.strftime('%Y-%m'),
@@ -205,11 +234,13 @@ def verify_recovery_paid_math(proof,*,event_source):
         if 'case' in event_source:
             from types import SimpleNamespace
             target = debt_earning_target(SimpleNamespace(**event_source['case']),
-                SimpleNamespace(**event_source['review']), proof['financial_lineage_ids'])
+                SimpleNamespace(**event_source['review']), proof['financial_lineage_ids'], collection=payload,
+                authority=event_source['income']['authority']['facts'], prior=event_source['prior_events'])
             if target != proof['debt_target']:
                 raise ValueError('Frozen debt does not match the reviewed corrections')
         expected=recovery_paid_residual(**proof['monthly_source'],previous=proof['previous_allocations'],
-            principal=payload['principal'],penalty=payload['penalty'],same_income=proof['debt_target']['same_income'],cash=plan['cash_after'])
+            principal=payload['principal'],penalty=payload['penalty'],same_income=proof['debt_target']['same_income'],cash=plan['cash_after'],
+            own_principal=proof['debt_target'].get('own_principal'))
         from app.services.payroll_paid_income_components import verify_component_evidence
         components=verify_component_evidence(proof['component_evidence'])
         if proof['result']!=expected or money(components['gross'])!=money(expected['allocation']['gross']):raise ValueError

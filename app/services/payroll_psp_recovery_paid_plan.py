@@ -8,7 +8,7 @@ from app.services.payroll_paid_income_calculation import money, PaidIncomeError
 
 
 def recovery_paid_residual(*, gross, pit, levy, reclassified_principal, previous,
-                           principal, penalty, same_income, cash, ordinary_withheld='0.00'):
+                           principal, penalty, same_income, cash, ordinary_withheld='0.00', own_principal=None):
     if type(same_income) is not bool or type(previous) not in (list, tuple):
         raise PaidIncomeError('Native debt lineage and prior allocations are required')
     g,p,l,r,cp,cf,c,w=map(money,(gross,pit,levy,reclassified_principal,principal,penalty,cash,ordinary_withheld))
@@ -30,12 +30,16 @@ def recovery_paid_residual(*, gross, pit, levy, reclassified_principal, previous
     if any(v<0 for v in remaining.values()):
         raise PaidIncomeError('Prior attribution exceeds actual available earning/tax source')
     own=cp if same_income else D(0)
-    foreign=D(0) if same_income else cp
+    if own_principal is not None:
+        own=money(own_principal)
+        if not same_income or not 0 <= own <= cp:
+            raise PaidIncomeError('Invalid reviewed split between corrected and other income')
+    foreign=cp-own
     allocated_pit=remaining['pit']+own
     allocated_net=c+w+cf+foreign
     if remaining['gross']!=allocated_pit+remaining['levy']+allocated_net:
         raise PaidIncomeError('Recovery must reconcile exact final residual gross and actual cash/noncash settlement')
-    if same_income and cp>r:
+    if same_income and own>r:
         raise PaidIncomeError('Current collection exceeds this income reclassified principal')
     fmt=lambda value:format(value,'.2f')
     return {

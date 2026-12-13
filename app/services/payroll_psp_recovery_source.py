@@ -47,6 +47,13 @@ async def document_source(db,*,company_id,employee_id,document_id,kind):
  return row,body
 
 
+def document_covers(document, on):
+ """The issuer's period and the reviewed rule must both cover the operation."""
+ return (document.received_on <= on
+         and (document.valid_from is None or document.valid_from <= on)
+         and (document.valid_to is None or on <= document.valid_to))
+
+
 async def verified_evidence(db,*,company_id,employee_id,evidence_id,kind=None):
  row=await db.scalar(select(Evidence).where(Evidence.company_id==company_id,Evidence.employee_id==employee_id,Evidence.id==evidence_id).execution_options(populate_existing=True))
  if row is None or (kind and row.kind!=kind):raise Error('Actual independently reviewed recovery evidence missing')
@@ -129,7 +136,7 @@ async def capture_case(db,*,company_id,data,frozen_claim_context=None):
    withdrawal=await db.scalar(select(Document).where(Document.company_id==company_id,Document.employee_id==data.employee_id,Document.id==document_id))
    if withdrawal is None or withdrawal.document_kind!='application' or withdrawal.valid_from!=coverage.violation_month or withdrawal.received_on>assessed_on:raise Error('Actual received withdrawal to every named employer required')
    document_manifest_entry(withdrawal)
- if not (authority_facts.applicable_from<=assessed_on and (authority_facts.applicable_to is None or assessed_on<=authority_facts.applicable_to)) or authority_doc.received_on>assessed_on:raise Error('Collection authority not applicable/received at assessment')
+ if not (authority_facts.applicable_from<=assessed_on and (authority_facts.applicable_to is None or assessed_on<=authority_facts.applicable_to)) or not document_covers(authority_doc, assessed_on):raise Error('Collection authority not applicable/received at assessment')
  debt=assess_debt(company_id=company_id,employee_id=data.employee_id,kind=RecoveryKind(data.kind),expected_revision_ids=tuple(f.revision_id for f in corrections),corrections=tuple(corrections),violation_ids=tuple(violations),assessed_on=assessed_on)
  source=canonical(dict(schema='psp-recovery-case-source-v1',company_id=company_id,employee_id=data.employee_id,employer_key=employer_key,
   members=members,evidence=[snapshot_row(x) for x in sorted(evidence_rows,key=lambda x:x.id)],claim_context=context,

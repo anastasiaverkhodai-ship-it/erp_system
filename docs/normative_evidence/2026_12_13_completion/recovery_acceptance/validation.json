@@ -1,0 +1,2035 @@
+{
+  "latest_observed": {
+    "PASS": 147,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "raw": {
+    "PASS": 269,
+    "FAIL": 1,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "runs": [
+    {
+      "label": "personal_01",
+      "summary": "d28d505f6d41fbb3e6372fb77e9e88afb5dbf96241d14114e6cb48ea37f88624",
+      "junit": "e96a05ad99d1caec7b4fb496bf25b8ac2036ef75601fb574a7a81e5b406d3444",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 18,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "2f2fe3b89837568c21fc581fb65a2f71ba1fc27bb1a59e751aecea51cfc9d1b6",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_exact_batch_or_ambiguous_partial_allocation[317.52-0-EXACT_PRINCIPAL]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_exact_batch_or_ambiguous_partial_allocation[317.51-0-PER_REVISION_ALLOCATION_REQUIRED]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_exact_batch_or_ambiguous_partial_allocation[100-217.52-PER_REVISION_ALLOCATION_REQUIRED]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_exact_batch_or_ambiguous_partial_allocation[0-0-PENALTY_ONLY]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_signed_credit_cannot_be_ignored_or_relabelled_as_another_month",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_reject_one_cent_company_overlap[420.49-299.52-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_reject_one_cent_company_overlap[420.49-1-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_reject_one_cent_company_overlap[520.49-199.52-100]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_salary_collection_is_not_counted_as_an_additional_personal_payment",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_detect_reference_aliases_without_equating_different_transactions",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_read_requires_both_company_permissions[None]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_read_requires_both_company_permissions[employees.read]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_read_requires_both_company_permissions[journal_entries.read]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_document_deserialization_failure_does_not_expose_private_fields",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_two_period_final_receipts_and_declaration_reversal_preserve_history",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_partial_salary_collection_and_personal_receipts_do_not_double_book",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_company_bank_payment_reversal_and_no_reuse_of_its_reference",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_missing_ambiguous_or_excess_receipts_leave_financial_state_intact",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "personal_02",
+      "summary": "0b929e583a5221af45c9611b70b9ee045ae3f9448c365ca5dbaceabb61169bce",
+      "junit": "2f85659f86af7f4e35a9fa5689e39613124ff089b513d4f93b88f9eeba2a2b3e",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 20,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "a15f27fdfe91a3e4cf2f8164e7d3272003d2b816d9719b0e66442cec729e7784",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_exact_batch_or_ambiguous_partial_allocation[317.52-0-EXACT_PRINCIPAL]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_exact_batch_or_ambiguous_partial_allocation[317.51-0-PER_REVISION_ALLOCATION_REQUIRED]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_exact_batch_or_ambiguous_partial_allocation[100-217.52-PER_REVISION_ALLOCATION_REQUIRED]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_exact_batch_or_ambiguous_partial_allocation[0-0-PENALTY_ONLY]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_signed_credit_cannot_be_ignored_or_relabelled_as_another_month",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_reject_one_cent_company_overlap[420.49-299.52-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_reject_one_cent_company_overlap[420.49-1-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_reject_one_cent_company_overlap[520.49-199.52-100]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_salary_collection_is_not_counted_as_an_additional_personal_payment",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_detect_reference_aliases_without_equating_different_transactions",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_read_requires_both_company_permissions[None]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_read_requires_both_company_permissions[employees.read]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_read_requires_both_company_permissions[journal_entries.read]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_document_deserialization_failure_does_not_expose_private_fields",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_unallocated_partial_receipt_does_not_mask_cross_period_conflict",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_two_period_final_receipts_and_declaration_reversal_preserve_history",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_partial_salary_collection_and_personal_receipts_do_not_double_book",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_company_bank_payment_reversal_and_no_reuse_of_its_reference",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_missing_ambiguous_or_excess_receipts_leave_financial_state_intact",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_report_distinguishes_document_dates_and_never_invents_tax_authority_credit",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "split_01",
+      "summary": "ded2aa2b4c3ec2d102a0ae1fd8db6dc62ec64a658237a12f18b2ad5deaa6c4f3",
+      "junit": "f679b1c2715919f134eeec44f321bd593934ae0f79ead73a6e99ecd4b41756af",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 11,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "ece4889a4e583bae9459b66ebcd824b082f0d522aedc42915f0e8ab15af4f00f",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_exact_authorized_split_preserves_cash_taxes_and_reversal[299.52-299.52]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_exact_authorized_split_preserves_cash_taxes_and_reversal[65.12-34.88]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_exact_authorized_split_preserves_cash_taxes_and_reversal[0.00-100.00]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[no_source]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[wrong_revision]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[wrong_income]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[wrong_day]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[mismatch]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[above_revision]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[insufficient]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[resealed]",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "split_02",
+      "summary": "03183e1803484f82215b989398abe7b42ac37ad791b186caf0ea785d40dfc324",
+      "junit": "9819f08943cf1b81501a1f4a937161bcc2eaf4f7c8b3011444980b4a8a932b1d",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 95,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "93bb40de859a31b25414707ba3ce2acb479bce254d931a42553a6457cb380f04",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_exact_authorized_split_preserves_cash_taxes_and_reversal[299.52-299.52]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_exact_authorized_split_preserves_cash_taxes_and_reversal[65.12-34.88]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_exact_authorized_split_preserves_cash_taxes_and_reversal[0.00-100.00]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[no_source]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[wrong_revision]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[wrong_income]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[wrong_day]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[mismatch]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[above_revision]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[insufficient]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[resealed]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_partial_split_then_other_income_collects_only_remainder",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_earmarked_insurance_account_is_not_a_source_for_an_unrelated_salary",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_batch_postgresql::test_older_batch_preserves_paid_history_and_new_income_tax[599.04]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_batch_postgresql::test_older_batch_preserves_paid_history_and_new_income_tax[100.00]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_batch_postgresql::test_rehashed_missing_debt_member_cannot_commit",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_partial_actual_recovery_retains_original_pit_and_uncollected_debt",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_actual_prior_partial_payment_components_consumed_once",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_penalty_is_separate_from_pit",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_zero_cash_retains_residual_gross_without_a_fake_payment",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_old_income_collection_from_new_salary_never_increases_new_pit",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_direct_native_guard_rejects_rehashed_false_paid_sources[foreign_attribution]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_direct_native_guard_rejects_rehashed_false_paid_sources[omitted_prior]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_direct_native_guard_rejects_rehashed_false_paid_sources[substituted_old_record]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_reversed_v2_is_retained_but_never_counted_as_active_paid_income[None-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_reversed_v2_is_retained_but_never_counted_as_active_paid_income[1000-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_advance_partial_postgresql::test_two_prior_sources_consumed_once_preserved_and_protected",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_advance_partial_postgresql::test_debt_recognition_still_prevents_another_ordinary_payment",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_advance_partial_postgresql::test_rehashed_mixed_history_substitutions_cannot_commit[payment]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_advance_partial_postgresql::test_rehashed_mixed_history_substitutions_cannot_commit[advance]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_advance_partial_postgresql::test_rehashed_mixed_history_substitutions_cannot_commit[ordering]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_automatic_advance_consumed_once_and_retained_after_recovery",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_database_rejects_rehashed_advance_substitution[wrong_journal]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_database_rejects_rehashed_advance_substitution[different_tax]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_actual_independent_reclassification_partial_legal_collection_and_balances",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_limit_cannot_be_bypassed_by_already_reduced_statutory_net",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_true_zero_cash_collection_has_actual_journal_and_no_fake_bank_payment",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_positive_batch_and_pending_or_self_review_block_normal_settlement",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_violation_full_repayment_restores_next_month_and_old_proof_does_not_clear_new_violation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_missing_other_employer_proof_never_restores",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_direct_sql_changed_hash_does_not_make_over_limit_collection_valid",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_genuine_reversal_reopens_both_debts_and_invalidates_restoration",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_actual_complete_other_employer_proof_restores_only_after_latest_payment",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_annual_declaration_is_not_payment_and_personal_receipt_waits_for_typed_allocation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_failure_after_actual_collection_journal_rolls_back_whole_new_settlement",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_forged_new_event_cannot_reuse_old_available_income_snapshot",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_already_paid_prior_income_recovery_uses_genuine_next_income_once",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_two_period_final_receipts_and_declaration_reversal_preserve_history",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_partial_salary_collection_and_personal_receipts_do_not_double_book",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_company_bank_payment_reversal_and_no_reuse_of_its_reference",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_missing_ambiguous_or_excess_receipts_leave_financial_state_intact",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_report_distinguishes_document_dates_and_never_invents_tax_authority_credit",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_exact_batch_or_ambiguous_partial_allocation[317.52-0-EXACT_PRINCIPAL]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_exact_batch_or_ambiguous_partial_allocation[317.51-0-PER_REVISION_ALLOCATION_REQUIRED]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_exact_batch_or_ambiguous_partial_allocation[100-217.52-PER_REVISION_ALLOCATION_REQUIRED]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_exact_batch_or_ambiguous_partial_allocation[0-0-PENALTY_ONLY]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_signed_credit_cannot_be_ignored_or_relabelled_as_another_month",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_reject_one_cent_company_overlap[420.49-299.52-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_reject_one_cent_company_overlap[420.49-1-0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_reject_one_cent_company_overlap[520.49-199.52-100]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_salary_collection_is_not_counted_as_an_additional_personal_payment",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_detect_reference_aliases_without_equating_different_transactions",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_read_requires_both_company_permissions[None]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_read_requires_both_company_permissions[employees.read]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_read_requires_both_company_permissions[journal_entries.read]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_document_deserialization_failure_does_not_expose_private_fields",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation::test_unallocated_partial_receipt_does_not_mask_cross_period_conflict",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_envelope::test_original_attribution_and_current_cash_proof_remain_separate",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_envelope::test_rehashed_envelope_does_not_change_frozen_event_facts[cash-3279.53]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_envelope::test_rehashed_envelope_does_not_change_frozen_event_facts[non_tax_withheld-1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_envelope::test_rehashed_envelope_does_not_change_frozen_event_facts[calculation_id-30]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_envelope::test_rehashed_envelope_does_not_change_frozen_event_facts[statutory_result_id-70]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_envelope::test_rehashed_envelope_does_not_change_frozen_event_facts[statutory_line_ids-value4]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_envelope::test_rehashed_envelope_does_not_change_frozen_event_facts[payment_date-2026-10-01]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_envelope::test_rehashed_envelope_does_not_change_frozen_event_facts[accrual_month-2026-10]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_envelope::test_rehashed_envelope_does_not_change_frozen_event_facts[tax_remittance_inferred-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_envelope::test_rehashed_envelope_does_not_change_frozen_event_facts[policy-PROSPECTIVE_REMAINING_NET_SHARE_V1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_envelope::test_exact_old_debt_target_follows_financial_lineage_not_employee_or_month_guess",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_original_and_new_pit_do_not_auto_withhold_the_uncollected_principal",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_native_original_partial_payment_is_consumed_once",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_zero_cash_still_has_real_remaining_gross_and_tax_attribution",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_penalty_never_becomes_personal_income_tax",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_old_debt_collected_from_new_income_keeps_new_pit_unchanged",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_changed_financial_source_or_guessed_attribution_does_not_balance[change0]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_changed_financial_source_or_guessed_attribution_does_not_balance[change1]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_changed_financial_source_or_guessed_attribution_does_not_balance[change2]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_changed_financial_source_or_guessed_attribution_does_not_balance[change3]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_changed_financial_source_or_guessed_attribution_does_not_balance[change4]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_changed_financial_source_or_guessed_attribution_does_not_balance[change5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_changed_financial_source_or_guessed_attribution_does_not_balance[change6]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_changed_financial_source_or_guessed_attribution_does_not_balance[change7]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_changed_financial_source_or_guessed_attribution_does_not_balance[change8]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_duplicate_old_source_cannot_replace_missing_membership",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_tax_refund_mix_requires_separate_coordinated_allocation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_plan::test_balanced_money_cannot_prove_same_earning_lineage",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "protected_20261213_01",
+      "summary": "ab92df90cd4238df02f0bb9c63dc8edf2758afa4ab3302ef6d35f38b8786001f",
+      "junit": "9056830b028db4d5a96aef46b5dce707d293323c2f0f1a25675d80a5d7bfdf9e",
+      "postgres": "isolated template0",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "protected_20261213_01_upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "protected_20261213_01_schema",
+          "exit": 0
+        },
+        {
+          "stage": "protected_20261213_01",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "62a1033f239e5baf31ad247ad88a2cf7b7ce7aeadaa4852a02e89ac4df62bebd",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_protected_deductions_postgresql::test_severance_three_confirmed_orders_protected_remainder_reversal_and_reissue",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "protected_02",
+      "summary": "ee4d6708744e479e69229bfb18931e53d776092b7f3e733f31d1ef63db6fde29",
+      "junit": "367bb51db4dbcc0f158fb19d80419a4eae080715d3f6538d204b70a25f23dcef",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 1,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "f07b2d183673e3a5e473d76747fb82e15ea0391dd856c0a704f606d31343dc38",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_protected_deductions_postgresql::test_two_orders_salary_bank_remittance_correction_and_reversal",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "expiry_pre",
+      "summary": "47ee7951d1eba8caccbb2bd54f95617845e0e6fc1d606d301268228bb5e865c7",
+      "junit": "8b3b7d29add77a0402b374321699790d2f92c068e06f78953d007e2ecfe9dd52",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "STOP",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 1,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 1
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "f49c401c1936ac45444f294b05dc9275cec9305d19fe6c5915befc9fe5a8e599",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_reviewed_document_itself_must_cover_collection_day[expired]",
+          "status": "FAIL"
+        }
+      ]
+    },
+    {
+      "label": "expiry_fix",
+      "summary": "0102162e2b25ab08c3fde6ccff4541f266f277a3e7d9b1f045db4866d0620f8c",
+      "junit": "3136cff0818c1f704a62235fdbab771e2d6a0cf68d1015697ab146bab2417c7b",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 7,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "6fe7b83fa7f2b9fb5fe1cdf0171748b79ab136f58841785900245fe581e7ff0e",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_reviewed_document_itself_must_cover_collection_day[expired]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_reviewed_document_itself_must_cover_collection_day[future]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_reviewed_document_itself_must_cover_collection_day[exact]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_reviewed_document_itself_must_cover_collection_day[sql_expired]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_reviewed_document_itself_must_cover_collection_day[sql_future]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_payment_rechecks_authority_without_a_split[service]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_payment_rechecks_authority_without_a_split[sql]",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "protect_recheck",
+      "summary": "aa7f90e535ea7961d6ae760738326a7cc65020bfd0fc76ab4e05614a8f3121ef",
+      "junit": "27d94ca6e612ac512d739ffdfaf55d4f90944a2fa00a077ba9602b765282ac6c",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 12,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": "fe77a32f24ff337a1c9ef6ea89f3b55f5efdd2b322beb9ea76cf71a37cb4d246",
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_protected_deductions_postgresql::test_actual_insurance_account_cannot_back_salary_deduction_or_recipient_transfer",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_protected_deductions_postgresql::test_two_orders_salary_bank_remittance_correction_and_reversal",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_partial_payment_accounting_and_idempotency",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_actual_bank_remittance_and_reversal_order[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_actual_bank_remittance_and_reversal_order[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_automatic_advance_withholds_only_confirmed_claim",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_later_payment_reversal_does_not_release_past_salary_capacity",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_withholding_http_details_permissions_and_company_isolation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_register_and_payslip_show_actual_partial_withholding",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_concurrent_payments_cannot_spend_confirmed_claim_twice",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_document_and_rule_http_independent_approval",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_opening_debt_partial_withholding_settles_without_new_income",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "b1",
+      "summary": "bbc0ec9f2adf4ef984192425186ea9d5e72d686326b9c8883f4feeca5942e37e",
+      "junit": "c9daf40c285f4fd94e803f4ef825a3b124e828e9a8ce96ec8797329a160d8575",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 41,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": null,
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_partial_payment_accounting_and_idempotency",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_actual_bank_remittance_and_reversal_order[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_actual_bank_remittance_and_reversal_order[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_automatic_advance_withholds_only_confirmed_claim",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_later_payment_reversal_does_not_release_past_salary_capacity",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_withholding_http_details_permissions_and_company_isolation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_register_and_payslip_show_actual_partial_withholding",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_concurrent_payments_cannot_spend_confirmed_claim_twice",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_document_and_rule_http_independent_approval",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_deduction_execution_postgresql::test_opening_debt_partial_withholding_settles_without_new_income",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_expansion_postgresql::test_paid_old_decision_expands_atomically_once_and_preserves_every_payment[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_expansion_postgresql::test_paid_old_decision_expands_atomically_once_and_preserves_every_payment[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_expansion_postgresql::test_actual_paid_then_later_native_termination_and_rehire_retains_previous_month",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_expansion_postgresql::test_positive_old_pit_difference_waits_for_actual_underpayment_adapter",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_expansion_postgresql::test_missing_new_application_or_native_work_calendar_cannot_invent_source[False-True-unchanged PSP entitlement]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_expansion_postgresql::test_missing_new_application_or_native_work_calendar_cannot_invent_source[True-False-assigned work schedule]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_expansion_postgresql::test_independent_reviewer_and_stale_native_salary_evidence_are_required",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_expansion_postgresql::test_direct_sql_rehashed_fake_attendance_and_late_history_writes_are_blocked",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_expansion_postgresql::test_failure_after_new_taxes_rolls_back_every_new_input_and_financial_row",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_expansion_postgresql::test_sql_cannot_commit_employment_application_without_review_or_complete_outputs",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_expansion_postgresql::test_competing_review_cannot_reapply_superseded_original_month",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_exact_authorized_split_preserves_cash_taxes_and_reversal[299.52-299.52]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_exact_authorized_split_preserves_cash_taxes_and_reversal[65.12-34.88]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_exact_authorized_split_preserves_cash_taxes_and_reversal[0.00-100.00]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[no_source]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[wrong_revision]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[wrong_income]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[wrong_day]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[mismatch]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[above_revision]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[insufficient]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_split_rejects_missing_inapplicable_excess_and_forged_source[resealed]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_partial_split_then_other_income_collects_only_remainder",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_earmarked_insurance_account_is_not_a_source_for_an_unrelated_salary",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_reviewed_document_itself_must_cover_collection_day[expired]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_reviewed_document_itself_must_cover_collection_day[future]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_reviewed_document_itself_must_cover_collection_day[exact]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_reviewed_document_itself_must_cover_collection_day[sql_expired]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_reviewed_document_itself_must_cover_collection_day[sql_future]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_payment_rechecks_authority_without_a_split[service]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_mixed_principal_postgresql::test_payment_rechecks_authority_without_a_split[sql]",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "b2",
+      "summary": "3c89dd9a9462328018db2ab03f7e0467db40059117ed5bac07b0b96b9580210f",
+      "junit": "f9cedca6ff0b7fdadef2afea6cb876ac6e52915e3b32913b427b6952b3d06d54",
+      "postgres": "socket only disposable cluster",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 54,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "initdb",
+          "exit": 0
+        },
+        {
+          "stage": "start",
+          "exit": 0
+        },
+        {
+          "stage": "identity",
+          "exit": 0
+        },
+        {
+          "stage": "isolation_roles",
+          "exit": 0
+        },
+        {
+          "stage": "target",
+          "exit": 0
+        },
+        {
+          "stage": "upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "head",
+          "exit": 0
+        },
+        {
+          "stage": "schema",
+          "exit": 0
+        },
+        {
+          "stage": "unprivileged",
+          "exit": 0
+        },
+        {
+          "stage": "suite",
+          "exit": 0
+        },
+        {
+          "stage": "shutdown",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": null,
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_old_debt_separate_from_fresh_tax_and_paid_income[20]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_old_debt_separate_from_fresh_tax_and_paid_income[5]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_missing_or_unrelated_document_never_authorizes_request[amount-Actual withholding]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_missing_or_unrelated_document_never_authorizes_request[issuer-Actual withholding]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_missing_or_unrelated_document_never_authorizes_request[period-Actual withholding]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_missing_or_unrelated_document_never_authorizes_request[membership-Actual withholding]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_missing_or_unrelated_document_never_authorizes_request[late-Actual withholding]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_missing_or_unrelated_document_never_authorizes_request[future-Collection authority]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_missing_or_unrelated_document_never_authorizes_request[expired-Collection authority]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_missing_or_unrelated_document_never_authorizes_request[kind-evidence missing]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_missing_or_unrelated_document_never_authorizes_request[absent-evidence missing]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_zero_debt_with_documents_rolls_back_every_new_row",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_sql_rejects_rehashed_document_substitution",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_employment_recovery_postgresql::test_sql_requires_atomic_independent_debt_journal",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_two_period_final_receipts_and_declaration_reversal_preserve_history",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_partial_salary_collection_and_personal_receipts_do_not_double_book",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_company_bank_payment_reversal_and_no_reuse_of_its_reference",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_missing_ambiguous_or_excess_receipts_leave_financial_state_intact",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_personal_reconciliation_postgresql::test_report_distinguishes_document_dates_and_never_invents_tax_authority_credit",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_automatic_advance_consumed_once_and_retained_after_recovery",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_database_rejects_rehashed_advance_substitution[wrong_journal]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_advance_postgresql::test_database_rejects_rehashed_advance_substitution[different_tax]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_atomic_postgresql::test_preposted_recognition_is_rejected_even_after_noop_update[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_atomic_postgresql::test_preposted_recognition_is_rejected_even_after_noop_update[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_atomic_postgresql::test_preposted_collection_is_rejected_even_after_noop_update[False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_atomic_postgresql::test_preposted_collection_is_rejected_even_after_noop_update[True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_atomic_postgresql::test_native_review_and_collection_survive_released_savepoints",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_atomic_postgresql::test_review_without_atomic_posting_cannot_complete",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_batch_postgresql::test_older_batch_preserves_paid_history_and_new_income_tax[599.04]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_batch_postgresql::test_older_batch_preserves_paid_history_and_new_income_tax[100.00]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_batch_postgresql::test_rehashed_missing_debt_member_cannot_commit",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_partial_actual_recovery_retains_original_pit_and_uncollected_debt",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_actual_prior_partial_payment_components_consumed_once",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_penalty_is_separate_from_pit",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_zero_cash_retains_residual_gross_without_a_fake_payment",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_old_income_collection_from_new_salary_never_increases_new_pit",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_direct_native_guard_rejects_rehashed_false_paid_sources[foreign_attribution]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_direct_native_guard_rejects_rehashed_false_paid_sources[omitted_prior]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_direct_native_guard_rejects_rehashed_false_paid_sources[substituted_old_record]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_reversed_v2_is_retained_but_never_counted_as_active_paid_income[None-True]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_paid_postgresql::test_reversed_v2_is_retained_but_never_counted_as_active_paid_income[1000-False]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_actual_independent_reclassification_partial_legal_collection_and_balances",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_limit_cannot_be_bypassed_by_already_reduced_statutory_net",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_true_zero_cash_collection_has_actual_journal_and_no_fake_bank_payment",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_positive_batch_and_pending_or_self_review_block_normal_settlement",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_violation_full_repayment_restores_next_month_and_old_proof_does_not_clear_new_violation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_missing_other_employer_proof_never_restores",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_direct_sql_changed_hash_does_not_make_over_limit_collection_valid",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_genuine_reversal_reopens_both_debts_and_invalidates_restoration",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_actual_complete_other_employer_proof_restores_only_after_latest_payment",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_annual_declaration_is_not_payment_and_personal_receipt_waits_for_typed_allocation",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_failure_after_actual_collection_journal_rolls_back_whole_new_settlement",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_forged_new_event_cannot_reuse_old_available_income_snapshot",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_postgresql::test_already_paid_prior_income_recovery_uses_genuine_next_income_once",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "label": "final13_20261213_b3",
+      "summary": "f493566ef77059489b284d32766f3af350c40fe08ce81afe0dca79ef1bf3c1db",
+      "junit": "b9c6f8346dc52df1e475a7666452da467d1c23ca68bf7bd3b79d30ad86a871b7",
+      "postgres": "isolated template0",
+      "production_accessed": false,
+      "cleanup": true,
+      "status": "PASS",
+      "counts": {
+        "PASS": 9,
+        "FAIL": 0,
+        "ERROR": 0,
+        "SKIP": 0
+      },
+      "stages": [
+        {
+          "stage": "final13_20261213_b3_upgrade",
+          "exit": 0
+        },
+        {
+          "stage": "final13_20261213_b3_schema",
+          "exit": 0
+        },
+        {
+          "stage": "final13_20261213_b3",
+          "exit": 0
+        }
+      ],
+      "candidate_manifest_sha256": null,
+      "cases": [
+        {
+          "id": "tests.hr.test_payroll_protected_deductions_postgresql::test_severance_three_confirmed_orders_protected_remainder_reversal_and_reissue",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_protected_deductions_postgresql::test_two_orders_salary_bank_remittance_correction_and_reversal",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_protected_deductions_postgresql::test_actual_insurance_account_cannot_back_salary_deduction_or_recipient_transfer",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_advance_partial_postgresql::test_two_prior_sources_consumed_once_preserved_and_protected",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_advance_partial_postgresql::test_debt_recognition_still_prevents_another_ordinary_payment",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_advance_partial_postgresql::test_rehashed_mixed_history_substitutions_cannot_commit[payment]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_advance_partial_postgresql::test_rehashed_mixed_history_substitutions_cannot_commit[advance]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_advance_partial_postgresql::test_rehashed_mixed_history_substitutions_cannot_commit[ordering]",
+          "status": "PASS"
+        },
+        {
+          "id": "tests.hr.test_payroll_psp_recovery_runtime_postgresql::test_migrated_recovery_runtime_partial_collection_and_protected_history[psp_recovery]",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "candidate_postgresql": {
+    "PASS": 104,
+    "FAIL": 0,
+    "ERROR": 0,
+    "SKIP": 0
+  },
+  "files_sha256": {
+    "app/api/v1/payroll_psp_recovery.py": "1f58fe83f74504836630cb3493d280482c39dc36dad11724731fc3efef81aa4b",
+    "app/schemas/payroll_psp_recovery.py": "1988de49192e4b6f1d53b106a086fb952c92a66223cb0df5566f51c2daae449b",
+    "app/services/payroll_psp_personal_reconciliation.py": "f5125d434bb34ff367eeac4ad652ffefedb0de64a46ad1346fa81a96fb8c2ec0",
+    "app/services/payroll_psp_recovery_paid_plan.py": "38e62c6d9848a5ada6506c33a871832d77b19dc50f8a1a8288782da72f04001c",
+    "app/services/payroll_psp_recovery_paid_source.py": "670705964b52416b61f499b3006bff9e45be7d336f722780673d9d65978c839a",
+    "app/services/payroll_psp_recovery_collection.py": "9b32ee7fbc8896008586fd2a5cec600d863d79b40746d00fe30c647685c319a2",
+    "app/services/payroll_psp_recovery_service.py": "af8fc0f9d9613e31eb04a1c4585183e2f4f188c1c7ae410d0f10da4cd54f2604",
+    "alembic/versions/p13mixed261213_reviewed_principal.py": "eaf7f2e8d216147770e5130e985c8487f52398cf7c9f8623d389d6d9c1f36a29",
+    "tests/hr/test_payroll_psp_personal_reconciliation.py": "0c7d5d49df3e64ee045fc15d21298a74874ed640c8d1eb1e970e0054a69b335f",
+    "tests/hr/test_payroll_psp_personal_reconciliation_postgresql.py": "18804e5d330011633c841073ba44d95b43bcb23f8bf56c1098aba97413edbc3a",
+    "tests/hr/test_payroll_psp_mixed_principal_postgresql.py": "910df7e016bf7982bc7ab3081b9281ec08f00f3fb688700fdf21ee87322fc2db",
+    "tests/hr/test_payroll_psp_recovery_batch_postgresql.py": "0d38097b5195d21f09b74d7f3ad58f3f1ba7ba30a682d1ad1bade022c6eeb0a4",
+    "tests/hr/test_payroll_protected_deductions_postgresql.py": "9108daffe9578b63ca3880ce135c5847f24fc87eb1f4187405165bd953c4ed52",
+    "app/services/payroll_employment_recovery.py": "6411e21ef7c66466df1d6ab61b94055e3735348848c428341d7b39dcfe2c9824",
+    "app/services/payroll_psp_recovery_source.py": "c235277b026fa97adebaaf677673d78f7e693491a1edc36e633f57ac8ec25200",
+    "app/services/payroll_deduction_execution_service.py": "5b0d503662005e898e2afa003a275400bd5150546bbd186befe9daa3979d279c",
+    "app/services/payroll_recipient_remittance_service.py": "306d89bc7f84ba8a07c90181314d6b856bd0dfdd399541b715f5b22964a3c112"
+  },
+  "base": "243e82ec8736d432c92acf4272f29d5f98865396",
+  "scope": "targeted package evidence on successive isolated snapshots",
+  "schema": {
+    "status": "PASS",
+    "stages": [
+      {
+        "stage": "initdb",
+        "exit": 0
+      },
+      {
+        "stage": "start",
+        "exit": 0
+      },
+      {
+        "stage": "identity",
+        "exit": 0
+      },
+      {
+        "stage": "isolation_roles",
+        "exit": 0
+      },
+      {
+        "stage": "target",
+        "exit": 0
+      },
+      {
+        "stage": "upgrade",
+        "exit": 0
+      },
+      {
+        "stage": "head",
+        "exit": 0
+      },
+      {
+        "stage": "schema",
+        "exit": 0
+      },
+      {
+        "stage": "xid_before",
+        "exit": 0
+      },
+      {
+        "stage": "xid_before_hooks",
+        "exit": 0
+      },
+      {
+        "stage": "before",
+        "exit": 0
+      },
+      {
+        "stage": "downgrade",
+        "exit": 0
+      },
+      {
+        "stage": "down_head",
+        "exit": 0
+      },
+      {
+        "stage": "restore",
+        "exit": 0
+      },
+      {
+        "stage": "restored_schema",
+        "exit": 0
+      },
+      {
+        "stage": "xid_after",
+        "exit": 0
+      },
+      {
+        "stage": "xid_after_hooks",
+        "exit": 0
+      },
+      {
+        "stage": "after",
+        "exit": 0
+      },
+      {
+        "stage": "restore_head",
+        "exit": 0
+      },
+      {
+        "stage": "role_separation",
+        "exit": 0
+      },
+      {
+        "stage": "shutdown",
+        "exit": 0
+      }
+    ],
+    "production_accessed": false,
+    "private_socket": true,
+    "network_listener": false,
+    "database": "erp_r3_copy_b29b63a3b23740f2",
+    "head": "p13mixed261213",
+    "xid_before": {
+      "columns": [
+        [
+          "payroll_calculations",
+          "history_creation_xid",
+          "xid8",
+          false,
+          null
+        ],
+        [
+          "payroll_inputs",
+          "history_epoch",
+          "bigint",
+          true,
+          "0"
+        ],
+        [
+          "payroll_inputs",
+          "history_sealed",
+          "boolean",
+          true,
+          "false"
+        ],
+        [
+          "payroll_sick_leave_calculations",
+          "history_creation_xid",
+          "bigint",
+          true,
+          "txid_current()"
+        ]
+      ],
+      "triggers": [
+        [
+          "payroll_calculation_lines",
+          "trg_calculation_initial_lines",
+          "O",
+          "payroll_guard_initial_line_insert",
+          true,
+          true
+        ],
+        [
+          "payroll_calculations",
+          "trg_calculation_freeze_input",
+          "O",
+          "payroll_freeze_input_on_calculation",
+          true,
+          true
+        ]
+      ]
+    },
+    "before": {
+      "rows": 951,
+      "sha256": "fb31f5f68cb818918a7fbb6fc8281806fb094eb81c43ceb779e587e9147ad5ef"
+    },
+    "xid_after": {
+      "columns": [
+        [
+          "payroll_calculations",
+          "history_creation_xid",
+          "xid8",
+          false,
+          null
+        ],
+        [
+          "payroll_inputs",
+          "history_epoch",
+          "bigint",
+          true,
+          "0"
+        ],
+        [
+          "payroll_inputs",
+          "history_sealed",
+          "boolean",
+          true,
+          "false"
+        ],
+        [
+          "payroll_sick_leave_calculations",
+          "history_creation_xid",
+          "bigint",
+          true,
+          "txid_current()"
+        ]
+      ],
+      "triggers": [
+        [
+          "payroll_calculation_lines",
+          "trg_calculation_initial_lines",
+          "O",
+          "payroll_guard_initial_line_insert",
+          true,
+          true
+        ],
+        [
+          "payroll_calculations",
+          "trg_calculation_freeze_input",
+          "O",
+          "payroll_freeze_input_on_calculation",
+          true,
+          true
+        ]
+      ]
+    },
+    "after": {
+      "rows": 951,
+      "sha256": "fb31f5f68cb818918a7fbb6fc8281806fb094eb81c43ceb779e587e9147ad5ef"
+    },
+    "passed": [
+      "test_role_separation_on_isolated_copy"
+    ],
+    "cleanup": true
+  },
+  "phase13": "OPEN",
+  "personal_financial_application": "BLOCKED"
+}

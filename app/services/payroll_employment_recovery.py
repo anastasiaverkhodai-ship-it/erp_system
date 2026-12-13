@@ -22,7 +22,7 @@ from app.schemas.payroll_psp_recovery import RecoveryReviewCreate
 from app.services.payroll_psp_recovery_plan import (
     RecoveryError, RecoveryKind, TaxCorrectionFact, assess_debt,
 )
-from app.services.payroll_psp_recovery_source import verified_evidence
+from app.services.payroll_psp_recovery_source import document_covers, verified_evidence
 from app.services.payroll_revision_service import require_current_calculation
 from app.services.payroll_sick_correction_application_service import snapshot_json
 from app.services.payroll_sick_financial_sources import load_financial_snapshot, recognized_sick_chain
@@ -57,7 +57,7 @@ async def capture_basis(db, *, company_id, employee_id, source, request):
     authority, rights, document = await verified_evidence(
         db, company_id=company_id, employee_id=employee_id,
         evidence_id=basis.authority_evidence_id, kind='collection_authority')
-    if (rights.applicable_from > request.correction_date or document.received_on > request.correction_date
+    if (rights.applicable_from > request.correction_date or not document_covers(document, request.correction_date)
             or rights.applicable_to is not None and rights.applicable_to < request.correction_date):
         raise RecoveryError('Collection authority must be received and applicable at assessment')
     return dict(schema='employment-recovery-basis-v1', employer_key=employer,

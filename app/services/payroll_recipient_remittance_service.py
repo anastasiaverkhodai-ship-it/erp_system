@@ -8,7 +8,7 @@ from app.models.journal_entry import JournalEntry
 from app.models.bank_statement_line import BankStatementLine
 from app.models.bank_account import BankAccount
 from app.models.bank_statement_reconciliation import BankStatementReconciliationActiveLink
-from app.services.payroll_deduction_execution_service import DeductionExecutionError, _payment_join
+from app.services.payroll_deduction_execution_service import DeductionExecutionError, _payment_join, require_unrestricted_deduction_account
 from app.services.payroll_deduction_beneficiary_service import _permission
 from app.services.employee_bank_details import normalize_employee_iban
 from app.services.payroll_mutation_guard import serialized_payroll_mutation
@@ -83,6 +83,7 @@ async def register_recipient_remittance(db, *, company_id, data, actor_id):
     bank = await db.get(BankAccount, bank_line.bank_account_id)
     if bank is None or bank.company_id != company_id or bank.currency_code != 'UAH':
         raise DeductionExecutionError('Company UAH bank account required')
+    await require_unrestricted_deduction_account(db, company_id, bank.id)
     expected = [(beneficiary.account_id,amount,D(0)), (bank.accounting_account_id,D(0),amount)]
     if sorted(expected) != sorted((x.account_id,x.debit,x.credit) for x in payment.lines):
         raise DeductionExecutionError('Journal does not settle exactly the recipient liability against bank')

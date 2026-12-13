@@ -69,3 +69,23 @@ async def read(company_id:int,case_id:int,as_of:date,db:AsyncSession=Depends(get
 async def reverse(company_id:int,case_id:int,data:RecoveryReversalCreate,db:AsyncSession=Depends(get_db),actor:User=Depends(require_company_permission('employees.manage')),accountant:User=Depends(require_company_permission('journal_entries.create')),reversal:User=Depends(require_company_permission('journal_entries.reverse'))):
  from app.services.payroll_psp_recovery_reversal import reverse_recovery_event
  return await write(db,reverse_recovery_event,company_id=company_id,case_id=case_id,data=data,actor_id=actor.id)
+
+
+@router.get('/cases/{case_id}/personal-reconciliation')
+async def personal_reconciliation(
+    company_id: int, case_id: int, as_of: date,
+    db: AsyncSession = Depends(get_db),
+    actor: User = Depends(require_company_permission('employees.read')),
+    accountant: User = Depends(require_company_permission('journal_entries.read')),
+):
+    """Match retained evidence and employer liabilities without applying a payment."""
+    from app.services.accounting_account_role_resolver import AccountingAccountRoleResolutionError
+    from app.services.payroll_psp_personal_reconciliation import reconcile_personal_repayment
+    from app.services.payroll_psp_recovery_plan import RecoveryError
+    try:
+        return await reconcile_personal_repayment(db, company_id=company_id, case_id=case_id, as_of=as_of)
+    except RecoveryError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except (ValueError, AccountingAccountRoleResolutionError) as exc:
+        # Deserialization errors may embed content from restricted evidence.
+        raise HTTPException(status_code=409, detail='Personal repayment source requires review') from exc

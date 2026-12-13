@@ -1,0 +1,145 @@
+{
+  "checked": "2026-12-13",
+  "scope_tax_year": 2026,
+  "classification": "REVIEW_CANDIDATE",
+  "retained_law": {
+    "url": "https://zakon.rada.gov.ua/laws/show/2755-17/print",
+    "displayed_edition": "2026-11-28",
+    "path": "docs/normative_evidence/2026_12_07_completion/psp_matrix/tax_code_retained_20261128.html",
+    "sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+    "paragraphs": {
+      "n599": {
+        "start_byte": 492474,
+        "end_byte_exclusive": 492871,
+        "sha256": "c62434e5ef822eef55de5a95c5087e93273f746e5ca52db248ef74be3bf06f6b"
+      },
+      "n1010": {
+        "start_byte": 951971,
+        "end_byte_exclusive": 953100,
+        "sha256": "a49b1330df0b74162b90308e7a0172a775af520d1a5a88f3bcb60c325805bb9e"
+      },
+      "n1027": {
+        "start_byte": 987436,
+        "end_byte_exclusive": 987775,
+        "sha256": "8497887c550f8cc6d8068c540566caa708e876734e42ea6fab5701236920ba35"
+      },
+      "n1028": {
+        "start_byte": 987791,
+        "end_byte_exclusive": 988158,
+        "sha256": "b4bfbf04cecb1edd00957bdeffe15e8a568827c607f310569d44b888837bfb32"
+      },
+      "n1030": {
+        "start_byte": 988498,
+        "end_byte_exclusive": 988753,
+        "sha256": "3a8a5e6a2a8b849377cedfd7b35dedc1da2a9b558e655566448dc3d90adf123b"
+      },
+      "n1991": {
+        "start_byte": 2533656,
+        "end_byte_exclusive": 2534623,
+        "sha256": "5ff76fb4b26cf01fe94ddbd5282fcb04fd95170c4c7bc906624fc071c263647c"
+      },
+      "n1993": {
+        "start_byte": 2534994,
+        "end_byte_exclusive": 2535508,
+        "sha256": "ab2039d5a95a8760ff2f66d0a2a98b739d28243b37fb138eaa638d8763a89c07"
+      },
+      "n2477": {
+        "start_byte": 3121297,
+        "end_byte_exclusive": 3122327,
+        "sha256": "09d3cb9b7ad8266fa23b52b3b4f5d5662b721ec51bb210971d86ef7544671ba8"
+      },
+      "n2485": {
+        "start_byte": 3134558,
+        "end_byte_exclusive": 3135238,
+        "sha256": "bf857bf2b41bb6cbc7a90898c963d0e0e4e3ac76162d04087f3f03269190c177"
+      },
+      "n2486": {
+        "start_byte": 3135254,
+        "end_byte_exclusive": 3135775,
+        "sha256": "345a171708c12a47a36a6cd9b39caf123372de730765f49bffbe4e607ac82dd5"
+      },
+      "n3943": {
+        "start_byte": 3968560,
+        "end_byte_exclusive": 3969535,
+        "sha256": "e01f7c62da862c2bcf49b6883baaf7c7ff71237e3c807980a723494ef4426e76"
+      },
+      "n3944": {
+        "start_byte": 3969551,
+        "end_byte_exclusive": 3971140,
+        "sha256": "0ab3474a0b1b26aa3ffae8c6fc1b3421e92d77c7f2db9d3bb03de212f1c94266"
+      },
+      "n3945": {
+        "start_byte": 3971156,
+        "end_byte_exclusive": 3972133,
+        "sha256": "395aa393c0cc491479ada7b825170a0b7939caeb64a5c78d0271597b47929e11"
+      },
+      "n3961": {
+        "start_byte": 3982548,
+        "end_byte_exclusive": 3982793,
+        "sha256": "1dde326a707ad85c78c54492b12cbca1f22c7d2d13e6e821a148c69f61dcaeeb"
+      },
+      "n3963": {
+        "start_byte": 3983408,
+        "end_byte_exclusive": 3984121,
+        "sha256": "ba470947ca8a364d0682d91c09302d1245de91854d631f8c77680f07062ffc0a"
+      },
+      "n3964": {
+        "start_byte": 3984137,
+        "end_byte_exclusive": 3984912,
+        "sha256": "d18537f62010540e94aa07c34f291dba07724300c5f952a4141e5e701ea1a675"
+      },
+      "n4362": {
+        "start_byte": 4440299,
+        "end_byte_exclusive": 4440629,
+        "sha256": "a86cb32b94b9933b457e5a4b6ee239d470b63c0f6e6eabd3d9d154e1ff44a966"
+      }
+    }
+  },
+  "factual_digest": {
+    "path": "docs/normative_evidence/2026_12_13_completion/personal_repayment/official_findings.json",
+    "sha256": "0c1e39d6a60bdec6dc619c6520a84eac489aa3fc623382b7b277b6f0111523a6",
+    "is_original": false
+  },
+  "unavailable_originals": [
+    {
+      "url": "https://zir.tax.gov.ua/main/bz/view/?id=26966&src=ques",
+      "http_status": 403,
+      "sha256": null
+    },
+    {
+      "url": "https://www.tax.gov.ua/nk/rozdil-iv--podatok-na-dohodi-fizichnih-o/",
+      "http_status": 403,
+      "sha256": null
+    },
+    {
+      "url": "https://zp.tax.gov.ua/media-ark/news-ark/print-1041784.html",
+      "http_status": 403,
+      "sha256": null
+    },
+    {
+      "url": "https://dp.tax.gov.ua/media-ark/local-news/1000565.html",
+      "http_status": 403,
+      "sha256": null
+    },
+    {
+      "url": "https://nvp.tax.gov.ua/media-ark/news-ark/1051263.html",
+      "http_status": 403,
+      "sha256": null
+    },
+    {
+      "url": "https://zak.tax.gov.ua/media-ark/news-ark/985547.html",
+      "http_status": 403,
+      "sha256": null
+    },
+    {
+      "url": "https://zakon.rada.gov.ua/laws/show/z1286-25/print",
+      "http_status": 405,
+      "sha256": null
+    },
+    {
+      "url": "https://tax.gov.ua/data/files/680469.pdf",
+      "http_status": 403,
+      "sha256": null
+    }
+  ]
+}

@@ -18,7 +18,7 @@ from app.models.journal_entry_line import JournalEntryLine
 from app.models.payroll_psp_recovery import PayrollPSPRecoveryCase as Case,PayrollPSPRecoveryReview as Review,PayrollPSPRecoveryEvent as Event
 from app.services.payroll_psp_recovery_plan import RecoveryError as Error, VerifiedIncomeCapacity,plan_collection
 from app.services.payroll_psp_recovery_service import recovery_position
-from app.services.payroll_psp_recovery_source import verified_evidence,recovery_calculation_snapshot
+from app.services.payroll_psp_recovery_source import document_covers,verified_evidence,recovery_calculation_snapshot
 from app.services.payroll_tax_policy_correction_source import snapshot_row,source_hash,canonical
 from app.services.payroll_revision_service import require_current_calculation
 from app.services.payroll_sick_financial_sources import sick_settlement_chain,recognized_sick_chain
@@ -121,7 +121,7 @@ async def capture_income_capacity(db,*,company_id,case,debt,data):
  deduction=await db.scalar(select(PayrollDeductionResult).where(PayrollDeductionResult.company_id==company_id,PayrollDeductionResult.payroll_calculation_id==calc.id))
  if deduction and deduction.deduction_amount:raise Error('Existing monthly deduction requires coordinated actual settlement allocation')
  authority,rule,doc=await verified_evidence(db,company_id=company_id,employee_id=case.employee_id,evidence_id=data.authority_evidence_id,kind='collection_authority')
- if not rule.applicable_from<=data.collection_date or (rule.applicable_to and data.collection_date>rule.applicable_to) or doc.received_on>data.collection_date:raise Error('Actual applicable collection authority required at payment date')
+ if not rule.applicable_from<=data.collection_date or (rule.applicable_to and data.collection_date>rule.applicable_to) or not document_covers(doc, data.collection_date):raise Error('Actual applicable collection authority required at payment date')
  # Scope and amount are independently evidenced, not guessed from the 100% fine.
  if rule.collection_base_mode!='remaining_taxable_post_tax_income':raise Error('Unsupported documented collection base')
  reviewed=await db.scalar(select(Review).where(Review.company_id==company_id,Review.case_id==case.id))
@@ -164,7 +164,13 @@ async def collect_recovery_from_salary(db,*,company_id,case_id,data,actor_id):
  if plan.cash_after and (data.bank_account_id is None)==(data.cash_desk_id is None):raise Error('Actual positive cash settlement needs exactly one bank or cash source')
  if not plan.cash_after and (data.bank_account_id or data.cash_desk_id):raise Error('Zero cash collection must not manufacture a bank/cash payment')
  from app.services.payroll_psp_recovery_paid_source import capture_recovery_paid_source
- paid=await capture_recovery_paid_source(db,company_id=company_id,case=case,review=review,income=income,plan=plan,data=data)
+ if data.bank_account_id:
+  from app.models.payroll_insurance_funding import PayrollInsuranceFunding as Funding
+  if await db.scalar(select(Funding.id).where(Funding.company_id==company_id,
+          Funding.bank_account_id==data.bank_account_id).limit(1)):
+   raise Error('Insurer special account cannot settle payroll recovery')
+ paid=await capture_recovery_paid_source(db,company_id=company_id,case=case,review=review,income=income,plan=plan,
+      data=data,prior_events=[snapshot_row(e) for e in events])
  body=canonical({'schema':'psp-recovery-withholding-source-v1','case':snapshot_row(case),'review':snapshot_row(review),
   'prior_events':[snapshot_row(e) for e in events],'income':income,'paid_income':paid,'plan':asdict(plan),'payload':payload})
  async with db.begin_nested():

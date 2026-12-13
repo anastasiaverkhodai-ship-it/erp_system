@@ -47,9 +47,12 @@ async def batch_engine(recovery_engine):
     yield recovery_engine
 
 
-async def seed_batch(db, *, before_finalization=None, prior_cash=None):
-    c = await seed_two_months(db, paid=True, initial_claim=True)
-    assert [row.amount for row in c.payments] == [D('3379.52')] * 2
+async def seed_batch(db, *, before_finalization=None, prior_cash=None, settle_both=True):
+    c = await seed_two_months(db, paid=settle_both, initial_claim=True)
+    if settle_both:
+        assert [row.amount for row in c.payments] == [D('3379.52')] * 2
+    else:
+        assert not c.payments
     c.bank = await db.scalar(select(BankAccount).where(BankAccount.company_id==c.company.id))
     november=PayrollPeriod(company_id=c.company.id,year=2026,month=11,start_date=date(2026,11,1),end_date=date(2026,11,30),status='draft',created_by=c.creator.id)
     db.add(november);await db.flush()
