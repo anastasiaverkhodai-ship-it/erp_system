@@ -285,3 +285,6 @@ app.include_router(payroll_employment_expansions_router, prefix="/api/v1")
 
 from app.api.v1.payroll_personnel_reporting_facts import router as payroll_personnel_reporting_facts_router
 app.include_router(payroll_personnel_reporting_facts_router, prefix='/api/v1')
+
+from app.api.v1.payroll_mapping_review import router as payroll_mapping_review_router
+app.include_router(payroll_mapping_review_router, prefix="/api/v1")

@@ -11,6 +11,7 @@ from app.core.config import settings
 engine = create_async_engine(
     settings.database_url,
     echo=True,
+    hide_parameters=True,  # Never echo reviewer identities or payroll evidence.
 )
 
 

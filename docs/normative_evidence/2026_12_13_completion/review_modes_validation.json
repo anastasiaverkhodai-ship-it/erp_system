@@ -1,0 +1,130 @@
+{
+  "base_commit": "ecd2829d0a3200686a24d5906321922622a71b54",
+  "date": "2026-12-13",
+  "isolated_postgresql": {
+    "catalog_after": {
+      "rows": 956,
+      "sha256": "f7f1d1f79ea94cf53ea5f294b8aae1485437cf6363bac1d07bed2f3617073545"
+    },
+    "catalog_before": {
+      "rows": 956,
+      "sha256": "f7f1d1f79ea94cf53ea5f294b8aae1485437cf6363bac1d07bed2f3617073545"
+    },
+    "catalog_comparison": "tables/sequences and ACL, trigger definitions, ERP routines and ACL",
+    "head": "p13review261213",
+    "initial_setup": "STOP before tests. OS denied initdb shared memory. Retried successfully with private socket and network listeners disabled.",
+    "migration": [
+      "upgrade head",
+      "check",
+      "downgrade p13mixed261213 with empty journal",
+      "upgrade head",
+      "check"
+    ],
+    "network_listener": false,
+    "private_socket": true,
+    "production_accessed": false,
+    "refused_downgrade_with_history": true,
+    "synthetic_events_digest_equal": true,
+    "synthetic_events_retained": 4,
+    "temporary_cluster_removed": true,
+    "xid_guards_equal": true
+  },
+  "pytest": {
+    "full_phase_postgresql_rerun": false,
+    "hr_offline": {
+      "errors": 0,
+      "failed": 0,
+      "ids_sha256": "e7394701cfbb4288261ed1b2e012e149f5f0891f760cd5a3860aea4f77ea5ca7",
+      "junit_sha256": "570ea82d44c65c6d04ff5401fdd72bab986eb6715a9eb27b50fcabd880fb1156",
+      "modules": 331,
+      "new_cases": 27,
+      "passed": 4461,
+      "previous_offline_ids_rerun": 4434,
+      "skipped": 0,
+      "subtests": 28,
+      "warnings": 2
+    },
+    "isolated_postgresql": {
+      "review": {
+        "errors": 0,
+        "failed": 0,
+        "ids_sha256": "e3d86a91a61522d6af03c016faa9d5e3599c6699336f86b3904877488299c099",
+        "junit_sha256": "5a2d31d3d591c615fea3c9c4d305882a2aa287df094e1ab52b4612c07ef99d24",
+        "passed": 6,
+        "skipped": 0,
+        "subtests": 0,
+        "warnings": 72
+      },
+      "role_separation": {
+        "errors": 0,
+        "failed": 0,
+        "ids_sha256": "049c4320b8abe35c0a83b03a60c76034eeef62dbef81d1b8fd632dd97e0881dc",
+        "junit_sha256": "167cbcac1df80d2923ea777ec38b47ef72be1f1c8afc58dd7f4fcd75d21665ee",
+        "passed": 1,
+        "skipped": 0,
+        "subtests": 0
+      },
+      "tests": [
+        "test_role_separation_on_isolated_copy",
+        "test_real_jwt_company_permissions_and_inactive_membership",
+        "test_policy_restore_keeps_both_methods_and_prevents_stale_oral_writes",
+        "test_invalid_claims_and_missing_written_bytes_leave_no_decisions",
+        "test_direct_sql_cannot_overwrite_history_or_bypass_active_policy",
+        "test_explicit_205_field_scope_and_later_rejection_are_separate_events",
+        "test_current_coverage_uses_latest_effective_decision_per_company_month_and_field"
+      ]
+    },
+    "targeted_included_in_offline": {
+      "errors": 0,
+      "failed": 0,
+      "ids_sha256": "e2154dd3b942eac2213fc77f58c66771a493e2f7becb6f1a9a78cf5f4929f008",
+      "junit_sha256": "3db176d221959ed61b34d751f0af4f9832be75bbfdcbb87083d5131708fa6cb1",
+      "passed": 49,
+      "skipped": 0,
+      "subtests": 0
+    },
+    "unique_cases": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 4468,
+      "skipped": 0
+    }
+  },
+  "release": {
+    "official_generation": "BLOCKED",
+    "phase13": "OPEN",
+    "production_deployed": false,
+    "real_decisions_created": 0,
+    "registry_changed": false
+  },
+  "scope": "Company policy and independent payroll field decision journal. Clean Git export plus listed files. No live decisions or production migration.",
+  "separate_checks": {
+    "browser": [
+      "PASS login, 2 modes, oral, written, history, logout, mobile, text escaping, CSP, coverage, manager permissions",
+      "PASS persisted changes from the browser"
+    ],
+    "independent_review_manifest_sha256": "40afac02111c01a65b76089f5aefd3e0cfb4ab097e2225b789e76d278e9ea902",
+    "offline_workbook_export_unittest": {
+      "errors": 0,
+      "failed": 0,
+      "passed": 17,
+      "skipped": 0,
+      "source": "review_working_copy/test_export.py in clean export"
+    },
+    "unsigned_template_evidence_pending": 7,
+    "unsigned_template_fields_pending": 205
+  },
+  "tested_files": {
+    "alembic/versions/p13review261213_mapping_review.py": "ececf34421c060dc0a71af112d61b1af9cdcc39421d32baf50f5ef5d773253e0",
+    "app/api/v1/payroll_mapping_review.py": "d105c6b568fce113fb4e8dbdcea776264370da6afa015bfc924292c607db9e83",
+    "app/core/database.py": "6495524ccdd1d54f83ecd18e1b7d8df441369e259f7b7478c794ab8a7d9cbc0c",
+    "app/data/payroll_mapping_review.html": "1718d46e084d7dcd1dda7c770d3a064095c7d6f0927b1f986e7d3bba9c120606",
+    "app/main.py": "9410489bd6d541a0d5d9098f24a139c913b88ff9941860d20b1694e522642f64",
+    "app/models/__init__.py": "8299143e2fa8c299628feeb2a09ed15ff3991d5f943b3640216c0c88c8bb2e19",
+    "app/models/payroll_mapping_review.py": "5decb148fcf0a1d89a78e171ef66b84fddbe5f3c9299113f738f1e672a86fe78",
+    "app/schemas/payroll_mapping_review.py": "4fbbafc22db30293cfc3fcca9e74c0528e6e6d3a2a2724e60a2c7802434e76f5",
+    "app/services/payroll_mapping_review_service.py": "23e2191e594ee77330e213bcfc378cb2446c73bc3088e896b179488f579deb42",
+    "tests/hr/test_payroll_mapping_review.py": "19f0de5bccdb082a03056f28f97979152d2079b35c1a4213aceb3a238c34a467",
+    "tests/hr/test_payroll_mapping_review_postgresql.py": "b16087e61eb931f084df905bf0c0e8b0df8ebda1b32503873ec9fcd9156d13dd"
+  }
+}
