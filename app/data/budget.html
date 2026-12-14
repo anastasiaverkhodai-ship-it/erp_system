@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP · Бюджетування</title>
+<style nonce="__NONCE__">
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color:#152f33;background:#f3f7f6;font:16px/1.45 system-ui,sans-serif;--line:#d5e2df;--teal:#086956;--muted:#47635f}
+body{margin:0;overflow-wrap:anywhere}header{background:#123d3a;color:white}
+.bar,main{max-width:1240px;margin:auto;padding:17px 26px}
+.bar,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar,.between{justify-content:space-between}.row{align-items:flex-end}
+.brand{font-size:18px;font-weight:650;letter-spacing:-.4px}
+.mark{background:#96e6c6;color:#123d3a;border-radius:8px;padding:4px 9px;margin-right:8px;font-size:16px}
+main{padding-top:27px;padding-bottom:72px}h1,h2,h3{letter-spacing:-.035em;line-height:1.2;margin:0 0 12px}
+h1{font-size:clamp(25px,4vw,34px)}h2{font-size:22px}h3{font-size:18px}
+p,small{color:var(--muted);margin:7px 0 16px;font-size:15px}
+small{display:block;font-size:14px;margin:6px 0}.hint{margin-bottom:0}
+button,input,select{font:inherit;border:1px solid #aebfbc;color:inherit;padding:10px 12px;border-radius:8px;
+background:white;max-width:100%;min-width:0}
+input,select{display:block;width:100%;min-height:45px;margin-top:6px;font-size:16px;font-weight:400}
+label{display:block;font-weight:600;font-size:14px;min-width:0}.check{display:flex;align-items:center;gap:10px;min-height:45px}
+button,summary{font-weight:620;cursor:pointer;color:var(--teal)}
+button:hover{background:#e8f4ef}button.primary{background:var(--teal);border-color:var(--teal);color:white}
+button.primary:hover{background:#034d41}button:disabled,select:disabled,input:disabled{opacity:.7;cursor:default}
+#logout{margin-left:auto;background:transparent;border-color:#94b6ae;color:white;padding:7px 15px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:18px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.wide{grid-column:1/-1}.grow{flex:1;min-width:min(210px,100%)}.action{margin-top:16px}
+#login{max-width:455px;margin:7vh auto 0;padding:32px;box-shadow:0 12px 40px #163c3410}
+#login h1{font-size:28px}#login label{margin:18px 0}#login button{width:100%;margin-top:4px}
+#notice:not(:empty){max-height:24vh;overflow:auto;background:#ecf6f1;
+border:1px solid #99caba;padding:10px 16px;color:#0d5342;border-radius:10px;margin-bottom:16px}
+#notice.error:not(:empty){position:sticky;top:8px;z-index:3;background:#fff0eb;color:#892f13;border-color:#eabab0}
+summary{padding:3px 0}details[open]>summary{margin-bottom:13px}
+body,input{font-variant-numeric:tabular-nums}:focus-visible{outline:3px solid #d38b27;outline-offset:2px}
+.grow{flex-grow:1}.title{margin:0}.tag{border-radius:24px;color:#096a54;background:#e6f4ef;padding:5px 13px;font-size:14px}
+#saveArea,#compareForm,details{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+#settings{display:grid;grid-template-columns:130px 2fr 1fr;gap:12px}
+#planForm h3{margin:24px 0 8px}#entry{margin-top:15px}
+.month{display:grid;grid-template-columns:110px repeat(7,minmax(0,1fr));align-items:center;gap:6px;padding:4px}
+.month input{margin:0;text-align:right;padding:8px;min-height:40px}
+.month input[aria-invalid=true]{border:2px solid #bc4122;background:#fff1eb}
+.month input:focus{border-color:var(--teal)}.month span{display:none}.month strong{font-size:15px;font-weight:550}
+#heads{font-size:13px;font-weight:620;color:var(--muted);background:#eff6f4;border-radius:8px;padding:9px 5px;text-align:right}
+#heads div:first-child{text-align:left}.selected{background:#e8f6f1;border-radius:9px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.metric{border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:14px}
+.metric strong{display:block;font-size:clamp(19px,2.1vw,25px);font-weight:680;letter-spacing:-.03em;color:#173c36;margin-top:8px;line-height:1.2}
+.metric:last-child{background:#123d3a;color:#c5e7db;border-color:#123d3a}.metric:last-child strong{color:white}
+.metric .negative,.negative{color:#963d27}.metric:last-child .negative{color:#ffd2c3}
+ul{padding:14px 18px 14px 36px;background:#fff6e6;color:#783c14;border-radius:9px;font-size:15px}
+ul:empty{display:none}li+li{margin-top:4px}.scroll{max-width:100%;overflow:auto;margin-top:12px}
+table{width:100%;border-spacing:0;font-size:15px}
+td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--muted);background:#f1f7f5}
+tr>:first-child{position:sticky;left:0;min-width:120px;max-width:150px;border-right:1px solid var(--line)}
+td:first-child{background:white}tr>:not(:first-child){text-align:right;white-space:nowrap}
+tr.emphasis td{font-weight:650;background:#e4f3ec}
+#forecast [data-col="5"],#forecast [data-col="6"]{background:#eff8f5}
+#forecast .emphasis [data-col]{background:#e4f3ec}
+#comparison{border-top:4px solid var(--teal)}
+#trend{background:#f6faf8;padding:18px 16px 10px;margin-bottom:24px;border-radius:12px}
+#trend h3{margin:0}#trend svg{width:100%;height:100px;display:block;margin-top:12px}
+#legend{display:flex;gap:12px;color:var(--muted);font-size:14px}
+#legend span::before{display:inline-block;content:"";width:10px;height:10px;border-radius:2px;margin-right:5px}
+#legend span:first-child::before{background:#97bdb6}#legend span:last-child::before{background:#086956}
+#chartMonths{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
+#chartMonths button{border:0;font-size:13px;font-weight:580;padding:7px 0;background:transparent}
+#chartMonths button:hover,#chartMonths [aria-pressed=true]{background:#d9ede6}
+#trendValue{margin:10px 0 0;text-align:center;color:#174e43}
+@media(max-width:620px){#trend{padding:10px 4px}#chartMonths button{font-size:12px}#trend h3{font-size:16px}}
+#sources{max-height:380px}.group{margin:24px 0 6px}
+@media(max-width:1060px){
+  .month{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding:13px}
+  .month:not(.selected),#heads,.month strong{display:none}.month span{display:block}.month input{margin-top:6px;text-align:left}
+}
+@media(max-width:770px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#settings{grid-template-columns:1fr 2fr}#settings label:last-child{grid-column:1/-1}}
+@media(max-width:620px){
+ .bar,main{padding:14px}.card,#login{padding:15px}.brand{font-size:16px}
+ .month{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 8px;padding:10px;align-items:end}
+ #login{margin-top:28px}.row{gap:9px}.grow{flex-basis:100%}.row button{flex-grow:1}
+ .month label{font-size:13px}.metric{padding:12px}.metrics{gap:8px}.metric strong{font-size:18px}
+ tr>:first-child{min-width:100px}td,th{font-size:14px;padding:8px 7px}.tag{font-size:13px}
+}
+</style></head>
+<body>
+<header><div class="bar"><span class="brand"><span class="mark">ERP</span> Бюджетування</span>
+<button id="logout" type="button" hidden>Вийти</button></div></header>
+<main>
+<div role="status" id="notice" aria-live="polite"></div>
+<form id="login" class="card" method="post">
+<h1>Вхід до ERP</h1>
+<p>Плануйте продажі й витрати та звіряйте їх із проведеними операціями.</p>
+<label>Робоча пошта<input name="email" type="email" autocomplete="username" required></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary">Увійти</button>
+</form>
+<div id="workspace" hidden>
+<h1>Бюджет підприємства</h1>
+<div class="row"><label class="grow">Підприємство<select id="company" autocomplete="off"></select></label>
+<button id="refresh" type="button" disabled>Оновити дані</button></div>
+<div id="companyArea" hidden>
+<section class="card">
+<div class="row"><label id="versions" class="grow">Сценарії та версії<select id="history"></select></label>
+<button id="openPlan">Відкрити версію</button>
+<button id="newPlan" class="primary">Новий бюджет</button></div>
+<small id="rights"></small>
+</section>
+<form id="planForm" class="card" method="post" autocomplete="off" hidden>
+<div class="row between"><h2 class="title" id="draftTitle">Новий бюджет</h2><span class="tag">Чернетка · грн</span></div>
+<p id="draftInfo"></p>
+<div id="settings">
+<label>Рік<input id="year" type="number" min="2000" max="9998" required></label>
+<label>Сценарій<input id="scenario" required maxlength="60" placeholder="Наприклад, Базовий"></label>
+<label>Кошти на 1 січня, грн<input id="opening" required inputmode="decimal" placeholder="0,00"></label>
+</div>
+<h3>План на 12 місяців, грн</h3>
+<p>Спочатку введіть суми за місяць. Можна скопіювати їх у порожні поля наступних місяців. Заповнені поля, зокрема нулі, залишаться без змін.</p>
+<div class="row">
+<label>Місяць<select id="month"></select></label>
+<button type="button" id="repeat">Повторити до кінця року</button>
+<button type="button" id="zeros">Заповнити порожні поля нулями</button>
+</div>
+<div id="entry"><div class="month" id="heads" aria-hidden="true"></div><div id="rows"></div></div>
+<small id="counter" role="status"></small>
+<small>Операційні витрати можуть включати зарплату. Ці показники не підсумовуються. Надходження й виплати вводьте окремо за очікуваними датами руху коштів.</small>
+<div class="row action"><button class="primary" id="preview">Розрахувати бюджет</button>
+<button id="cancel" type="button">Скасувати</button></div>
+</form>
+<section id="plan" class="card" hidden>
+<div class="row between"><h2 id="planTitle" class="title"></h2><span class="tag" id="state"></span></div>
+<p id="planInfo"></p>
+<div class="metrics" id="kpi"></div>
+<ul id="deficit"></ul>
+<h3>Рух коштів за місяцями, грн</h3>
+<div id="cash" class="scroll"></div>
+<details id="structure"><summary>Продажі, закупівлі та витрати за місяцями, грн</summary><div id="operations" class="scroll"></div></details>
+<form id="saveArea" method="post" hidden autocomplete="off">
+<label id="why" hidden>Причина зміни<input id="reason" minlength="3" maxlength="240" disabled></label>
+<button class="primary action" id="save">Зберегти бюджет</button>
+</form>
+<form id="compareForm" method="post" hidden>
+<div class="row">
+<label class="grow">Врахувати факт від січня до кінця місяця<select id="through" required></select></label>
+<button id="analyze" class="primary">Звірити з фактом</button>
+<button type="button" id="revise">Нова версія</button>
+<button type="button" id="clone">Копія для нового сценарію</button>
+</div></form>
+</section>
+<section id="comparison" class="card" hidden>
+<div class="row between"><h2 id="analysisTitle" class="title"></h2><span id="asOf" class="tag"></span></div>
+<div class="metrics" id="forecastKpi"></div>
+<ul id="warnings"></ul>
+<section id="trend">
+<div class="row between"><h3>Кошти на кінець місяця, грн</h3>
+<div id="legend"><span>План</span><span>Прогноз</span></div></div>
+<div id="plot"></div>
+<div id="chartMonths" role="group" aria-label="Виберіть місяць для порівняння залишків"></div>
+<p id="trendValue" aria-live="polite"></p>
+</section>
+<h3>Виконання бюджету та прогноз, грн</h3>
+<div class="scroll" id="forecast"></div>
+<small>Відхилення дорівнює факту за період мінус план за ті самі місяці. Тире означає брак даних або невизначений відсоток.</small>
+<small>Для прогнозу ERP бере проведені суми, а для решти місяців зберігає план. Прогноз залишку починається із запланованих коштів на 1 січня.</small>
+<details id="byMonth"><summary>Деталі за місяцями</summary>
+<label>Показник<select id="indicator"></select></label>
+<div id="breakdown" class="scroll"></div>
+</details>
+<details id="records"><summary id="sourceCount">Проводки</summary><div id="sources" class="scroll"></div></details>
+</section>
+</div></div></main>
+<script nonce="__NONCE__">__SCRIPT__</script>
+</body></html>

@@ -303,3 +303,6 @@ app.include_router(profit_tax_router, prefix="/api/v1")
 
 from app.api.v1.management import router as management_router
 app.include_router(management_router, prefix="/api/v1")
+
+from app.api.v1.budget import router as budget_router
+app.include_router(budget_router, prefix="/api/v1")

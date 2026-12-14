@@ -286,6 +286,12 @@ async def test_migration_roundtrip_and_legacy_backfill(opening_engine):
                       AND connamespace=current_schema()::regnamespace
                       AND confrelid='journal_entries'::regclass
                 """)
+                # Budget actuals also register the severance adjustment model.
+                # This historical schema reflects the models collected for the run.
+                severance = 'payroll_severance_adjustment_journals'
+                included = severance in Base.metadata.tables
+                assert sync.scalar(text("SELECT to_regclass(:name) IS NOT NULL"), {"name": severance}) == included
+                extra = [(severance, 'fk_sev_adjustment_journal')] if included else []
                 for table, constraint in (
                     ('payroll_sick_payroll_revisions', 'fk_sick_payroll_revision_journal'),
                     ('payroll_sick_returns', 'fk_sick_return_journal'),
@@ -295,6 +301,7 @@ async def test_migration_roundtrip_and_legacy_backfill(opening_engine):
                     ('payroll_bank_batch_allocations', 'payroll_bank_batch_allocations_company_id_journal_entry_id_fkey'),
                     ('profit_tax_postings', 'profit_tax_postings_company_id_journal_id_fkey'),
                     ('profit_tax_postings', 'profit_tax_postings_company_id_reversal_id_fkey'),
+                    *extra,
                 ):
                     assert sync.execute(text(f'SELECT count(*) FROM {table}')).scalar_one() == 0
                     definition, valid = sync.execute(journal_fk, dict(table=table, name=constraint)).one()

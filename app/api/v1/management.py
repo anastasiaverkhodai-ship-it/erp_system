@@ -37,6 +37,9 @@ def _unique(items):
 
 
 class ManagementRoute(APIRoute):
+    invalid_input = "Перевірте реквізити, дати, призначення і ваги розподілу."
+    unavailable = "Управлінський облік тимчасово недоступний."
+
     def get_route_handler(self):
         handle = super().get_route_handler()
 
@@ -57,7 +60,7 @@ class ManagementRoute(APIRoute):
             try:
                 response = await handle(request)
             except RequestValidationError:
-                raise HTTPException(422, "Перевірте реквізити, дати, призначення і ваги розподілу.") from None
+                raise HTTPException(422, self.invalid_input) from None
             except (ManagementError, ManagementLedgerError) as error:
                 raise HTTPException(409, str(error)) from None
             except PermissionError:
@@ -70,7 +73,7 @@ class ManagementRoute(APIRoute):
                     raise HTTPException(403, "Недостатньо прав у базі даних.") from None
                 if state in {"23505", "23503", "23514", "40001", "40P01"}:
                     raise HTTPException(409, "Дані змінилися. Оновіть звіт.") from None
-                raise HTTPException(500, "Управлінський облік тимчасово недоступний.") from None
+                raise HTTPException(500, self.unavailable) from None
             response.headers["Cache-Control"] = "no-store"
             response.headers["X-Content-Type-Options"] = "nosniff"
             return response
@@ -87,10 +90,14 @@ _SALES = {"products.read", "counterparties.read", "documents.read", "trade_docum
 
 @router.get("/management/panel", response_class=HTMLResponse)
 async def panel():
+    return internal_panel("management")
+
+
+def internal_panel(name):
     assets = Path(__file__).resolve().parents[2] / "data"
     nonce = secrets.token_urlsafe(24)
-    html = (assets / "management.html").read_text(encoding="utf-8")
-    script = (assets / "management.js").read_text(encoding="utf-8")
+    html = (assets / f"{name}.html").read_text(encoding="utf-8")
+    script = (assets / f"{name}.js").read_text(encoding="utf-8")
     return HTMLResponse(html.replace("__NONCE__", nonce).replace("__SCRIPT__", script), headers={
         "Content-Security-Policy": (
             f"default-src 'none'; script-src 'nonce-{nonce}'; style-src 'nonce-{nonce}'; "

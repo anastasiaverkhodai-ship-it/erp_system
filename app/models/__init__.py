@@ -310,3 +310,4 @@ from app.models.payroll_annex_archive import PayrollAnnexArchive
 from app.models.profit_tax import ProfitTaxProfile, ProfitTaxDraft, ProfitTaxPosting
 
 from app.models.management import ManagementCenter, ManagementReport
+from app.models.budget import BudgetPlan
