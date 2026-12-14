@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP · Казначейство</title>
+<style nonce="__NONCE__">
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color:#152f33;background:#f3f7f6;font:16px/1.45 system-ui,sans-serif;--line:#d5e2df;--teal:#086956;--muted:#47635f}
+body{margin:0;overflow-wrap:anywhere}header{background:#123d3a;color:white}
+.bar,main{max-width:1240px;margin:auto;padding:17px 26px}
+.bar,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar,.between{justify-content:space-between}.row{align-items:flex-end}
+.brand{font-size:18px;font-weight:650;letter-spacing:-.4px}
+.mark{background:#96e6c6;color:#123d3a;border-radius:8px;padding:4px 9px;margin-right:8px;font-size:16px}
+main{padding-top:27px;padding-bottom:72px}h1,h2,h3{letter-spacing:-.035em;line-height:1.2;margin:0 0 12px}
+h1{font-size:clamp(25px,4vw,34px)}h2{font-size:22px}h3{font-size:18px}
+p,small{color:var(--muted);margin:7px 0 16px;font-size:15px}
+small{display:block;font-size:14px;margin:6px 0}.hint{margin-bottom:0}
+button,input,select{font:inherit;border:1px solid #aebfbc;color:inherit;padding:10px 12px;border-radius:8px;
+background:white;max-width:100%;min-width:0}
+input,select{display:block;width:100%;min-height:45px;margin-top:6px;font-size:16px;font-weight:400}
+label{display:block;font-weight:600;font-size:14px;min-width:0}.check{display:flex;align-items:center;gap:10px;min-height:45px}
+button,summary{font-weight:620;cursor:pointer;color:var(--teal)}
+button:hover{background:#e8f4ef}button.primary{background:var(--teal);border-color:var(--teal);color:white}
+button.primary:hover{background:#034d41}button:disabled,select:disabled,input:disabled{opacity:.7;cursor:default}
+#logout{margin-left:auto;background:transparent;border-color:#94b6ae;color:white;padding:7px 15px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:18px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.wide{grid-column:1/-1}.grow{flex:1;min-width:min(210px,100%)}.action{margin-top:16px}
+#login{max-width:455px;margin:7vh auto 0;padding:32px;box-shadow:0 12px 40px #163c3410}
+#login h1{font-size:28px}#login label{margin:18px 0}#login button{width:100%;margin-top:4px}
+#notice:not(:empty){max-height:24vh;overflow:auto;background:#ecf6f1;
+border:1px solid #99caba;padding:10px 16px;color:#0d5342;border-radius:10px;margin-bottom:16px}
+#notice.error:not(:empty){position:sticky;top:8px;z-index:3;background:#fff0eb;color:#892f13;border-color:#eabab0}
+summary{padding:3px 0}details[open]>summary{margin-bottom:13px}
+body,input{font-variant-numeric:tabular-nums}:focus-visible{outline:3px solid #d38b27;outline-offset:2px}
+.grow{flex-grow:1}.title{margin:0}.tag{border-radius:24px;color:#096a54;background:#e6f4ef;padding:5px 13px;font-size:14px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+.metric{border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:14px}
+.metric strong{display:block;font-size:clamp(19px,2.1vw,25px);font-weight:680;letter-spacing:-.03em;color:#173c36;margin-top:8px;line-height:1.2}
+.metric:last-child{background:#123d3a;color:#c5e7db;border-color:#123d3a}.metric:last-child strong{color:white}
+.metric .negative,.negative{color:#963d27}.metric:last-child .negative{color:#ffd2c3}
+ul{padding:14px 18px 14px 36px;background:#fff6e6;color:#783c14;border-radius:9px;font-size:15px}
+ul:empty{display:none}li+li{margin-top:4px}.scroll{max-width:100%;overflow:auto;margin-top:12px}
+table{width:100%;border-spacing:0;font-size:15px}
+td,th{padding:10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--muted);background:#f1f7f5}
+:root{--pale:#f1f8f6}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+nav button{background:transparent;border-color:transparent;padding:9px 16px}
+nav button:hover{background:#e2eee9}
+nav button[aria-pressed=true]{background:#123d3a;color:#fff}
+nav button span{font-size:13px;font-weight:650;margin-left:6px}
+#overview{border-top:4px solid var(--teal)}
+#today{align-self:center}
+.gap{margin-top:22px}
+th:not(:first-child),td:not(:first-child){text-align:right}
+td.amount,th.amount{white-space:nowrap}
+table{font-variant-numeric:tabular-nums}
+td.text{text-align:left;min-width:190px}
+td:first-child{max-width:255px}
+td strong{font-size:15px}
+tr:hover td{background:#f8fbfa}
+td small{font-size:13px;margin:2px 0 0}
+td button{font-size:14px;padding:8px 11px;white-space:nowrap}
+td select{font-size:14px;margin:0}
+.btns{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap}
+#bank td{max-width:260px}#bank .stack td:first-child{min-width:100px}
+.tag{display:inline-block;padding:4px 11px;font-size:13px;white-space:normal}
+.tag.warn{color:#7d4015;background:#fff2d6}
+.tag.red{color:#953819;background:#ffede7}
+.tag.gray{color:#496261;background:#eaf1f0}
+button.caution{border-color:#d6a18c;color:#8f3011}
+button.caution:hover{background:#fff1e9}
+.scroll:empty{display:none}
+.empty{margin:0;padding:16px;background:var(--pale);color:var(--muted);border-radius:8px}
+.scroll{max-height:490px}
+.scroll th{position:sticky;top:0;z-index:1}
+#plot svg{width:100%;height:145px;display:block;margin:10px 0}
+#trend{background:#f3f8f6;padding:18px;border-radius:12px;margin:20px 0}
+#trend h3,#trend p{margin:0}
+.key{display:inline-flex;align-items:center;gap:5px;font-size:14px;color:#365650}
+.key::before{display:block;width:12px;height:4px;background:var(--teal);border-radius:2px;content:""}
+.key.faint::before{background:#af6831}
+.key+.key{margin-left:14px}
+#bounds{font-size:13px;color:var(--muted);align-items:flex-start}
+#bounds span:last-child{text-align:right}
+.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.compare strong{display:block;font-size:20px;color:#12423b;line-height:1.35}
+.topline{padding-top:18px;border-top:1px solid var(--line);margin-top:19px}
+#decision{max-width:min(500px,92vw);color:inherit;border:0;border-radius:16px;padding:26px;box-shadow:0 12px 64px #0f332d28}
+#decision::backdrop{background:#14393180}
+#decision p{white-space:pre-line}
+#decision fieldset{margin:0;padding:0;border:0}
+#decision .row{justify-content:flex-end}
+#decision:not([open]){display:none}
+dialog{overflow-wrap:anywhere}
+@media(max-width:860px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ .bar,main{padding:14px}main{padding-bottom:38px}.card{padding:15px;margin-top:12px}
+ .grid{grid-template-columns:1fr}.row{gap:9px}.row .grow{min-width:100%}
+ h2{font-size:20px}.tag{font-size:13px}
+ nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:13px 0}
+ nav button{border:1px solid var(--line);font-size:14px;padding:10px 5px}
+ .metric{padding:10px;font-size:13px}.metric strong{font-size:18px}.metrics{gap:8px;margin:13px 0}
+ #trend{padding:13px}#trend svg{height:110px}
+ .compare{gap:12px}.compare strong{font-size:17px}
+ .key{font-size:13px}
+ td,th{font-size:14px;padding:8px}
+ .stack table,.stack tbody{display:block}
+ .stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+ .stack tr{display:block;border:1px solid var(--line);border-radius:11px;padding:11px;margin:9px 0}
+ .stack td,.stack td:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:10px;max-width:none;min-width:0;text-align:right;padding:5px 0;border:0;white-space:normal}
+ .stack td::before{content:attr(data-label);font-size:13px;font-weight:500;color:var(--muted);text-align:left;min-width:75px}
+ #bank .stack td{max-width:none}
+ .stack td.actionCell{display:block;padding:8px 0 0}
+ .stack td.actionCell::before{display:none}
+ .stack .btns button{flex:1}
+ .stack .btns{justify-content:flex-start}
+ .stack{max-height:none;overflow:visible}
+ .stack td button{min-height:43px;white-space:normal}
+ #decision{padding:19px}
+}
+</style></head>
+<body>
+<header><div class="bar"><span class="brand"><span class="mark">ERP</span> Казначейство</span>
+<button id="logout" type="button" hidden>Вийти</button></div></header>
+<main>
+<div role="status" id="notice" aria-live="polite"></div>
+<form id="login" class="card" method="post">
+<h1>Вхід до ERP</h1>
+<p>Перевіряйте доступні кошти, погоджуйте заявки й плануйте платежі.</p>
+<label>Робоча пошта<input name="email" type="email" autocomplete="username" required></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary">Увійти</button>
+</form>
+<div id="workspace" hidden>
+<h1>Казначейство</h1>
+<div class="row"><label class="grow">Підприємство<select id="company" autocomplete="off"></select></label>
+<button id="refresh" type="button" disabled>Оновити дані</button></div>
+<div id="companyArea" hidden>
+<nav aria-label="Розділи казначейства">
+<button type="button" data-section="overview" aria-pressed="true">Огляд</button>
+<button type="button" data-section="payments">Заявки<span id="pendingCount"></span></button>
+<button type="button" data-section="calendar">Календар</button>
+<button type="button" data-section="bank">Банк<span id="reconcileCount"></span></button>
+</nav>
+<section id="overview" class="card">
+<div class="row between"><h2 class="title">Кошти підприємства</h2><span class="tag" id="today"></span></div>
+<div class="metrics" id="metrics"></div>
+<ul id="warnings"></ul>
+<h3>Рахунки й каси, грн</h3>
+<div id="resources" class="scroll stack"></div>
+<small>Залишки за проведеними записами. Резерв охоплює погоджені заявки й виплати з майбутньою датою проведення. Перед виплатою звірте суму з банком або фактичною готівкою в касі.</small>
+<div id="trend">
+<div class="row between"><h3>Прогноз ліквідності, грн</h3>
+<div><span class="key">Залишок</span><span class="key faint">Мінімум</span></div></div>
+<div id="plot"></div>
+<div class="row between" id="bounds"></div>
+<div class="compare topline" id="position"></div>
+</div>
+<form id="settings" class="row" method="post" autocomplete="off">
+<label class="grow">Горизонт, днів<input id="days" type="number" step="1" min="1" max="90" value="30" required></label>
+<label class="grow">Мінімальний залишок, грн<input id="minimum" inputmode="decimal" value="0,00" required></label>
+<button class="primary" id="forecast">Оновити прогноз</button></form>
+<small id="changed" hidden>Натисніть «Оновити прогноз», щоб застосувати зміни.</small>
+<small>Враховано очікувані надходження, погоджені й подані на розгляд виплати. Прострочені виплати віднесено на сьогодні. Прострочені надходження виключено.</small>
+<div class="row gap"><button id="showCalendar">Перейти до календаря</button>
+<button id="new" class="primary" hidden>Нова заявка</button></div>
+</section>
+<section id="payments" class="card" hidden>
+<div class="row between"><h2 class="title">Заявки та платежі</h2>
+<button id="create" class="primary" hidden>Нова заявка</button></div>
+<p>Заявку на виплату розглядає інший уповноважений працівник. Підтверджуйте в обліку лише здійснені операції. ERP не надсилає доручень до банку.</p>
+<form id="request" class="topline" method="post" autocomplete="off" hidden>
+<h3>Нова операція</h3>
+<div class="grid">
+<label>Вид операції<select id="direction" required>
+<option value="outgoing">Заявка на виплату</option>
+<option value="incoming">Очікуване надходження</option>
+</select></label>
+<label>Дата платежу<input id="due" type="date" required></label>
+<label>Рахунок або каса<select id="resource" required></select></label>
+<label>Контрагент<select id="counterparty" required></select></label>
+<label>Номер документа<input id="number" maxlength="32" required></label>
+<label>Сума, грн<input id="amount" inputmode="decimal" required></label>
+<label class="wide">Призначення платежу<input id="purpose" maxlength="240" minlength="3" required></label>
+</div>
+<div class="row action"><button class="primary" id="submit">Подати на погодження</button>
+<button type="button" id="cancel">Скасувати введення</button></div>
+</form>
+<div class="row between topline">
+<label class="grow">Відбір за станом<select id="filter">
+<option value="all">Усі операції</option>
+<option value="pending">На погодженні</option>
+<option value="approved">Погоджені</option>
+<option value="overdue">Прострочені</option>
+<option value="draft">Чернетки</option>
+<option value="confirmed">Підтверджені</option>
+<option value="scheduled">Майбутні проведення</option>
+<option value="closed">Відхилені, відкликані й скасовані</option></select></label>
+<span id="count" class="tag"></span></div>
+<div id="entries" class="scroll stack"></div>
+</section>
+<section id="calendar" class="card" hidden>
+<div class="row between"><h2 class="title">Платіжний календар</h2><span id="range" class="tag"></span></div>
+<p>Погоджені заявки та заявки на розгляді показано окремо. Їхні суми вже включено до виплат. Майбутні проведення впливають на рух коштів у їхню дату, а суми майбутніх виплат уже зарезервовані.</p>
+<div class="row between">
+<label class="grow">Дні календаря<select id="mode">
+<option value="all">Усі дні</option>
+<option value="active">Тільки з рухом коштів</option>
+<option value="risk">Тільки з ризиком або дефіцитом</option>
+</select></label>
+<button id="horizon">Змінити горизонт</button></div>
+<div id="calendarRows" class="scroll stack"></div>
+<small>Оберіть дату, щоб переглянути операції. Усі суми в гривнях. Тире означає брак даних.</small>
+<section id="drill" class="topline" hidden><h3 id="drillTitle"></h3>
+<ul id="risks"></ul><div id="events" class="scroll stack"></div></section>
+</section>
+<section id="bank" class="card" hidden>
+<div class="row between"><h2 class="title">Банківська звірка</h2><span class="tag" id="matched"></span></div>
+<p>Перед зіставленням звірте рахунок, дату, суму та призначення за оригіналом виписки. ERP не обирає платіж за вас.</p>
+<label>Рядки виписки<select id="lineFilter">
+<option value="attention">Потребують уваги</option>
+<option value="all">Усі рядки</option>
+<option value="candidate">Є варіант зіставлення</option>
+</select></label>
+<div id="lines" class="scroll stack"></div>
+<h3 class="topline">Платежі без звірки</h3>
+<div id="unmatched" class="scroll stack"></div>
+</section>
+</div></div></main>
+<dialog id="decision" aria-labelledby="decisionTitle">
+<form id="decisionForm" method="post" autocomplete="off">
+<h2 id="decisionTitle"></h2>
+<p id="decisionInfo"></p>
+<label id="why">Причина рішення<input id="reason" minlength="3" maxlength="240"></label>
+<div class="row action"><button id="back" type="button" autofocus>Назад</button>
+<button id="accept" class="primary">Підтвердити</button></div>
+</form>
+</dialog>
+<script nonce="__NONCE__">__SCRIPT__</script>
+</body></html>

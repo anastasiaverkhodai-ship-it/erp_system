@@ -1,5 +1,7 @@
 # ERP System
 
+[Казначейство · Блок 17](docs/phase17_progress.md)
+
 [Бюджетування · Блок 16](docs/phase16_progress.md)
 
 [Управлінський облік · Блок 15](docs/phase15_progress.md)

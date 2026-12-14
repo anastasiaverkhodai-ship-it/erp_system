@@ -306,3 +306,6 @@ app.include_router(management_router, prefix="/api/v1")
 
 from app.api.v1.budget import router as budget_router
 app.include_router(budget_router, prefix="/api/v1")
+
+from app.api.v1.treasury import router as treasury_router
+app.include_router(treasury_router, prefix="/api/v1")

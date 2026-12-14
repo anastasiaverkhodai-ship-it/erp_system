@@ -311,3 +311,4 @@ from app.models.profit_tax import ProfitTaxProfile, ProfitTaxDraft, ProfitTaxPos
 
 from app.models.management import ManagementCenter, ManagementReport
 from app.models.budget import BudgetPlan
+from app.models.treasury import TreasuryEvent

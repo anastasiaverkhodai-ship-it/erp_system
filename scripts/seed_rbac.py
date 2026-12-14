@@ -32,6 +32,8 @@ PERMISSIONS = [
     "trade_documents.allocations.read",
     "trade_documents.allocations.manage",
     "counterparty_open_items.read",
+    "bank_accounts.read",
+    "cash_desks.read",
     "payments.read",
     "payments.manage",
     "payments.settlements.read",

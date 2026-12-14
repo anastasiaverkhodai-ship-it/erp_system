@@ -7,7 +7,7 @@ from fastapi import (
     status,
 )
 from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError
+from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.permissions import (
@@ -200,6 +200,7 @@ def _payment_response(
         company_id=payment.company_id,
         counterparty_id=payment.counterparty_id,
         bank_account_id=payment.bank_account_id,
+        cash_desk_id=payment.cash_desk_id,
         contract_id=payment.contract_id,
         number=payment.number,
         direction=payment.direction,
@@ -371,6 +372,7 @@ async def create_payment(
                 bank_account_id=(
                     data.bank_account_id
                 ),
+                cash_desk_id=data.cash_desk_id,
                 contract_id=(
                     data.contract_id
                 ),
@@ -476,6 +478,12 @@ async def confirm_payment_endpoint(
             )
         ) from exc
 
+    except DBAPIError as exc:
+        await db.rollback()
+        if getattr(exc.orig, "sqlstate", "") != "P1717":
+            raise
+        raise HTTPException(409, "Для цієї заявки скористайтеся казначейством.") from None
+
 
 @router.post(
     "/{payment_id}/cancel",
@@ -527,6 +535,14 @@ async def cancel_payment_endpoint(
                 exc
             )
         ) from exc
+
+    except DBAPIError as exc:
+        await db.rollback()
+        if getattr(exc.orig, "sqlstate", "") == "P1718":
+            raise HTTPException(409, "Спочатку скасуйте активну звірку виписки.") from None
+        if getattr(exc.orig, "sqlstate", "") != "P1717":
+            raise
+        raise HTTPException(409, "Для цієї заявки скористайтеся казначейством.") from None
 
 
 @router.post(

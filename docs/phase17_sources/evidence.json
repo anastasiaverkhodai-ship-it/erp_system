@@ -1,0 +1,750 @@
+{
+  "as_of": "2026-12-14",
+  "scope": "Облік і контроль гривневих платежів у приватному підприємстві. Витяги та реквізити. Повні зведені тексти не відтворюються.",
+  "catalogs": [
+    {
+      "url": "https://data.rada.gov.ua/ogd/zak/laws/data/csv/doc.zip",
+      "source_bytes": 13545456,
+      "source_sha256": "640c45a575a968670c5e5ebae49359804e651bb047c3149127def4794c59a2fe",
+      "retrieved_utc": "2026-12-14T20:32:18+00:00",
+      "member": "doc.txt",
+      "rows": [
+        "558003\tv0122500-26\tПро внесення змін до деяких нормативно-правових актів Національного банку України\t5\t2\t70:20261021:122\t\t1\t20261021",
+        "556183\tv0083500-26\tПро затвердження Змін до Інструкції про безготівкові розрахунки в національній валюті користувачів платіжних послуг\t5\t2\t70:20260730:83\t\t1\t20260730",
+        "552610\tv0020500-26\tПро затвердження Змін до Інструкції про безготівкові розрахунки в національній валюті користувачів платіжних послуг\t5\t2\t70:20260226:20\t\t1\t20260226",
+        "547898\tv0099500-25\tПро затвердження Положення про порядок застосування технології хмарних обчислень та внесення зміни до Положення про організацію бухгалтерського обліку в банках України\t5\t2|11|99|95\t70:20250825:99\t\t1\t20250825",
+        "543648\tv0030500-25\tПро затвердження Змін до Інструкції про безготівкові розрахунки в національній валюті користувачів платіжних послуг\t5\t2\t70:20250312:30\t\t1\t20250312",
+        "542795\tv0014500-25\tПро затвердження Змін до Інструкції про безготівкові розрахунки в національній валюті користувачів платіжних послуг\t5\t2\t70:20250207:14\t\t1\t20250207",
+        "538068\tv0100500-24\tПро затвердження Змін до Положення про ведення касових операцій у національній валюті в Україні\t5\t2\t70:20240823:100\t\t1\t20240823",
+        "532007\tv0179500-23\tПро затвердження Змін до деяких нормативно-правових актів Національного банку України\t5\t2\t70:20231224:179\t\t1\t20231224",
+        "524668\tv0041500-23\tПро внесення зміни до Положення про організацію бухгалтерського обліку в банках України\t5\t2\t70:20230330:41\t\t1\t20230330",
+        "519243\tv0209500-22\tПро внесення змін до деяких нормативно-правових актів Національного банку України\t5\t2\t70:20220926:209\t\t1\t20220926",
+        "517805\tv0163500-22\tПро затвердження Інструкції про безготівкові розрахунки в національній валюті користувачів платіжних послуг\t5\t2|10\t70:20220729:163\t\t1\t20261023",
+        "507668\t1591-20\tПро платіжні послуги\t5\t1\t1:20210630:1591-IX\t\t17\t20260626",
+        "475976\tv0075500-18\tПро затвердження Положення про організацію бухгалтерського обліку в банках України\t5\t2|11|145|35\t70:20180704:75\t\t1\t20251101",
+        "472048\tv0148500-17\tПро затвердження Положення про ведення касових операцій у національній валюті в Україні\t5\t2|11|99|206|78\t70:20171229:148\t\t1\t20240829"
+      ],
+      "source_link": "../phase15_sources/manifest.json#acts.tsv"
+    },
+    {
+      "url": "https://data.rada.gov.ua/ogd/zak/laws/data/csv/doc-update.zip",
+      "source_bytes": 2587933,
+      "source_sha256": "1754477146de514f6c70007d9223fcf8efa91f4dbd4ac49dbd02d18639b73c7c",
+      "retrieved_utc": "2026-12-14T20:32:19+00:00",
+      "member": "doc-update.txt",
+      "rows": [
+        "2026-10-27T00:40:12\tv0163500-22\t20260801",
+        "2026-10-27T00:40:09\tv0163500-22\t20261023",
+        "2026-10-26T11:05:07\tv0122500-26\t20261021",
+        "2026-09-23T16:35:05\t1591-20\t30000101",
+        "2026-08-17T16:50:04\t1591-20\t20250828",
+        "2026-08-17T16:50:04\t1591-20\t20251226",
+        "2026-08-17T16:50:04\t1591-20\t20260626",
+        "2026-08-05T17:35:05\tv0083500-26\t20260730",
+        "2026-08-05T17:35:05\tv0163500-22\t20260303",
+        "2026-05-12T17:05:08\tv0163500-22\t20220729",
+        "2026-05-12T17:05:08\tv0163500-22\t20231228",
+        "2026-05-12T17:05:08\tv0163500-22\t20250211",
+        "2026-05-12T17:05:08\tv0163500-22\t20250315",
+        "2026-03-10T12:35:05\tv0020500-26\t20260226",
+        "2025-12-29T17:30:05\t1591-20\t20241115",
+        "2025-11-01T02:40:05\tv0075500-18\t20230401",
+        "2025-11-01T02:40:05\tv0075500-18\t20251101",
+        "2025-09-25T16:40:05\tv0099500-25\t20250825",
+        "2025-03-24T13:15:06\tv0030500-25\t20250312",
+        "2025-02-17T16:45:05\tv0014500-25\t20250207",
+        "2025-01-30T17:05:06\tv0148500-17\t20240829",
+        "2025-01-01T05:05:10\t1591-20\t20241108",
+        "2024-12-31T20:20:06\t1591-20\t20230401",
+        "2024-12-31T20:20:06\t1591-20\t20240101",
+        "2024-12-31T20:20:06\t1591-20\t20240620",
+        "2024-09-26T16:50:06\tv0100500-24\t20240823",
+        "2024-09-09T17:00:17\tv0148500-17\t20221008",
+        "2024-03-14T16:30:06\t1591-20\t20210630",
+        "2024-03-14T16:30:06\t1591-20\t20220413",
+        "2024-03-14T16:30:06\t1591-20\t20220801",
+        "2024-03-14T16:30:06\t1591-20\t20220817",
+        "2024-03-14T16:30:06\t1591-20\t20221201",
+        "2024-03-14T16:30:06\t1591-20\t20230101",
+        "2024-03-14T16:30:06\t1591-20\t20230201",
+        "2024-03-14T16:30:06\t1591-20\t20230331",
+        "2024-01-04T11:05:05\tv0179500-23\t20231224",
+        "2023-04-04T11:05:04\tv0075500-18\t20220928",
+        "2023-04-03T16:55:04\tv0041500-23\t20230330",
+        "2022-10-11T16:25:04\tv0148500-17\t20211210",
+        "2022-09-29T10:40:05\tv0209500-22\t20220926",
+        "2022-09-28T16:25:08\tv0075500-18\t20180704",
+        "2021-12-10T12:35:06\tv0148500-17\t20210101",
+        "2021-01-01T02:25:09\tv0148500-17\t20201215",
+        "2020-12-16T15:55:07\tv0148500-17\t20200801",
+        "2020-08-01T01:25:07\tv0148500-17\t20200701",
+        "2020-07-01T01:40:09\tv0148500-17\t20200526",
+        "2020-05-26T01:25:06\tv0148500-17\t20191212",
+        "2019-12-12T17:40:07\tv0148500-17\t20191112",
+        "2019-11-14T10:00:11\tv0148500-17\t20190215",
+        "2019-02-22T09:55:07\tv0148500-17\t20171229",
+        "2019-02-22T09:55:07\tv0148500-17\t20180601"
+      ],
+      "source_link": "../phase15_sources/manifest.json#editions.tsv"
+    }
+  ],
+  "law": {
+    "nreg": "1591-20",
+    "url": "https://data.rada.gov.ua/ogd/zak/perv/text/d507668.htm",
+    "source_bytes": 888711,
+    "source_sha256": "855e341135c23fe0bb2b1fdc0f4b920197e3ad1d47071f90df0f934b6f64763a",
+    "retrieved_utc": "2026-12-14T20:32:20+00:00",
+    "excerpts": [
+      {
+        "line": 1861,
+        "anchor": "n658",
+        "raw_line_sha256": "0250ad5c9b8926de240ba8143b9b096a48eb1833b8f866c755542a147463c851",
+        "text": "Форма та порядок надання платіжної інструкції"
+      },
+      {
+        "line": 1909,
+        "anchor": "n682",
+        "raw_line_sha256": "8daa62e26afb92c29f52d5d47712d0dbc99b0f9b8538f7f088fc0e122268cfbc",
+        "text": "отримати згоду платника на виконання кожної платіжної операції"
+      },
+      {
+        "line": 1913,
+        "anchor": "n684",
+        "raw_line_sha256": "183a02d15fd952c26ae710a18f7c56ec2079f303e6c5aca6a07b2275ae841263",
+        "text": "визначається договором між платником та надавачем платіжних послуг платника."
+      }
+    ],
+    "applies_from": "2022-08-01",
+    "as_confirmed_by": {
+      "url": "https://bank.gov.ua/admin_uploads/article/analiz_2022-08-22.pdf",
+      "retrieved_utc": "2026-12-14T20:35:56+00:00",
+      "source_bytes": 288281,
+      "source_sha256": "ece311ad1dfabec40e0400d1cc88fdb0963eee540d583b60e373d761cc383cb7",
+      "page": 1,
+      "text": "введено в дію з 01 серпня 2022 року."
+    }
+  },
+  "registry": {
+    "issuer": "Міністерство юстиції України",
+    "url": "https://data.gov.ua/dataset/c98e830c-e39e-4da6-a13c-f9ba32a79bec/resource/5616dd04-949a-489c-8efc-54004293b238",
+    "version": 342,
+    "snapshot": "2026-12-06",
+    "archive_sha256": "4c2b2789aef75b54ec2fe9715970a90d9cf4a8ab11521aea0e6fcf2a86ef401f",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "metadata": "../phase15_sources/justice.json",
+    "extraction": "Власні добір і групування. Межі від початку незапакованих XML у байтах, починаючи з нуля, без останньої позиції. Короткі фрагменти збережено в оригіналі."
+  },
+  "entries": [
+    {
+      "nreg": "v0148500-17",
+      "registry_code": "88967/2018",
+      "card": {
+        "start": 114027680,
+        "end_exclusive": 114028686,
+        "sha256": "0a61c27f9615807e6ccea193def4265a7da382a31164e01a9f69f371dec89b3e"
+      },
+      "document": {
+        "start": 2039019895,
+        "end_exclusive": 2039167648,
+        "sha256": "1262c8d7a5019d83745276802e717bba21be1d835f253977a182624a25620c20"
+      },
+      "adopted": "29.12.2017",
+      "number": "148",
+      "status": "Чинний",
+      "excerpts": [
+        {
+          "start": 2039065614,
+          "end_exclusive": 2039065736,
+          "text": "Видача готівки з кас проводиться за видатковими касовими ордерами",
+          "sha256": "0ba53b1285142ef683a3d05d9e6b5214cffc346c768dc7f2c6d07f0be6685db9"
+        },
+        {
+          "start": 2039087648,
+          "end_exclusive": 2039087717,
+          "text": "Касир здійснює записи в касовій книзі",
+          "sha256": "adac20ef34c76eb21b18fc0970efe4de0cbfe719a46783e45d357b894b748dd4"
+        },
+        {
+          "start": 2039107255,
+          "end_exclusive": 2039107366,
+          "text": "затверджує внутрішніми документами установлений ліміт каси",
+          "sha256": "d30cd05c2191bbd4dc095dd8e172ed689fe6a3291bd92fae09b6c28a53bce003"
+        }
+      ],
+      "nbu": {
+        "url": "https://bank.gov.ua/ua/legislation/Resolution_29122017_148",
+        "source_bytes": 155451,
+        "source_sha256": "6ba00db7d47078942dc5859fce36b325c64b8ba71dfc73c628f3801e7d894ce9",
+        "retrieved_utc": "2026-12-14T20:34:08+00:00",
+        "pdf": {
+          "url": "https://bank.gov.ua/admin_uploads/law/29122017_148.pdf?v=19",
+          "source_bytes": 534167,
+          "source_sha256": "7bbd6fb6f1e7bd00159760812c25805e778e973da799ee53c5a95430c8e7f293"
+        }
+      },
+      "published": "2018-01-04",
+      "effective": "2018-01-05"
+    },
+    {
+      "nreg": "v0075500-18",
+      "registry_code": "91187/2018",
+      "card": {
+        "start": 117075603,
+        "end_exclusive": 117077388,
+        "sha256": "760c144b2c7c0259323745532607dfcb3bf8b26df3729728f4e6e049ff89e151"
+      },
+      "document": {
+        "start": 2104962088,
+        "end_exclusive": 2105071045,
+        "sha256": "bff47e7a361990da71fc9ff066468300c694c3519500c5db366adf087250f543"
+      },
+      "adopted": "04.07.2018",
+      "number": "75",
+      "status": "Чинний",
+      "excerpts": [
+        {
+          "start": 2104964233,
+          "end_exclusive": 2104964383,
+          "text": "Постанова набирає чинності з дня, наступного за днем її офіційного опублікування.",
+          "sha256": "d1b3d8f223a9ace234f85e664c00657ddaee0efa5de8572bb969b4328c6d46f7"
+        }
+      ],
+      "nbu": {
+        "url": "https://bank.gov.ua/ua/legislation/Resolution_04072018_75",
+        "source_bytes": 143666,
+        "source_sha256": "9606d436a1bddcd01fcb1bfc33885d086caf3e8f13aef5a6adbec88c3b116a8d",
+        "retrieved_utc": "2026-12-14T20:34:07+00:00",
+        "pdf": {
+          "url": "https://bank.gov.ua/admin_uploads/law/04072018_75.pdf?v=19",
+          "source_bytes": 319109,
+          "source_sha256": "fb2ad08ab981c24a677de83a9e317f8435a440349735e6375ca66ad40f97ae44"
+        }
+      },
+      "published": "2018-07-06",
+      "effective": "2018-07-07"
+    },
+    {
+      "nreg": "v0163500-22",
+      "registry_code": "113033/2022",
+      "card": {
+        "start": 144588717,
+        "end_exclusive": 144589563,
+        "sha256": "d1d396b9cf7dfbc90c0cd981ca9c0ea9e17a7af0d54e343726c406cc64d88bc8"
+      },
+      "document": {
+        "start": 2645146430,
+        "end_exclusive": 2645281040,
+        "sha256": "1a62ed4eb714105cf6a565b2443746ef1ed28516c0a29e43fc2479c4b4edfb48"
+      },
+      "adopted": "29.07.2022",
+      "number": "163",
+      "status": "Чинний",
+      "excerpts": [
+        {
+          "start": 2645200338,
+          "end_exclusive": 2645200477,
+          "text": "Платіжна інструкція, оформлена платником в електронній або паперовій формі",
+          "sha256": "e11a28aa43048f4e281816966e2820b6322c990f402386cadc1c3f4d943794a0"
+        },
+        {
+          "start": 2645203075,
+          "end_exclusive": 2645203143,
+          "text": "зобов'язаний отримати згоду платника",
+          "sha256": "2b9411b51c8aa1eda86a54183781cf8cfd396a85173382825b1a2d47e6e85753"
+        },
+        {
+          "start": 2645174654,
+          "end_exclusive": 2645174754,
+          "text": "згоду платника на виконання кожної платіжної операції",
+          "sha256": "ecf5726c69584879dcbdc3e2c97ed3c29d7e2655b6805a0913073ed98e52c9db"
+        }
+      ],
+      "nbu": {
+        "url": "https://bank.gov.ua/ua/legislation/Resolution_29072022_163",
+        "source_bytes": 143758,
+        "source_sha256": "84361b21507cc21c2ce8dbe7a8cebb5621e62b13478034722f09ecdee222ab87",
+        "retrieved_utc": "2026-12-14T20:34:07+00:00",
+        "pdf": {
+          "url": "https://bank.gov.ua/admin_uploads/law/29072022_163.pdf?v=19",
+          "source_bytes": 561421,
+          "source_sha256": "5f1d68c1407682f400e1319485060bf031bbcd55570be1d209991750d3e82fd8"
+        }
+      },
+      "published": "2022-07-29",
+      "effective": "2022-08-01",
+      "timing": "Основний строк. Див. винятки в п. 4 постанови."
+    },
+    {
+      "nreg": "v0209500-22",
+      "registry_code": "114057/2022",
+      "card": {
+        "start": 145614963,
+        "end_exclusive": 145615759,
+        "sha256": "79168b5fe09916341e7999285866465ce3c07e278a7507b4ddf2773e2deb41a5"
+      },
+      "document": {
+        "start": 2677437238,
+        "end_exclusive": 2677469451,
+        "sha256": "b3bac6a62b6c201df5b57a1a043f90821c227d764d7f19ab47c433515421d71d"
+      },
+      "adopted": "26.09.2022",
+      "number": "209",
+      "status": "Чинний",
+      "excerpts": [
+        {
+          "start": 2677454002,
+          "end_exclusive": 2677454064,
+          "text": "сума вхідного залишку за рахунком",
+          "sha256": "969189b612dd041700c42847e0d599e89a9803871533c208639fae51aa51f006"
+        },
+        {
+          "start": 2677454406,
+          "end_exclusive": 2677454448,
+          "text": "суму вихідного залишку",
+          "sha256": "6f49865c30a3ae23d485d2741cafde64a8a6eaec54c712dcba4569e058f730ea"
+        },
+        {
+          "start": 2677454512,
+          "end_exclusive": 2677454616,
+          "text": "є підтвердженням виконаних за операційний день операцій",
+          "sha256": "cd68194a1ce795f3a5046b9a2b0c9f1217b888e4ab7ce5c86492fd9bd481b1cf"
+        },
+        {
+          "start": 2677455132,
+          "end_exclusive": 2677455257,
+          "text": "Виписка з клієнтського рахунку може слугувати первинним документом",
+          "sha256": "bcce2f3a79d2384a9f5bfa45f5e9df5ea0c0b449ae2e23a75d9d2b171582378d"
+        }
+      ],
+      "nbu": {
+        "url": "https://bank.gov.ua/ua/legislation/Resolution_26092022_209",
+        "source_bytes": 142873,
+        "source_sha256": "07885ef44765c5e542e3962bc663cce9d39eba9716a72d4f3b92cbeab5ca2752",
+        "retrieved_utc": "2026-12-14T20:34:07+00:00",
+        "pdf": {
+          "url": "https://bank.gov.ua/admin_uploads/law/26092022_209.pdf?v=19",
+          "source_bytes": 164290,
+          "source_sha256": "30e014215e8ec06b1a35d4faf94e1e645773a79e58fa0449c6a12245864132b2"
+        }
+      },
+      "published": "2022-09-27",
+      "effective": "2022-09-28"
+    },
+    {
+      "nreg": "v0041500-23",
+      "registry_code": "117759/2023",
+      "card": {
+        "start": 149372976,
+        "end_exclusive": 149373783,
+        "sha256": "01e292fd9d4498d26ea2660c039c74a648f979cc976e6841833160235ff17bbb"
+      },
+      "document": {
+        "start": 2774583537,
+        "end_exclusive": 2774586661,
+        "sha256": "d6a3105f9e926f0061c732978037a47c4ca8605c9eb0549e3156783edd671737"
+      },
+      "adopted": "30.03.2023",
+      "number": "41",
+      "status": "Чинний",
+      "excerpts": [
+        {
+          "start": 2774584600,
+          "end_exclusive": 2774584630,
+          "text": "Пункт 15 розділу I",
+          "sha256": "4a73e16907a5c8fc64ca9b44c0df76e801ac25e25b34963ed70aa069e820b4cf"
+        },
+        {
+          "start": 2774585973,
+          "end_exclusive": 2774586057,
+          "text": "Постанова набирає чинності з 01 квітня 2023 року.",
+          "sha256": "55f950c581d83869ed7511481a7580ad00c2eefdf9a7b1368b79fa4f9087c672"
+        }
+      ],
+      "nbu": {
+        "url": "https://bank.gov.ua/ua/legislation/Resolution_30032023_41",
+        "source_bytes": 143055,
+        "source_sha256": "b52660bb6031ecf19b6d9bc5c3c57dc04d601789951f0efcdb934a1e34600014",
+        "retrieved_utc": "2026-12-14T20:34:07+00:00",
+        "pdf": {
+          "url": "https://bank.gov.ua/admin_uploads/law/30032023_41.pdf?v=19",
+          "source_bytes": 201002,
+          "source_sha256": "760dc74fa369e15c74df3370faa12b6bbbb11d66d678f9b506e15e37a7709804"
+        }
+      },
+      "published": "2023-03-31",
+      "effective": "2023-04-01"
+    },
+    {
+      "nreg": "v0179500-23",
+      "registry_code": "122558/2023",
+      "card": {
+        "start": 154081822,
+        "end_exclusive": 154082624,
+        "sha256": "3aae2ba48e37a39d63e8702722a819f1343f4820f5256de44de4dcbb486cc501"
+      },
+      "document": {
+        "start": 2897343762,
+        "end_exclusive": 2897366346,
+        "sha256": "4d987fafee6e6e39e1c2b69f366b262b2eb76f4c269578ca5a276d82d4b390a6"
+      },
+      "adopted": "24.12.2023",
+      "number": "179",
+      "status": "Чинний",
+      "excerpts": [
+        {
+          "start": 2897358590,
+          "end_exclusive": 2897358628,
+          "text": "абзац п'ятий пункту 17",
+          "sha256": "f2e90bae4e24b0ed1c479930df466f08a021060d13386301009c44c3546db142"
+        },
+        {
+          "start": 2897350028,
+          "end_exclusive": 2897350057,
+          "text": "27 грудня 2023 року",
+          "sha256": "e3bdcb94217bea9c5e91a6dc5ca05200e772e3fba663b79ea5fba4a8e114480b"
+        }
+      ],
+      "nbu": {
+        "url": "https://bank.gov.ua/ua/legislation/Resolution_24122023_179",
+        "source_bytes": 142991,
+        "source_sha256": "bb3e2c8f22faf0324f5caddb8f2f6c07519363ab10244af23e8d37520f34c200",
+        "retrieved_utc": "2026-12-14T20:34:06+00:00",
+        "pdf": {
+          "url": "https://bank.gov.ua/admin_uploads/law/24122023_179.pdf?v=19",
+          "source_bytes": 243592,
+          "source_sha256": "16aa6729bc4e3896b375c4e940c621149e5126c717b09712659d6831e4b0f80a"
+        }
+      },
+      "published": "2023-12-27",
+      "effective": "2023-12-28",
+      "timing": "Для змін до Інструкції № 163. Окремі зміни до інших актів з 01.01.2024."
+    },
+    {
+      "nreg": "v0100500-24",
+      "registry_code": "126784/2024",
+      "card": {
+        "start": 158209919,
+        "end_exclusive": 158210739,
+        "sha256": "edcf5566e3e99834730b4aafe66ec38ecdb0f25ae0d37cc78200446505302bca"
+      },
+      "document": {
+        "start": 3006921605,
+        "end_exclusive": 3006940508,
+        "sha256": "ee070eb26328b20307aeefcfbf3707724dd62072b781bdac34b1b265d41f2dcf"
+      },
+      "adopted": "23.08.2024",
+      "number": "100",
+      "status": "Чинний",
+      "excerpts": [
+        {
+          "start": 3006930476,
+          "end_exclusive": 3006930598,
+          "text": "у межах, що не перевищують самостійно встановлений ними ліміт каси",
+          "sha256": "100ad828cef43b6ba66be2034a406066b285030a63613e633c98145349505e6a"
+        },
+        {
+          "start": 3006924979,
+          "end_exclusive": 3006925008,
+          "text": "28 серпня 2024 року",
+          "sha256": "1a12abb09fbb57de4aed0d57f8236d8919758645614e47ffe0b7a1ac716942c7"
+        }
+      ],
+      "nbu": {
+        "url": "https://bank.gov.ua/ua/legislation/Resolution_23082024_100",
+        "source_bytes": 149330,
+        "source_sha256": "256967287f65c5467a42760829e099921a2063986cd4301b41f2237588acb3df",
+        "retrieved_utc": "2026-12-14T20:34:06+00:00",
+        "pdf": {
+          "url": "https://bank.gov.ua/admin_uploads/law/23082024_100.pdf?v=19",
+          "source_bytes": 225934,
+          "source_sha256": "e9a50a602b26a3585d7a085e53c5c195ea55beb1075d697057731ef49234388b"
+        }
+      },
+      "published": "2024-08-28",
+      "effective": "2024-08-29"
+    },
+    {
+      "nreg": "v0014500-25",
+      "registry_code": "130584/2025",
+      "card": {
+        "start": 161876750,
+        "end_exclusive": 161877609,
+        "sha256": "29bc356bbbfd51d36fe83c5733b63d384c8921fc562d2c65c924df492b435f79"
+      },
+      "document": {
+        "start": 3101346999,
+        "end_exclusive": 3101364139,
+        "sha256": "4e2da8228f01d2609dfef74f96037ef6f3e771c4474fcd46ce705d7995ad8a0e"
+      },
+      "adopted": "07.02.2025",
+      "number": "14",
+      "status": "Чинний",
+      "excerpts": [
+        {
+          "start": 3101351291,
+          "end_exclusive": 3101351358,
+          "text": "Абзац дванадцятий пункту 37 розділу II",
+          "sha256": "c684363e5c8dffe10ba88237524cef2beedaa4c834a8b28d4ba510872eb90f73"
+        },
+        {
+          "start": 3101351583,
+          "end_exclusive": 3101351677,
+          "text": "із застосуванням засобів дистанційної комунікації",
+          "sha256": "73df85f031c7c7a9c34820613a1b18e51764746e716b5248f9662e53dde3bc2b"
+        }
+      ],
+      "nbu": {
+        "url": "https://bank.gov.ua/ua/legislation/Resolution_07022025_14",
+        "source_bytes": 147912,
+        "source_sha256": "4b65293da7e05e8e86659efeee62150b94cf43f54358455caf1afba22e8515b5",
+        "retrieved_utc": "2026-12-14T20:34:06+00:00",
+        "pdf": {
+          "url": "https://bank.gov.ua/admin_uploads/law/07022025_14.pdf?v=19",
+          "source_bytes": 226464,
+          "source_sha256": "b2485024a292a61a4557e4b89233b594f6400cc0e2c5a1bd3a5ae7ed4cc52851"
+        }
+      },
+      "published": "2025-02-10",
+      "effective": "2025-02-11",
+      "timing": "Окремі абзаци п. 3 змін з 07.08.2025. Для зміни до п. 37 Інструкції застосовано основний строк."
+    },
+    {
+      "nreg": "v0030500-25",
+      "registry_code": "131280/2025",
+      "card": {
+        "start": 162542379,
+        "end_exclusive": 162543238,
+        "sha256": "922ec3c6b387958b7548d0c580611d1d781101e94c327b16284b4e1dd40b93b1"
+      },
+      "document": {
+        "start": 3116206139,
+        "end_exclusive": 3116234917,
+        "sha256": "a2e487eb57e70f45381c528e7b3abb859bbcdcabcb6e30c564df1e16a5bc944c"
+      },
+      "adopted": "12.03.2025",
+      "number": "30",
+      "status": "Чинний",
+      "excerpts": [
+        {
+          "start": 3116215009,
+          "end_exclusive": 3116215119,
+          "text": "після прийняття до виконання платіжної інструкції платника",
+          "sha256": "0e3f769ddf0683942ebec179cd270a62a9fbe82a24f53f8f0d22d2573fb207b0"
+        },
+        {
+          "start": 3116216093,
+          "end_exclusive": 3116216155,
+          "text": "дату і номер платіжної інструкції",
+          "sha256": "2c72593d5424fbd7618488bab2bf57a9251db558f2b2cfa740e0923738cec6f4"
+        },
+        {
+          "start": 3116217041,
+          "end_exclusive": 3116217092,
+          "text": "дату прийняття до виконання",
+          "sha256": "5fef6ceacc3001b736b6a8c54f7b5206ddaf3a9eed7e6530e7ca3bed1fb43b5c"
+        }
+      ],
+      "nbu": {
+        "url": "https://bank.gov.ua/ua/legislation/Resolution_12032025_30",
+        "source_bytes": 147734,
+        "source_sha256": "2390bcd62859c763b47604fe38919a11a86fce387819dd8c9762a6b67f37af00",
+        "retrieved_utc": "2026-12-14T20:34:06+00:00",
+        "pdf": {
+          "url": "https://bank.gov.ua/admin_uploads/law/12032025_30.pdf?v=19",
+          "source_bytes": 254528,
+          "source_sha256": "b6988fea50623369f86313a052ebdede2efbe39ef93843c0dfd496dfe93faef4"
+        }
+      },
+      "published": "2025-03-14",
+      "effective": "2025-03-15"
+    },
+    {
+      "nreg": "v0099500-25",
+      "registry_code": "134427/2025",
+      "card": {
+        "start": 165398246,
+        "end_exclusive": 165399202,
+        "sha256": "f3171d0c73cae9a0ca65c08e0e36cfadda2f28067d2c3de9d56ead226c929f36"
+      },
+      "document": {
+        "start": 3189942350,
+        "end_exclusive": 3190004926,
+        "sha256": "b0744e057ab00dad2b070d0cbe05e5e062fc314c466d95c009afeb6ee5762720"
+      },
+      "adopted": "25.08.2025",
+      "number": "99",
+      "status": "Чинний",
+      "excerpts": [
+        {
+          "start": 3189943838,
+          "end_exclusive": 3189943893,
+          "text": "Абзац перший пункту 5 розділу I",
+          "sha256": "ac60c0d082f2a428698fb15cc4f69091d63fd9270cc8e0e3c94c3a04413ac5b5"
+        },
+        {
+          "start": 3189946173,
+          "end_exclusive": 3189946263,
+          "text": "Постанова набирає чинності з 01 листопада 2025 року.",
+          "sha256": "468671fed211b583904fe5f5cfade073e4ddb6a71fd1ab3c5ec5661a9e9708e7"
+        }
+      ],
+      "nbu": {
+        "url": "https://bank.gov.ua/ua/legislation/Resolution_25082025_99",
+        "source_bytes": 149473,
+        "source_sha256": "78ba30f8be5c479c72475355786a3c2152e5ad620b570640e52fa236608dee76",
+        "retrieved_utc": "2026-12-14T20:34:06+00:00",
+        "pdf": {
+          "url": "https://bank.gov.ua/admin_uploads/law/25082025_99.pdf?v=19",
+          "source_bytes": 324443,
+          "source_sha256": "cccea13e0a42d0fa4c9f887a8fea2813bdf09a741a7797bbfcfce06a92e9e127"
+        }
+      },
+      "published": "2025-09-02",
+      "effective": "2025-11-01"
+    },
+    {
+      "nreg": "v0020500-26",
+      "registry_code": "138083/2026",
+      "card": {
+        "start": 168891807,
+        "end_exclusive": 168892666,
+        "sha256": "1ad865aefb33126ba1a781f26d7068ae09d32fe348bcd9a0965e1077d008a83a"
+      },
+      "document": {
+        "start": 3286203532,
+        "end_exclusive": 3286235742,
+        "sha256": "4231cb4a35170fc37fc9f97535861d7c5389711ae1b27e861f13cf84406bccd5"
+      },
+      "adopted": "26.02.2026",
+      "number": "20",
+      "status": "Чинний",
+      "excerpts": [
+        {
+          "start": 3286213446,
+          "end_exclusive": 3286213483,
+          "text": "фактичного платника",
+          "sha256": "5291dc32e0e325fb9a357a4f0b89a0f0ca0b6e043f7789385510f3f720d5d43d"
+        },
+        {
+          "start": 3286213883,
+          "end_exclusive": 3286213924,
+          "text": "фактичного отримувача",
+          "sha256": "88a471804d58d51425f83666f5cc93c5e86302e1256bf689be0062e03defaa97"
+        },
+        {
+          "start": 3286206483,
+          "end_exclusive": 3286206514,
+          "text": "02 березня 2026 року",
+          "sha256": "3ac072fdf2866bde91794104e0abe857d9ff7d3a3390c29451fa21204f482fc4"
+        }
+      ],
+      "nbu": {
+        "url": "https://bank.gov.ua/ua/legislation/Resolution_26022026_20",
+        "source_bytes": 147657,
+        "source_sha256": "6698474844e7ef877ce03819c064a46a3ab860b5566af072f5dc35a93117784d",
+        "retrieved_utc": "2026-12-14T20:34:06+00:00",
+        "pdf": {
+          "url": "https://bank.gov.ua/admin_uploads/law/26022026_20.pdf?v=19",
+          "source_bytes": 249406,
+          "source_sha256": "d7d94b212c08b3a892d8b7863d52b1bd0a272de928d9abdd6fc9b1b1de338eb3"
+        }
+      },
+      "published": "2026-03-02",
+      "effective": "2026-03-03"
+    },
+    {
+      "nreg": "v0083500-26",
+      "registry_code": "140959/2026",
+      "card": {
+        "start": 171816846,
+        "end_exclusive": 171817705,
+        "sha256": "9b0a9a08177dc3283d486afd1d712c59677f7e01eac0d8d48c1eb8acd8fb8cc3"
+      },
+      "document": {
+        "start": 3374474068,
+        "end_exclusive": 3374487247,
+        "sha256": "bef01a0ade48633f80f37d42b9fa1a9e7c9484a54040c5e5bb8ee2392ac0c924"
+      },
+      "adopted": "30.07.2026",
+      "number": "83",
+      "status": "Чинний",
+      "excerpts": [
+        {
+          "start": 3374483239,
+          "end_exclusive": 3374483334,
+          "text": "на момент прийняття платіжної інструкції стягувача",
+          "sha256": "ae3342434cd226ceef5ed754e9c6c4286cdbeeb760123bc8fd74b78c735664ce"
+        },
+        {
+          "start": 3374477178,
+          "end_exclusive": 3374477205,
+          "text": "31 липня 2026 року",
+          "sha256": "7560df136622c7cf76dcfd8a86a82c860743231c91b484d26a32b742159ac9c1"
+        }
+      ],
+      "nbu": {
+        "url": "https://bank.gov.ua/ua/legislation/Resolution_30072026_83",
+        "source_bytes": 147742,
+        "source_sha256": "6a18e75a707724aef6d2de45bbc5dcaabe8cb18adb38d7b1658dcd57da3ca1aa",
+        "retrieved_utc": "2026-12-14T20:34:06+00:00",
+        "pdf": {
+          "url": "https://bank.gov.ua/admin_uploads/law/30072026_83.pdf?v=19",
+          "source_bytes": 190902,
+          "source_sha256": "d3fea3ac5367bbf318a5191b0c99f1ff2fc1fd2a1a60a1411e0ccdc33aab6d13"
+        }
+      },
+      "published": "2026-07-31",
+      "effective": "2026-08-01"
+    },
+    {
+      "nreg": "v0122500-26",
+      "registry_code": "142475/2026",
+      "card": {
+        "start": 173173098,
+        "end_exclusive": 173173893,
+        "sha256": "b6d9313e1961186d285103ed4d38447a0009d273ed0065eee5d51601ccc33939"
+      },
+      "document": {
+        "start": 3413124052,
+        "end_exclusive": 3413130845,
+        "sha256": "ba4e0193988e1cc25979f03124a143841eb0d7b81c39b502a9cffc397a9581b8"
+      },
+      "adopted": "21.10.2026",
+      "number": "122",
+      "status": "Чинний",
+      "excerpts": [
+        {
+          "start": 3413128393,
+          "end_exclusive": 3413128451,
+          "text": "пункт 74 доповнити новим абзацом",
+          "sha256": "5521f90eb01f4d6ba62953145e4a49b9543860f4e09016a8870f2360233fdf9a"
+        },
+        {
+          "start": 3413128480,
+          "end_exclusive": 3413128520,
+          "text": "Арешт коштів боржника",
+          "sha256": "d1ca57c954c49aaa692c86826955e0a520d0c05bb6b9f6786da7dbd22793856a"
+        },
+        {
+          "start": 3413130188,
+          "end_exclusive": 3413130272,
+          "text": "Постанова набирає чинності з 23 жовтня 2026 року.",
+          "sha256": "416b22b0b0c64b4197d18e6f7c866bc2111ed668fc631baa666a43285ad5839c"
+        }
+      ],
+      "nbu": {
+        "url": "https://bank.gov.ua/ua/legislation/Resolution_21102026_122",
+        "source_bytes": 146681,
+        "source_sha256": "c2479d29cfa83b2b270eedba99a1360af25a9f863ff131ad44fb16187a55ed97",
+        "retrieved_utc": "2026-12-14T20:34:06+00:00",
+        "pdf": {
+          "url": "https://bank.gov.ua/admin_uploads/law/21102026_122.pdf?v=19",
+          "source_bytes": 99465,
+          "source_sha256": "b4376ec6eac8dfefe8f7eba3dd8cc82473e9d2bb24cbf03f85dc8fca47ed38f8"
+        }
+      },
+      "published": "2026-10-22",
+      "effective": "2026-10-23"
+    }
+  ]
+}
