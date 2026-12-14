@@ -38,6 +38,7 @@
     accounting_rule_id:"Правило проведення"
   };
   let token = "", companyId, state, preview, pending, controller, reportURL, posting;
+  let xmlReport, xmlURL;
   const assets = new Map();
   const legacyKinds = {increase:"Збільшення", decrease:"Зменшення", "140.6":"Пункт 140.6"};
   const route = () => "/companies/" + companyId + "/profit-tax";
@@ -58,6 +59,10 @@
     if (!on) input.value = "";
   }
   function clearReport() {
+    xmlReport = null;
+    resetXml();
+    $("xmlArea").open = false;
+    show("xmlArea", false);
     show("reportArea", false);
     if (reportURL) URL.revokeObjectURL(reportURL);
     reportURL = null;
@@ -125,7 +130,7 @@
       }
     }
   }
-  async function api(path, body) {
+  async function api(path, body, zip = false) {
     const {signal} = controller;
     const response = await fetch("/api/v1" + path, {
       method: body ? "POST" : "GET", signal, cache:"no-store", credentials:"omit",
@@ -134,6 +139,20 @@
                ...(body ? {"Content-Type":"application/json"} : {})},
       body: body ? JSON.stringify(body) : undefined
     });
+    if (zip && response.ok) {
+      const version = response.headers.get("X-ERP-Schema-Version");
+      check(response.headers.get("Content-Type")?.split(";")[0] === "application/zip" &&
+        response.headers.get("X-ERP-XML-Validation") === "PASS" &&
+        response.headers.get("X-ERP-Filing-Status") === "BLOCKED" && ["29","30"].includes(version),
+        "Не підтверджено перевірку XML. Повторіть формування.");
+      const bytes = await response.arrayBuffer();
+      const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+      const digest = Array.from(hash, byte => byte.toString(16).padStart(2, "0")).join("");
+      if (signal.aborted) throw new Problem();
+      check(bytes.byteLength && response.headers.get("X-ERP-Package-SHA256") === digest,
+        "Контрольна сума архіву не збігається. Повторіть формування.");
+      return {bytes, version};
+    }
     const data = await response.json().catch(() => null);
     if (signal.aborted) throw new Problem();
     if (response.status === 401 && token) {
@@ -150,7 +169,9 @@
       invalidate();
       throw new Problem(typeof data?.detail === "string" ? data.detail : "Змінилась основа розрахунку. Оновіть дані.");
     }
-    if (response.status === 422) throw new Problem("Перевірте суми, документи й унікальність їхніх рядків.");
+    if (response.status === 422) throw new Problem(zip ?
+      "Перевірте реквізити, підписантів і послідовність подання." :
+      "Перевірте суми, документи й унікальність їхніх рядків.");
     check(response.ok && data, "Не вдалося підтвердити операцію. Оновіть дані.");
     return data;
   }
@@ -559,7 +580,81 @@
     $("downloadReport").href = reportURL;
     $("downloadReport").download = "profit-internal-" + companyId + "-" + data.period_end + "-v" + data.revision + ".json";
     show("reportArea", true);
+    if (state.can_save) {
+      xmlReport = {id:last.id, digest:last.digest, report_digest:data.report_digest};
+      show("xmlArea", true);
+    }
   });
+  function clearXmlResult() {
+    if (xmlURL) URL.revokeObjectURL(xmlURL);
+    xmlURL = null;
+    for (const attr of ["href","download"]) $("downloadXml").removeAttribute(attr);
+    show("downloadXml", false);
+    display("xmlResult", "");
+  }
+  function xmlType() {
+    const status = value("xmlStatus");
+    const amended = status === "replacement" || status === "correction";
+    $("xmlSequence").readOnly = !amended;
+    $("xmlSequence").min = amended ? "1" : "0";
+    $("xmlSequence").value = amended ? "" : "0";
+    $("xmlPrior").replaceChildren();
+    $("xmlReceipt").value = "";
+    requireField("xmlPrior", amended);
+    requireField("xmlReceipt", amended);
+    $("xmlRelief").checked = false;
+    $("xmlRelief").disabled = $("xmlRelief").parentElement.hidden = status !== "correction";
+    if (amended) {
+      const last = draft(value("period"));
+      const earlier = state.drafts.filter(item => item.period_end === last.period_end && item.revision < last.revision);
+      $("xmlPrior").add(new Option(earlier.length ? "Оберіть за квитанцією" : "Немає попередніх версій", ""));
+      for (const item of earlier) {
+        $("xmlPrior").add(new Option("Чернетка №" + item.id + " · версія " + item.revision, item.id));
+      }
+    }
+    display("xmlSequenceNote", amended ?
+      "Збережіть номер документа з прийнятої декларації. Номер повторного подання визначайте за історією подань до ДПС. Вибір чернетки не засвідчує її прийняття." :
+      "Звірте нумерацію з фактичними поданнями за той самий період.");
+  }
+  function resetXml() {
+    clearXmlResult();
+    $("xmlForm").reset();
+    xmlType();
+  }
+  $("xmlStatus").onchange = xmlType;
+  $("resetXml").onclick = resetXml;
+  $("xmlForm").oninput = event => {
+    clearXmlResult();
+    if (event.target !== $("xmlConfirmed")) $("xmlConfirmed").checked = false;
+  };
+  $("xmlForm").onsubmit = event => {
+    event.preventDefault();
+    run(async () => {
+      clearXmlResult();
+      const last = draft(value("period"));
+      check(state.can_save && xmlReport && xmlReport.id === last?.id &&
+        xmlReport.digest === last.digest && !$("xmlArea").hidden, "Повторно відкрийте звіт.");
+      const body = Object.fromEntries(Array.from(new FormData($("xmlForm")),
+        ([key,item]) => [key, item.trim() || null]));
+      check(!!body.accountant === !!body.accountant_tax_id,
+        "Вкажіть і ім’я, і РНОКПП бухгалтера або залиште обидва поля порожніми.");
+      check($("xmlConfirmed").checked, "Підтвердьте реквізити та підстави подання.");
+      body.report_digest = xmlReport.report_digest;
+      body.number = Number(body.number);
+      body.sequence = Number(body.sequence);
+      body.accepted_draft_id = body.accepted_draft_id ? Number(body.accepted_draft_id) : null;
+      body.receipt = body.receipt || null;
+      body.confirmed = true;
+      body.relief_confirmed = body.status === "correction" && $("xmlRelief").checked;
+      const result = await api(route() + "/drafts/" + last.id + "/xml", body, true);
+      xmlURL = URL.createObjectURL(new Blob([result.bytes], {type:"application/zip"}));
+      $("downloadXml").href = xmlURL;
+      $("downloadXml").download = "profit-tax-" + last.period_end.slice(0,7) + "-" + last.id + ".zip";
+      show("downloadXml", true);
+      display("xmlResult", "XML перевірено за схемами версії " + result.version +
+        ". Контрольна сума архіву збігається. Файли містять персональні дані. Збережіть архів з обмеженим доступом.");
+    });
+  };
   $("reconcile").onclick = () => run(async () => {
     clearPosting();
     const last = draft(value("period"));

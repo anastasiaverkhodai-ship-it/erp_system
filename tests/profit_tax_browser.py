@@ -31,7 +31,9 @@ class YearEnd(date):
 
 
 @pytest.mark.asyncio
-async def test_profit_browser(profit_db):
+async def test_profit_browser(profit_db, monkeypatch):
+    # Annual copies are premature on the date of the acceptance run.
+    monkeypatch.setattr("app.services.profit_tax_xml._today", lambda: date(2026, 12, 14))
     db = profit_db
     assert engine.url == db.bind.url
     directory = Path(engine.url.query["host"])
@@ -40,7 +42,7 @@ async def test_profit_browser(profit_db):
     socket = directory / "profit.sock"
     assert not socket.exists()
 
-    company = Company(name="Тестове підприємство")
+    company = Company(name="Тестове підприємство", edrpou="87654321")
     actor = User(email="synthetic@example.com", password_hash=hash_password("synthetic"),
                  first_name="Тест", last_name="Бухгалтер", is_active=True)
     db.add_all((company, actor))
@@ -63,7 +65,7 @@ async def test_profit_browser(profit_db):
             with pytest.raises(FixedAssetDepreciationError, match="cannot be in the future"):
                 await _charge(db, asset, actor, date(2027, 1, 31))
             await future.rollback()
-    quarter = Company(name="Тестове квартальне підприємство")
+    quarter = Company(name="Тестове квартальне підприємство", edrpou="12345678")
     db.add(quarter)
     await db.flush()
     await rights(db, quarter, actor, (*RIGHTS, "journal_entries.create", "journal_entries.reverse"))

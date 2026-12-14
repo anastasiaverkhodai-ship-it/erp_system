@@ -37,7 +37,8 @@ td:last-child,th:last-child{text-align:right;white-space:nowrap}th{font-size:14p
 #save label{margin-bottom:16px}#assetList .row{padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
 #assetList .grow{overflow-wrap:anywhere}#legacy,#incomplete{color:#88361a}
 #reportArea{padding:18px 0}#reportTable td:nth-child(n+2){text-align:right;white-space:nowrap}
-#downloadReport{display:inline-block;margin-top:12px;color:var(--teal);font-weight:650;text-underline-offset:4px}
+#downloadReport,#downloadXml{display:inline-block;margin-top:12px;color:var(--teal);font-weight:650;text-underline-offset:4px}
+#xmlArea{padding:16px;border:1px solid var(--line);border-radius:10px}#xmlArea fieldset{margin-top:16px}
 @media(max-width:620px){.bar,main{padding:16px}.card{padding:17px}.grid{grid-template-columns:1fr;gap:13px}
 button,table{font-size:15px}.row{gap:10px}.grow{flex-basis:100%}input,select{font-size:16px}.brand{font-size:17px}#login{margin-top:24px}td,th{padding:8px 4px}}
 </style></head>
@@ -80,7 +81,7 @@ button,table{font-size:15px}.row{gap:10px}.grow{flex-basis:100%}input,select{fon
 <option value="all">Усі застосовні різниці</option>
 <option value="waiver">За рішенням про незастосування</option>
 </select></label>
-<label class="wide" hidden>Рішення про незастосування різниць<input form="calculation" id="waiverSource" name="waiver_source" minlength="3" maxlength="240" placeholder="Реквізити підтвердженого рішення"></label>
+<label class="wide" hidden>Рішення про незастосування різниць · номер і дата наказу<input form="calculation" id="waiverSource" name="waiver_source" minlength="3" maxlength="240" placeholder="№ наказу від ДД.ММ.РРРР"></label>
 </div>
 <p id="priorDraft"></p><button id="openDraft" type="button" hidden>Відкрити останню чернетку</button>
 <details id="assetArea" hidden>
@@ -168,6 +169,59 @@ button,table{font-size:15px}.row{gap:10px}.grow{flex-basis:100%}input,select{fon
 </table></div>
 <a id="downloadReport">Завантажити внутрішній звіт у JSON</a>
 <p>Файл містить показники підприємства й джерела розрахунку. Зберігайте його з обмеженим доступом. Офіційне подання недоступне.</p>
+<details id="xmlArea" hidden>
+<summary>Підготувати XML для внутрішньої перевірки</summary>
+<p>Для підприємств, які застосовують НП(С)БО. Архів не містить фінансової звітності. ERP не накладає КЕП і не надсилає файли до ДПС.</p>
+<form id="xmlForm" method="post" autocomplete="off">
+<fieldset><legend>Період і тип декларації</legend>
+<div class="grid">
+<label>Тип декларації<select name="status" id="xmlStatus" required>
+<option value="">Оберіть тип</option>
+<option value="regular">Звітна</option>
+<option value="replacement">Звітна нова</option>
+<option value="correction">Уточнююча</option>
+</select></label>
+<label>Дата заповнення<input name="filled_on" type="date" required></label>
+<label>Номер документа в періоді<input name="number" type="number" min="1" max="1" step="1" value="1" readonly required></label>
+<label>Номер повторного подання<input id="xmlSequence" name="sequence" type="number" min="0" max="99" step="1" value="0" readonly required></label>
+<label hidden>Версія попередньої прийнятої декларації<select name="accepted_draft_id" id="xmlPrior" disabled></select></label>
+<label hidden>Реквізити квитанції про прийняття<input id="xmlReceipt" name="receipt" minlength="3" maxlength="240" disabled></label>
+</div>
+<p id="xmlSequenceNote">Звірте нумерацію з фактичними поданнями за той самий період.</p>
+<label class="check" hidden><input type="checkbox" name="relief_confirmed" id="xmlRelief" disabled>Якщо сума зростає, підтверджую застосовність пп. 69.38 підрозділу 10 розділу XX ПКУ щодо ненарахування штрафу та пені.</label>
+</fieldset>
+<fieldset><legend>Підприємство й орган ДПС</legend>
+<div class="grid">
+<label>ЄДРПОУ<input name="edrpou" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" required></label>
+<label>КВЕД<input name="kved" placeholder="00.00" pattern="[0-9]{2}[.][0-9]{2}" maxlength="5" required></label>
+<label>Податкова адреса<input name="address" minlength="3" maxlength="240" required></label>
+<label>Поштовий індекс<input name="zip_code" inputmode="numeric" pattern="[0-9]{5}" maxlength="5" required></label>
+<label>Код органу ДПС<input name="authority_code" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required></label>
+<label>Назва органу ДПС<input name="authority_name" minlength="3" maxlength="240" required></label>
+</div>
+</fieldset>
+<fieldset><legend>Підписанти й фінансова звітність</legend>
+<div class="grid">
+<label>Керівник або уповноважена особа<input name="director" minlength="3" maxlength="240" placeholder="Ім’я, прізвище" required></label>
+<label>РНОКПП керівника<input name="director_tax_id" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label>
+<label>Бухгалтер, якщо залучений<input name="accountant" minlength="3" maxlength="240" placeholder="Ім’я, прізвище"></label>
+<label>РНОКПП бухгалтера<input name="accountant_tax_id" inputmode="numeric" pattern="[0-9]{10}" maxlength="10"></label>
+<label>Комплект фінансової звітності<select name="financials" required>
+<option value="">Оберіть фактичний комплект</option>
+<option value="interim">Проміжна · баланс і фінансові результати</option>
+<option value="full">Повна річна</option>
+<option value="small">Мале підприємство</option>
+<option value="micro">Мікропідприємство</option>
+</select></label>
+<label>Реквізити фактичної фінансової звітності<input name="financials_reference" minlength="3" maxlength="240" required></label>
+</div>
+</fieldset>
+<label class="check"><input type="checkbox" name="confirmed" id="xmlConfirmed" required>Підтверджую відповідність реквізитів даним підприємства, повноту додатків та підстави для типу подання. Для виправлення звірено попередню прийняту декларацію і квитанцію.</label>
+<div class="row"><button id="buildXml" class="primary">Перевірити й підготувати ZIP</button><button type="button" id="resetXml">Очистити реквізити</button></div>
+<p id="xmlResult" role="status"></p>
+<a id="downloadXml" hidden>Завантажити перевірені XML у ZIP</a>
+</form>
+</details>
 </section>
 <p id="reconciliation" role="status"></p>
 <p id="postingNote"></p>

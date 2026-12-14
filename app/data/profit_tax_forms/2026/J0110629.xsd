@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="windows-1251"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+	<xs:annotation>
+		<xs:documentation>Додаток АМ до Податкової декларації з податку на прибуток підприємств (рядок 1.2.1 АМ додатка РІ до рядка 03 РІ)
+(у редакції наказу Міністерства фінансів України від 05 грудня 2024 року № 621, зі змінами внесеними наказом Міністерства фінансів України від 24 грудня 2024 року № 659)</xs:documentation>
+	</xs:annotation>
+	<xs:include schemaLocation="common_types.xsd"/>
+	<xs:element name="DECLAR" type="DeclarContent"/>
+	<xs:complexType name="DeclarContent">
+		<xs:sequence>
+			<xs:element name="DECLARHEAD" type="DHead"/>
+			<xs:element name="DECLARBODY" type="DBody"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DHead">
+		<xs:sequence>
+			<xs:element name="TIN" type="DGLong"/>
+			<xs:element name="C_DOC" type="xs:string" fixed="J01"/>
+			<xs:element name="C_DOC_SUB" type="xs:string" fixed="106"/>
+			<xs:element name="C_DOC_VER" type="xs:string" fixed="29"/>
+			<xs:element name="C_DOC_TYPE" type="xs:nonNegativeInteger"/>
+			<xs:element name="C_DOC_CNT" type="xs:nonNegativeInteger"/>
+			<xs:element name="C_REG" type="DGsti"/>
+			<xs:element name="C_RAJ" type="DGsti"/>
+			<xs:element name="PERIOD_MONTH" type="DGMonth"/>
+			<xs:element name="PERIOD_TYPE" type="DGPType"/>
+			<xs:element name="PERIOD_YEAR" type="DGYear"/>
+			<xs:element name="C_STI_ORIG" type="DGc_dpi"/>
+			<xs:element name="C_DOC_STAN" type="DGSTAN"/>
+			<xs:element name="LINKED_DOCS" nillable="true" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="DOC" maxOccurs="unbounded">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="C_DOC" type="DGC_DOC"/>
+									<xs:element name="C_DOC_SUB" type="DGC_DOC_SUB"/>
+									<xs:element name="C_DOC_VER" type="DGC_DOC_VER"/>
+									<xs:element name="C_DOC_TYPE" type="xs:nonNegativeInteger"/>
+									<xs:element name="C_DOC_CNT" type="xs:nonNegativeInteger"/>
+									<xs:element name="C_DOC_STAN" type="DGSTAN"/>
+									<xs:element name="FILENAME" type="DGFilename"/>
+								</xs:sequence>
+								<xs:attribute name="NUM" type="xs:nonNegativeInteger"/>
+								<xs:attribute name="TYPE" type="DGTypeLinkDoc"/>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+				<xs:unique name="UH_DOC_NUM">
+					<xs:selector xpath="DOC"/>
+					<xs:field xpath="@NUM"/>
+				</xs:unique>
+			</xs:element>
+			<xs:element name="D_FILL" type="DGDate"/>
+			<xs:element name="SOFTWARE" type="xs:string" nillable="true" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DBody">
+		<xs:sequence>
+			<!--HEAD-->
+			<xs:choice>
+				<xs:element name="HZ" type="DGchk"/>
+				<xs:element name="HZN" type="DGchk"/>
+				<xs:element name="HZU" type="DGchk"/>
+			</xs:choice>
+			<xs:element name="HTIN" type="DGHTINJ"/>
+			<xs:element name="HZY" type="DGYear"/>
+			<xs:choice>
+				<xs:element name="H1KV" type="DGchk"/>
+				<xs:element name="HHY" type="DGchk"/>
+				<xs:element name="H3KV" type="DGchk"/>
+				<xs:element name="HY" type="DGchk"/>
+			</xs:choice>
+			<!--BODY-->
+			<xs:element name="R0102G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0102G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0102G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0103G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0103G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0103G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01031G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01031G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01031G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01032G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01032G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01032G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0104G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0104G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0104G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01041G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01041G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01041G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0105G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0105G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0105G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01051G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01051G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01051G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0106G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0106G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0106G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0107G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0107G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0107G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0108G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0108G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0108G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0109G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0109G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0109G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01091G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01091G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R01091G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0112G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0112G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0112G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0114G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0114G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0114G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0115G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0115G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0115G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0116G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0116G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0116G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0117G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0117G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0117G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0118G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0118G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0118G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0201G2" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0201G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0201G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0201G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0202G2" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0202G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0202G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0202G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0203G2" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0203G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0203G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0203G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0204G2" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0204G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0204G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0204G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0205G2" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0205G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0205G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0205G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0206G2" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0206G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0206G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0206G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0207G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0207G4" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0207G5" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R00121G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="HZY1" type="DGYear" nillable="true" minOccurs="0"/>
+			<xs:choice>
+				<xs:element name="H1KV1" type="DGchk" nillable="true" minOccurs="0"/>
+				<xs:element name="HHY1" type="DGchk" nillable="true" minOccurs="0"/>
+				<xs:element name="H3KV1" type="DGchk" nillable="true" minOccurs="0"/>
+				<xs:element name="HY1" type="DGchk" nillable="true" minOccurs="0"/>
+			</xs:choice>
+			<xs:element name="HZY2" type="DGYear" nillable="true" minOccurs="0"/>
+			<xs:element name="R0301G2" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0301G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0302G2" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0302G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0303G2" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0303G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0304G2" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<xs:element name="R0304G3" type="DGdecimal0" nillable="true" minOccurs="0"/>
+			<!--FOOTER-->
+			<xs:element name="HBOS" type="DGHBOS"/>
+			<xs:element name="HBUH" type="DGHBUH" nillable="true" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+</xs:schema>
+<!--Розробник: відділ проектування та розробки АІС ГУ ДПС у Черкаській області-->

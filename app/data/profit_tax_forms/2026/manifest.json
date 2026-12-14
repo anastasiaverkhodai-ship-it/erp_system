@@ -1,0 +1,241 @@
+{
+  "verified_on": "2026-12-14",
+  "purpose": "internal_validation",
+  "official_generation": "BLOCKED",
+  "source_basis": "com.apple.metadata:kMDItemWhereFroms",
+  "timestamp_basis": "com.apple.quarantine",
+  "registry_url": "https://www.tax.gov.ua/data/material/000/006/58768/Forms_deklar.htm",
+  "sources": {
+    "xsd_all.arj": {
+      "url": "https://tax.gov.ua/data/material/000/357/453385/xsd_all.arj",
+      "referrer": "https://www.tax.gov.ua/data/material/000/006/58768/Forms_deklar.htm",
+      "downloaded_utc": "2026-11-13T13:18:36+00:00",
+      "where_froms_plist_sha256": "3316991e769998924507aa9eb51f016a7a21baf0267c2060eee0e83660d1b0a5",
+      "bytes": 7570093,
+      "sha256": "9157d2fc575173e2f2d5b98f4b40013a93d5747611c1e88e0b26ee257a4d6ecb",
+      "format": "ARJ",
+      "archive_bytes": 7508647,
+      "archive_sha256": "554210ebfc2a1d1e8e0b40207a093fe311821e225f73699040ddd686c91a2be2",
+      "trailing_bytes": 61446,
+      "tail_sha256": "d998e88dd33b1591b5a6c7cc3d4218d3efe32c4a20f61e188520d0a1478804f5",
+      "warning": "There are data after the end of archive",
+      "members": 5465,
+      "cryptographic_signature_verified": false,
+      "retained_in_project": false,
+      "checked_with": "7-Zip 26.06",
+      "integrity": "Everything is Ok",
+      "warnings": 1
+    },
+    "common_types.xsd": {
+      "url": "https://tax.gov.ua/data/material/000/357/453385/common_types.xsd",
+      "referrer": "https://www.tax.gov.ua/data/material/000/006/58768/Forms_deklar.htm",
+      "downloaded_utc": "2026-11-13T13:18:40+00:00",
+      "where_froms_plist_sha256": "95d609b097749f06af2d773f736b10c2f3e287b99b5dcdefeda53982c9056d03",
+      "bytes": 126531,
+      "sha256": "f53226747bda74c793f2fd9e9b55d55e5073219f866b2cd29c10e60ba340fef1"
+    }
+  },
+  "phase13_corroboration": {
+    "j0500111.arj": {
+      "url": "https://tax.gov.ua/data/material/000/357/453385/j0500111.arj",
+      "referrer": "https://www.tax.gov.ua/data/material/000/006/58768/Forms_deklar.htm",
+      "downloaded_utc": "2026-11-13T13:18:13+00:00",
+      "where_froms_plist_sha256": "6b7ae924b8c052529429454157ea01ba0f91a8bd7907a8dfd298be73de0f20c3",
+      "bytes": 881813,
+      "sha256": "5eb42c6cf2f8f84c122c7ee2c471ebd06c9916db9c425f43b0b0b451ba45316f"
+    },
+    "common_types_matches": true
+  },
+  "files": {
+    "J0100129.xsd": {
+      "bytes": 14582,
+      "sha256": "bd70b8ceece430af249fc0764748228786be713d9fece292a6d1ea2808563066",
+      "source": "xsd_all.arj",
+      "member": "J0100129.xsd",
+      "version": "29",
+      "crc32": "25C09C02",
+      "element_count": 181
+    },
+    "J0100130.xsd": {
+      "bytes": 14811,
+      "sha256": "10304447ef2fc9c3eb72c3efe8517c4e8288a72ec8e47eca25668c8ac9ca2151",
+      "source": "xsd_all.arj",
+      "member": "J0100130.xsd",
+      "version": "30",
+      "crc32": "84DD3F05",
+      "element_count": 183
+    },
+    "J0110629.xsd": {
+      "bytes": 11520,
+      "sha256": "bbd754ce933686bd5f4a57a68682a28473d94cc7a2c0c5145397c6232018052c",
+      "source": "xsd_all.arj",
+      "member": "J0110629.xsd",
+      "version": "29",
+      "crc32": "836B5B04",
+      "element_count": 137
+    },
+    "J0110630.xsd": {
+      "bytes": 11520,
+      "sha256": "e7e8c2a94c2b88c0620ec8988d73b85bfe68b88bf614f7239b9041d3cb7d8116",
+      "source": "xsd_all.arj",
+      "member": "J0110630.xsd",
+      "version": "30",
+      "crc32": "F9F7A4C2",
+      "element_count": 137
+    },
+    "J0111829.xsd": {
+      "bytes": 13594,
+      "sha256": "2cc1e4188352ca41d9fea5f3510efade7cd170b9ac10b2a26298951e68091a01",
+      "source": "xsd_all.arj",
+      "member": "J0111829.xsd",
+      "version": "29",
+      "crc32": "30EDFA4C",
+      "element_count": 162
+    },
+    "J0111830.xsd": {
+      "bytes": 13596,
+      "sha256": "e05a2edc05bccd4019b33d1979aaeaae2b24792ec88d78d1e19b18faa85fac26",
+      "source": "xsd_all.arj",
+      "member": "J0111830.xsd",
+      "version": "30",
+      "crc32": "1458D44B",
+      "element_count": 162
+    },
+    "common_types.xsd": {
+      "bytes": 126531,
+      "sha256": "f53226747bda74c793f2fd9e9b55d55e5073219f866b2cd29c10e60ba340fef1",
+      "source": "common_types.xsd"
+    }
+  },
+  "edzv_1_34_9_0": {
+    "url": "https://opz.org.ua/uploads/files/public/edzv-1.34.9.0-upd-setup.exe",
+    "purpose": "independent_byte_comparison_only",
+    "publisher_signature_verified": false,
+    "bytes": 8932792,
+    "sha256": "b4295197afb03882da859182856f82cc5da9ed6264238ff12fb4a6167789d98b"
+  },
+  "version_30_comparison": {
+    "J0100130.xsd": {
+      "bytes": 14811,
+      "sha256": "10304447ef2fc9c3eb72c3efe8517c4e8288a72ec8e47eca25668c8ac9ca2151",
+      "mirror_sha256": "10304447ef2fc9c3eb72c3efe8517c4e8288a72ec8e47eca25668c8ac9ca2151",
+      "byte_identical": true
+    },
+    "J0110330.xsd": {
+      "bytes": 6388,
+      "sha256": "ae985e1233022d99ff957544c3e95507e3d54679c0540e285d7945ccdecc4718",
+      "mirror_sha256": "ae985e1233022d99ff957544c3e95507e3d54679c0540e285d7945ccdecc4718",
+      "byte_identical": true
+    },
+    "J0110630.xsd": {
+      "bytes": 11520,
+      "sha256": "e7e8c2a94c2b88c0620ec8988d73b85bfe68b88bf614f7239b9041d3cb7d8116",
+      "mirror_sha256": "e7e8c2a94c2b88c0620ec8988d73b85bfe68b88bf614f7239b9041d3cb7d8116",
+      "byte_identical": true
+    },
+    "J0111330.xsd": {
+      "bytes": 5514,
+      "sha256": "32c19e90bf1d02e252adf90a32616cad267a8ad37165a1ad75db215c4497a479",
+      "mirror_sha256": "32c19e90bf1d02e252adf90a32616cad267a8ad37165a1ad75db215c4497a479",
+      "byte_identical": true
+    },
+    "J0111430.xsd": {
+      "bytes": 4100,
+      "sha256": "b70fcbae8b76167b016b20cbfd9a8138902db156ec7da0e642a98a97f4b687cc",
+      "mirror_sha256": "b70fcbae8b76167b016b20cbfd9a8138902db156ec7da0e642a98a97f4b687cc",
+      "byte_identical": true
+    },
+    "J0111530.xsd": {
+      "bytes": 17466,
+      "sha256": "1da01a6fb8f8825a4a49886d143cd1180843be147bec0057f1a9933dd80d7b11",
+      "mirror_sha256": "1da01a6fb8f8825a4a49886d143cd1180843be147bec0057f1a9933dd80d7b11",
+      "byte_identical": true
+    },
+    "J0111630.xsd": {
+      "bytes": 4538,
+      "sha256": "e748de1fe0f4fcb5c7a0c65c5ba86a6bd518ce2b9c982419ccc169bd49df9978",
+      "mirror_sha256": "e748de1fe0f4fcb5c7a0c65c5ba86a6bd518ce2b9c982419ccc169bd49df9978",
+      "byte_identical": true
+    },
+    "J0111730.xsd": {
+      "bytes": 9133,
+      "sha256": "1201378c1a028fe06b16efda78e4691f20170f2611ad02a59f3aa471637da4d9",
+      "mirror_sha256": "1201378c1a028fe06b16efda78e4691f20170f2611ad02a59f3aa471637da4d9",
+      "byte_identical": true
+    },
+    "J0111830.xsd": {
+      "bytes": 13596,
+      "sha256": "e05a2edc05bccd4019b33d1979aaeaae2b24792ec88d78d1e19b18faa85fac26",
+      "mirror_sha256": "e05a2edc05bccd4019b33d1979aaeaae2b24792ec88d78d1e19b18faa85fac26",
+      "byte_identical": true
+    },
+    "J0112030.xsd": {
+      "bytes": 5222,
+      "sha256": "e3b1b58a74e5cb56e87e7e33895c52f16c8ebee4c98e51fad8f46d949c55f39b",
+      "mirror_sha256": "e3b1b58a74e5cb56e87e7e33895c52f16c8ebee4c98e51fad8f46d949c55f39b",
+      "byte_identical": true
+    },
+    "J0112830.xsd": {
+      "bytes": 15284,
+      "sha256": "e9c34c5b6141ab23286adfdf2ec17c068dd7a334655c5d901513334d2548f091",
+      "mirror_sha256": "e9c34c5b6141ab23286adfdf2ec17c068dd7a334655c5d901513334d2548f091",
+      "byte_identical": true
+    },
+    "J0114430.xsd": {
+      "bytes": 4415,
+      "sha256": "7ff929820900a438c75076c1dffb663f5c7ccf395930784d66734b55c1e4fd19",
+      "mirror_sha256": "7ff929820900a438c75076c1dffb663f5c7ccf395930784d66734b55c1e4fd19",
+      "byte_identical": true
+    },
+    "J0114830.xsd": {
+      "bytes": 4213,
+      "sha256": "be46b94f9d45dd0c5b23d2a24336249bffd719ff7e9359d45f7092b2141b8068",
+      "mirror_sha256": "be46b94f9d45dd0c5b23d2a24336249bffd719ff7e9359d45f7092b2141b8068",
+      "byte_identical": true
+    },
+    "J0114930.xsd": {
+      "bytes": 7841,
+      "sha256": "f83d38468a7ec55d7fe41a45bc0b9312967869bdf1653987726ff2574dd34f09",
+      "mirror_sha256": "f83d38468a7ec55d7fe41a45bc0b9312967869bdf1653987726ff2574dd34f09",
+      "byte_identical": true
+    },
+    "J0115030.xsd": {
+      "bytes": 15460,
+      "sha256": "51d8fc9f69d07ecd1168c814a7f088ec004918dc4cc1dc25e122bce91da0aa63",
+      "mirror_sha256": "51d8fc9f69d07ecd1168c814a7f088ec004918dc4cc1dc25e122bce91da0aa63",
+      "byte_identical": true
+    },
+    "J0115930.xsd": {
+      "bytes": 18347,
+      "sha256": "94fdfc2f67f9b59d3c9e37081d022685cdf396e79681cb2c74eab5cfee4e0d15",
+      "mirror_sha256": "94fdfc2f67f9b59d3c9e37081d022685cdf396e79681cb2c74eab5cfee4e0d15",
+      "byte_identical": true
+    },
+    "J0116030.xsd": {
+      "bytes": 16753,
+      "sha256": "eff86a4e89a8957c8fea6ad4b902ef76c04155a911e46efcb97749d72db99839",
+      "mirror_sha256": "eff86a4e89a8957c8fea6ad4b902ef76c04155a911e46efcb97749d72db99839",
+      "byte_identical": true
+    },
+    "J0116530.xsd": {
+      "bytes": 5934,
+      "sha256": "1605f26880e3dbb3c2d92eedd7557ba8603f1fb5c833adbcb89020681e153149",
+      "mirror_sha256": "1605f26880e3dbb3c2d92eedd7557ba8603f1fb5c833adbcb89020681e153149",
+      "byte_identical": true
+    }
+  },
+  "registry_csv": {
+    "reestr_form_2026-10-01_deklar.csv": {
+      "bytes": 121668,
+      "sha256": "f2cbfcc1914531531e054544b8058c5b5c64a41ee5f4fd2f06b9700b95d8679a",
+      "url": "https://data.gov.ua/dataset/f0b2d3a3-d9af-4884-815e-8590becf1a65/resource/c4e5b5d4-0ebb-4faa-9147-9abd7c5c5f99/download/reestr_form_2026-10-01_deklar.csv",
+      "retrieved_on": "2026-12-14"
+    },
+    "reestr_form_deklar_strukture.csv": {
+      "bytes": 1808,
+      "sha256": "b2a075db3b91267158878f87e86bb87dcb58d5f5956f65de6d06a1d0275bf482",
+      "url": "https://data.gov.ua/dataset/f0b2d3a3-d9af-4884-815e-8590becf1a65/resource/27c50130-53b6-4ad2-82ce-c152f6864912/download/reestr_form_deklar_strukture.csv",
+      "retrieved_on": "2026-12-14"
+    }
+  }
+}

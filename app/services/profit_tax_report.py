@@ -145,7 +145,7 @@ def _differences(payload, data, charges, *, legacy, historical):
     return int(expected["increase"]), int(expected["decrease"])
 
 
-def _verify(view, *, historical=False):
+def verify_snapshot(view, *, historical=False):
     payload = view["payload"]
     _require(_hash(payload) == view["digest"], "Контрольна сума чернетки не збігається.")
     legacy = historical and payload["rules"] == _V1
@@ -210,14 +210,14 @@ def _values(payload, annexes):
 
 
 def _report(view, previous):
-    payload = _verify(view)
+    payload = verify_snapshot(view)
     _require((previous is None) == (view["revision"] == 1), "Перевірте наявність попередньої версії.")
     report = {key: payload[key] for key in ("kind", "official_generation", "rules", "company_id",
               "company_name", "period_start", "period_end", "profile_id", "indicators", "ri", "am")}
     report.update(draft_id=view["id"], revision=view["revision"], reason=view["reason"],
                   digest=view["digest"], previous=None, changes=[], compared_sections=[])
     if previous is not None:
-        old = _verify(previous, historical=True)
+        old = verify_snapshot(previous, historical=True)
         _require(previous["revision"] + 1 == view["revision"] and previous["id"] != view["id"]
                  and previous["digest"] != view["digest"]
                  and all(old[key] == payload[key] for key in ("company_id", "period_start", "period_end")),

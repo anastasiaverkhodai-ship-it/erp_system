@@ -3,6 +3,7 @@ const {chromium} = require("playwright");
 const assert = require("node:assert/strict");
 const http = require("node:http");
 const fs = require("node:fs");
+const {createHash} = require("node:crypto");
 const [socketPath, company, other, asset, group, quarterCompany] = process.argv.slice(2);
 const origin = "https://erp.invalid";
 const quarterPath = "/api/v1/companies/" + quarterCompany + "/profit-tax";
@@ -18,6 +19,7 @@ assert(Number(quarterCompany) > 0 && ![company,other].includes(quarterCompany));
     headless:true, chromiumSandbox:true, args:["--disable-background-networking"]
   });
   const errors = [], writes = [], views = [], reports = [], reconciliations = [], postings = [];
+  const packages = [];
   let dropReply = true, expectedPost;
   try {
     const context = await browser.newContext({viewport:{width:392,height:815}, serviceWorkers:"block"});
@@ -54,8 +56,15 @@ assert(Number(quarterCompany) > 0 && ![company,other].includes(quarterCompany));
         });
         r.on("error",fail); r.end(data || undefined);
       });
-      if (result.status >= 400 && !(result.status === 409 && url.pathname === path + "/depreciation" &&
-        req.postDataJSON().asset_id === 2147483647)) {
+      const xml = url.pathname.endsWith("/xml");
+      if (xml) {
+        const body = req.postDataJSON();
+        packages.push({status:result.status,headers:result.headers,reportDigest:body.report_digest,
+          confirmed:body.confirmed, prior:body.accepted_draft_id, relief:body.relief_confirmed});
+      }
+      if (result.status >= 400 && !(result.status === 409 && (
+        (url.pathname === path + "/depreciation" && req.postDataJSON().asset_id === 2147483647) ||
+        (xml && path !== quarterPath)))) {
         console.error(url.pathname, result.status);
         errors.push([url.pathname,result.status]);
       }
@@ -137,7 +146,84 @@ assert(Number(quarterCompany) > 0 && ![company,other].includes(quarterCompany));
       assert.equal(reconciliations.at(-1).can_post,false);
       assert(await el("posting").isHidden() && await el("postDraft").isHidden());
     };
+    const xmlCleared = async () => {
+      assert(await el("xmlArea").isHidden());
+      assert.equal(await el("downloadXml").getAttribute("href"),null);
+      assert.equal(await el("downloadXml").getAttribute("download"),null);
+      assert.equal(await el("xmlResult").textContent(),"");
+      assert(await el("xmlForm").evaluate(form => Array.from(form.elements).every(field =>
+        !field.name || ["number","sequence"].includes(field.name) ||
+        (field.type === "checkbox" ? !field.checked : !field.value))));
+      assert.equal(await el("xmlPrior").locator("option").count(),0);
+    };
+    const xmlExport = async (annual,prior) => {
+      const latest = reports.at(-1);
+      await click("#xmlArea summary");
+      const field = name => el("xmlForm").locator('[name="' + name + '"]');
+      await el("xmlStatus").selectOption(prior ? "correction" : "regular");
+      for (const [key,item] of Object.entries({
+        edrpou:annual ? "87654321" : "12345678", kved:"62.01", address:"Тестова адреса 123",
+        zip_code:"01001", authority_code:"2650", authority_name:"Тестовий орган ДПС",
+        director:"Тестовий Керівник", director_tax_id:"1111111111",
+        accountant:"Тестова Бухгалтерка", accountant_tax_id:"2222222222",
+        filled_on:annual ? "2027-01-15" : prior ? "2026-10-12" : "2026-04-15",
+        financials_reference:"Синтетичний комплект №1"
+      })) await field(key).fill(item);
+      await field("financials").selectOption(annual ? "full" : "interim");
+      if (prior) {
+        await el("xmlPrior").selectOption(String(prior.draft_id));
+        await el("xmlSequence").fill("1");
+        await el("xmlReceipt").fill("Тестова квитанція 2 від 15.04.2026");
+        assert(await el("xmlRelief").isVisible() && !(await el("xmlRelief").isChecked()));
+      } else {
+        assert(await el("xmlPrior").isHidden() && await el("xmlRelief").isHidden());
+        assert.equal(await el("xmlSequence").inputValue(),"0");
+      }
+      const before = packages.length;
+      assert(!(await el("xmlConfirmed").isChecked()));
+      await click("#buildXml");
+      assert.equal(packages.length,before);
+      await el("xmlConfirmed").check();
+      await click("#buildXml");
+      assert.equal(packages.length,before+1);
+      const response = packages.at(-1);
+      assert.equal(response.reportDigest,latest.report_digest);
+      assert.equal(response.prior,prior?.draft_id ?? null);
+      assert(response.confirmed && !response.relief);
+      if (annual) {
+        assert.equal(response.status,409);
+        assert(await page.locator("#notice.error").isVisible());
+        await xmlCleared();
+        return;
+      }
+      const version = prior ? "30" : "29";
+      const name = "profit-tax-2026-03-" + latest.draft_id + ".zip";
+      assert.equal(response.status,200);
+      assert.equal(response.headers["x-erp-xml-validation"],"PASS");
+      assert.equal(response.headers["x-erp-filing-status"],"BLOCKED");
+      assert.equal(response.headers["x-erp-schema-version"],version);
+      assert(response.headers["content-disposition"].includes(name));
+      assert(await el("downloadXml").isVisible(),await el("notice").textContent());
+      const request = page.waitForEvent("download");
+      await el("downloadXml").click();
+      const download = await request;
+      assert.equal(download.suggestedFilename(),name);
+      const parts = [];
+      for await (const chunk of await download.createReadStream()) parts.push(chunk);
+      await download.delete();
+      const bytes = Buffer.concat(parts);
+      assert.equal(bytes.readUInt32LE(0),0x04034b50);
+      assert.equal(createHash("sha256").update(bytes).digest("hex"),response.headers["x-erp-package-sha256"]);
+      const suffix = version + (prior ? "301" : "100") + "000000120320262650.xml";
+      assert(bytes.includes("26500012345678J01001" + suffix));
+      if (prior) assert(bytes.includes("26500012345678J01118" + suffix));
+      // Editing even a single operator detail revokes the previously generated archive.
+      await field("address").fill("Інша тестова адреса 1");
+      assert.equal(await el("downloadXml").getAttribute("href"),null);
+      assert(!(await el("xmlConfirmed").isChecked()));
+    };
     const clean = async () => {
+      await xmlCleared();
       for (const id of ["profileSource","priorIncome","assetSource","waiverSource","reason","profileReason","postingSource"])
         assert.equal(await el(id).inputValue(),"");
       for (const id of ["totals","lines","indicators","differences","assetResult","priorDraft","reconciliation",
@@ -285,6 +371,7 @@ assert(Number(quarterCompany) > 0 && ![company,other].includes(quarterCompany));
     await reconcile();
     assert.match(await el("reconciliation").textContent(),/Податок від початку року 47\s400.*Сплату/);
     assert.equal(await el("waiverSource").inputValue(),"Тестове рішення 2026");
+    await xmlExport(true);
     await click("#edit");
     assert(await el("profileReason").isVisible() && await el("preview").isHidden());
     assert.equal(await el("downloadReport").getAttribute("href"),null);
@@ -314,6 +401,9 @@ assert(Number(quarterCompany) > 0 && ![company,other].includes(quarterCompany));
       await click("#saveDraft","Збережено чернетку");
       const current = writes.at(-1).output;
       assert(await el("postDraft").isHidden());
+      await xmlCleared();
+      await click("#report");
+      await xmlExport(false,previous);
       await click("#reconcile");
       const before = reconciliations.at(-1);
       assert.equal(before.can_post,true, before.posting_note);
@@ -368,8 +458,12 @@ assert(Number(quarterCompany) > 0 && ![company,other].includes(quarterCompany));
     };
     const posted = await post("18000");
     await difference("loss","1000","Збитки 2025");
+    await xmlCleared();
     await post("17820",posted);
     assert.equal(postings.length,2);
+    assert.equal(packages.length,3);
+    await selectCompany(other);
+    await clean();
     await click("#logout");
     await clean();
     assert.deepEqual(errors,[]);

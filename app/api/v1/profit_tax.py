@@ -1,4 +1,5 @@
 """Company-scoped profit tax estimates. This router has no submission endpoint."""
+from hashlib import sha256
 import json
 from pathlib import Path
 import secrets
@@ -6,7 +7,8 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Path as Param, Request
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, Response
+from starlette.concurrency import run_in_threadpool
 from fastapi.routing import APIRoute
 from sqlalchemy import select
 from sqlalchemy.exc import DBAPIError
@@ -19,7 +21,9 @@ from app.models.profit_tax import ProfitTaxDraft
 from app.models.user import User
 from app.models.user_company import user_companies
 from app.schemas.profit_tax import AssetReview, Calculate, PostAccrual, ProfileCreate, SaveDraft
+from app.schemas.profit_tax_xml import XmlExport
 from app.services import profit_tax_service as tax
+from app.services.profit_tax_xml import build_package
 from app.services.profit_tax_posting import post_accrual, posting_state
 from app.services.profit_tax_rules import ProfitTaxRuleError, period_for
 
@@ -210,3 +214,27 @@ async def accrue(company_id: CompanyId, draft_id: CompanyId, db: Session, actor:
         raise HTTPException(403, "Потрібне право сторнувати попереднє нарахування.") from None
     await db.commit()
     return result
+
+
+@router.post(prefix + "/drafts/{draft_id}/xml", dependencies=[Depends(require_company_permission("journal_entries.approve"))])
+async def export_xml(company_id: CompanyId, draft_id: CompanyId, db: Session, actor: Reader, data: XmlExport):
+    draft = await _load(db, company_id, draft_id)
+    current = await tax.verified_report(db, draft)
+    company = await tax.active_company(db, company_id)
+    accepted = None
+    if data.accepted_draft_id:
+        prior = await db.scalar(select(ProfitTaxDraft).where(
+            ProfitTaxDraft.company_id == company_id, ProfitTaxDraft.id == data.accepted_draft_id,
+            ProfitTaxDraft.period_end == draft.period_end, ProfitTaxDraft.revision < draft.revision))
+        if not prior:
+            raise ProfitTaxRuleError("Перевірте базу виправлення за обраний період.")
+        accepted = tax.draft_view(prior)
+    package, version = await run_in_threadpool(
+        build_package, current, data, edrpou=company.edrpou, accepted=accepted,
+        frequency=draft.payload["profile"]["frequency"], waiver=draft.payload["input"].get("waiver_source"))
+    filename = f"profit-tax-{draft.period_end:%Y-%m}-{draft_id}.zip"
+    return Response(content=package, media_type="application/zip", headers={
+        "Content-Disposition": f'attachment; filename="{filename}"',
+        "X-ERP-XML-Validation": "PASS", "X-ERP-Package-SHA256": sha256(package).hexdigest(),
+        "X-ERP-Schema-Version": version,
+    })
