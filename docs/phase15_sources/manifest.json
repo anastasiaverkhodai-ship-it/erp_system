@@ -1,0 +1,130 @@
+{
+  "as_of": "2026-12-14",
+  "authority": "Апарат Верховної Ради України",
+  "scope": "Внутрішня аналітика за загальним планом рахунків, гривні",
+  "retained": {
+    "acts.tsv": {
+      "url": "https://data.rada.gov.ua/ogd/zak/laws/data/csv/doc.zip",
+      "source_bytes": 13545456,
+      "source_sha256": "640c45a575a968670c5e5ebae49359804e651bb047c3149127def4794c59a2fe",
+      "retrieved_utc": "2026-12-14T17:41:05+00:00",
+      "member": "doc.txt",
+      "catalog": "https://data.rada.gov.ua/open/data/doc",
+      "transformation": "Повні рядки шести актів за точним nreg у порядку acts. Windows-1251 → UTF-8, LF, додано заголовок. Восьму колонку лишено без інтерпретації.",
+      "bytes": 1534,
+      "sha256": "d82db5f1087b7e5508c9652e2c41452d4c2b62d091c08e821e0e8b238a53a4c9"
+    },
+    "editions.tsv": {
+      "url": "https://data.rada.gov.ua/ogd/zak/laws/data/csv/doc-update.zip",
+      "source_bytes": 2587933,
+      "source_sha256": "1754477146de514f6c70007d9223fcf8efa91f4dbd4ac49dbd02d18639b73c7c",
+      "retrieved_utc": "2026-12-14T17:41:06+00:00",
+      "member": "doc-update.txt",
+      "catalog": "https://data.rada.gov.ua/open/data/doc-update",
+      "transformation": "Усі редакції шести актів за точним nreg у порядку acts і за зростанням ed. Windows-1251 → UTF-8, LF. Дата modified не є датою редакції.",
+      "bytes": 4241,
+      "sha256": "f96512699561d6495793aee7f7d3e87b6a79a521089d360c22642a5179781048"
+    },
+    "states.tsv": {
+      "url": "https://data.rada.gov.ua/ogd/zak/laws/data/csv/stan.txt",
+      "source_bytes": 224,
+      "source_sha256": "4b683a8c90777e2ea5d9c9063abab61a05e445a9a8467d2e75e92f6e34b5ebd8",
+      "retrieved_utc": "2026-12-14T17:41:51+00:00",
+      "catalog": "https://data.rada.gov.ua/open/data/stan",
+      "transformation": "Усі коди. Windows-1251 → UTF-8, LF, додано заголовок.",
+      "bytes": 411,
+      "sha256": "2336c196a051b48ed6f64dc84506af65c8c3058a7faf8d4e595628b5c53065eb"
+    },
+    "d39062.htm": {
+      "url": "https://data.rada.gov.ua/ogd/zak/perv/text/d39062.htm",
+      "source_bytes": 167674,
+      "source_sha256": "b553584f38d87f30a8304387483a475afc1c8c21a54e7c305cebe8050e4159f2",
+      "retrieved_utc": "2026-12-14T17:42:16+00:00",
+      "catalog": "https://data.rada.gov.ua/open/data/laws-texts",
+      "transformation": "Без змін. Повний текст UTF-8.",
+      "bytes": 167674,
+      "sha256": "b553584f38d87f30a8304387483a475afc1c8c21a54e7c305cebe8050e4159f2"
+    }
+  },
+  "acts": [
+    {
+      "nreg": "996-14",
+      "label": "Закон № 996-XIV",
+      "scope": "Статті 1, 4, 8 ч. 5, 9 ч. 1, 3 і 5",
+      "stan": 5,
+      "ed": "20260401",
+      "future": [],
+      "edition_url": "https://zakon.rada.gov.ua/laws/show/996-14/ed20260401#Text",
+      "retained_full_text": "d39062.htm"
+    },
+    {
+      "nreg": "z0336-13",
+      "label": "НП(С)БО 1",
+      "scope": "Розділи I та II, додаток 1, форма № 2",
+      "stan": 5,
+      "ed": "20251223",
+      "future": [
+        "20270101"
+      ],
+      "edition_url": "https://zakon.rada.gov.ua/laws/show/z0336-13/ed20251223#Text",
+      "retained_full_text": null
+    },
+    {
+      "nreg": "z0860-99",
+      "label": "НП(С)БО 15",
+      "scope": "Пункти 5–8",
+      "stan": 0,
+      "ed": "20201103",
+      "future": [],
+      "edition_url": "https://zakon.rada.gov.ua/laws/show/z0860-99/ed20201103#Text",
+      "retained_full_text": null
+    },
+    {
+      "nreg": "z0027-00",
+      "label": "НП(С)БО 16",
+      "scope": "Пункти 7, 11, 16–20",
+      "stan": 0,
+      "ed": "20201103",
+      "future": [],
+      "edition_url": "https://zakon.rada.gov.ua/laws/show/z0027-00/ed20201103#Text",
+      "retained_full_text": null
+    },
+    {
+      "nreg": "z0892-99",
+      "label": "План рахунків № 291",
+      "scope": "Класи 7, 8, 9",
+      "stan": 0,
+      "ed": "20220729",
+      "future": [],
+      "edition_url": "https://zakon.rada.gov.ua/laws/show/z0892-99/ed20220729#Text",
+      "retained_full_text": null
+    },
+    {
+      "nreg": "z0893-99",
+      "label": "Інструкція № 291",
+      "scope": "Рахунки 70, 71, 79, 90–94, 98",
+      "stan": 0,
+      "ed": "20261120",
+      "future": [],
+      "edition_url": "https://zakon.rada.gov.ua/laws/show/z0893-99/ed20261120#Text",
+      "retained_full_text": null
+    }
+  ],
+  "official_index": "https://www.mof.gov.ua/uk/nacionalni-polozhennja1",
+  "cross_check_only": [
+    {
+      "url": "https://decentralization.gov.ua/news/18085",
+      "retrieved_utc": "2026-12-14T17:41:53+00:00",
+      "source_sha256": "cc76cea5479618069a805e71c07bd014f8786b6fc436adabea424eae983e3794",
+      "scope": "Ілюстрація застосування п. 16 НП(С)БО 16 комунальним підприємством. Вебсторінка не є актом і не зберігається."
+    }
+  ],
+  "justice_extract": {
+    "path": "justice.json",
+    "bytes": 18606,
+    "sha256": "bc82ae290ca5adb8e72597844d7d94ea8f1d132549f0a080ee2f6d8966062a09",
+    "authority": "Міністерство юстиції України",
+    "records": 11,
+    "excerpts": 26
+  }
+}

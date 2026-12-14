@@ -200,6 +200,7 @@ async def test_concurrent_create_post_and_reverse_are_exactly_once(opening_engin
 
 
 async def test_migration_roundtrip_and_legacy_backfill(opening_engine):
+    import re
     from importlib.util import module_from_spec, spec_from_file_location
     from pathlib import Path
     def import_module(name):
@@ -221,6 +222,9 @@ async def test_migration_roundtrip_and_legacy_backfill(opening_engine):
     tax_remittance = import_module("alembic.versions.13d4a7b8c020_payroll_tax_remittance")
     async with opening_engine.begin() as conn:
         def migrate(sync):
+            schema = sync.scalar(text("SELECT current_schema()"))
+            assert re.fullmatch(r"test_opening_[a-f0-9]{32}", schema)
+            assert sync.scalar(text("SELECT current_schemas(false)")) == [schema]
             with Operations.context(MigrationContext.configure(sync)):
                 # The later funding FK depends on the journal candidate key.
                 # The isolated fixture may not register the c043 model.
@@ -273,18 +277,29 @@ async def test_migration_roundtrip_and_legacy_backfill(opening_engine):
                     'ALTER TABLE payroll_recipient_remittances '
                     'DROP CONSTRAINT fk_prr_journal'
                 ))
-                # Later sick ledgers are empty in this historical migration fixture.
-                sick_fks = []
+                # These empty child tables were introduced after the historical
+                # candidate key. Preserve and validate their actual definitions.
+                later_fks = []
+                journal_fk = text("""
+                    SELECT pg_get_constraintdef(oid), convalidated FROM pg_constraint
+                    WHERE conrelid=to_regclass(:table) AND conname=:name AND contype='f'
+                      AND connamespace=current_schema()::regnamespace
+                      AND confrelid='journal_entries'::regclass
+                """)
                 for table, constraint in (
                     ('payroll_sick_payroll_revisions', 'fk_sick_payroll_revision_journal'),
                     ('payroll_sick_returns', 'fk_sick_return_journal'),
+                    ('payroll_psp_recovery_reviews', 'fk_psprv_journal'),
+                    ('payroll_psp_recovery_events', 'fk_psprev_journal'),
+                    ('payroll_paid_income', 'fk_paid_income_journal'),
+                    ('payroll_bank_batch_allocations', 'payroll_bank_batch_allocations_company_id_journal_entry_id_fkey'),
+                    ('profit_tax_postings', 'profit_tax_postings_company_id_journal_id_fkey'),
+                    ('profit_tax_postings', 'profit_tax_postings_company_id_reversal_id_fkey'),
                 ):
                     assert sync.execute(text(f'SELECT count(*) FROM {table}')).scalar_one() == 0
-                    definition = sync.execute(text(
-                        "SELECT pg_get_constraintdef(oid) FROM pg_constraint "
-                        "WHERE conrelid=to_regclass(:table) AND conname=:name"
-                    ), dict(table=table, name=constraint)).scalar_one()
-                    sick_fks.append((table, constraint, definition))
+                    definition, valid = sync.execute(journal_fk, dict(table=table, name=constraint)).one()
+                    assert valid and definition.startswith('FOREIGN KEY')
+                    later_fks.append((table, constraint, definition))
                     sync.execute(text(f'ALTER TABLE {table} DROP CONSTRAINT {constraint}'))
                 hardening.downgrade()
                 foundation.downgrade()
@@ -294,12 +309,9 @@ async def test_migration_roundtrip_and_legacy_backfill(opening_engine):
                 sync.execute(text("INSERT INTO opening_balances (id,company_id,opening_date,journal_entry_id,created_by,created_at) VALUES (99,1,'2026-08-01',99,1,now())"))
                 sync.execute(text("UPDATE journal_entries SET opening_balance_id=99 WHERE id=99"))
                 hardening.upgrade()
-                for table, constraint, definition in sick_fks:
+                for table, constraint, definition in later_fks:
                     sync.execute(text(f'ALTER TABLE {table} ADD CONSTRAINT {constraint} {definition}'))
-                    assert sync.execute(text(
-                        "SELECT convalidated FROM pg_constraint "
-                        "WHERE conrelid=to_regclass(:table) AND conname=:name"
-                    ), dict(table=table, name=constraint)).scalar_one() is True
+                    assert sync.execute(journal_fk, dict(table=table, name=constraint)).one() == (definition, True)
                 sync.execute(text(
                     'ALTER TABLE payroll_recipient_remittances '
                     'ADD CONSTRAINT fk_prr_journal ' + fk_prr_definition

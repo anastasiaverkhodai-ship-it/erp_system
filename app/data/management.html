@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP · Управлінський облік</title>
+<style nonce="__NONCE__">
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color:#152f33;background:#f3f7f6;font:16px/1.45 system-ui,sans-serif;--line:#d5e2df;--teal:#086956;--muted:#47635f}
+body{margin:0;overflow-wrap:anywhere}header{background:#123d3a;color:white}
+.bar,main{max-width:1130px;margin:auto;padding:17px 26px}
+.bar,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar,.between{justify-content:space-between}.row{align-items:flex-end}
+.brand{font-size:18px;font-weight:650;letter-spacing:-.4px}
+.mark{background:#96e6c6;color:#123d3a;border-radius:8px;padding:4px 9px;margin-right:8px;font-size:16px}
+main{padding-top:27px;padding-bottom:72px}h1,h2,h3{letter-spacing:-.035em;line-height:1.2;margin:0 0 12px}
+h1{font-size:clamp(25px,4vw,34px)}h2{font-size:22px}h3{font-size:18px}
+p,small{color:var(--muted);margin:7px 0 16px;font-size:15px}
+small{display:block;font-size:14px;margin:6px 0}.hint{margin-bottom:0}
+button,input,select{font:inherit;border:1px solid #aebfbc;color:inherit;padding:10px 12px;border-radius:8px;
+background:white;max-width:100%;min-width:0}
+input,select{display:block;width:100%;min-height:45px;margin-top:6px;font-size:16px;font-weight:400}
+label{display:block;font-weight:600;font-size:14px;min-width:0}.check{display:flex;align-items:center;gap:10px;min-height:45px}
+input[type=checkbox]{accent-color:var(--teal);margin:0;height:19px;min-height:19px;width:19px;flex:none}
+:focus-visible{outline:3px solid #d38b27;outline-offset:3px}
+button,summary{font-weight:620;cursor:pointer;color:var(--teal)}
+button:hover{background:#e8f4ef}button.primary{background:var(--teal);border-color:var(--teal);color:white}
+button.primary:hover{background:#034d41}button:disabled,select:disabled,input:disabled{opacity:.7;cursor:default}
+#logout{margin-left:auto;background:transparent;border-color:#94b6ae;color:white;padding:7px 15px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:18px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.wide{grid-column:1/-1}.grow{flex:1;min-width:min(210px,100%)}.action{margin-top:16px}
+#login{max-width:455px;margin:7vh auto 0;padding:32px;box-shadow:0 12px 40px #163c3410}
+#login h1{font-size:28px}#login label{margin:18px 0}#login button{width:100%;margin-top:4px}
+#notice:not(:empty){max-height:24vh;overflow:auto;background:#ecf6f1;
+border:1px solid #99caba;padding:10px 16px;color:#0d5342;border-radius:10px;margin-bottom:16px}
+#notice.error:not(:empty){position:sticky;top:8px;z-index:3;background:#fff0eb;color:#892f13;border-color:#eabab0}
+summary{padding:3px 0}details[open]>summary{margin-bottom:13px}
+#centerPanel>summary{font-size:18px}#centerCount{font-weight:400;font-size:15px;color:var(--muted)}
+#centerForm,#rules,#saveForm{border-top:1px solid var(--line);margin-top:18px;padding-top:18px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0;min-width:0}
+legend{font-weight:650;color:#234843}.removeRule{font-size:14px}
+.shares{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 16px}
+.share{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.weight{max-width:102px;margin:6px 0}.tag{background:#e5f4ed;color:#14604b;border-radius:16px;padding:5px 12px;font-size:14px;font-weight:600}
+.tag.pending{background:#fff2dc;color:#874800}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}
+.metric{border:1px solid var(--line);border-radius:12px;padding:16px;color:var(--muted);font-size:14px}
+.metric strong{display:block;font-size:clamp(19px,2.4vw,25px);font-weight:680;letter-spacing:-.035em;color:#173c36;margin:8px 0 4px;line-height:1.2}
+.metric:last-child{background:#123d3a;color:#c5e7db;border-color:#123d3a}.metric:last-child strong{color:white}
+.metric .negative,.negative{color:#963d27}.metric:last-child .negative{color:#ffd2c3}
+#results,#salesPanel,table{font-variant-numeric:tabular-nums}
+ul{padding:14px 18px 14px 36px;background:#fff6e6;color:#783c14;border-radius:9px;font-size:15px}
+ul:empty{display:none}li+li{margin-top:4px}.scroll{max-width:100%;overflow-x:auto;margin-top:9px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:10px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted)}td.num,th.num{text-align:right;white-space:nowrap}th.num{white-space:normal}
+.emphasis{font-weight:650;background:#edf6f2}
+#results details,#salesPanel{margin-top:22px}.breakdown td:first-child{min-width:150px}
+#entries td:first-child{min-width:116px}#entries td:last-child{min-width:180px}
+#entries td:nth-child(2){min-width:130px}#entries td small{margin:3px 0}
+#reportState{margin:0}#sales{margin-top:18px}#salesPanel h3{margin-top:22px}
+@media(max-width:780px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.bar,main{padding:16px}.card,#login{padding:17px}.grid,.shares{grid-template-columns:minmax(0,1fr);gap:13px}
+#login{margin-top:28px}.row{gap:10px}.grow{flex-basis:100%}.brand{font-size:16px}fieldset{padding:12px}
+#calculate,#saveReport,#sales{width:100%}.metric{padding:11px}.metrics{gap:8px}
+td,th{padding:8px 5px}.metric strong{font-size:18px}#entries{font-size:14px}}
+</style></head>
+<body>
+<header><div class="bar"><span class="brand"><span class="mark">ERP</span> Управлінський облік</span>
+<button id="logout" type="button" hidden>Вийти</button></div></header>
+<main>
+<div role="status" id="notice" aria-live="polite"></div>
+<form id="login" class="card" method="post">
+<h1>Вхід до ERP</h1>
+<p>Увійдіть для перегляду доходів і витрат за центрами відповідальності.</p>
+<label>Робоча пошта<input name="email" type="email" autocomplete="username" required></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary">Увійти</button>
+</form>
+<div id="workspace" hidden>
+<h1>Прибутки та збитки</h1>
+<p>За проведеними записами Головної книги. Розподіл змінює лише внутрішній звіт.</p>
+<div class="row"><label class="grow">Підприємство<select id="company" autocomplete="off"></select></label>
+<button id="refresh" type="button" disabled>Оновити дані</button></div>
+<div id="companyArea" hidden>
+<details class="card" id="centerPanel">
+<summary>Центри відповідальності <span id="centerCount"></span></summary>
+<div class="scroll"><table><thead><tr><th>Код</th><th>Назва</th><th>Вид</th><th id="deptHeading">Підрозділ</th><th>Стан</th></tr></thead>
+<tbody id="centerList"></tbody></table></div>
+<form id="centerForm" method="post" autocomplete="off" hidden>
+<div class="grid">
+<label class="wide">Створення або зміна<select id="centerEdit"></select></label>
+<label>Код центру<input id="centerCode" maxlength="32" required placeholder="Наприклад, ЦП-01"></label>
+<label>Назва<input id="centerName" maxlength="160" required placeholder="Назва центру"></label>
+<label>Вид центру<select id="centerKind"><option value="profit">Центр прибутку</option><option value="cost">Центр витрат</option></select></label>
+<label>Підрозділ<select id="centerDepartment"></select></label>
+<label class="check"><input type="checkbox" id="centerActive" checked>Чинний центр</label>
+<label hidden>Причина зміни<input id="centerReason" minlength="3" maxlength="240" disabled></label>
+</div>
+<button id="saveCenter" class="primary action">Зберегти центр</button>
+</form>
+</details>
+<div id="historyArea" class="card" hidden>
+<div class="row">
+<label class="grow">Збережені звіти<select id="history"></select></label>
+<button type="button" id="openReport">Відкрити версію</button>
+<button type="button" id="reuseReport">Застосувати правила</button>
+</div><small class="hint">Відкривайте збережені суми або перераховуйте їх на поточних даних за правилами обраної версії.</small>
+</div>
+<form id="calculation" class="card" method="post" autocomplete="off">
+<h2>Звітний період</h2>
+<div class="row">
+<label class="grow">З<input id="start" type="date" required></label>
+<label class="grow">По<input id="end" type="date" required></label>
+<label class="check"><input type="checkbox" id="includeDepartments">За підрозділами</label>
+</div>
+<section id="rules" hidden>
+<div class="row between"><h3>Розподіл за центрами</h3><button type="button" id="addRule">Додати правило</button></div>
+<p id="ruleHint"></p>
+<div id="ruleList"></div>
+</section>
+<div class="row action"><button class="primary" id="calculate">Розрахувати звіт</button>
+<button type="button" id="clearRules" hidden>Очистити правила</button></div>
+</form>
+<section id="results" class="card" hidden>
+<div class="row between"><h2 id="reportState"></h2><span class="tag" id="readiness"></span></div>
+<p id="reportMeta"></p>
+<ul id="warnings"></ul>
+<div class="metrics" id="metrics"></div>
+<h3>Результат за період, грн</h3>
+<div class="scroll"><table><thead><tr><th>Стаття</th><th class="num">Сума, грн</th><th class="num">До виручки</th></tr></thead><tbody id="totals"></tbody></table></div>
+<small>Податок на прибуток враховано лише за проведеними сумами рахунку 98.</small>
+<small>Тире означає, що показник не визначено. Для маржинального доходу вкажіть характер усіх операційних витрат. Відсотки доступні за додатної виручки.</small>
+<details id="centerDetails" open><summary>За центрами, грн</summary><div class="scroll"><table class="breakdown">
+<thead><tr><th>Центр</th><th class="num">Виручка</th><th class="num">Змінні витрати</th><th class="num">Постійні витрати</th><th class="num">Непрямі витрати</th><th class="num">Маржинальний дохід</th><th class="num">Чистий результат</th></tr></thead>
+<tbody id="centerRows"></tbody></table></div></details>
+<details id="departmentDetails" hidden open><summary>За підрозділами, грн</summary><div class="scroll"><table class="breakdown">
+<thead><tr><th>Підрозділ</th><th class="num">Виручка</th><th class="num">Змінні витрати</th><th class="num">Постійні витрати</th><th class="num">Непрямі витрати</th><th class="num">Маржинальний дохід</th><th class="num">Чистий результат</th></tr></thead>
+<tbody id="departmentRows"></tbody></table></div></details>
+<details id="entryDetails"><summary>Проводки та розподіл, грн</summary><div class="scroll"><table>
+<thead><tr><th>Дата й запис</th><th>Рахунок і джерело</th><th class="num">Сума</th><th>Розподіл за центрами</th></tr></thead>
+<tbody id="entries"></tbody></table></div></details>
+<button type="button" id="sales" hidden>Показати продажі за товарами й покупцями</button>
+<section id="salesPanel" hidden><ul id="salesWarnings"></ul>
+<h3>Товари, грн</h3><div class="scroll"><table class="breakdown"><thead><tr><th>Товар</th><th class="num">Виручка</th><th class="num">Собівартість</th><th class="num">Валовий прибуток</th><th class="num">Валова маржа</th></tr></thead><tbody id="products"></tbody></table></div>
+<h3>Покупці, грн</h3><div class="scroll"><table class="breakdown"><thead><tr><th>Покупець</th><th class="num">Виручка</th><th class="num">Собівартість</th><th class="num">Валовий прибуток</th><th class="num">Валова маржа</th></tr></thead><tbody id="customers"></tbody></table></div>
+</section>
+<form id="saveForm" method="post" autocomplete="off" hidden>
+<p id="saveNote"></p>
+<label hidden>Причина зміни<input id="reportReason" minlength="3" maxlength="240" disabled></label>
+<button class="primary" id="saveReport">Зберегти звіт</button>
+</form>
+</section>
+</div></div></main>
+<template id="ruleTemplate">
+<fieldset class="rule">
+<legend>Правило</legend>
+<div class="grid">
+<label>Застосувати до<select class="scope"><option value="account">Рахунку</option><option value="line">Окремого рядка</option></select></label>
+<label>Джерело<select class="source" required></select></label>
+<label>Спосіб розподілу<select class="method">
+<option value="direct">Пряме віднесення</option>
+<option value="weights">За вагами</option>
+<option value="revenue">За виручкою</option>
+<option value="direct_cost">За прямими витратами</option>
+</select></label>
+<label>Характер витрат<select class="behavior" required>
+<option value="">Оберіть характер витрат</option><option value="fixed">Постійні</option><option value="variable">Змінні</option>
+</select></label>
+<label class="wide">Центр<select class="target" required></select></label>
+<div class="shares wide" hidden></div>
+</div>
+<div class="row between action"><small class="basis"></small><button type="button" class="removeRule">Прибрати правило</button></div>
+</fieldset>
+</template>
+<script nonce="__NONCE__">__SCRIPT__</script>
+</body></html>

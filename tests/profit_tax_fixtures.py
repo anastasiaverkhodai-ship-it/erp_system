@@ -45,7 +45,7 @@ async def _profit_runtime():
             assert await conn.scalar(text("select current_database()")) == runtime.database
             assert await conn.scalar(text("show data_directory")) == str(directory / "pg")
             assert not await conn.scalar(text("show listen_addresses"))
-            assert await conn.scalar(text("select version_num from alembic_version")) == "p14book261214"
+            assert await conn.scalar(text("select version_num from alembic_version")) == "p15mgmt261214"
             for table in sorted(set(_CREATE + _READ)):
                 operations = ["SELECT"]
                 if table in _CREATE:
