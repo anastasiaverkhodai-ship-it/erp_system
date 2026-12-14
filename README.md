@@ -1,5 +1,7 @@
 # ERP System
 
+[Звітність та аналітика · Блок 19](docs/phase19_progress.md) · [Інструкція для бухгалтера](docs/phase19_guide.md)
+
 [Мультивалютність · Блок 18](docs/phase18_progress.md)
 
 [Казначейство · Блок 17](docs/phase17_progress.md)

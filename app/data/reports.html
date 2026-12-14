@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP · Звітність та аналітика</title>
+<style nonce="__NONCE__">
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color:#172e31;background:#f3f6f5;font:16px/1.45 system-ui,sans-serif;--line:#d7e3df;--teal:#086956;
+--muted:#526967;--dark:#113d39;--pale:#edf5f2;--warning:#933e26;--ink:#172e31}
+body{margin:0;overflow-wrap:anywhere}header{background:var(--dark);color:white}
+.bar,main{max-width:1490px;margin:auto;padding:16px 3vw}
+.bar,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar,.between{justify-content:space-between}.end{align-items:flex-end}
+.brand{font-size:18px;font-weight:650;letter-spacing:-.4px}
+.mark{background:#96e6c6;color:var(--dark);border-radius:8px;padding:4px 9px;margin-right:8px;font-size:16px}
+main{padding-top:22px;padding-bottom:72px}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.2;margin:0 0 10px}
+h1{font-size:clamp(24px,2.4vw,31px)}h2{font-size:19px}h3{font-size:17px}
+p,small{color:var(--muted);margin:7px 0 16px;font-size:15px}
+small{display:block;font-size:14px;margin:6px 0}
+button,input,select{font:inherit;border:1px solid #aebfbc;color:inherit;padding:9px 12px;border-radius:8px;
+background:white;max-width:100%;min-width:0}
+input,select{display:block;width:100%;min-height:44px;margin-top:6px;font-size:16px;font-weight:400}
+label{display:block;font-weight:600;font-size:14px;min-width:0}
+button{font-weight:620;cursor:pointer;color:var(--teal);font-size:15px;min-height:41px}
+button:hover{background:#e8f4ef}button.primary{background:var(--teal);border-color:var(--teal);color:white;min-height:44px}
+button.primary:hover{background:#034d41}
+button:disabled,select:disabled,input:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #2883bf;outline-offset:3px}
+#logout{margin-left:auto;background:transparent;border-color:#94b6ae;color:white;padding:6px 14px;min-height:36px}
+#logout:hover{background:#21554f}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.grow{flex:1;min-width:min(210px,100%)}
+#login{max-width:455px;margin:7vh auto 0;padding:32px;box-shadow:0 12px 40px #163c3410}
+#login h1{font-size:28px}#login label{margin:18px 0}#login button{width:100%;margin-top:4px}
+#notice:not(:empty){position:sticky;top:8px;max-height:24vh;overflow:auto;background:#ecf6f1;z-index:5;
+border:1px solid #99caba;padding:10px 16px;color:#0d5342;border-radius:10px;margin-bottom:16px}
+#notice.error:not(:empty),#warnings:not(:empty){color:#803512;background:#fff4e3;border:1px solid #f3d9b2}
+#workspace[inert]{cursor:wait}
+#selectors{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+#selectors label{max-width:465px}
+#shortReport{display:none}
+#layout{display:grid;grid-template-columns:242px minmax(0,1fr);align-items:start;gap:22px;margin-top:23px}
+#categories{display:flex;flex-direction:column;gap:3px;position:sticky;top:20px;min-width:0}
+#categories strong{font-size:13px;font-weight:650;color:var(--muted);margin:13px 10px 5px}
+#categories strong:first-child{margin-top:2px}
+#categories button{display:flex;gap:10px;align-items:center;text-align:left;border:0;
+background:transparent;color:#324d4a;font-weight:540;border-radius:9px;padding:10px}
+#categories button:hover{background:#e5efeb}
+#categories button[aria-pressed=true]{background:#d1ede3;color:#0c584a;font-weight:680}
+#categories svg{width:20px;height:20px;flex:none}
+#filters{margin-bottom:18px}.hint{margin:10px 0 0}
+#filters input[type=date]{min-width:min(158px,100%)}
+#optional{flex:1;min-width:min(215px,100%)}#optional:empty{display:none}
+#optional:has(> label + label){flex-basis:100%}#optional label{flex:1;min-width:min(215px,100%)}
+#presets{min-width:min(175px,100%)}
+#clearFilters{background:transparent;border-color:transparent;padding-inline:5px}
+#clearFilters:hover{text-decoration:underline}
+#selection{margin-top:16px}
+#result{border-top:4px solid var(--teal);padding:24px;min-width:0}
+#result[inert]{opacity:.56}
+#summary{padding-bottom:2px}
+#reportHeader .grow{min-width:min(275px,100%)}
+#periodLabel{font-size:15px;font-weight:560}
+#applied{margin:6px 0 0;color:var(--muted);font-size:14px}
+#exports{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#exports button{font-size:14px;padding:7px 11px;min-height:38px}
+#exports svg{width:18px;height:18px}
+#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:10px;margin-top:19px}
+#metrics:empty{display:none}
+.metric{padding:16px 14px;background:#f2f7f5;border-radius:12px;min-width:0;
+display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.metric span{font-size:14px;color:#385550;font-weight:530;line-height:1.3}
+.metric strong{font-size:clamp(18px,1.7vw,26px);font-variant-numeric:tabular-nums;letter-spacing:-.04em;
+line-height:1.15;overflow-wrap:anywhere}
+.metric.primary{background:var(--dark);color:white}
+.metric.primary span{color:#ceece3}
+.metric em{font-size:14px;white-space:nowrap;font-style:normal;font-weight:500;letter-spacing:normal}
+.metric .smaller{font-size:17px}
+#warnings{padding:0;margin:0}#warnings:not(:empty){margin-top:15px;padding:11px 20px 11px 31px;border-radius:10px}
+#warnings li{font-size:14px;margin:4px 0}
+#activity{margin-top:20px;border:1px solid var(--line);padding:16px 18px;border-radius:13px}
+#activity h2,#tableHead h2{margin:0}
+#legend{gap:16px;color:#3d5a56}
+#legend span{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+#legend span:before{display:inline-block;content:"";height:10px;width:10px;border-radius:3px;background:#0d836c}
+#legend span:last-child:before{background:#c97935}
+#plot{width:100%;overflow-x:auto;margin-top:10px}
+#plot svg{display:block;min-width:100%}
+#plot text{font:13px system-ui,sans-serif;fill:var(--muted);font-variant-numeric:tabular-nums}
+#plot g[data-i]{cursor:pointer}
+#plot .shade{fill:transparent}
+#plot g[aria-pressed=true] .shade,#plot g[data-i]:hover .shade{fill:#dfefe9}
+#plot g:focus-visible{outline:0}
+#plot g:focus-visible .shade{stroke:#2883bf;stroke-width:2}
+#focusDay{border-top:1px solid var(--line);padding-top:9px;min-height:46px;color:var(--muted);font-size:14px;gap:8px}
+#focusDay span strong{color:var(--ink)}
+#focusDay button,#resetSearch{font-size:14px;padding:4px 9px;min-height:32px}
+#tableHead{margin:22px 0 14px}
+#search{max-width:310px;font-size:15px;min-height:40px;margin:0}
+#scroller{overflow:auto;max-height:610px}
+table{width:100%;border-spacing:0;border-collapse:separate;table-layout:auto;font-variant-numeric:tabular-nums}
+td,th{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:middle}
+th{background:#edf4f1;color:#3c5a54;font-size:13px;font-weight:620;position:sticky;top:0;z-index:1;min-width:88px}
+th:first-child{border-top-left-radius:9px}
+th:last-child{border-top-right-radius:9px;min-width:86px;text-align:right}
+td.numeric,th.numeric,td:last-child{text-align:right}
+td.numeric,td.date{white-space:nowrap}
+td.text{min-width:125px;max-width:280px}
+td:first-child{font-weight:540}
+tbody tr:hover{background:#f2f9f6}
+td button{font-size:14px;padding:4px 8px;min-height:33px;border-color:transparent;background:#edf6f1}
+td button:hover{background:#daeae2}
+.negative{color:#963d25}
+#pagination{margin-top:14px}
+#pagination small{margin:0}
+#pagination .row{gap:7px}
+#pagination button{font-size:14px;min-height:34px;padding:6px 10px}
+#exportHelp{font-size:14px;color:var(--muted);margin:14px 0 0}
+.empty{padding:16px 18px;border-radius:10px;background:#f2f7f5;color:var(--muted)}
+dialog{color:inherit;border-radius:18px;border:0;padding:22px;width:590px;max-width:92vw;max-height:86dvh;overflow:auto;
+box-shadow:0 14px 65px #113d392e;overflow-wrap:anywhere}
+dialog::backdrop{background:#113d3966}
+dialog:not([open]){display:none}
+dialog h2{margin:0}
+dl{margin:10px 0 0}
+dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px;align-items:baseline;
+font-size:15px;padding:8px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--muted)}dd{margin:0;text-align:right;font-weight:550;white-space:pre-line;font-variant-numeric:tabular-nums}
+#details h3{margin:17px 0 4px;color:#195a50}
+#source button{margin-top:15px}
+#details .row{position:sticky;top:-22px;background:white;padding-block:6px}
+@media(max-width:1180px){
+ #layout{grid-template-columns:201px minmax(0,1fr);gap:14px}
+ #result{padding:18px}
+ #categories button{font-size:14px}
+ #metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #metrics .metric:only-child{grid-column:1/-1}
+}
+@media(max-width:965px){
+ #layout{grid-template-columns:minmax(0,1fr);margin-top:18px}
+ #categories{display:none}
+ #shortReport{display:block}
+ #metrics{grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr))}
+}
+@media(max-width:680px){
+ .bar,main{padding:14px}main{padding-bottom:42px}
+ .brand{font-size:16px;flex:1}
+ .mark{margin-right:2px}
+ .row,.bar,#selectors{gap:9px;min-width:0}
+ #selectors label{min-width:100%;max-width:100%}
+ #login{padding:23px}
+ .card,#result{padding:15px;border-radius:13px}
+ #filters{margin-bottom:12px}
+ #filters label,#filters .primary,#optional{flex:1;min-width:100%}
+ #filters .dateInput{flex:1;min-width:calc((100% - 10px)/2)}
+ #filters input[type=date]{min-width:0;padding-inline:4px;font-size:15px}
+ #metrics{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:13px;gap:8px}
+ .metric{padding:12px;gap:6px}.metric span{font-size:13px}
+ #metrics .metric:only-child{grid-column:1/-1}
+ #metrics .metric strong{font-size:18px}
+ #metrics .metric .smaller{font-size:15px}
+ #exports{width:100%}
+ #exports button{flex:1;min-height:42px}
+ #activity{padding:13px;margin-top:14px}
+ #plot text{font-size:12px}
+ #search{max-width:none;width:100%;font-size:16px}
+ #scroller{max-height:none;overflow:visible}
+ table,tbody{display:block}
+ thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(100%)}
+ tr{display:block;border:1px solid var(--line);border-radius:11px;padding:10px 12px;margin:9px 0}
+ td,td.numeric,td.date,td.text,td:last-child{display:flex;align-items:baseline;gap:11px;justify-content:space-between;
+ min-width:0;max-width:none;width:100%;white-space:normal;text-align:right;padding:5px 0;font-size:14px;border:0}
+ td::before{content:attr(data-label);font-size:13px;text-align:left;color:var(--muted);font-weight:500;min-width:92px}
+ td:last-child::before{display:none}td:last-child{display:block;padding-bottom:0}
+ td button{width:100%;min-height:39px}
+ #pagination button{min-height:38px}
+ #tableHead{margin-top:19px}
+ dialog{padding:16px}#details .row{top:-16px}
+}
+</style></head>
+<body>
+<header><div class="bar"><span class="brand"><span class="mark">ERP</span> Звітність та аналітика</span>
+<button id="logout" type="button" hidden>Вийти</button></div></header>
+<main>
+<div role="status" id="notice" aria-live="polite"></div>
+<form id="login" class="card" method="post">
+<h1>Вхід до ERP</h1>
+<p>Переглядайте показники підприємства, розшифровуйте суми й вивантажуйте звіти.</p>
+<label>Робоча пошта<input name="email" type="email" autocomplete="username" required></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary">Увійти</button>
+</form>
+<div id="workspace" hidden>
+<div id="selectors">
+<label class="grow">Підприємство<select id="company" required></select></label>
+<label class="grow" id="shortReport">Звіт<select id="report" disabled></select></label>
+</div>
+<p class="empty" id="access" hidden></p>
+<div id="layout" hidden>
+<nav id="categories" aria-label="Доступні звіти"></nav>
+<div>
+<form id="filters" method="post" autocomplete="off">
+<div class="row end">
+<div id="optional" class="row end"></div>
+<label id="presets">Період<select id="period">
+<option value="custom">Власний період</option>
+<option value="month">Поточний місяць</option>
+<option value="previous">Минулий місяць</option>
+<option value="quarter">Поточний квартал</option>
+<option value="year">Від початку року</option>
+</select></label>
+<label class="dateInput">Від<input id="start" type="date" required></label>
+<label class="dateInput"><span id="endLabel">До</span><input id="end" type="date" required></label>
+<button class="primary" id="refresh">Сформувати</button>
+<button type="button" id="clearFilters" hidden>Скинути фільтри</button>
+</div>
+<small class="hint" id="definition"></small>
+<p id="selection" class="empty" hidden>Умови змінилися. Сформуйте звіт знову, щоб переглянути або вивантажити дані.</p>
+</form>
+<article class="card" id="result" hidden>
+<section id="summary" aria-label="Підсумки звіту">
+<div class="row between" id="reportHeader">
+<div class="grow">
+<h1 id="title"></h1><div id="periodLabel"></div><p id="applied" hidden></p>
+</div>
+<div id="exports" role="group" aria-label="Вивантажити весь звіт">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+<button type="button" data-export="xlsx">Excel</button>
+<button type="button" data-export="pdf">PDF</button>
+<button type="button" data-export="csv">CSV</button>
+</div>
+</div>
+<ul id="warnings"></ul>
+<div id="metrics"></div>
+<div id="activity" hidden>
+<div class="row between">
+<h2 id="movementTitle">Рух коштів, грн</h2>
+<div id="legend" class="row"><span>Надходження</span><span>Виплати</span></div>
+</div>
+<div id="plot"></div>
+<div class="row between" id="focusDay"></div>
+</div>
+</section>
+<div class="row between" id="tableHead">
+<h2>Деталізація</h2>
+<input type="search" id="search" placeholder="Пошук у таблиці" aria-label="Пошук у таблиці" autocomplete="off">
+</div>
+<div id="scroller"></div>
+<div class="row between" id="pagination">
+<small id="count" aria-live="polite"></small>
+<div class="row" id="turn">
+<button type="button" id="previous">Назад</button>
+<button type="button" id="next">Далі</button>
+</div>
+</div>
+<p id="exportHelp">Файл містить весь сформований звіт. Пошук у таблиці й вибір періоду на діаграмі впливають лише на перегляд. Офіційне подання звітності тут не виконується.</p>
+</article>
+</div>
+</div>
+</div>
+</main>
+<dialog id="details" aria-labelledby="detailTitle">
+<div class="row between">
+<h2 id="detailTitle">Деталі рядка</h2>
+<button id="close" type="button" autofocus>Закрити</button>
+</div>
+<div id="source"></div>
+</dialog>
+<script nonce="__NONCE__">__SCRIPT__</script>
+</body></html>
