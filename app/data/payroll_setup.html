@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Зарплата · Налаштування підприємства</title>
+<style nonce="__NONCE__">
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color:#152f33;background:#f4f7f6;font:16px/1.45 system-ui,sans-serif;--line:#d6e2df;--teal:#086956}
+body{margin:0} header{background:#123d3a;color:white} .bar,main{max-width:1060px;margin:auto;padding:18px 26px}
+.bar,.row,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.4px}.mark{background:#96e6c6;color:#123d3a;border-radius:9px;padding:4px 9px;margin-right:8px;font-size:17px}
+main{padding-top:26px;padding-bottom:72px} h1,h2,h3{letter-spacing:-.04em;line-height:1.2;margin:0 0 14px}
+h1{font-size:clamp(25px,4vw,34px)}h2{font-size:23px}h3{font-size:18px;margin-top:8px}
+p,small{color:#456460;margin:6px 0 18px;font-size:15px}a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+button,input,select{font:inherit;border:1px solid #aebfbc;color:inherit;padding:10px 12px;border-radius:8px;background:white;max-width:100%;min-width:0}
+input,select{display:block;width:100%;min-height:45px;margin-top:6px;font-weight:400}input::placeholder{color:#617571} input[type=file]{font-size:14px}
+label{display:block;font-weight:600;font-size:14px;min-width:0}fieldset{border:0;margin:0;padding:0;min-width:0}
+:focus-visible{outline:3px solid #d38b27;outline-offset:2px}button{font-weight:650;cursor:pointer}
+button:hover{background:#e8f4ef}button.primary,nav button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+button.primary:hover{background:#034d41}button:disabled,fieldset:disabled{opacity:.68;cursor:default}
+#logout{margin-left:auto;background:transparent;border-color:#94b6ae;color:white;padding:7px 15px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:26px;margin-top:18px;box-shadow:0 4px 12px #16403604}
+#login{max-width:460px;margin:6vh auto 0}#login button{width:100%;margin-top:22px}#login label{margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.wide{grid-column:1/-1}.grow{flex:1;min-width:180px}.row{align-items:flex-end}.bar,.row.end{justify-content:space-between}
+#notice{position:sticky;top:8px;z-index:1;background:#e0f6e8;border:1px solid #9ed5bc;color:#125436;padding:12px 16px;border-radius:10px;margin-bottom:16px;overflow-wrap:anywhere}
+#notice:empty{display:none}#notice.error{background:#fff3e9;color:#88361a;border-color:#e4b79b}
+nav{margin-top:18px;gap:7px}nav button{font-size:15px}hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+ul{list-style:none;padding:0;margin:12px 0}li{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+li:last-child{border:0}.tag{font-weight:600;color:#285d52;background:#e8f4ef;padding:4px 9px;border-radius:6px;font-size:13px}
+#reports{display:flex;gap:20px;flex-wrap:wrap;margin-top:24px}#accessNote{margin:14px 0 0}#employeeTitle{overflow-wrap:anywhere}
+@media(max-width:620px){.bar,main{padding:16px}.card{padding:17px}.grid{grid-template-columns:1fr;gap:13px}
+button{font-size:15px}.row{gap:10px}.grow{flex-basis:100%}#newCompany,#newEmployee{padding:7px 10px}nav button{flex:1;padding:9px 7px;font-size:14px}input,select{font-size:16px}.brand{font-size:17px}#reports{gap:12px}#login{margin-top:24px}}
+</style></head>
+<body>
+<header><div class="bar"><span class="brand"><span class="mark">ERP</span> Зарплата</span><button id="logout" type="button" hidden>Вийти</button></div></header>
+<main>
+<div role="status" id="notice" aria-live="polite"></div>
+<form id="login" class="card" method="post">
+<h1>Вхід до ERP</h1><p>Увійдіть, щоб налаштувати підприємство, додати працівників та зареєструвати документи.</p>
+<label>Робоча пошта<input name="email" type="email" autocomplete="username" required></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary">Увійти</button>
+</form>
+<div id="workspace" hidden>
+<h1>Налаштування зарплати</h1>
+<div class="row"><label class="grow">Підприємство<select id="company"></select></label>
+<button id="newCompany" type="button" hidden>+ Підприємство</button></div>
+<p id="accessNote"></p>
+<nav aria-label="Розділи налаштування" id="sections">
+<button type="button" data-tab="details">Реквізити</button>
+<button type="button" data-tab="people">Працівники</button>
+<button type="button" data-tab="papers">Документи</button>
+</nav>
+<section id="details" class="card" hidden>
+<h2 id="companyHeading">Реквізити підприємства</h2>
+<form id="companyForm" autocomplete="off"><fieldset>
+<div class="grid">
+<label class="wide">Повна назва *<input name="name" maxlength="255" required></label>
+<label>Код ЄДРПОУ<input name="edrpou" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="8 цифр"></label>
+<label>ІПН платника ПДВ<input name="vat_number" maxlength="20"></label>
+<label>День виплати зарплати *<input name="salary_payment_day" type="number" min="1" max="7" step="1" required></label>
+</div>
+<p id="newNote" hidden>ERP створить стандартний план рахунків і правила обліку. День виплати вкажіть за налаштуваннями підприємства.</p>
+<div class="row"><button id="saveCompany" class="primary">Зберегти реквізити</button><button type="button" id="cancelCompany" hidden>Скасувати</button></div>
+</fieldset></form>
+</section>
+<div id="personArea" class="card" hidden>
+<div class="row"><label class="grow">Працівник<select id="employee"></select></label>
+<button type="button" id="newEmployee">+ Працівник</button></div>
+<hr>
+<section id="people" hidden><h2 id="employeeTitle">Картка працівника</h2>
+<form id="employeeForm" autocomplete="off"><fieldset>
+<div class="grid">
+<label>Табельний номер *<input name="employee_number" maxlength="100" required></label>
+<label>Дата прийняття *<input type="date" name="hire_date" required></label>
+<label>Прізвище *<input name="last_name" maxlength="100" required></label>
+<label>Ім’я *<input name="first_name" maxlength="100" required></label>
+<label>По батькові<input name="middle_name" maxlength="100"></label>
+<label>Дата народження<input type="date" name="birth_date"></label>
+<label>РНОКПП або документ<input name="tax_number" maxlength="50"></label>
+<label>IBAN працівника<input name="payment_iban" maxlength="64" placeholder="UA…"></label>
+</div>
+<div class="row"><button class="primary" id="saveEmployee">Зберегти працівника</button><button type="button" id="toPapers">Перейти до документів</button></div>
+</fieldset></form></section>
+<section id="papers" hidden>
+<h2>Документи працівника</h2>
+<p id="chooseNote">Виберіть збереженого працівника або створіть його картку.</p>
+<div id="recordArea" hidden>
+<label>Вид запису<select id="kind">
+<option value="contract">Трудовий договір</option>
+<option value="hire">Наказ про прийняття</option>
+<option value="rate">Оклад або погодинна ставка</option>
+<option value="psp">Документ для податкової соціальної пільги</option>
+<option value="insurance">Відомості про страховий стаж</option>
+</select></label>
+<form id="recordForm" autocomplete="off"><fieldset>
+<div class="grid" id="contract">
+<label>Номер договору *<input name="contract_number" maxlength="100" required></label>
+<label>Вид договору *<input name="contract_type" maxlength="100" placeholder="За документом" required></label>
+<label>Початок дії *<input type="date" name="start_date" required></label>
+<label>Місце роботи<select name="employment_kind"><option value="primary">Основне</option><option value="internal_secondary">Внутрішнє сумісництво</option><option value="external_secondary">Зовнішнє сумісництво</option></select></label>
+<label>Робочий час<select name="work_arrangement"><option value="full_time">Повний</option><option value="part_time">Неповний</option></select></label>
+</div>
+<label id="contractLabel" hidden>Трудовий договір *<select name="contract_id" required></select></label>
+<div class="grid" id="hire" hidden>
+<label>Номер наказу *<input name="order_number" maxlength="100" required></label>
+<label>Дата наказу *<input type="date" name="order_date" required></label>
+<label class="wide">Підстава *<input name="reason" maxlength="1000" required></label>
+<small class="wide">Датою прийняття за цим наказом буде початок вибраного договору.</small>
+</div>
+<div class="grid" id="rate" hidden>
+<label>Вид оплати<select name="rate_type"><option value="monthly">Оклад за місяць</option><option value="hourly">За годину</option></select></label>
+<label>Сума у гривнях *<input name="amount" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" placeholder="0,00" required></label>
+<label>Діє з *<input name="effective_from" type="date" required></label>
+<label>Діє до<input name="effective_to" type="date"></label>
+</div>
+<div class="grid" id="psp" hidden>
+<label>Документ *<select name="document_kind"><option value="application">Заява на пільгу</option><option value="passport">Паспорт</option><option value="psp_personal_repayment">Підтвердження особистої сплати</option><option value="psp_annual_declaration">Річна декларація</option><option value="previous_employer_psp_at_dismissal">Підтвердження попереднього роботодавця</option></select></label>
+<label>Номер документа<input name="document_number" maxlength="150"></label>
+<label id="previousEmployer" hidden>Код ЄДРПОУ попереднього роботодавця *<input name="previous_edrpou" pattern="[0-9]{8}" maxlength="8" required></label>
+<label>Видано *<input type="date" name="issued_on" required></label>
+<label>Отримано *<input type="date" name="received_on" required></label>
+<label>Реєстраційний номер у компанії *<input name="internal_registration_id" maxlength="150" required></label>
+<label>Джерело<select name="source_kind"><option value="uploaded_copy">Файл</option><option value="paper_archive">Паперовий оригінал</option></select></label>
+<label class="wide" id="fileBlock">Прикріпити документ *<input name="copy" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt" required><small>PDF, PNG, JPG або TXT до 8 МіБ</small></label>
+<label class="wide" id="archiveBlock" hidden>Місце зберігання оригіналу *<input name="archive_reference" minlength="8" maxlength="1000" required></label>
+</div>
+<div class="grid" id="insurance" hidden>
+<label>Початок страхового випадку *<input name="case_start" type="date" required></label>
+<label>Дата видачі відомостей *<input name="evidence_date" type="date" required></label>
+<label>Повних місяців стажу *<input name="total_service_months" type="number" min="0" required></label>
+<label>Додаткових днів *<input name="service_days" type="number" min="0" max="29" required></label>
+<label>Місяців стажу за останні 12 місяців *<input name="recent_service_months" type="number" step="0.001" min="0" max="12" required></label>
+<label>Джерело та номер документа *<input name="document_reference" maxlength="500" required></label>
+<small class="wide">Для звичайного страхового випадку. Спеціальні підстави потребують окремих підтверджень.</small>
+</div>
+<button class="primary">Зареєструвати</button>
+</fieldset></form>
+<hr><h3>Зареєстровано в ERP</h3><ul id="records"></ul>
+<small>Реєстрація документа зберігає джерело. Застосування пільги, підтвердження стажу та виплати мають окремі перевірки.</small>
+</div></section>
+</div>
+<div id="reports" hidden><a id="reportLink" target="_blank" rel="noopener noreferrer">Звірити звітність за місяць ↗</a><a id="reviewLink" target="_blank" rel="noopener noreferrer">Журнал погоджень ↗</a></div>
+</div></main>
+<script nonce="__NONCE__">__SCRIPT__</script>
+</body></html>

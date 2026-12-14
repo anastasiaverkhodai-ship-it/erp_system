@@ -237,12 +237,12 @@ async def migrated_evidence_context(profile="payroll", audit_label=None):
     elif profile == "cash_security":
         tables = tuple(sorted(set(tables) | {"cash_desk_opening_evidence", "cash_desk_opening_reviews"}))
         inserts.add("cash_desks")
-    elif profile in ("cash_financial", "payroll_financial", "severance_financial", "severance_execution", "severance_snapshot_mutation", "advance_financial", "bank_batch", "payout_bank", "payout_cash", "cross_calculation"):
+    elif profile in ("cash_financial", "payroll_financial", "payslip", "severance_financial", "severance_execution", "severance_snapshot_mutation", "advance_financial", "bank_batch", "payout_bank", "payout_cash", "cross_calculation"):
         tables = tuple(sorted(set(tables) | {'payroll_leave_day_corrections', 'counterparty_open_items', 'payroll_leave_openings', 'payroll_severance_statutory_snapshots', 'payroll_leave_transfers', 'payroll_leave_compensation_lines', 'payroll_leave_compensation_reversals', 'payroll_termination_severances', 'payroll_leave_accruals', 'payroll_leave_accounts', 'payment_settlement_allocations', 'work_schedule_days', 'payroll_leave_balance_entries', 'attendance_records', 'payroll_vacation_calculation_sources', 'work_schedules'}))
         tables = tuple(sorted(set(tables) | {"payroll_cash_documents", "counterparties", "contracts", "cash_desk_opening_evidence", "cash_desk_opening_reviews"}))
         inserts.update({"payroll_cash_documents", "cash_desks", "counterparties", "employee_salary_rates", "payroll_input_salary_slices", "cash_desk_opening_evidence", "cash_desk_opening_reviews", "payments"})
         column_updates.update({"cash_desk_opening_evidence": ["id"], "cash_desks": ["id"], "payments": ["status", "confirmed_at", "cash_account_id_snapshot", "updated_at", "number", "direction", "currency_code", "amount"]})
-        if profile in ("payroll_financial", "severance_financial", "severance_execution", "severance_snapshot_mutation", "advance_financial", "bank_batch", "payout_bank", "payout_cash", "cross_calculation"):
+        if profile in ("payroll_financial", "payslip", "severance_financial", "severance_execution", "severance_snapshot_mutation", "advance_financial", "bank_batch", "payout_bank", "payout_cash", "cross_calculation"):
             tables = tuple(sorted(set(tables) | {"payroll_insurance_funding_lines", "purchase_landed_cost_events", "purchase_landed_cost_valuation_events", "purchase_landed_cost_capitalizations", "fixed_asset_acquisition_costs", "fixed_asset_repair_improvements", "fixed_asset_disposals", "bank_statement_reconciliation_active_links"}))
             inserts -= {"payroll_cash_documents", "cash_desks", "counterparties", "cash_desk_opening_evidence", "cash_desk_opening_reviews", "payments"}
             column_updates.pop("cash_desk_opening_evidence")
@@ -286,6 +286,13 @@ async def migrated_evidence_context(profile="payroll", audit_label=None):
             tables = tuple(sorted(set(tables) | {"payroll_payslips"}))
             inserts.update({"employment_events", "payroll_termination_severances", "payroll_severance_statutory_snapshots"})
             column_updates["employment_contracts"] += ["end_date", "status"]
+        if profile == "payslip":
+            # The isolated snapshot writer can append a payslip and its lines.
+            snapshot = {"payroll_payslips", "payroll_payslip_lines"}
+            reads = {"payroll_income_date_approvals", "payroll_income_date_requests",
+                     "payroll_deduction_result_lines"}
+            tables = tuple(sorted(set(tables) | snapshot | reads))
+            inserts.update(snapshot)
         if profile == "severance_execution":
             # Full reviewed correction scenario: source history, revision and financial delta.
             extra = {"payroll_severance_correction_cases", "payroll_severance_financial_proposals"}

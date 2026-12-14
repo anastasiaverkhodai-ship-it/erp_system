@@ -68,7 +68,12 @@ def validate_internal_salary_snapshot(snapshot, *, basis, contract_id, case_star
             if not average.is_finite() or average<0 or D(row['eligible_days'])<=0:
                 raise ValueError()
             seen.add(row['contract_id']);sources.add(source);other+=average
-        if D(snapshot['combined_average'])!=own+other or (own+other)*31>maximum:
+        from app.services.payroll_sick_limit_review import payment_bound
+        bound = payment_bound(basis, (D(r['eligible_earnings']) / D(r['eligible_days']) for r in rows))
+        if (D(snapshot['combined_average']) != own + other
+                or (bound is not None and ('monthly_source_proof' not in snapshot
+                    or snapshot.get('payment_bound') != bound))
+                or (bound is None and 'payment_bound' in snapshot)):
             raise ValueError()
         if 'monthly_source_proof' in snapshot or any('monthly_source_basis' in row for row in rows):
             from app.services.payroll_sick_replacement_limits import monthly_replacement_proof
@@ -219,4 +224,8 @@ async def internal_salary_basis(db, *, company_id, contract, basis, case_start, 
         own_average=str(own),combined_average=str(own+sum((D(x['eligible_earnings'])/D(x['eligible_days']) for x in rows),D(0))),
         maximum=str(maximum_contribution_base(basis['limit_reference_end'])),other_jobs=rows,
         monthly_source_proof=monthly_replacement_proof(own_basis=basis,contract_id=contract.id,other_jobs=rows))
+    from app.services.payroll_sick_limit_review import payment_bound
+    bound = payment_bound(basis, (D(r['eligible_earnings']) / D(r['eligible_days']) for r in rows))
+    if bound:
+        snapshot['payment_bound'] = bound
     return validate_internal_salary_snapshot(snapshot,basis=basis,contract_id=contract.id,case_start=case_start)

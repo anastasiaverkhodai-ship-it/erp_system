@@ -8,16 +8,15 @@ from app.models.employment_contract import EmploymentContract
 from app.models.employee_salary_rate import EmployeeSalaryRate
 from app.models.employee import Employee
 
-import os
 from datetime import UTC, date, datetime
 from decimal import Decimal
 
 import pytest
-from sqlalchemy import delete, select
+from tests.hr.payroll_migrated_evidence_fixtures import migrated_evidence_engine
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import (
     AsyncSession,
     async_sessionmaker,
-    create_async_engine,
 )
 
 import app.models
@@ -46,39 +45,18 @@ from app.services.payroll_payslip_service import (
     list_payroll_payslip_lines,
 )
 from app.models.user import User
+from app.services.payroll_income_classification_service import (
+    request_income_classification,
+    review_income_classification,
+)
 from app.services.payroll_statutory_service import (
+    PayrollStatutoryValidationError,
     calculate_payroll_statutory_result,
     create_statutory_rate,
     get_statutory_result,
     get_statutory_result_for_calculation,
     list_statutory_result_lines,
 )
-
-
-def _postgres_url():
-    from app.core.config import settings
-
-    url = settings.database_url
-
-    if not url or "postgresql" not in url:
-        raise RuntimeError(
-            "Real PostgreSQL database_url is required"
-        )
-
-    if url.startswith("postgresql://"):
-        url = (
-            "postgresql+asyncpg://"
-            + url[len("postgresql://"):]
-        )
-    elif url.startswith("postgresql+psycopg://"):
-        url = (
-            "postgresql+asyncpg://"
-            + url[len("postgresql+psycopg://"):]
-        )
-
-    return url
-
-
 
 
 def _required_values(model, overrides):
@@ -211,11 +189,9 @@ async def _seed_identity(session):
 
 
 @pytest.mark.asyncio
-async def test_payroll_payslip_snapshot_real_postgresql():
-    engine = create_async_engine(
-        _postgres_url(),
-        pool_pre_ping=True,
-    )
+@pytest.mark.parametrize("migrated_evidence_engine", ["payslip"], indirect=True)
+async def test_payroll_payslip_snapshot_real_postgresql(migrated_evidence_engine):
+    engine = migrated_evidence_engine
 
     Session = async_sessionmaker(
         engine,
@@ -357,6 +333,38 @@ async def test_payroll_payslip_snapshot_real_postgresql():
                     actor_user_id=user.id,
                 )
 
+                # A payroll correction is not a tax classification. Exercise
+                # both outcomes with distinct synthetic actors in this copy.
+                with pytest.raises(PayrollStatutoryValidationError, match="independently reviewed"):
+                    async with db.begin_nested():
+                        await calculate_payroll_statutory_result(
+                            db, company_id=company.id, payroll_calculation_id=calculation.id,
+                            actor_user_id=user.id,
+                        )
+                adjustment = (await db.scalars(select(PayrollCalculationLine).where(
+                    PayrollCalculationLine.company_id == company.id,
+                    PayrollCalculationLine.payroll_calculation_id == calculation.id,
+                    PayrollCalculationLine.line_type == "manual_adjustment",
+                ))).one()
+                reviewer = User(
+                    email=uuid4().hex + "@example.invalid", password_hash="SYNTHETIC",
+                    first_name="Synthetic", last_name="Reviewer", is_active=True,
+                )
+                db.add(reviewer)
+                await db.flush()
+                classification = await request_income_classification(
+                    db, company_id=company.id, actor_id=user.id, data={
+                        "line_id": adjustment.id,
+                        "request_key": "SYNTHETIC-PAYSLIP-CORRECTION",
+                        "classification": "ordinary_salary",
+                        "document_reference": "SYNTHETIC September salary correction order",
+                        "dates": [{"income_date": date(2026, 9, 15), "amount": Decimal("-500.00")}],
+                    },
+                )
+                await review_income_classification(
+                    db, company_id=company.id, request_id=classification.id, actor_id=reviewer.id,
+                )
+
                 first = (
                     await calculate_payroll_statutory_result(
                         db,
@@ -473,11 +481,13 @@ async def test_payroll_payslip_snapshot_real_postgresql():
 
                 for line in lines:
                     assert line.currency_code == "UAH"
-                    assert (
-                        line.rate_effective_from
-                        == date(2026, 1, 1)
-                    )
-                    assert line.rate_effective_to is None
+                    # Keep both the September income interval and the
+                    # independently effective January source rate in view.
+                    assert line.rate_effective_from == period.start_date
+                    assert line.rate_effective_to == period.end_date
+                    rate = await db.get(PayrollStatutoryRate, line.source_rate_id)
+                    assert rate.effective_from == date(2026, 1, 1)
+                    assert rate.effective_to is None
 
                 second = (
                     await calculate_payroll_statutory_result(

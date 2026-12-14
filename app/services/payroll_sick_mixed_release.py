@@ -127,6 +127,7 @@ async def require_releasable_sick_source(db, source, *, sources=None):
         if assessment['limit_reference_end'] != ref.isoformat():
             raise ValueError('Replacement reference month differs from source')
         basis = dict(basis_method=assessment['basis_method'], limit_reference_end=ref,
+                     _verified_benefit=(source.benefit_percent, source.limited_service_rule_applied),
                      eligible_earnings=source.eligible_earnings, eligible_days=source.eligible_days,
                      reference_period_start=source.reference_period_start,
                      reference_period_end=source.reference_period_end,

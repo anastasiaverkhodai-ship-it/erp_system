@@ -1,5 +1,7 @@
 # ERP System
 
+[Налаштування зарплати](docs/phase13_payroll_setup.md) · [Обсяг Блоку 13](docs/phase13_product_scope.md) · [Перевірка та умови запуску](docs/phase13_product_acceptance.md)
+
 ERP System is a backend platform for a full-scale enterprise resource planning and accounting system.
 
 The project is designed primarily for Ukrainian businesses and is intended to support:

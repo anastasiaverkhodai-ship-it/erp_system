@@ -45,15 +45,13 @@ def external_monthly_basis(basis, packet):
         own=D(basis['eligible_earnings'])/D(basis['eligible_days'])
         others=sum((c.case_average_daily for c in packet.certificates),D(0))
         maximum=maximum_contribution_base(basis['limit_reference_end'])
-        # Salary/30.44 follows p5/p28. No fictional reference earnings are
-        # created. Accept only the unambiguous range below BOTH combined
-        # daily and 31-day monthly ceilings; contested high cases stay blocked.
-        if (own+others)*31 > maximum:
-            raise PayrollSickLeaveDerivationError('Combined first-day maximum-base treatment requires independent normative review')
+        from app.services.payroll_sick_limit_review import payment_bound
+        upper = payment_bound(basis, (c.case_average_daily for c in packet.certificates))
         return [dict(scope='first_day_documented_separate_averages' if basis['reference_period_start'] is None else 'documented_no_earnings_separate_averages',
             own_monthly_salary=str(basis['eligible_earnings']),own_daily_average=str(own),
             other_job_daily_averages=str(others),maximum=str(maximum),
-            limit_reference_end=basis['limit_reference_end'].isoformat(), monthly_source_proof=proof)]
+            limit_reference_end=basis['limit_reference_end'].isoformat(), monthly_source_proof=proof,
+            **({'payment_bound': upper} if upper else {}))]
     if basis['reference_period_start'] is None:
         raise PayrollSickLeaveDerivationError('External first-day replacement requires a reviewed combined salary basis')
     groups={}

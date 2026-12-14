@@ -89,12 +89,13 @@ code {display:block;overflow-wrap:anywhere;white-space:normal;color:var(--ink);m
 <header>
 <div>
 <div class="brand"><span>ERP / ЗАРПЛАТА / ЗВІТНІСТЬ</span><span id="company"></span></div>
-<h1>Підготовка Д1, Д5 та Д6</h1>
+<h1>Звітність за місяць · Д1, 4ДФ, Д5 та Д6</h1>
 <p class="warning"><strong>Не для подання</strong>Внутрішня перевірка первинних додатків. Офіційне формування заблоковано.</p>
 </div>
 </header>
 <main>
 <div id="message" role="status" aria-live="polite" tabindex="-1"></div>
+<p class="help"><a href="/api/v1/payroll-setup/panel">До налаштувань зарплати</a></p>
 <form id="login" method="post">
 <h2>Вхід до ERP</h2>
 <p class="help">Увійдіть з обліковим записом, який має доступ до звітності цієї компанії.</p>
@@ -106,6 +107,7 @@ code {display:block;overflow-wrap:anywhere;white-space:normal;color:var(--ink);m
 <div id="workspace" hidden>
 <section>
 <div class="line"><h2><span class="step">01</span>Додаток і період</h2><button id="logout" type="button">Вийти</button></div>
+<p class="help pad"><a href="#monthReview">Перевірити комплект за місяць</a> · Архіви, джерела та суми Д1 і 4ДФ.</p>
 <p class="help pad"><a href="#headerCheck">Звірити заголовок і підписантів Д1, 4ДФ, Д5 чи Д6</a> можна без пошуку чернетки.</p>
 <form id="filters" class="pad" method="get">
 <label>Додаток<select id="kind" required>
@@ -181,6 +183,26 @@ code {display:block;overflow-wrap:anywhere;white-space:normal;color:var(--ink);m
 <label class="pad">Контрольна сума архіву з журналу · SHA-256
 <input id="trusted" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" pattern="[0-9a-f]{64}" placeholder="64 символи"></label>
 <div class="actions pad"><button id="replay" type="button" class="primary">Повторно звірити архів</button></div>
+</div>
+</section>
+<section id="monthReview" aria-labelledby="monthTitle" tabindex="-1">
+<h2 id="monthTitle">Перевірка комплекту за місяць</h2>
+<p class="help pad">ERP знайде збережені додатки та звірить їх із поточними записами. Для 4ДФ перевіряється остання збережена версія. Якщо для іншого додатка є кілька архівів або знімків, виберіть потрібні та повторіть перевірку.</p>
+<form id="monthForm" method="post" autocomplete="off">
+<div class="grid pad">
+<label>Завершений місяць<input id="reviewMonth" type="month" min="2026-07" required placeholder="РРРР-ММ" pattern="[0-9]{4}-(0[1-9]|1[0-2])"></label>
+<label id="reviewCorrectionLabel" hidden>Номер знімка коригування Д1 <span>· за наявності</span><input id="reviewCorrection" type="number" step="1" min="1" max="2147483647" inputmode="numeric"></label>
+</div>
+<div id="revisionChoices" class="grid pad"></div>
+<div class="actions pad"><button id="reviewSet" class="primary" type="submit">Перевірити комплект</button></div>
+</form>
+<div id="setResult" role="status" aria-live="polite" hidden>
+<div id="setForms" class="grid split"></div>
+<h3 class="split">Нарахований дохід · Д1 і 4ДФ</h3>
+<p id="grossStatus"></p>
+<p class="help pad">Звірка охоплює суми за кожною особою за один місяць. Різниця може виникнути через розподіл виплат між місяцями чи різний склад доходів. Збіг сум не замінює перевірку джерел.</p>
+<div class="hash pad">Контрольна сума перевірки комплекту · SHA-256<code id="setProof"></code></div>
+<p class="help pad">Відсутність архіву не визначає, чи потрібен додаток. Застосовність форм, повноваження підписантів і незалежне погодження перевіряють окремо.</p>
 </div>
 </section>
 <section id="headerCheck" aria-labelledby="checkTitle" tabindex="-1">

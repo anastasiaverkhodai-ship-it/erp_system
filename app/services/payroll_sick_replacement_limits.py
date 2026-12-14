@@ -167,4 +167,5 @@ def require_january_reference_invariance(*, amount, limited, percent=100):
     new_daily, new_max = daily_benefit(earnings=amount, days=D('30.44'), percent=D(percent),
                                      reference_end=date(2026, 1, 1), limited=limited)
     if old_daily != new_daily or min(old_daily * 31, old_max) != min(new_daily * 31, new_max):
-        raise Error('High first-day January benefit requires verified maximum-base treatment')
+        from app.services.payroll_sick_limit_review import january_review
+        raise january_review(old_daily, old_max, new_daily, new_max)

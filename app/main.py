@@ -294,3 +294,6 @@ app.include_router(payroll_annex_archives_router, prefix="/api/v1")
 
 from app.api.v1.payroll_annex_panel import router as payroll_annex_panel_router
 app.include_router(payroll_annex_panel_router, prefix="/api/v1")
+
+from app.api.v1.payroll_setup import router as payroll_setup_router
+app.include_router(payroll_setup_router, prefix="/api/v1")

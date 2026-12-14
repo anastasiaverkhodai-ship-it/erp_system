@@ -15,6 +15,7 @@ from app.models.payroll_regulatory_report import (
     payroll_hr_review_snapshots as hr,
 )
 from app.services.payroll_annex_retention import ArchiveMissing
+from app.services.payroll_annex_month_review import MonthReview, review_month
 from app.services.payroll_regulatory_artifact_source import require_period
 
 
@@ -37,6 +38,11 @@ async def panel(company_id: Identifier):
         ),
         "Referrer-Policy": "no-referrer",
     })
+
+
+@router.post("/month-review")
+async def month_review(company_id: Identifier, data: MonthReview, db: Session, actor: Writer):
+    return await review_month(db, company_id=company_id, data=data)
 
 
 @router.get("/drafts")

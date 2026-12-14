@@ -318,6 +318,8 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         from app.services.payroll_sick_initial_basis import initial_sick_basis
         basis=await initial_sick_basis(db,company_id=company_id,contract=contract,leave=leave,
             evidence=evidence, _verified_percent=percent)
+    # Private derivation context, never a request parameter. Rebuilt on continuations.
+    basis['_verified_benefit'] = (percent, limited)
     secondary_joint_months = None
     secondary_salary_snapshot = None
     if contract.employment_kind == 'internal_secondary' and basis.get('basis_method') in {'first_day_monthly_salary','documented_no_earnings_monthly_salary','first_day_minimum_wage','documented_no_earnings_minimum_wage'}:
@@ -530,6 +532,16 @@ async def calculate_sick_from_history(db, *, company_id, leave_request_id, insur
         )
     if allocation is not None:
         row.insurance_assessment.update(daily_allocation=allocation, monthly_maximum=str(maximum_reference_base))
+    if (version == FIRST_DAY_VERSION and (
+            (secondary_salary_snapshot or {}).get('payment_bound')
+            or (external_assessment and external_assessment['monthly_basis'][0].get('payment_bound')))):
+        # Newly supported upper-range cases must also pass the independent,
+        # month-by-month salary proof before creating any payable source.
+        from app.services.payroll_sick_mixed_release import require_releasable_sick_source
+        try:
+            await require_releasable_sick_source(db, row, sources=preview_sources)
+        except ValueError as exc:
+            raise PayrollSickLeaveDerivationError(str(exc)) from exc
     if _preview_replacement_of is not None:
         return row, preview_sources
     # Persist final allocated amounts once; immutable financial columns never

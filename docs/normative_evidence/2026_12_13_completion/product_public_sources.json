@@ -1,0 +1,146 @@
+{
+  "checked": "2026-12-13",
+  "direct_download_errors": {
+    "https://tax.gov.ua/data/files/656496.pdf": 403,
+    "https://tax.gov.ua/data/files/680469.pdf": 403,
+    "https://tax.gov.ua/nk/rozdil-iv--podatok-na-dohodi-fizichnih-o/": 403,
+    "https://vin.tax.gov.ua/media-ark/news-ark/print-1044467.html": 403,
+    "https://zak.tax.gov.ua/media-ark/news-ark/973098.html": 403,
+    "https://zakon.rada.gov.ua/laws/file/text/130/f548855n85.docx": 405,
+    "https://zakon.rada.gov.ua/laws/file/text/130/f548855n86.docx": 405,
+    "https://zakon.rada.gov.ua/laws/file/text/130/f548855n87.docx": 405,
+    "https://zakon.rada.gov.ua/laws/file/text/130/f548855n88.docx": 405,
+    "https://zakon.rada.gov.ua/laws/show/z1286-25/print": 405,
+    "https://zir.tax.gov.ua/main/bz/view/?id=26966&src=ques": 403
+  },
+  "failed_response_retained_as_document": false,
+  "guidance": "../../phase13_psp_budget_and_recipient.md",
+  "missing_order_416_originals": [
+    "https://zakon.rada.gov.ua/laws/file/text/130/f548855n88.docx",
+    "https://zakon.rada.gov.ua/laws/file/text/130/f548855n87.docx",
+    "https://zakon.rada.gov.ua/laws/file/text/130/f548855n86.docx",
+    "https://zakon.rada.gov.ua/laws/file/text/130/f548855n85.docx"
+  ],
+  "retained": [
+    {
+      "file": "docs/normative_evidence/2026_12_07_completion/psp_matrix/tax_code_retained_20261128.html",
+      "original_sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+      "stored_sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+      "url": "https://zakon.rada.gov.ua/laws/show/2755-17/print"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/order4_annexes/f438431n2134.docx",
+      "original_sha256": "f2af3104b9a945e68204164cfd1e477a6196607cff45c5e61c32920ecfd76967",
+      "stored_sha256": "f2af3104b9a945e68204164cfd1e477a6196607cff45c5e61c32920ecfd76967",
+      "url": "https://zakon.rada.gov.ua/laws/file/text/138/f438431n2134.docx"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/order4_annexes/f438431n2135.docx",
+      "original_sha256": "e7ed356fd0fbdd680728d075b73a234afcbb5b7c68ca7b440c4f183bcbd7f87c",
+      "stored_sha256": "e7ed356fd0fbdd680728d075b73a234afcbb5b7c68ca7b440c4f183bcbd7f87c",
+      "url": "https://zakon.rada.gov.ua/laws/file/text/138/f438431n2135.docx"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/order4_annexes/f438431n2136.docx",
+      "original_sha256": "1145482884d81f19fba54aa04ab040c6d173a6f675c74de18cbde3bde320c731",
+      "stored_sha256": "1145482884d81f19fba54aa04ab040c6d173a6f675c74de18cbde3bde320c731",
+      "url": "https://zakon.rada.gov.ua/laws/file/text/138/f438431n2136.docx"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2025-08-19_pfu_28-1.pdf",
+      "original_sha256": "62892d65a3d4e815ffefb3a5605867e998c91b107db74a11b8628e3c4a03cdcb",
+      "stored_sha256": "62892d65a3d4e815ffefb3a5605867e998c91b107db74a11b8628e3c4a03cdcb",
+      "url": "https://www.pfu.gov.ua/content/uploads/2025/10/Postanova-28-1-vid-19_08_2025-Pro-zatverdzhennya-Poryadku-finansuvannya.pdf"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2025-11-13_publication.html.gz",
+      "original_sha256": "2a925f06ffff0d17780119a1fa5712fd1509f20743d25c7a58737f352b232c70",
+      "stored_sha256": "ae0a3ad4c4941a0abef25d1f3bffc85030625f5902ead84d1c7d5a656fcb3e07",
+      "url": "https://www.pfu.gov.ua/lv/224618-u-frankovomu-universyteti-vidbuvsya-seminar-shhodo-strahovyh-vyplat-z-tymchasovoyi-vtraty-pratsezdatnosti/"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2026-03-02_registration.html.gz",
+      "original_sha256": "caeb4be07b5b5dc8071ab794cb42decef524795172d1ba28ee8c42c2b2e999a9",
+      "stored_sha256": "41496929a79eb429a604b02c64a9fd3a13a6e0cea5154c7e3ed9a780b2a57c59",
+      "url": "https://www.pfu.gov.ua/2177588-zvit-pro-bazove-vidstezhennya-rezultatyvnosti-postanovy-pravlinnya-pensijnogo-fondu-ukrayiny-vid-19-serpnya-2025-roku-28-1-pro-zatverdzhennya-poryadku-finansuvannya-strahuvalnykiv-dlya-nadannya-straho/"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2026-02-06_financing.html.gz",
+      "original_sha256": "64e8513f32f7f4b1095efa0ec2d084407db740680129ca9fd2510feab8e01b16",
+      "stored_sha256": "4d3fc89472e60dbbebe2e07ddddc94a00f74bee4bf7ff93e3a04f85eb5b76a4a",
+      "url": "https://www.pfu.gov.ua/mk/168600-novi-pravyla-finansuvannya-strahovyh-vyplat-shho-potribno-znaty-strahuvalnykam/"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2023-09-28_portal_history.html.gz",
+      "original_sha256": "842ec5968155bcfc013f4754b1b5469c5a469e75359841c8ad8c6d793646d8a9",
+      "stored_sha256": "fad5eee5f2f91abaf02f8f1a457187686d45fe87cd206d86a99d79b4bf91a1f8",
+      "url": "https://www.pfu.gov.ua/2160670-yak-podaty-koreguyuchu-zayavu-rozrahunok/"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2024-02-19_daily_limit.html.gz",
+      "original_sha256": "e9a26db8e94401f9cfa830d441665a9d840841fe446fd55e03343b44d473c1bf",
+      "stored_sha256": "fe5d8b26293c380f8579c7b0d34b159551b629353813926588bd8cba008fa644",
+      "url": "https://www.pfu.gov.ua/2163380-poryadok-vyznachennya-serednoyi-zarobitnoyi-platy-dohodu-ta-sumy-dopomogy-po-tymchasovij-nepratsezdatnosti-vagitnosti-ta-pologah/"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2024-02-19_funding_periods.html.gz",
+      "original_sha256": "21790ec92e4421cb7819ee41ba003d3b14c9b4b599522ac6fa3393c5c703f501",
+      "stored_sha256": "3f02f36a74a7c55ddae68f1606f00ba0287d9323a6215463fc003b55ede42b2a",
+      "url": "https://www.pfu.gov.ua/2163373-period-nadannya-dopomogy-po-tymchasovij-nepratsezdatnosti/"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2026-01-13_general_limit.html.gz",
+      "original_sha256": "b4ba8cec2eb724276d19b5d52dfcd5c12369901fed97e40de4df1d01d68eba69",
+      "stored_sha256": "6e42f9d518c0945c727d926469e41abfe96e68cc37bc372567d8d50acea759b5",
+      "url": "https://www.pfu.gov.ua/vn/414833-zrosla-minimalna-zarplata-yak-tse-vplynulo-na-rozmir-likarnyanyh-i-dekretnyh/"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2026-01-14_general_limit.html.gz",
+      "original_sha256": "712dd337020a1ecc521b06d698cabb1b97466cb9969fc303797e122acbc71ffd",
+      "stored_sha256": "94d55ef85863dabed84a7c2862921440723626c7fc29c1162fcdd6e8028b4008",
+      "url": "https://www.pfu.gov.ua/zk/723626-yak-novyj-rozmir-minimalnoyi-zarplaty-vplynuv-na-likarnyani-ta-dekretni/"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2026-02-17_short_insurance.html.gz",
+      "original_sha256": "e757983a7f6c5d854f39c1aca2f296e07888c0ddf4633d884e31c6ef3d26eb46",
+      "stored_sha256": "45be1b2b8863fa1b33515f60aa3461e9a6bfe25938dbcd34d21e8665e9da7cf3",
+      "url": "https://www.pfu.gov.ua/ck/331106-rozmiry-likarnyanyh-zminylysya-z-2026-roku/"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2026-05-14_register.html.gz",
+      "original_sha256": "d2f1600a323f1b23d47e506910c2e0fa45eddcc80312eb305ffd5f17de8ec8a8",
+      "stored_sha256": "ddf88b314df7bf72753490521a03949fa6d04d86c03956551db241d5cde74612",
+      "url": "https://www.pfu.gov.ua/tr/296056-z-1-travnya-2026-roku-zminyvsya-poryadok-obchyslennya-serednoyi-zarobitnoyi-platy-dlya-sotsialnyh-vyplat/"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2026-09-09_service.html.gz",
+      "original_sha256": "1933b484a04f62caffef1d09fc9ee2a704f2b1315567747f005131a78d0eb64f",
+      "stored_sha256": "46dd27769189e2d42ac1b513fa90f334b9ea26cb491125547cfdf2f1fc303fb8",
+      "url": "https://www.pfu.gov.ua/lg/373573-osoblyvosti-nadannya-dopomogy-po-tymchasovij-nepratsezdatnosti-zalezhno-vid-strahovogo-stazhu/"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2026-10-13_periods.html.gz",
+      "original_sha256": "cf5cb2967a9b26a9cf29ceabfdbb6dbb1cf1b59135c0f9b66d1fa229963817d8",
+      "stored_sha256": "6a64cd6286d98e5ce284e74180410102e9c991c96f7564c369808e238407e275",
+      "url": "https://www.pfu.gov.ua/km/374318-pro-rozrahunok-serednoyi-zarobitnoyi-platy-dlya-obchyslennya-vyplat-po-tymchasovij-nepratsezdatnosti/"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2026-12-02_benefit_limits.html.gz",
+      "original_sha256": "d4c5c9a20b7791951820921b597b448f63061515dd90d5c1118d5c9fe40d024a",
+      "stored_sha256": "f56952a62dc4e9a114c0231367749e422c3d4d1f82fc672c8f7ea490afcd79d9",
+      "url": "https://www.pfu.gov.ua/vn/420573-vypadky-obmezhennya-rozmiru-dopomogy-po-tymchasovij-nepratsezdatnosti-dopomogy-po-vagitnosti-i-pologah/"
+    },
+    {
+      "file": "docs/normative_evidence/2026_12_13_completion/limits_review/2026-12-08_child_care.html.gz",
+      "original_sha256": "f51367095bd22076d0e00e06dc121871851e366be25e3652121e6125bd4ef391",
+      "stored_sha256": "d97eb4559321658fcbb32a4afb3682ae3a0beec676921d9c83df05c878264508",
+      "url": "https://www.pfu.gov.ua/mk/172778-dopomoha-po-dohlyadu-za-hvoroyu-dytynoyu/"
+    }
+  ],
+  "scope": "candidate evidence, no approval",
+  "source_registers": [
+    "personal_repayment/source_manifest.json",
+    "order4_annexes/manifest.json",
+    "limits_review/source_manifest.json"
+  ]
+}

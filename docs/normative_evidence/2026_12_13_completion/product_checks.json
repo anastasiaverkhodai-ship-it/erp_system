@@ -1,0 +1,1001 @@
+{
+  "base": "4a4587aaf8d2b474f3c9397db52f511ae926f77c",
+  "case_inventory_sha256": "121f7efad06a07ad14daa2b60c670100512b0545794f956559dffdb9a5c2c1de",
+  "counts": {
+    "adjacent": 3303,
+    "after_freeze": 5329,
+    "earlier_results_reused": 0,
+    "errors": 0,
+    "extra_browser": 1,
+    "extra_payslip": 1,
+    "failed": 0,
+    "offline": 4730,
+    "postgresql": 1633,
+    "pre_freeze": 1034,
+    "prior_ids_after_freeze": 467,
+    "prior_ids_rerun": 1393,
+    "skipped": 0,
+    "total": 6363
+  },
+  "decision": {
+    "development": "READY_FOR_BLOCK_14",
+    "full_erp_regression": false,
+    "official_generation": "BLOCKED",
+    "outstanding_field_decisions": 205,
+    "outstanding_r12h": 7,
+    "phase13": "OPEN",
+    "production_accessed": false,
+    "production_migrated": false,
+    "review_manifest_sha256": "40afac02111c01a65b76089f5aefd3e0cfb4ab097e2225b789e76d278e9ea902"
+  },
+  "earlier_cycle_variants": {
+    "product_code": {
+      "app/api/v1/payroll_setup.py": "975d9fa60416bbd5207020ebc17fc2e18a5a040fdb89500fe238b1ef2062ad57",
+      "app/data/payroll_setup.js": "226ed675fd6858db8f2c61935097cde960b67db7e22ea17e4d8b418c06076685",
+      "tests/hr/payroll_migrated_evidence_fixtures.py": "9e381652b98c36dab0f6d22f20f53c925f1016bdc788e34d52ae0d404fea76b2",
+      "tests/hr/test_payroll_setup_postgresql.py": "d0cc6c275615adcfe1666a35112abc49341559d9df0cb372ba1e569e1e2c35f6",
+      "tests/test_payroll_payslip_postgresql.py": "9e48897423cfbae7cd64f0eec9c58fc19f329663431c7e048de113306b5918f1"
+    },
+    "product_frozen": {
+      "app/api/v1/payroll_setup.py": "975d9fa60416bbd5207020ebc17fc2e18a5a040fdb89500fe238b1ef2062ad57",
+      "app/data/payroll_setup.html": "c1c5218f10bc0c547e46cf573a5c3a57498f08e382a1faa5adbd3f5e1a208e6f",
+      "app/data/payroll_setup.js": "9ccf1c2f40d0325fc80efcbf70df1583da932be6f5ffcdcba3d6c2e9e23fdfff",
+      "tests/hr/payroll_migrated_evidence_fixtures.py": "9e381652b98c36dab0f6d22f20f53c925f1016bdc788e34d52ae0d404fea76b2",
+      "tests/hr/test_payroll_setup.py": null,
+      "tests/hr/test_payroll_setup_postgresql.py": "d0cc6c275615adcfe1666a35112abc49341559d9df0cb372ba1e569e1e2c35f6",
+      "tests/test_payroll_payslip_postgresql.py": "9e48897423cfbae7cd64f0eec9c58fc19f329663431c7e048de113306b5918f1"
+    },
+    "product_stable": {
+      "tests/hr/payroll_migrated_evidence_fixtures.py": "9e381652b98c36dab0f6d22f20f53c925f1016bdc788e34d52ae0d404fea76b2",
+      "tests/test_payroll_payslip_postgresql.py": "9e48897423cfbae7cd64f0eec9c58fc19f329663431c7e048de113306b5918f1"
+    }
+  },
+  "frozen_utc": "2026-12-13T22:40:13.735708+00:00",
+  "payslip_final_with_controls": {
+    "extra": 1,
+    "hr_repeats": 2,
+    "ids_sha256": "c99458e33b36db35e6da828b872a8a69e5825024c427cbe713399cc26a01f50d",
+    "passed": 3,
+    "xml_sha256": "113a9563636d513f07afdcab3c8438a77b5606ad72cbe7e708adb84e22900d78"
+  },
+  "reporting_public_sources_sha256": "6daa55e21a3b2d9861657d647065de4838a87ac3c0d46f3c99dd5443e453e153",
+  "runs": {
+    "addon01_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "cf309c01193b3fc0c72add71fead9081546856e3c27256998d3853ba2dc45be6",
+      "pass_count": 19,
+      "skipped": 0,
+      "started": "2026-12-13T23:18:42.583735+00:00",
+      "xml_sha256": [
+        "2f8cd460cb302f4febe42afec63f0162b5b1911d59a4dc91fe3d266bb45a9725"
+      ]
+    },
+    "adjacent": {
+      "engine": "offline",
+      "errors": 0,
+      "extra_count": 3303,
+      "extra_ids_sha256": "160b78855336e02dcaca94520333d13d8f4345da68fe1a959d26641f3d22abe0",
+      "failed": 0,
+      "hr_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pass_count": 0,
+      "skipped": 0,
+      "started": "2026-12-13T22:41:45.997349+00:00",
+      "xml_sha256": [
+        "19ca5cf304b913d598e185d24dc72a6642a35186c9131d4f03b9a2df8ce6e9f5"
+      ]
+    },
+    "extra_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "dbaebde3f05f65cacb2b0a59ec7c5d7ddec2866fb09c45f57adb81dde783a2be",
+      "pass_count": 25,
+      "skipped": 0,
+      "started": "2026-12-13T22:46:12.040396+00:00",
+      "xml_sha256": [
+        "c425f913c5849cd66fb32eaf1e1b4296d74e3ced975e583407756a5e4cf174cb"
+      ]
+    },
+    "hdr01_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "946fa1d20f3b41337c020076bf237b78d32cffcc5e8a4e91948f16f8111b702c",
+      "pass_count": 7,
+      "skipped": 0,
+      "started": "2026-12-13T23:35:49.774974+00:00",
+      "xml_sha256": [
+        "953f802a368b4a61de413f86bb8b9b21e0e6cb785842063df5be957425cb6dbb"
+      ]
+    },
+    "movement01_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "31188140946cfc2c77c4f17e3a3ddb500e8bd577324cfc58345059c371ce5cc3",
+      "pass_count": 24,
+      "skipped": 0,
+      "started": "2026-12-13T22:47:01.977341+00:00",
+      "xml_sha256": [
+        "f4ce32e5b45c951f763bc1e68592bab542e19b7b5d3f19a65263f0f0ba5dcbf1"
+      ]
+    },
+    "offline": {
+      "engine": "offline",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "4244b34154b2d9f83343b119b81c6df968026691d3c199e1c1d3e4d52036c034",
+      "pass_count": 4730,
+      "skipped": 0,
+      "started": "2026-12-13T22:43:03.655489+00:00",
+      "xml_sha256": [
+        "241fd100d9230797e3f0bf8c2c617a268bd14196356632cb4ccfab221cbf2870"
+      ]
+    },
+    "portal_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 1,
+      "extra_ids_sha256": "1c3664a1aa613e26479a151b0c9fa449d967351aa5ab9728b63063c7e3718136",
+      "failed": 0,
+      "hr_ids_sha256": "f575ca03b4e2c4ea52be5f1129fc68022567c9e79bde70676675f2621f97370b",
+      "pass_count": 2,
+      "skipped": 0,
+      "started": "2026-12-13T22:33:54.915294+00:00",
+      "xml_sha256": [
+        "6470e1524a20c7e4cb7bcbe3d7a09a6c6025e27f7f81c1d2255f6b95742446a7"
+      ]
+    },
+    "psp03_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "e31cd41e15409101ac0aca21e6ff6a3e6d28ef3edd8204b5ab9f858ec41ff97a",
+      "pass_count": 31,
+      "skipped": 0,
+      "started": "2026-12-13T22:42:35.581748+00:00",
+      "xml_sha256": [
+        "7f69508780af2af65114267589bcc9aa391cf5c0487db527fcb9056ea5ef7910"
+      ]
+    },
+    "remain1_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "2757d0bf65955abdcdcca41b17e70cb7c8fc859f71fa84942c15d460d59a4e88",
+      "pass_count": 41,
+      "skipped": 0,
+      "started": "2026-12-13T22:38:39.318828+00:00",
+      "xml_sha256": [
+        "4451f7b6d875778a00af43d65ac41f7015882963a891014486ffd6fb55edcb24"
+      ]
+    },
+    "remain2_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "ad0afcfe7884e93ff8fd05120bce09d3e5b5f43951641c334f28fa36ad03733a",
+      "pass_count": 65,
+      "skipped": 0,
+      "started": "2026-12-13T22:24:47.287440+00:00",
+      "xml_sha256": [
+        "0b59c9fa02810f1ab5e3c629be483709355529f49b1372d3facf12adacd9c36e"
+      ]
+    },
+    "remain2_1": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "b763b05fd9a9ec2d0ed92befe6f06c10a278321e3dc250cc064f6d8d467f4664",
+      "pass_count": 7,
+      "skipped": 0,
+      "started": "2026-12-13T23:35:56.682622+00:00",
+      "xml_sha256": [
+        "348cc304365eaabfaff242f6332aa070bfb32ee9aaf8d676ad9b4c026df65270"
+      ]
+    },
+    "retest01_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "084f81ff0b8f73665c3a6aaa15c35bb9e98e8520eeb49072367f5495c69ae0fe",
+      "pass_count": 49,
+      "skipped": 0,
+      "started": "2026-12-13T22:37:13.923494+00:00",
+      "xml_sha256": [
+        "85860d6d8b0f4cc03e77c0854f0f196d1c3a63f6a830ea49f041ed5703d13624"
+      ]
+    },
+    "rga_beneficiary_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "f71d8f1235cd976bf14df5ffd73e2b2e3ae46f1d67990ec5d38b0fa2fcaeff3d",
+      "pass_count": 5,
+      "skipped": 0,
+      "started": "2026-12-13T23:36:20.289202+00:00",
+      "xml_sha256": [
+        "dd640bf82bfe73fe3b47736247a9e499a840f95718e83c8faa53b11d0a2d1417"
+      ]
+    },
+    "rga_care_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "3aa5446a2f6189a4d1048a5a75719f70cd3cd2161cf38a43c6c2107850845561",
+      "pass_count": 29,
+      "skipped": 0,
+      "started": "2026-12-13T22:44:20.943811+00:00",
+      "xml_sha256": [
+        "e841b265b7f5a64bb087cf2ce43655cbe64faec811ff4c7dbe3a7ea3f85535f1"
+      ]
+    },
+    "rga_employee_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "39bc58960fa3550cd30227ba805aa608c8dc1dc3fd5ee1adb4d758fc9134d5e3",
+      "pass_count": 10,
+      "skipped": 0,
+      "started": "2026-12-13T23:35:24.868982+00:00",
+      "xml_sha256": [
+        "7354e7a78bf35c5fb72a709edd83ca1290ec677a89f69fd009836b4ae38409c6"
+      ]
+    },
+    "rga_generator_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "6d3f7d8f13d9b0bc6c963981ae5282a759187aa636ce4993e79d3921fb267cf3",
+      "pass_count": 5,
+      "skipped": 0,
+      "started": "2026-12-13T23:36:31.845500+00:00",
+      "xml_sha256": [
+        "59cc6a7250dc43408f2a7b4b5965543004fe9977e29496237be01294bdd1e1c2"
+      ]
+    },
+    "rga_insurance_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "87aca71a7997bf6f5aff34961daf276870b8186ba7fd9dc2845b6c3af1893d22",
+      "pass_count": 35,
+      "skipped": 0,
+      "started": "2026-12-13T22:40:03.030636+00:00",
+      "xml_sha256": [
+        "97039f774cd3995097352d54ebbb208e2e2543297f7d6f6a0f37c1a3b3e03419"
+      ]
+    },
+    "rga_report_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "34d2484df2baeddbaee5f683709be47d1cad84cd375567da4a8d8141694bb294",
+      "pass_count": 28,
+      "skipped": 0,
+      "started": "2026-12-13T22:44:23.219770+00:00",
+      "xml_sha256": [
+        "f16c60a36d18e058c8368c897b074f9fc4cbe5fe13cc5b87ef24f20d47c56b92"
+      ]
+    },
+    "rga_source_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "144882e04c65d655eba8eae1c245b8d700e1ff9da909bb34eeae64644d52b875",
+      "pass_count": 21,
+      "skipped": 0,
+      "started": "2026-12-13T22:56:56.949797+00:00",
+      "xml_sha256": [
+        "52ddbf338d702e7d165d50c3710b1038357b01e1d6fcad247e59ea90b571bbad"
+      ]
+    },
+    "rga_v2_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "375169d3481cd7f895cbd0567ef25418c717f54fce86e822ac4dea348472f331",
+      "pass_count": 65,
+      "skipped": 0,
+      "started": "2026-12-13T22:24:47.287444+00:00",
+      "xml_sha256": [
+        "430deab0bba2becca4b67832987a4836e4235e2ddb02d64261827d5bbc255d3a"
+      ]
+    },
+    "rga_v2_1": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "7305061875184367f046f7de63bb55d3941bb4a5cbda1bcd86ba3ee8c542d1c5",
+      "pass_count": 65,
+      "skipped": 0,
+      "started": "2026-12-13T22:24:47.287442+00:00",
+      "xml_sha256": [
+        "a714d14eeb24a152635a5df201cab1524e4649b272caa50f5e79d404331a7c61"
+      ]
+    },
+    "rga_v2_2": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "6cbbb0855747afe1a9d1e692b4beb376a25e7198cec55720808dbb5e20f76eec",
+      "pass_count": 16,
+      "skipped": 0,
+      "started": "2026-12-13T23:34:08.169702+00:00",
+      "xml_sha256": [
+        "1b8a74200862bd3943a8b6c208c609240c0e4f04d098c9c7ac1d42dc4e581410"
+      ]
+    },
+    "rga_v3_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "15423596095b910facc2a45f544f075a16cd41848bf91737db292ed13a713a97",
+      "pass_count": 65,
+      "skipped": 0,
+      "started": "2026-12-13T22:24:47.287447+00:00",
+      "xml_sha256": [
+        "ebb17e40a72915b2e63ca215c4f776b32e48cd94771d55f50e1646ebf3f3e107"
+      ]
+    },
+    "rga_v3_1": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "fcab9dd4531c1cc237469b528d66b27b79f1fc9f4d0391cdab0987afdfd51d96",
+      "pass_count": 65,
+      "skipped": 0,
+      "started": "2026-12-13T22:27:57.428394+00:00",
+      "xml_sha256": [
+        "885432902ecaf23743127ae65580e264a6db5b8c0960ee1602f036e0a81f2869"
+      ]
+    },
+    "rga_v3_2": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "73d3dbc14545c26a523820160e8ec0a692d74ed4ed7994ce7a5c6e51a20c0a5b",
+      "pass_count": 14,
+      "skipped": 0,
+      "started": "2026-12-13T23:35:07.078108+00:00",
+      "xml_sha256": [
+        "7d83ff9767bfd6dac45653fded56016e6040f6b4366ff432c7d362640248e866"
+      ]
+    },
+    "rgb2_calendar_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "94d7694645b17765bd54d69354caadcaf5e6a1c286332d4898b871725a800c40",
+      "pass_count": 7,
+      "skipped": 0,
+      "started": "2026-12-13T23:35:58.892378+00:00",
+      "xml_sha256": [
+        "6ad9932e05016cdfc0994de2ff72cc62a58df218a40a7b70ba9788c0a529ac63"
+      ]
+    },
+    "rgb2_history_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "e262d0790f1249152bbd181ee659c21a727617f017a8882322ff84ffb8d0d555",
+      "pass_count": 36,
+      "skipped": 0,
+      "started": "2026-12-13T22:40:00.484138+00:00",
+      "xml_sha256": [
+        "92ba07e710f34d726f94dc91c27df6539b09dd730473f37ed4eecc93a5483b26"
+      ]
+    },
+    "rgb2_pspruntime_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "0ad77d5ff24148be9a524674f8a6028d160577c9c7840e21be6cb06b045ee803",
+      "pass_count": 1,
+      "skipped": 0,
+      "started": "2026-12-13T23:36:58.593919+00:00",
+      "xml_sha256": [
+        "3e345afcf4913a64ccd1e619440959bc77a044fa092ce006849972d1cc9ac67f"
+      ]
+    },
+    "rgb_external_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "64ad2030d4fa01bf90f2cbdbea083b13abbc67f7eba381164018e938d4048622",
+      "pass_count": 35,
+      "skipped": 0,
+      "started": "2026-12-13T22:40:18.810324+00:00",
+      "xml_sha256": [
+        "e6e5303503679e3ec7c32de37b7bdfbbc7894e0acb7c08b58709dab6fe9dba02"
+      ]
+    },
+    "rgb_mixed_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "9bb064ed3e42709daf045604b36894477ae2d5f3af5a916f1e4830e49a0af41e",
+      "pass_count": 44,
+      "skipped": 0,
+      "started": "2026-12-13T22:37:38.766028+00:00",
+      "xml_sha256": [
+        "1ea4d35162ae2df0e3f0d203840d8004598f57f0c346ab1283745b912edc4d67"
+      ]
+    },
+    "rgb_v0_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "07724ba0b9c8da5fbe63f40c912f7853790ede0769ddd1c0a25a8229176d2e35",
+      "pass_count": 65,
+      "skipped": 0,
+      "started": "2026-12-13T22:28:37.910835+00:00",
+      "xml_sha256": [
+        "f5d752c6eb8d2eff25f705acc7340ddbf76b9d274d9cff69864fb71c83904c22"
+      ]
+    },
+    "rgb_v0_1": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "eeca039573c30335f4489f9c86ec65a7e1f4fa9a14bcb84251c4bdef66739d3b",
+      "pass_count": 65,
+      "skipped": 0,
+      "started": "2026-12-13T22:28:54.298504+00:00",
+      "xml_sha256": [
+        "1a55087f50b1776d007f9f8332dfd4dc1d72b02697d6b27c46c93491bddd00ec"
+      ]
+    },
+    "rgb_v0_2": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "1eede289cae042e685fd418bc85046aa4eff8bf10144a22f474232e1afc895ca",
+      "pass_count": 21,
+      "skipped": 0,
+      "started": "2026-12-13T23:03:38.286024+00:00",
+      "xml_sha256": [
+        "52f2d494ecab62c01da3855656214e57d2ff616bb9882b8e15305359abc0b1f4"
+      ]
+    },
+    "rgb_v5_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "3d0a2a586c40e62e8acbb0db307bce076645a245d11e3d37a0c285eec09e2e09",
+      "pass_count": 65,
+      "skipped": 0,
+      "started": "2026-12-13T22:31:13.799179+00:00",
+      "xml_sha256": [
+        "e5ffd69c1e7a68ab45cdb0763f342bfe90718ead012f992ad2746f53b80f1843"
+      ]
+    },
+    "rgb_v5_1": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "a221ea19fb521e5ffd865aa512ff049f69d491ea73ffad81b3a48f3ca8c12349",
+      "pass_count": 50,
+      "skipped": 0,
+      "started": "2026-12-13T22:36:48.291471+00:00",
+      "xml_sha256": [
+        "9485ae86cfa3e1586255e0955227ce2b15e3a5257ad324d9703df452843de206"
+      ]
+    },
+    "rgc_cutover_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "10c798fbad277f7174e0b09eedf07ab6cbead80e2137653bcbf990490350d6b1",
+      "pass_count": 9,
+      "skipped": 0,
+      "started": "2026-12-13T23:35:33.134221+00:00",
+      "xml_sha256": [
+        "e56f680ee5726e85ee089d909a84a645622b7379611542ac191ffc4e0526824e"
+      ]
+    },
+    "rgc_downgrade_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "fb75e6abb4a1e886d9bebd514322b04ca0ca1227b3d125b84c62299983736999",
+      "pass_count": 1,
+      "skipped": 0,
+      "started": "2026-12-13T23:37:10.307218+00:00",
+      "xml_sha256": [
+        "99d5197a4b95891d4b7b2b00f00b0730dcd4ee676ae37ad6680f506ccf4fffc3"
+      ]
+    },
+    "rgc_historical_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "b8ef165d5ef1e8e36a989760946dd88d0f20a408c90c5b1b45eecdc7dafc849b",
+      "pass_count": 3,
+      "skipped": 0,
+      "started": "2026-12-13T23:36:41.765924+00:00",
+      "xml_sha256": [
+        "35c9747d64a941ec98be7e01ecb0182c835df3d50cc5f8590dbc7b061dc74391"
+      ]
+    },
+    "rgc_policy_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "1a748ab9939b771f5205d7dbd9254c9ba031f8ae8961c2a5f136735cfdc93308",
+      "pass_count": 30,
+      "skipped": 0,
+      "started": "2026-12-13T22:43:01.623037+00:00",
+      "xml_sha256": [
+        "93bca17968782889554b6876b86c18139abffb10c3916df1e70380caec425e4c"
+      ]
+    },
+    "rgc_public_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "51b47b142055b7cc48c8ab348e12296fa53ba71e2b569fcef7df44b1c5b07ae6",
+      "pass_count": 3,
+      "skipped": 0,
+      "started": "2026-12-13T23:36:44.459482+00:00",
+      "xml_sha256": [
+        "01d54883aa1be775402a90496c1b6c8fd86a567667bba89bbb3e99712ad1019c"
+      ]
+    },
+    "rgc_race_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "4db69e23da66d3bc3be49fe92e68b304d85ecdae58de18d1567f47a708f605bc",
+      "pass_count": 16,
+      "skipped": 0,
+      "started": "2026-12-13T23:34:31.621918+00:00",
+      "xml_sha256": [
+        "2d21eccbd67d5cd8b1f48f8b65a4b46c4d6fc05591dbc44b3997b4413896fa6f"
+      ]
+    },
+    "rgc_severance_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "af88e905eab0b996c5480d24ffcc6950ab1cbf17ea5902b377ecdec56f791771",
+      "pass_count": 23,
+      "skipped": 0,
+      "started": "2026-12-13T22:56:50.367542+00:00",
+      "xml_sha256": [
+        "634bf2cce57ab75c34d3fc2d42590f74888cc264ec0f430770ae66ddbaf706dd"
+      ]
+    },
+    "rgc_snapshot_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "b96a140b0f96ee6d0f209207a25bf7c082c75b1db802165b6137d9050dffca8f",
+      "pass_count": 3,
+      "skipped": 0,
+      "started": "2026-12-13T23:36:54.930796+00:00",
+      "xml_sha256": [
+        "9bcc89f5fcc7d1c5f3fb66dfe27bd3edd110d4e092ca4fe02424d26fb231f897"
+      ]
+    },
+    "rgc_statutory_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "d1413834b20601193d328e11fa19787b7c4113251a76ded77122850aad37ad4f",
+      "pass_count": 24,
+      "skipped": 0,
+      "started": "2026-12-13T22:47:01.977357+00:00",
+      "xml_sha256": [
+        "8c1da0864271b3892eea12db4110fe1c307d7b3c7a7edd564fc9154cbd7fd967"
+      ]
+    },
+    "rgc_v1_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "8d28865639b569744d1ffb27a54aa3b6ac2833c069e6817a39ee6aba3e5d4cf3",
+      "pass_count": 65,
+      "skipped": 0,
+      "started": "2026-12-13T22:31:26.372362+00:00",
+      "xml_sha256": [
+        "76dbf72d879d1dc8404fc23df18cd7fb2ad4641762790004fb853641e60f2536"
+      ]
+    },
+    "rgc_v1_1": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "ca15da3d6c6cde3fb3f943b60db3dfc8c9b92b206e3806bb18357ca0e29b3b1a",
+      "pass_count": 65,
+      "skipped": 0,
+      "started": "2026-12-13T22:32:06.472457+00:00",
+      "xml_sha256": [
+        "d9a8388e7036a1e4be8829334a6b58cce2b3b6a088243f3c705ff215c415ff81"
+      ]
+    },
+    "rgc_v1_2": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "995bb9c28f5891571053e725bbf1aa05ff80ef5b2053e8348fcfa93c54be1ff9",
+      "pass_count": 15,
+      "skipped": 0,
+      "started": "2026-12-13T23:34:32.906789+00:00",
+      "xml_sha256": [
+        "2a3b10ab0313a9451df1a19851774f77867d18e08a6090f81bfa976a818f8884"
+      ]
+    },
+    "rgc_v4_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "a30f23be94e1e6adf53f25db5285f5ca476f7d843ed4bf85337895b895e3fbd5",
+      "pass_count": 65,
+      "skipped": 0,
+      "started": "2026-12-13T22:33:04.748971+00:00",
+      "xml_sha256": [
+        "47bc9637cd84e489abc1697dc8259c54a4ac2af1473dc1b073598d3878b28ab2"
+      ]
+    },
+    "rgc_v4_1": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "70a987b50262b2a47891c468c349d80c76fcac68c16b68cd8ecd7ce2c934e13e",
+      "pass_count": 62,
+      "skipped": 0,
+      "started": "2026-12-13T22:34:33.544243+00:00",
+      "xml_sha256": [
+        "7e72fd2957fbae3f382c43cb4410b505f59c07ca9e102b4ce8d5394f40d0936a"
+      ]
+    },
+    "rgd_bank_extra_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "434d0ded3e21ced0185af2a0bc899a58627e9c1e1522aa7f8f17570aa4709269",
+      "pass_count": 1,
+      "skipped": 0,
+      "started": "2026-12-13T23:37:16.452869+00:00",
+      "xml_sha256": [
+        "94c30bdd91a4bc59ccde66348d1274e43c7bade99fa5beaccea98f5b28b31bef"
+      ]
+    },
+    "rgd_insurance_extra_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "a21623514d22a29f4ff78ee0f4adeed5e71be7477deaa2deba85436a2c884dcf",
+      "pass_count": 8,
+      "skipped": 0,
+      "started": "2026-12-13T23:35:42.430506+00:00",
+      "xml_sha256": [
+        "268c7556a960d9754afa6e7db919a2b61d55999e47c295d203b57678b47a78a7"
+      ]
+    },
+    "rgd_nested_extra_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "2ab5a0982d218d23206fa18763568765bf6bbd21acc7da2d5b3b7791bd563f96",
+      "pass_count": 4,
+      "skipped": 0,
+      "started": "2026-12-13T23:36:32.849978+00:00",
+      "xml_sha256": [
+        "93c059127129f930d843e371b8037e8bacc7e1a36bf7e1d3e6336e862de31510"
+      ]
+    },
+    "rgd_other_extra_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "91d7c11a3b3c238d0cee30c394df9ca50e63b232e8d46f18cbe6f312b71e9df3",
+      "pass_count": 7,
+      "skipped": 0,
+      "started": "2026-12-13T23:36:04.369423+00:00",
+      "xml_sha256": [
+        "e1bdff1cec4b90781384ed3792cd72b911c48959a9b44b2ea737d0c7b66d4fe9"
+      ]
+    },
+    "sick01_0": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "aa774ea7d7884192eb1656cc5f6111daebce157374b8a30a5a61c759fa4ee037",
+      "pass_count": 25,
+      "skipped": 0,
+      "started": "2026-12-13T22:46:14.303378+00:00",
+      "xml_sha256": [
+        "70c3a17a9f90fb0735e67811f35cabe88d95b5af40aabfb6c62c0d4afc238a20"
+      ]
+    },
+    "special_dl01": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "6df11fa16782f8b16d2864240f2d502de9bfed1e37e159784cf02ce7cd721333",
+      "pass_count": 14,
+      "skipped": 0,
+      "started": "2026-12-13T22:45:15.589262+00:00",
+      "xml_sha256": [
+        "dd360ab02b1d6750d6626a823de1e37c8bb8f4346557e9b31dbf5674b11b33e6"
+      ]
+    },
+    "special_fr01": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "9d5246613b0fb2a191bf835494ca74070caf4bfc18b6a7dabddf4ba51beb1a3b",
+      "pass_count": 12,
+      "skipped": 0,
+      "started": "2026-12-13T22:42:50.613176+00:00",
+      "xml_sha256": [
+        "b81eb4538cc760e937fd94dec16c38c63e811c548b892cfc31a2532cec9ccf82"
+      ]
+    },
+    "special_mb01": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "82907bcdd3d175ed9f9630769196054eaaba5177a7b5f51833e6c3cbb4b4fa9c",
+      "pass_count": 3,
+      "skipped": 0,
+      "started": "2026-12-13T22:43:17.086934+00:00",
+      "xml_sha256": [
+        "7f5bd575be79bb3c3215b603c1614a3aa7eb5cdd3100dd4c49698f42186f8274"
+      ]
+    },
+    "special_ow01": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "e2c237f736a57b17cd125669f50b1543faa4ac647e1a4da900452106449b3c54",
+      "pass_count": 1,
+      "skipped": 0,
+      "started": "2026-12-13T22:43:40.336000+00:00",
+      "xml_sha256": [
+        "485c99439c5117c88429e2424135ccd38fdb2a73ef49cb4291db2140a39af1fa"
+      ]
+    },
+    "special_receipts": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "ab44ed075773850438753090150c3f2a2c31f7d96eeaa8eae8631ed5e014af27",
+      "pass_count": 75,
+      "skipped": 0,
+      "started": "2026-12-13T22:43:48.128180+00:00",
+      "xml_sha256": [
+        "004ed42c815c8c05b46025cf00c3cee8cbc1a77c8a5a627a86f201833eb7f98d",
+        "136f89b0746d48f671f50701055081466d0b6765026de9896515517c2a2baf8c",
+        "3c0078401815e1b66cfdc82354cc887357b434431153fa0c4e2c552eb303ccfc",
+        "514701fda6f5c374da6d8e125b440a92a2caae1d997da584808e4ff8e886a315",
+        "5b273a6335c4ee11c7149a90a3f1b1a9628d1f901dcb63597b98dcc1740fe23c",
+        "923c95e1378be2aa97542890d3c224b53975e11291e19d84a2b3922d73d3de2c",
+        "c2d8d96ac1daee2460fcaf4453fc1597b2bdcef5fe89e8ceb917fb071c23eaa4",
+        "fc313303ca3a548f815ef69759b15346d93140684f754be0f40501d0ce6192bf"
+      ]
+    },
+    "special_schema01": {
+      "engine": "postgresql",
+      "errors": 0,
+      "extra_count": 0,
+      "extra_ids_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "failed": 0,
+      "hr_ids_sha256": "2c1185c1c622577bc13d214cc5ff2d890406b3cdba0295f82cfcd310ccbdf3c5",
+      "pass_count": 17,
+      "skipped": 0,
+      "started": "2026-12-13T22:41:20.480991+00:00",
+      "xml_sha256": [
+        "4f0f49f1b22e54d37d374a8c30d0e85720c61323888b738498148a7fab13f747",
+        "70611f2d41f0be8199dd6eda54bd9e08fa2caf98dfd1a342fe63c39fc75f25af"
+      ]
+    }
+  },
+  "schema": {
+    "after": {
+      "rows": 973,
+      "sha256": "12b1e1eafbfabe4b8cd77ce7ff17a7bb170c0a95bf27a0bd409e6922e476d64b"
+    },
+    "before": {
+      "rows": 973,
+      "sha256": "12b1e1eafbfabe4b8cd77ce7ff17a7bb170c0a95bf27a0bd409e6922e476d64b"
+    },
+    "downgrade": "p13profiles261213",
+    "head": "p13annex261213",
+    "history_downgrade_blocked": true,
+    "xid_history_unchanged": true
+  },
+  "source_changes": {
+    "app/api/v1/payroll_annex_panel.py": "88fef904f165f37ed18cdb6e594766aa68478cf1bd53b524f1f0dbd7988207cf",
+    "app/api/v1/payroll_leave_pay.py": "52deeda5092f11fbe94bd35f04e0f661654309901757074d8f1158c24c07203f",
+    "app/api/v1/payroll_psp_recovery.py": "0c73949ba1e0c7bd0e9dd157c9a3de9a4dbecc4945299ced5483a01d2b510c59",
+    "app/api/v1/payroll_setup.py": "51d8d10abffa3d481f305968d17748a4b3a66cc779e19fe4a20570d145fef16d",
+    "app/data/payroll_annex_panel.html": "9e8a1107fc80d7cb7d3943c0da41add313b643a471c7609e682ba6bf63e26cd9",
+    "app/data/payroll_annex_panel.js": "36629b4836d98ade98e60bc77ad66779236795cff42ea85915d5c91db497e6e6",
+    "app/data/payroll_setup.html": "fae810af9f07edefe059b07ab7206399b886150d0f3ca904fc98afa7eb08e61b",
+    "app/data/payroll_setup.js": "e56e6193360bf434ef32d606fa2cef2e88923555117e19c68b9e8150f96a2ccd",
+    "app/main.py": "f52fb73492a2df0864badb35c1f16cf63f38d61510942ecb541fce5579c61734",
+    "app/schemas/payroll_psp_budget_comparison.py": "7a20f9c1e3bbf5e61337ec9c6a094313e46ac90062baa64058b84899d580bd90",
+    "app/services/payroll_annex_month_review.py": "fdd6810035b48a33865d74822f1d887720b84e1b44b7be1f2121b6302cb53f6b",
+    "app/services/payroll_external_insurance_service.py": "6c53105dc36347f361f05089c06a85abcf7ee66b2945381c2edde8c4f84490ab",
+    "app/services/payroll_internal_sick_salary_service.py": "982ddd5835d66c0ffece2857091ea72e5d4d4b17e212152d6699166d730dd571",
+    "app/services/payroll_psp_budget_comparison.py": "c491400b0c8d1eff979525bf5ea854c8ff3acdf998d9d52e0621979314460d7d",
+    "app/services/payroll_recipient_remittance_service.py": "c52d458eed68822337b56317c0375492ace4e762963279a38581f9c16687bf81",
+    "app/services/payroll_sick_history_service.py": "4435ff2c1dea2bcc9f9fd3de80eb11858ab74ba9eccce7a176c00c1caa25c424",
+    "app/services/payroll_sick_limit_review.py": "135f27dc035ba74e7df3387d35d8bc1c0b7b225f360da9ca758ad119a13b084f",
+    "app/services/payroll_sick_mixed_release.py": "9db7d122a6234c91b4d53872aa25acd35c29df560443b040dd5d9122708e33fa",
+    "app/services/payroll_sick_replacement_limits.py": "d1c0eb002153c8f6d759e24b570323b4fe05223ba1b69875efa01627fbd398a7",
+    "tests/hr/payroll_migrated_evidence_fixtures.py": "9be90193c1f5a9c6adfa4e41960c394e24b9adc7720a491951325a4f7692da83",
+    "tests/hr/test_payroll_annex_month_review.py": "4cd5bc4312c5fa3d7a88212c5bce1f182c1df966f8aab155a226ff55c33e183d",
+    "tests/hr/test_payroll_annex_month_review_postgresql.py": "bbd9fc5c79a01562b5e4f3970b04160477b660e4a7c1cd61c610628ceb2e1e35",
+    "tests/hr/test_payroll_annex_panel.py": "06bf5310fee4e3b863012dd3ff5f4d02cb330a8adbd956c6e4333344ea0d1143",
+    "tests/hr/test_payroll_psp_budget_comparison.py": "e9acca4cc2c1ae735e147adb3cef54bc0606efb2e7c3d6afe6d7d6a0a8085633",
+    "tests/hr/test_payroll_psp_budget_comparison_postgresql.py": "07015ef2519069ce6498bc540e15ed53969cbb18abb321968b782dd409b0ce92",
+    "tests/hr/test_payroll_psp_recipient_settlement_postgresql.py": "e37b48b9555230b2fee5b2256403be70f5ca70684d771f5860cff770b902613b",
+    "tests/hr/test_payroll_setup.py": "9af0cccedc5600d03d6b07cec4103c47c7c8b8cf40d08550ad1a77c8c03f9cbd",
+    "tests/hr/test_payroll_setup_postgresql.py": "72f2fb809fe9a9f152a4f69a8a6aa54de7ff7eba0b7030bed344772e31629a11",
+    "tests/hr/test_payroll_sick_limit_review.py": "8e61fd2ff990e281c8496992bdb7792720c9e82d01cacd19bd3353040f57601d",
+    "tests/hr/test_payroll_sick_limit_review_http_postgresql.py": "9c59a4af6336e20dc353e5b0e5437b318cb5d7721864e86aad5b64788b9d11e7",
+    "tests/hr/test_payroll_sick_limit_review_postgresql.py": "b3ee44586dfd7b87c8db8879aeca3afa4b7258241f83ed5b2c5a824f07754156",
+    "tests/test_payroll_payslip_postgresql.py": "875407805b82927eac9321bd2b2732b749d5b52f1a2797071427b14c57f8c65f"
+  },
+  "source_inventory_sha256": "b408d480edb1dd8cd75ff70594f4bdf346de9c2c2a48572e2f3282ce75b3171f",
+  "stopped_payslip_runs": [
+    {
+      "failed": 1,
+      "reason": "companies_seed_acl",
+      "xml_sha256": "ee9a8a917109aefe60b6adaae2ebdbb7a86ceb4dd81a07be9b601a2c1a5dc808"
+    },
+    {
+      "failed": 1,
+      "reason": "independent_manual_income_classification",
+      "xml_sha256": "3494497460c10a490ef8b904e288b00cc25e7be84352b9b7faac6f2d59d0725a"
+    },
+    {
+      "failed": 1,
+      "reason": "income_dates_read_acl",
+      "xml_sha256": "9de1239963edce12aebeeb05537ac104fc54aa014c30f994694e5d95a915e944"
+    },
+    {
+      "failed": 1,
+      "reason": "income_interval_vs_source_rate",
+      "xml_sha256": "d5c93d86b65c3f093e2de869c1399c3172148fa75dc094d5e74262a58d64b998"
+    },
+    {
+      "failed": 1,
+      "reason": "deduction_lines_read_acl",
+      "xml_sha256": "db60273d4301cc2ac7630f28221ef45afe8339b3bd1248214882e02d1ecb4593"
+    }
+  ],
+  "versions": {
+    "dependencies_sha256": "5380e721ad8f81cb7cdaec111bfd69bed3a8438e22f00d29f062bea97d0aa580",
+    "packages": {
+      "alembic": "1.19.1",
+      "asyncpg": "0.31.0",
+      "fastapi": "0.141.1",
+      "pydantic": "2.13.4",
+      "pytest": "9.1.1",
+      "sqlalchemy": "2.0.52"
+    },
+    "postgresql": "postgres (PostgreSQL) 16.15 (Homebrew)",
+    "python": "3.12.6"
+  }
+}

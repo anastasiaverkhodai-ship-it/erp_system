@@ -58,6 +58,23 @@ async def test_public_shell_has_no_data_and_requires_fresh_login():
 
 
 @pytest.mark.asyncio
+async def test_month_panel_links_scope_and_separate_selection():
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="https://test") as api:
+        page = await api.get("/api/v1/companies/7/payroll-annexes/panel")
+        denied = await api.post("/api/v1/companies/7/payroll-annexes/month-review", json={"month": "2026-09"})
+    assert denied.status_code == 401
+    panel = Panel()
+    panel.feed(page.text)
+    assert 'href="/api/v1/payroll-setup/panel"' in page.text and 'href="#monthReview"' in page.text
+    assert panel.ids["monthForm"]["autocomplete"] == "off"
+    assert panel.ids["reviewMonth"]["type"] == "month"
+    assert panel.ids["reviewSet"]["type"] == "submit"
+    assert panel.ids["setResult"]["role"] == "status" and "hidden" in panel.ids["setResult"]
+    assert {"setForms", "revisionChoices", "reviewCorrection", "grossStatus", "setProof"} <= panel.ids.keys()
+    assert "/payroll-annexes/month-review" in page.text
+
+
+@pytest.mark.asyncio
 async def test_header_check_has_its_own_scope_and_explicit_file_submission():
     async with AsyncClient(transport=ASGITransport(app=app), base_url="https://test") as api:
         page = await api.get("/api/v1/companies/7/payroll-annexes/panel")

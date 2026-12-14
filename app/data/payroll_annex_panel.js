@@ -17,6 +17,7 @@
   let token = "", listing, info, preview, command, key, busy = false;
   let generation = 0;
   let headerRevision = 0;
+  let reviewRevision = 0;
   let controller;
   const base = () => root + "/payroll-regulatory-reports/" + value("target") + "/annex-archive";
   const archived = () => listing?.drafts.some(row => row.id === Number(value("target")) && row.archived);
@@ -49,6 +50,8 @@
     if (controller) controller.abort();
     token = "";
     clearHeaderFiles();
+    el("monthForm").reset();
+    clearMonthReview();
     resetList();
     el("filters").reset();
     el("login").reset();
@@ -199,6 +202,7 @@
       D6_DOCUMENTED_INTERVAL_REQUIRED:"перевірте період спецстажу й документований код підстави"
     };
     if (capture) {
+      clearMonthReview();
       listing.drafts.find(row => row.id === Number(value("source"))).has_source = true;
       options(Number(value("source")), Number(value("target")));
     }
@@ -240,7 +244,8 @@
     token = result.access_token;
     show("login", false);
     show("workspace", true);
-    notice("Виберіть форму й закритий місяць або перейдіть до звірки заголовка.");
+    notice("Оберіть додаток і місяць, перевірте комплект або звірте заголовок.");
+    if (location.hash === "#monthReview") el("monthReview").scrollIntoView();
   });
   act("filters", () => find());
   act("create", async () => {
@@ -278,6 +283,7 @@
       return;
     }
     const result = await api(base() + "/native/save", {...command, request_key:key, expected_archive_sha256:preview.archive_sha256});
+    clearMonthReview();
     valid(result.archive_sha256 === preview.archive_sha256, "Контрольна сума архіву відрізняється.");
     listing.drafts.find(row => row.id === Number(value("target"))).archived = true;
     el("capture").disabled = el("save").disabled = true;
@@ -316,6 +322,122 @@
     return {reference, sha256:await fingerprint(bytes), content_base64:parts.join("")};
   }
   const formNames = new Map([["d1","Д1"], ["4df","4ДФ"], ["d5","Д5"], ["d6","Д6"]]);
+  function clearMonthReview(choices = true) {
+    reviewRevision++;
+    show("setResult", false);
+    el("setForms").replaceChildren();
+    text("setProof", "");
+    text("grossStatus", "");
+    if (choices) {
+      el("revisionChoices").replaceChildren();
+      el("reviewCorrection").value = "";
+      show("reviewCorrectionLabel", false);
+    }
+  }
+  function optionList(kind, key, title, values, selected) {
+    if (values.length < 2) return;
+    const label = document.createElement("label"), pick = document.createElement("select");
+    label.textContent = formNames.get(kind) + " · " + title;
+    pick.dataset.key = kind + "_" + key + "_id";
+    pick.add(new Option("Оберіть редакцію", ""));
+    for (const id of values) pick.add(new Option("Звіт № " + id, id));
+    if (selected) pick.value = String(selected);
+    label.append(pick);
+    el("revisionChoices").append(label);
+  }
+  function sortedValues(item) {
+    if (Array.isArray(item)) return item.map(sortedValues);
+    if (item && typeof item === "object") {
+      return Object.fromEntries(Object.keys(item).sort().map(key => [key, sortedValues(item[key])]));
+    }
+    return item;
+  }
+  function reviewRequest() {
+    const data = {month:value("reviewMonth")};
+    for (const field of el("revisionChoices").querySelectorAll("select")) {
+      if (field.value) data[field.dataset.key] = Number(field.value);
+    }
+    if (value("reviewCorrection")) data.d1_correction_id = Number(value("reviewCorrection"));
+    return data;
+  }
+  const reviewLabels = new Map([
+    ["NO_ARCHIVE", "Немає збереженого архіву."],
+    ["CHOOSE_ARCHIVE", "Виберіть збережений звіт і повторіть перевірку."],
+    ["NO_SOURCE", "Архів є. Для звірки бракує знімка джерел."],
+    ["CHOOSE_SOURCE", "Виберіть звіт зі знімком джерел."],
+    ["COMPANY_CHANGED", "Реквізити компанії відрізняються від архівних."],
+    ["CORRECTION_ARCHIVE", "Це коригування. Перевірте його окремо за історією змін."],
+    ["SOURCE_CHECK_FAILED", "Звірку не пройдено. Перевірте знімок, коригування і повноту джерел."],
+    ["SOURCE_CHANGED", "Поточні джерела відрізняються від збережених."],
+    ["CURRENT_PAYROLL_MATCH", "Джерела зарплати, податків і виплат збігаються зі збереженими."],
+    ["CURRENT_CELLS_MATCH", "Зіставлені дані XML збігаються з поточними записами ERP."]
+  ]);
+  const grossLabels = new Map([
+    ["NOT_COMPARED", "Для зіставлення потрібні первинний Д1 та перевірені джерела 4ДФ."],
+    ["ALLOCATION_REVIEW", "Перевірте розподіл сум за місяцями й типами нарахувань."],
+    ["GROSS_MATCH", "Склад осіб і суми нарахованого доходу збігаються."],
+    ["GROSS_DIFFERS", "Є розбіжності в сумах або складі осіб."]
+  ]);
+  for (const event of ["input", "change"]) {
+    el("monthForm").addEventListener(event, e => clearMonthReview(e.target === el("reviewMonth")));
+  }
+  act("monthForm", async () => {
+    clearMonthReview(false);
+    const revision = reviewRevision, turn = generation, data = reviewRequest();
+    const current = () => generation === turn && reviewRevision === revision && token &&
+      JSON.stringify(data) === JSON.stringify(reviewRequest());
+    const result = await api(root + "/payroll-annexes/month-review", data);
+    if (!current()) return;
+    const mismatch = "Не вдалося підтвердити дані комплекту. Повторіть перевірку.";
+    valid(result?.schema === "erp-internal-annex-month-v1" && result.company_id === Number(match[1]) &&
+      result.month === data.month && result.review_only === true && result.official_generation === "BLOCKED" &&
+      result.statutory_mapping_approved === false && result.regulator_accepted === false &&
+      result.signatory_authority_verified === false && result.applicability_assessed === false &&
+      result.historical_personnel_projection_verified === false && digest(result.comparison_sha256) &&
+      grossLabels.has(result.accrued_gross?.status), mismatch);
+    const {comparison_sha256, ...controls} = result;
+    const check = await fingerprint(new TextEncoder().encode(JSON.stringify(sortedValues(controls))));
+    if (!current()) return;
+    valid(check === comparison_sha256, mismatch);
+    for (const kind of formNames.keys()) {
+      const item = result.reports[kind];
+      valid(reviewLabels.has(item?.status) && (!data[kind + "_report_id"] ||
+        item.report_id === data[kind + "_report_id"]) && (!data[kind + "_source_id"] ||
+        item.source_id === data[kind + "_source_id"]), mismatch);
+    }
+    el("revisionChoices").replaceChildren();
+    const d1 = result.reports.d1;
+    show("reviewCorrectionLabel", !!(d1.source_id && d1.report_id));
+    for (const [kind, title] of formNames) {
+      const item = result.reports[kind];
+      if (kind !== "4df") {
+        optionList(kind, "report", "архів", item.archive_choices, item.report_id);
+        optionList(kind, "source", "знімок джерел", item.source_choices, item.source_id);
+      }
+      const block = document.createElement("div"), heading = document.createElement("h3");
+      heading.textContent = title + (item.report_id ? " · звіт № " + item.report_id : "");
+      const description = document.createElement("p");
+      description.className = "help";
+      description.textContent = reviewLabels.get(item.status);
+      if (item.status === "CURRENT_PAYROLL_MATCH") {
+        description.textContent += " Працівників — " + item.employee_count + ". Розрахунків — " + item.calculation_count + ".";
+      }
+      if (item.status === "CURRENT_CELLS_MATCH") {
+        description.textContent += " Знімок зі звіту № " + item.source_id + ". Звірено клітинок — " +
+          item.matched_candidate_cells + ". Без окремого підтвердження — " + item.unverified_declared_cells + ".";
+      }
+      block.append(heading, description);
+      el("setForms").append(block);
+    }
+    const gross = result.accrued_gross;
+    let message = grossLabels.get(gross.status);
+    if (gross.persons_compared !== undefined) message += " Зіставлено осіб — " + gross.persons_compared +
+      ". Без пари — " + gross.unmatched_identities + ". З різними сумами — " + gross.different_amounts + ".";
+    text("grossStatus", message);
+    text("setProof", comparison_sha256);
+    show("setResult", true);
+    notice("");
+  });
   function readRegister(bytes, report) {
     let record;
     try {

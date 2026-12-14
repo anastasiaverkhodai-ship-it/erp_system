@@ -89,3 +89,29 @@ async def personal_reconciliation(
     except (ValueError, AccountingAccountRoleResolutionError) as exc:
         # Deserialization errors may embed content from restricted evidence.
         raise HTTPException(status_code=409, detail='Personal repayment source requires review') from exc
+
+
+@router.post('/cases/{case_id}/personal-budget-comparison')
+async def personal_budget_comparison(
+    company_id: int, case_id: int, as_of: date, data: dict,
+    db: AsyncSession = Depends(get_db),
+    actor: User = Depends(require_company_permission('employees.read')),
+    accountant: User = Depends(require_company_permission('journal_entries.read')),
+):
+    """Compare transcribed credits with retained documents. No settlement or journal."""
+    from pydantic import ValidationError
+    from app.schemas.payroll_psp_budget_comparison import BudgetComparison
+    from app.services.accounting_account_role_resolver import AccountingAccountRoleResolutionError
+    from app.services.payroll_psp_budget_comparison import compare_budget_credits
+    from app.services.payroll_psp_recovery_plan import RecoveryError
+    try:
+        # Keep document contents and personal identifiers out of validation responses.
+        command = BudgetComparison.model_validate(data)
+    except ValidationError as exc:
+        raise HTTPException(status_code=422, detail='Invalid budget comparison fields') from exc
+    try:
+        return await compare_budget_credits(db, company_id=company_id, case_id=case_id, as_of=as_of, data=command)
+    except RecoveryError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    except (ValueError, AccountingAccountRoleResolutionError) as exc:
+        raise HTTPException(status_code=409, detail='Budget comparison sources require review') from exc

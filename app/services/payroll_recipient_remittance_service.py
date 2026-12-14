@@ -37,6 +37,13 @@ async def register_recipient_remittance(db, *, company_id, data, actor_id):
     if old is not None:
         if old.request_fingerprint != fingerprint:
             raise DeductionExecutionError('Remittance request contains different data')
+        # A replay can identify an existing payment only while it is active.
+        # Read columns rather than an ORM instance cached before the reversal.
+        active = await db.scalar(select(JournalEntry.id).where(
+            JournalEntry.company_id == company_id, JournalEntry.id == old.journal_entry_id,
+            JournalEntry.status == 'posted', JournalEntry.reversal_of_id.is_(None)))
+        if active is None:
+            raise DeductionExecutionError('Existing recipient remittance is not active')
         return old
     beneficiary = await db.scalar(select(Beneficiary).where(Beneficiary.company_id == company_id,
         Beneficiary.id == data.beneficiary_id).execution_options(populate_existing=True))

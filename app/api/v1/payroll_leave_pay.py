@@ -71,6 +71,7 @@ async def read_vacation(company_id: int, leave_request_id: int,
 from app.schemas.payroll_leave_pay import SickCalculationRead
 from app.schemas.payroll_insurance_evidence import SickHistoryCalculationCreate
 from app.services.payroll_sick_history_service import calculate_sick_from_history
+from app.services.payroll_sick_limit_review import SickLimitReviewRequired
 from app.services.payroll_sick_leave_service import (
     PayrollSickLeaveError, get_sick_leave_calculation_for_leave, list_sick_leave_calculation_sources,
 )
@@ -94,6 +95,9 @@ async def create_sick(company_id:int,leave_request_id:int,data:SickHistoryCalcul
         result=await sick_response(db,row)
         await db.commit()
         return result
+    except SickLimitReviewRequired as exc:
+        await db.rollback()
+        raise HTTPException(status_code=409, detail=exc.review, headers={'Cache-Control': 'no-store'}) from exc
     except (PayrollSickLeaveError,PayrollInsuranceEvidenceError,PayrollAverageHistoryError) as exc:
         await db.rollback()
         raise HTTPException(status_code=409,detail=str(exc)) from exc
