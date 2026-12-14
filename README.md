@@ -1,5 +1,7 @@
 # ERP System
 
+[Робоче місце ERP · Блок 22](docs/phase22_progress.md) · [Як працювати в `/app`](docs/phase22_guide.md)
+
 [Зовнішні інтеграції · Блок 21](docs/phase21_progress.md) · [Журнал обміну](docs/phase21_guide.md)
 
 [Внутрішній контроль і погодження · Блок 20](docs/phase20_progress.md) · [Як погодити операцію](docs/phase20_guide.md)
@@ -16,7 +18,7 @@
 
 [Налаштування зарплати](docs/phase13_payroll_setup.md) · [Обсяг Блоку 13](docs/phase13_product_scope.md) · [Перевірка та умови запуску](docs/phase13_product_acceptance.md)
 
-ERP System is a backend platform for a full-scale enterprise resource planning and accounting system.
+ERP System is a platform for a full-scale enterprise resource planning and accounting system.
 
 The project is designed primarily for Ukrainian businesses and is intended to support:
 

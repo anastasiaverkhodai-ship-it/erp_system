@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Робоче місце · ERP</title>
+  <link rel="stylesheet" href="/app/assets/desk.css">
+  <script type="module" src="/app/assets/desk.js"></script>
+</head>
+<body>
+  <noscript>Для роботи з ERP увімкніть JavaScript у цьому браузері.</noscript>
+  <a class="skip" href="#content" hidden>До основного вмісту</a>
+  <div id="entry">
+    <section class="signin">
+      <div class="brand"><span class="mark" aria-hidden="true"></span>ERP <small>Робоче місце</small></div>
+      <h1>Вхід до системи</h1>
+      <form id="login" method="post">
+        <label>Електронна пошта<input id="email" type="email" autocomplete="username" required maxlength="254"></label>
+        <label>Пароль<input id="password" type="password" autocomplete="current-password" required></label>
+        <p id="login-error" role="alert"></p>
+        <button class="primary" type="submit" disabled>Увійти</button>
+      </form>
+    </section>
+  </div>
+  <div id="shell" hidden>
+    <aside id="rail" aria-label="Розділи">
+      <div class="brand"><span class="mark" aria-hidden="true"></span>ERP <small>Робоче місце</small></div>
+      <nav id="navigation" aria-label="Головне меню"></nav>
+      <div id="account"></div>
+    </aside>
+    <div id="work">
+      <header id="bar">
+        <button id="menu" aria-label="Відкрити меню" aria-haspopup="dialog"></button>
+        <div class="company-pick"><span id="symbol"></span><select id="company" aria-label="Підприємство"></select></div>
+        <button id="find" aria-label="Пошук розділів"></button>
+        <button id="refresh" aria-label="Оновити дані" title="Оновити дані"></button>
+        <button id="exit" aria-label="Вийти" title="Вийти"></button>
+      </header>
+      <main>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <div id="content" tabindex="-1"></div>
+      </main>
+    </div>
+  </div>
+  <dialog id="dialog" aria-labelledby="modal-heading"></dialog>
+</body>
+</html>

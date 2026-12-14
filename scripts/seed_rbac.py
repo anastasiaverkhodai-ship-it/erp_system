@@ -34,6 +34,8 @@ PERMISSIONS = [
     "counterparty_open_items.read",
     "bank_accounts.read",
     "cash_desks.read",
+    "cash_desks.manage",
+    "bank_accounts.manage",
     "payments.read",
     "payments.manage",
     "payments.settlements.read",
