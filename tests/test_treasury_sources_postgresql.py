@@ -168,8 +168,12 @@ async def test_real_reviewed_cash_receipt_and_dated_reversal(treasury_db):
     db = treasury_db
     c, u = await seed_profit_company(db)
     _, reviewer = await seed_profit_company(db)
-    # The existing cancellation service records its own UTC business date.
-    yesterday = datetime.now(timezone.utc).date() - timedelta(days=1)
+    from unittest.mock import patch
+    from zoneinfo import ZoneInfo
+    # At local midnight the preceding UTC date must still show the old balance.
+    today = date(2026, 4, 1)
+    midnight = datetime(2026, 4, 1, 0, 1, tzinfo=ZoneInfo("Europe/Kyiv")).astimezone(timezone.utc)
+    yesterday = today - timedelta(days=1)
     for offset in range(3):
         await _open_month(db, c.id, yesterday + timedelta(days=offset))
     account = await _account(db, c.id, "301")
@@ -185,10 +189,16 @@ async def test_real_reviewed_cash_receipt_and_dated_reversal(treasury_db):
     payment = await create_payment_draft(db, company_id=c.id, counterparty_id=party.id, contract_id=None,
         number="CASH-01", direction="incoming", payment_date=yesterday, currency_code="UAH",
         amount=D("800.06"), created_by=u.id, cash_desk_id=desk.id)
-    await confirm_payment(db, company_id=c.id, payment_id=payment.id, confirmed_by=u.id)
+    with patch("app.services.payment_lifecycle_service.datetime") as clock:
+        clock.now.return_value = midnight - timedelta(hours=2)
+        await confirm_payment(db, company_id=c.id, payment_id=payment.id, confirmed_by=u.id)
     before = await read_position(db, c.id, yesterday)
     assert before["resources"][0]["balance"] == "800.06" and not before["resources"][0]["blocked"]
-    cancelled = await cancel_payment(db, company_id=c.id, payment_id=payment.id, cancelled_by=u.id)
-    current = await read_position(db, c.id, cancelled.cancelled_at.date())
+    with patch("app.services.payment_lifecycle_service.datetime") as clock:
+        clock.now.return_value = midnight
+        cancelled = await cancel_payment(db, company_id=c.id, payment_id=payment.id, cancelled_by=u.id)
+    assert cancelled.cancelled_at == midnight and cancelled.cancelled_at.date() == yesterday
+    assert cancelled.cancellation_entry_date == today
+    current = await read_position(db, c.id, today)
     assert current["resources"][0]["balance"] == "0.00" and not current["resources"][0]["blocked"]
     assert before == await read_position(db, c.id, yesterday)

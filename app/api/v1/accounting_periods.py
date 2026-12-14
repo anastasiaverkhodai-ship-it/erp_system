@@ -3,6 +3,7 @@ from datetime import date, datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.permissions import require_company_permission
@@ -196,7 +197,11 @@ async def reopen_accounting_period(
     period.is_locked = False
     period.closed_at = None
 
-    await db.commit()
+    try:
+        await db.commit()
+    except IntegrityError:
+        await db.rollback()
+        raise HTTPException(409, "Перевірте погодження відкриття періоду.") from None
     await db.refresh(period)
 
     return period

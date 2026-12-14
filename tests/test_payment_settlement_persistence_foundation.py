@@ -1,5 +1,6 @@
 from sqlalchemy import (
     CheckConstraint,
+    Date,
     ForeignKeyConstraint,
     Index,
     Integer,
@@ -101,7 +102,18 @@ def test_payment_table_contract():
         "confirmed_at",
         "cancelled_by",
         "cancelled_at",
+        "cancellation_entry_date",
     }
+    day = table.c.cancellation_entry_date
+    assert type(day.type) is Date
+    assert day.nullable and day.server_default is None
+    rule, = (c for c in table.constraints if c.name == "ck_payment_cancellation_day")
+    assert isinstance(rule, CheckConstraint)
+    assert " ".join(str(rule.sqltext).split()) == (
+        "cancellation_entry_date IS NULL OR (status = 'cancelled' AND confirmed_at IS NOT NULL "
+        "AND cancelled_at IS NOT NULL AND cancellation_entry_date >= payment_date "
+        "AND cancellation_entry_date = (cancelled_at AT TIME ZONE 'Europe/Kyiv')::date)"
+    )
 
 
 def test_cash_account_snapshot_contract_matches_migration_c054():

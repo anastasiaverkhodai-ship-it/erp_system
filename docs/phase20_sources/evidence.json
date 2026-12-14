@@ -1,0 +1,622 @@
+{
+  "as_of": "2026-12-14",
+  "scope": "Внутрішнє погодження на звичайному українському підприємстві. Витяги і покажчики джерел.",
+  "catalog_method": "Картки і дати редакцій ВРУ. Повні рядки за другим полем nreg, Windows-1251 у UTF-8. Для хешу історії сортування за третім полем ed за зростанням, після кожного рядка LF. Поточна редакція визначається за ed на контрольну дату. Майбутні й технічні дати відкинуто. Статус 0 у картці ВРУ означає невизначений стан. Дата редакції наказу може відрізнятися від дати набрання чинності.",
+  "catalogs": [
+    {
+      "url": "https://data.rada.gov.ua/ogd/zak/laws/data/csv/doc.zip",
+      "bytes": 13545456,
+      "sha256": "640c45a575a968670c5e5ebae49359804e651bb047c3149127def4794c59a2fe",
+      "retrieved_utc": "2026-12-14T20:54:57+00:00",
+      "member": "doc.txt"
+    },
+    {
+      "url": "https://data.rada.gov.ua/ogd/zak/laws/data/csv/doc-update.zip",
+      "bytes": 2587933,
+      "sha256": "1754477146de514f6c70007d9223fcf8efa91f4dbd4ac49dbd02d18639b73c7c",
+      "retrieved_utc": "2026-12-14T20:54:56+00:00",
+      "member": "doc-update.txt"
+    }
+  ],
+  "acts": [
+    {
+      "nreg": "996-14",
+      "title": "Закон № 996-XIV",
+      "scope": [
+        "20.1",
+        "20.2",
+        "20.3",
+        "20.4",
+        "20.5"
+      ],
+      "points": "Ст. 8, ч. 3 і 5, ст. 9, ч. 1–2, 4–5 і 7",
+      "url": "https://zakon.rada.gov.ua/laws/show/996-14#Text",
+      "edition": "2026-04-01",
+      "card": "39062\t996-14\tПро бухгалтерський облік та фінансову звітність в Україні\t5\t1\t1:19990716:996-XIV\t\t17\t20260401",
+      "edition_row": "2026-04-01T02:20:05\t996-14\t20260401",
+      "later_rows": [],
+      "history_rows": 35,
+      "history_sha256": "c8b050e6816fd9de2dcb5d427b831feb19dff9e51442df1d0b310e9700b0bace"
+    },
+    {
+      "nreg": "1591-20",
+      "title": "Закон № 1591-IX",
+      "scope": [
+        "20.1",
+        "20.3"
+      ],
+      "points": "Ст. 36, ч. 2, ст. 40, ч. 1, ст. 42, ч. 1–4",
+      "url": "https://zakon.rada.gov.ua/laws/show/1591-20#Text",
+      "edition": "2026-06-26",
+      "card": "507668\t1591-20\tПро платіжні послуги\t5\t1\t1:20210630:1591-IX\t\t17\t20260626",
+      "edition_row": "2026-08-17T16:50:04\t1591-20\t20260626",
+      "later_rows": [
+        "2026-09-23T16:35:05\t1591-20\t30000101"
+      ],
+      "history_rows": 17,
+      "history_sha256": "5d0088207a2af85c7f6782b0fb53c00393b453f92fc6b447f6ad90afc7964415"
+    },
+    {
+      "nreg": "v0163500-22",
+      "title": "Інструкція НБУ № 163",
+      "scope": [
+        "20.1"
+      ],
+      "points": "Розділ II, пп. 37–38",
+      "url": "https://zakon.rada.gov.ua/laws/show/v0163500-22#Text",
+      "edition": "2026-10-23",
+      "card": "517805\tv0163500-22\tПро затвердження Інструкції про безготівкові розрахунки в національній валюті користувачів платіжних послуг\t5\t2|10\t70:20220729:163\t\t1\t20261023",
+      "edition_row": "2026-10-27T00:40:09\tv0163500-22\t20261023",
+      "later_rows": [],
+      "history_rows": 7,
+      "history_sha256": "eebcfebd22698264c628379e9a956d4d6b62b3ae491aaa284ed070a229f50252"
+    },
+    {
+      "nreg": "v0148500-17",
+      "title": "Положення НБУ № 148",
+      "scope": [
+        "20.1",
+        "20.3"
+      ],
+      "points": "Пп. 15, 23, 25, 26, 40, 50, 53–54",
+      "url": "https://zakon.rada.gov.ua/laws/show/v0148500-17#Text",
+      "edition": "2024-08-29",
+      "card": "472048\tv0148500-17\tПро затвердження Положення про ведення касових операцій у національній валюті в Україні\t5\t2|11|99|206|78\t70:20171229:148\t\t1\t20240829",
+      "edition_row": "2025-01-30T17:05:06\tv0148500-17\t20240829",
+      "later_rows": [],
+      "history_rows": 13,
+      "history_sha256": "2774278f52038bf9e23b8330a739ed191223197642cbe3fe4d6c939f79470cf8"
+    },
+    {
+      "nreg": "2297-17",
+      "title": "Закон № 2297-VI",
+      "scope": [
+        "20.2",
+        "20.4"
+      ],
+      "points": "Ст. 6, 10, 11 і 24",
+      "url": "https://zakon.rada.gov.ua/laws/show/2297-17#Text",
+      "edition": "2025-06-14",
+      "card": "325478\t2297-17\tПро захист персональних даних\t5\t1\t1:20100601:2297-VI\t\t17\t20250614",
+      "edition_row": "2026-02-16T08:00:24\t2297-17\t20250614",
+      "later_rows": [],
+      "history_rows": 28,
+      "history_sha256": "82f958372717c6de9b630d78a5b8d57c9ac17ceac2d098623923b8540aa0f8ed"
+    },
+    {
+      "nreg": "v1_02715-14",
+      "title": "Типовий порядок обробки персональних даних, наказ Уповноваженого № 1/02-14",
+      "scope": [
+        "20.2",
+        "20.4"
+      ],
+      "points": "Пп. 2.1, 2.3, 3.4–3.12",
+      "url": "https://zakon.rada.gov.ua/laws/show/v1_02715-14#Text",
+      "edition": "2018-09-19",
+      "card": "416736\tv1_02715-14\tПро затвердження документів у сфері захисту персональних даних\t0\t9|25|99|78|135|7\t998:20140108:1/02-14\t\t1\t20180919",
+      "edition_row": "2026-02-16T08:00:26\tv1_02715-14\t20180919",
+      "later_rows": [],
+      "history_rows": 3,
+      "history_sha256": "8187714cf21d40855a4d0a4500cbdcf869bbb008b853c3bca2c8af81e2e49a6e"
+    },
+    {
+      "nreg": "2755-17",
+      "title": "Податковий кодекс України",
+      "scope": [
+        "20.4"
+      ],
+      "points": "Ст. 44, пп. 44.3–44.4",
+      "url": "https://zakon.rada.gov.ua/laws/show/2755-17#Text",
+      "edition": "2026-12-13",
+      "card": "338198\t2755-17\tПодатковий кодекс України\t5\t21|1|124\t1:20101202:2755-VI\t\t18\t20261213",
+      "edition_row": "2026-12-14T17:25:07\t2755-17\t20261213",
+      "later_rows": [
+        "2026-12-14T17:25:08\t2755-17\t20270101",
+        "2026-12-14T17:25:08\t2755-17\t20270701",
+        "2026-12-14T17:25:08\t2755-17\t20280101"
+      ],
+      "history_rows": 250,
+      "history_sha256": "badc5e0f2694402edd06732fe716e2603534cc89cc2a7b875d3df9ae6607f7a4"
+    },
+    {
+      "nreg": "z0168-95",
+      "title": "Положення Мінфіну № 88",
+      "scope": [
+        "20.1",
+        "20.5"
+      ],
+      "points": "Глави 2 і 4",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0168-95#Text",
+      "edition": "2026-10-30",
+      "card": "16646\tz0168-95\tПро затвердження Положення про документальне забезпечення записів у бухгалтерському обліку\t0\t9|11\t11:19950524:88\t60:19950605:168/704\t1\t20261030",
+      "edition_row": "2026-11-10T16:55:06\tz0168-95\t20261030",
+      "later_rows": [],
+      "history_rows": 10,
+      "history_sha256": "8cbc4d2c3a3f459ab1db4777332aba8b829e12bd84e59bb40dabc21fa6b8a5db"
+    },
+    {
+      "nreg": "z0323-23",
+      "title": "Наказ Мінфіну № 467",
+      "scope": [
+        "20.5"
+      ],
+      "points": "П. 3 наказу та п. 4 Змін до Положення № 88",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0323-23#Text",
+      "edition": "2022-12-28",
+      "card": "524242\tz0323-23\tПро затвердження Змін до Положення про документальне забезпечення записів у бухгалтерському обліку\t5\t9\t11:20221228:467\t60:20230222:323/39379\t1\t20221228",
+      "edition_row": "2023-03-17T15:35:05\tz0323-23\t20221228",
+      "later_rows": [],
+      "history_rows": 1,
+      "history_sha256": "a8ed5482e77ec07c9449c16d5822bc3e8d234e540fde7a2c3ee6d14db1460e84"
+    },
+    {
+      "nreg": "z1386-26",
+      "title": "Наказ Мінфіну № 514",
+      "scope": [
+        "20.1"
+      ],
+      "points": "Пп. 1 і 3 наказу, пп. 2.4 і 2.6 Положення № 88",
+      "url": "https://zakon.rada.gov.ua/laws/show/z1386-26#Text",
+      "edition": "2026-10-02",
+      "card": "558325\tz1386-26\tПро внесенння змін до Положення про документальне забезпечення записів у бухгалтерському обліку\t5\t9\t11:20261002:514\t60:20261015:1386/46780\t1\t20261002",
+      "edition_row": "2026-11-09T16:50:05\tz1386-26\t20261002",
+      "later_rows": [],
+      "history_rows": 1,
+      "history_sha256": "c0f74bbe23e8e82464a86bfa95f08126be5db10282f0e36a646ebc08b7eb4d80"
+    }
+  ],
+  "history_supplement": [
+    "2023-03-17T15:35:05\tz0323-23\t20221228",
+    "2026-02-16T08:00:38\t2297-17\t20100601",
+    "2026-02-16T08:00:38\t2297-17\t20120921",
+    "2026-02-16T08:00:38\t2297-17\t20121220",
+    "2026-02-16T08:00:38\t2297-17\t20130609",
+    "2026-02-16T08:00:38\t2297-17\t20140101",
+    "2026-02-16T08:00:38\t2297-17\t20140419",
+    "2026-02-16T08:00:38\t2297-17\t20140530",
+    "2026-02-16T08:00:38\t2297-17\t20150521",
+    "2026-02-16T08:00:38\t2297-17\t20150930",
+    "2026-02-16T08:00:38\t2297-17\t20170101",
+    "2026-02-16T08:00:38\t2297-17\t20180130",
+    "2026-02-16T08:00:38\t2297-17\t20191221",
+    "2026-02-16T08:00:38\t2297-17\t20200320",
+    "2026-02-16T08:00:38\t2297-17\t20210423",
+    "2026-02-16T08:00:38\t2297-17\t20210814",
+    "2026-02-16T08:00:38\t2297-17\t20211002",
+    "2026-02-16T08:00:38\t2297-17\t20211215",
+    "2026-02-16T08:00:38\t2297-17\t20220101",
+    "2026-02-16T08:00:38\t2297-17\t20220112",
+    "2026-02-16T08:00:38\t2297-17\t20220213",
+    "2026-02-16T08:00:38\t2297-17\t20220719",
+    "2026-02-16T08:00:38\t2297-17\t20220819",
+    "2026-02-16T08:00:38\t2297-17\t20220916",
+    "2026-02-16T08:00:38\t2297-17\t20221027",
+    "2026-02-16T08:00:38\t2297-17\t20240427",
+    "2026-02-16T08:00:38\t2297-17\t20250101",
+    "2026-02-16T08:00:38\t2297-17\t20250118",
+    "2026-02-16T08:00:24\t2297-17\t20250614",
+    "2026-02-16T08:00:41\tv1_02715-14\t20140108",
+    "2026-02-16T08:00:41\tv1_02715-14\t20150626",
+    "2026-02-16T08:00:26\tv1_02715-14\t20180919"
+  ],
+  "history_note": "Додайте до history_supplement рядки з phase15_sources/editions.tsv і другого каталогу phase17_sources/evidence.json та phase19_sources/evidence.json. Виберіть рядки потрібного nreg і застосуйте catalog_method.",
+  "excerpt_method": "Межі у байтах UTF-8, від нуля, права межа виключена. Номери рядків HTML від одиниці. Для Мін’юсту межі в розпакованому XML. Хеші знімків стосуються вказаного джерела на дату перевірки.",
+  "html": [
+    {
+      "nreg": "996-14",
+      "url": "https://data.rada.gov.ua/ogd/zak/perv/text/d39062.htm",
+      "bytes": 167674,
+      "sha256": "b553584f38d87f30a8304387483a475afc1c8c21a54e7c305cebe8050e4159f2",
+      "excerpts": [
+        {
+          "point": "8.5",
+          "line": 603,
+          "text": "визначає права працівників",
+          "sha256": "2d98b0ea60b64bb7125025c61cb236b3a9696d9eafbcd763ce5e3509b919321f",
+          "start": 87184,
+          "end_exclusive": 87234
+        },
+        {
+          "point": "8.5",
+          "line": 605,
+          "text": "правила документообороту",
+          "sha256": "a52cd96280e42e246e45e2f5194bfda4ffbf65181b6bd76206b197085ce01865",
+          "start": 87372,
+          "end_exclusive": 87419
+        },
+        {
+          "point": "9.2",
+          "line": 683,
+          "text": "електронного підпису чи печатки",
+          "sha256": "d7be6ee31b3deadcc9f399d1e551b91102766c585177be115c45b3b718b83a27",
+          "start": 104953,
+          "end_exclusive": 105012
+        },
+        {
+          "point": "9.5",
+          "line": 707,
+          "text": "у тому звітному періоді",
+          "sha256": "25aa61968fd06bf52f4bdced989ee03f2921125e0e96e7a3e2a1f3cb7afdb40b",
+          "start": 110163,
+          "end_exclusive": 110206
+        },
+        {
+          "point": "9.7",
+          "line": 713,
+          "text": "несанкціонованому та непомітному виправленню",
+          "sha256": "b5d3067b1faa04b52ad14a9a609c1f21fda032715e4f39bb1436dcde6c94af27",
+          "start": 111499,
+          "end_exclusive": 111584
+        }
+      ]
+    },
+    {
+      "nreg": "1591-20",
+      "url": "https://data.rada.gov.ua/ogd/zak/perv/text/d507668.htm",
+      "bytes": 888711,
+      "sha256": "855e341135c23fe0bb2b1fdc0f4b920197e3ad1d47071f90df0f934b6f64763a",
+      "excerpts": [
+        {
+          "point": "36.2",
+          "line": 1694,
+          "text": "ліміти виконання платіжних операцій",
+          "sha256": "dd7e77f1556600b9fe3fd50a30737d9766046acd70fe347103a378aa49756332",
+          "start": 341477,
+          "end_exclusive": 341544
+        },
+        {
+          "point": "42.1",
+          "line": 1909,
+          "text": "отримати згоду платника",
+          "sha256": "59b8c2b88906afe117f1882093eb9cd2f16b48f4c764565f7c13d6f0d9bb5ba4",
+          "start": 388073,
+          "end_exclusive": 388117
+        },
+        {
+          "point": "42.3",
+          "line": 1913,
+          "text": "визначається договором",
+          "sha256": "d885f026897b7f92dab79c283119e0d0a430a40e2eb925a7bb968016ce308bcd",
+          "start": 388975,
+          "end_exclusive": 389018
+        }
+      ]
+    },
+    {
+      "nreg": "2297-17",
+      "url": "https://data.rada.gov.ua/ogd/zak/perv/text/d325478.htm",
+      "bytes": 151764,
+      "sha256": "29e1696fd608f12b7b3da6d33e60c379c2111dae93f92fb878809874c7e0f438",
+      "excerpts": [
+        {
+          "point": "6.3",
+          "line": 434,
+          "text": "адекватними та ненадмірними",
+          "sha256": "08cb4f30d57cdfebdda3ae8d43d9f422d299d8ed7b4a0ca4497e7ee3b1315f16",
+          "start": 53166,
+          "end_exclusive": 53218
+        },
+        {
+          "point": "10.3",
+          "line": 602,
+          "text": "лише відповідно до їхніх професійних",
+          "sha256": "4bc150624fe26bb969697c5371777ff7df7938f5511d0756ed15d4b311e8edf0",
+          "start": 87913,
+          "end_exclusive": 87981
+        },
+        {
+          "point": "11.1.5",
+          "line": 624,
+          "text": "обов’язку володільця персональних даних",
+          "sha256": "22f2f5d304b586241f02787e819ef29f1f330feff535ec2621bc6c6dba077296",
+          "start": 92585,
+          "end_exclusive": 92661
+        },
+        {
+          "point": "24.1",
+          "line": 874,
+          "text": "забезпечити захист цих даних",
+          "sha256": "b72484bde1907f73fab6f337c92043c9fca9d1108a0d4cea55ccd8187fb97c8a",
+          "start": 133836,
+          "end_exclusive": 133889
+        },
+        {
+          "point": "Прикінцеві положення, п. 1",
+          "line": 960,
+          "text": "1 січня 2011 року",
+          "sha256": "6001f9a8620d3e78d7fd8cd462d6b1ab069dfaaa9af6b1e1bf4804705774d0df",
+          "start": 148763,
+          "end_exclusive": 148789
+        }
+      ]
+    },
+    {
+      "nreg": "v1_02715-14",
+      "url": "https://ombudsman.gov.ua/uk/rekomendaciyi-ta-rozyasnennya/tipovij-poryadok-obrobki-personalnih-danih",
+      "bytes": 40532,
+      "sha256": "e64f7349198fca80734921c756a405f757208bf99e09c219682860ec0413063c",
+      "excerpts": [
+        {
+          "point": "3.5",
+          "line": 278,
+          "text": "рівень доступу",
+          "sha256": "263d315b8606642a34fe6d5140a8f3b367df4ce97c9d5a370d8a9a10ff9d42a6",
+          "start": 25841,
+          "end_exclusive": 25868
+        },
+        {
+          "point": "3.7",
+          "line": 282,
+          "text": "письмове зобов’язання",
+          "sha256": "76fa66a517c43fc154ddabebacfd0dc19be92522561aabf76ff18fcca5a2245d",
+          "start": 26702,
+          "end_exclusive": 26744
+        },
+        {
+          "point": "3.11",
+          "line": 290,
+          "text": "веде облік операцій",
+          "sha256": "15ff6476277240bfbf47583c649e75526a02228db5a5e3985bd3fd89ed63f267",
+          "start": 28346,
+          "end_exclusive": 28382
+        },
+        {
+          "point": "3.11",
+          "line": 296,
+          "text": "перегляд персональних даних",
+          "sha256": "78f0269eb5a446ef097cfecf2a6b29b78cf10f351668f0d79d85210921fcdd8f",
+          "start": 28841,
+          "end_exclusive": 28893
+        },
+        {
+          "point": "3.11",
+          "line": 306,
+          "text": "автоматично фіксує",
+          "sha256": "9919a18bf3f5eb302db754a5f3b3986b35f2e3909a3b6d4e26b1e639ee5fc459",
+          "start": 29951,
+          "end_exclusive": 29986
+        },
+        {
+          "point": "3.11",
+          "line": 306,
+          "text": "одного року з моменту закінчення року",
+          "sha256": "9f90b22ea8111e7b41895baa60af0c611d716293e4c75a5c16ff5b8663405e3d",
+          "start": 30142,
+          "end_exclusive": 30211
+        },
+        {
+          "point": "3.12",
+          "line": 308,
+          "text": "відкритим для населення",
+          "sha256": "d4c914fdbf7570e8df51ad2ac920ba0fd5f1f65aae17bb49f1c23dc17148ea19",
+          "start": 30734,
+          "end_exclusive": 30778
+        }
+      ],
+      "note": "Дата публікації сторінки Уповноваженого 13.02.2014. Дата редакції всього наказу окремо в картці ВРУ."
+    }
+  ],
+  "justice": {
+    "metadata": "../phase15_sources/justice.json",
+    "publisher": "Міністерство юстиції України",
+    "resource": "https://data.gov.ua/dataset/c98e830c-e39e-4da6-a13c-f9ba32a79bec/resource/5616dd04-949a-489c-8efc-54004293b238",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "snapshot": "2026-12-06",
+    "version": 342,
+    "archive_sha256": "4c2b2789aef75b54ec2fe9715970a90d9cf4a8ab11521aea0e6fcf2a86ef401f",
+    "extraction": "Байти розпакованих XML реєстраційних карток та текстів, починаючи з нуля. Інтервал [start, end_exclusive). Хеші фрагментів UTF-8 обчислено без переформатування.",
+    "documents": 145847,
+    "inner_zip": "25.2-edrnpa_text.zip",
+    "inner_sha256": "8a8d7ef03f378debe99de38489e881d34d971fa4138ecf5b6b1cf5e658840fa5",
+    "member": "edrnpa_texts_2026-12-06.xml",
+    "member_sha256": "76648bcb2240d616497e061669d3e667ccb0dc99d05c15857363484cb6fcc7d9",
+    "member_bytes": 3432787759,
+    "records": [
+      {
+        "nreg": "z0168-95",
+        "code": "13912/2000",
+        "start": 264039293,
+        "end_exclusive": 264074785,
+        "sha256": "4e4011d2603300548527d8fc3732496feefb570d3bd0bb2a55077b07b75edc60",
+        "excerpts": []
+      },
+      {
+        "nreg": "z1386-26",
+        "code": "142252/2026",
+        "start": 3405866164,
+        "end_exclusive": 3405869292,
+        "sha256": "63b0317b3d0f2a05f14bf9c925f784ff818d62e7453cc18757c61057d9ccef64",
+        "excerpts": [
+          {
+            "point": "1",
+            "text": "пункту 2.4 виключити",
+            "sha256": "1e70f4d118530191de30b3cedbbf2ab2df945650305eed19b4aa6f72e0ae240c",
+            "start": 3405867648,
+            "end_exclusive": 3405867683
+          },
+          {
+            "point": "1",
+            "text": "пункт 2.6",
+            "sha256": "bdbf1869a7df4c6085970b89e3e0cc9c8b4f8c63743bf96266a7d6a98ea2d889",
+            "start": 3405867780,
+            "end_exclusive": 3405867794
+          }
+        ]
+      },
+      {
+        "nreg": "z0323-23",
+        "code": "116969/2023",
+        "start": 2750510591,
+        "end_exclusive": 2750530107,
+        "sha256": "c52d08fb875e118b77c612a8c85d8f63d35a6e6ef0bca063e9b049a83a935681",
+        "excerpts": [
+          {
+            "point": "4.1",
+            "text": "необумовлені виправлення",
+            "sha256": "5360c503eec70d2755ff15da23bce37c9fa1beef8621bbd7e6cbc47ef752ce20",
+            "start": 2750521345,
+            "end_exclusive": 2750521392
+          },
+          {
+            "point": "4.8",
+            "text": "виправлення не допускається",
+            "sha256": "22f188bc594e215bdfdf05df7d4744c38faa217967c90942c4951bd2a65ffe2b",
+            "start": 2750526144,
+            "end_exclusive": 2750526196
+          },
+          {
+            "point": "4.9",
+            "text": "способом сторно",
+            "sha256": "dc378d3dade39b496de36c16461b32f4600efcadc6ba67f843651b84f3736a29",
+            "start": 2750526415,
+            "end_exclusive": 2750526444
+          },
+          {
+            "point": "4.10",
+            "text": "дату виправлення",
+            "sha256": "08a7b5aef7ae33e9dfaed84fa71881625c050203a5b4a77037e6ce803e198e96",
+            "start": 2750527319,
+            "end_exclusive": 2750527350
+          },
+          {
+            "point": "4.11",
+            "text": "у якому виявлені помилки",
+            "sha256": "3b423f5577016ba8be81938c980e114dc80e3c5731c1f60c586d5da4a1bcd453",
+            "start": 2750527809,
+            "end_exclusive": 2750527854
+          }
+        ]
+      }
+    ]
+  },
+  "nbu": [
+    {
+      "nreg": "v0148500-17",
+      "effective": "2018-01-05",
+      "url": "https://bank.gov.ua/ua/legislation/Resolution_29122017_148",
+      "source_bytes": 155451,
+      "source_sha256": "6ba00db7d47078942dc5859fce36b325c64b8ba71dfc73c628f3801e7d894ce9",
+      "retrieved_utc": "2026-12-14T20:34:08+00:00",
+      "pdf": {
+        "url": "https://bank.gov.ua/admin_uploads/law/29122017_148.pdf?v=19",
+        "source_bytes": 534167,
+        "source_sha256": "7bbd6fb6f1e7bd00159760812c25805e778e973da799ee53c5a95430c8e7f293"
+      }
+    },
+    {
+      "nreg": "v0163500-22",
+      "effective": "2022-08-01",
+      "url": "https://bank.gov.ua/ua/legislation/Resolution_29072022_163",
+      "source_bytes": 143758,
+      "source_sha256": "84361b21507cc21c2ce8dbe7a8cebb5621e62b13478034722f09ecdee222ab87",
+      "retrieved_utc": "2026-12-14T20:34:07+00:00",
+      "pdf": {
+        "url": "https://bank.gov.ua/admin_uploads/law/29072022_163.pdf?v=19",
+        "source_bytes": 561421,
+        "source_sha256": "5f1d68c1407682f400e1319485060bf031bbcd55570be1d209991750d3e82fd8"
+      }
+    }
+  ],
+  "tax": {
+    "nreg": "2755-17",
+    "url": "https://www.tax.gov.ua/nk/spisok2/glava-1--zagalni-polojennya-/",
+    "method": "Вебперегляд ДПС. Окремі абзаци без номерів рядків і технічних маркерів посилань, видимий текст UTF-8 без кінцевого LF. Повне завантаження HTML відповіло HTTP 403. Укажіть редакцію за датою операції.",
+    "excerpts": [
+      {
+        "point": "44.3.2",
+        "paragraph_sha256": "7e2e1d8cf5228334528b2a2f5c2e07af389dcc373259b186439da951bc3b4a81",
+        "paragraph_bytes": 949,
+        "text": "1825 днів",
+        "sha256": "72fbf2e5ccafbf9e95b5c664e8cf3ec2821b42bfa7ef628f83931315f35a06b0",
+        "start": 0,
+        "end_exclusive": 13
+      },
+      {
+        "point": "44.3",
+        "paragraph_sha256": "a63d4373805f4718b3720eb0a0b6eba753e3ea3c41bea2445a182a122f94b6f2",
+        "paragraph_bytes": 1098,
+        "text": "з дня подання",
+        "sha256": "0578ecf14d94980d0393a65407dfd5ad8b5e2524e67ff2efaeaa799a911e7e85",
+        "start": 153,
+        "end_exclusive": 177
+      },
+      {
+        "point": "44.3",
+        "paragraph_sha256": "a2f43a9202a389af7d0bd2c91bd195583f041da0c0f2a0d46daa19fdce4480c7",
+        "paragraph_bytes": 345,
+        "text": "зупинення відліку",
+        "sha256": "098a9703cad5df04816e5ee20b9eb5172912a3951c775ec3dc180e4b851b47c4",
+        "start": 171,
+        "end_exclusive": 204
+      },
+      {
+        "point": "44.4",
+        "paragraph_sha256": "2058218d9c4a9fb2ccd469e5f80df98c27e1a31bc2339d55b13323ad98eaf11e",
+        "paragraph_bytes": 838,
+        "text": "до закінчення перевірки",
+        "sha256": "953ec9850d215d089069cb7f9a808f9b0914633d3337f1b8916b1458c758ed54",
+        "start": 483,
+        "end_exclusive": 527
+      },
+      {
+        "point": "44.4",
+        "paragraph_sha256": "112ed5c91dbf779c4f9ba821fc7a842c8370b2fab95bf70ee438e7afe78e3478",
+        "paragraph_bytes": 1016,
+        "text": "збільшених на 1095 днів",
+        "sha256": "25adbd1b7da4463462d80dc9b90d642190b71e719363621acec253fe2d97f4ed",
+        "start": 976,
+        "end_exclusive": 1015
+      }
+    ]
+  },
+  "links": [
+    {
+      "file": "phase15_sources/manifest.json",
+      "sha256": "4a5402864195e484900b3bfb3aa85d0ce81465a165e17be88c296c7ac3ddb99a"
+    },
+    {
+      "file": "phase15_sources/d39062.htm",
+      "sha256": "b553584f38d87f30a8304387483a475afc1c8c21a54e7c305cebe8050e4159f2"
+    },
+    {
+      "file": "phase15_sources/editions.tsv",
+      "sha256": "f96512699561d6495793aee7f7d3e87b6a79a521089d360c22642a5179781048"
+    },
+    {
+      "file": "phase15_sources/justice.json",
+      "sha256": "bc82ae290ca5adb8e72597844d7d94ea8f1d132549f0a080ee2f6d8966062a09"
+    },
+    {
+      "file": "phase15_sources/states.tsv",
+      "sha256": "2336c196a051b48ed6f64dc84506af65c8c3058a7faf8d4e595628b5c53065eb"
+    },
+    {
+      "file": "phase17_sources/evidence.json",
+      "sha256": "ed5fa529d98bee8ce49d5640befce8fd2c79a0e17e1ec4647cf6b4eec9fa3b89"
+    },
+    {
+      "file": "phase19_sources/evidence.json",
+      "sha256": "5120d6ccfce501512bb50e70008624cc0259e5ce301282fec7ffe38e7e497dbc"
+    }
+  ]
+}

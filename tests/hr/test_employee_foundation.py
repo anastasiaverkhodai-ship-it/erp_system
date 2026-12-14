@@ -168,6 +168,18 @@ async def employee_engine():
 
                 await conn.run_sync(Base.metadata.create_all)
 
+                # Metadata omits the function used by authenticated HTTP reads.
+                # Install the real migration function strictly inside this fixture.
+                from runpy import run_path
+                assert await conn.scalar(text("SELECT current_schema()")) == schema
+                audit = Path(__file__).resolve().parents[2] / "alembic/versions/p20audit261214_control_audit.py"
+                access = run_path(str(audit))["_ACCESS"]
+                await conn.exec_driver_sql(access.replace("__SCHEMA__", f'"{schema}"'))
+                signature = "erp_control_access(integer,integer,text,integer,text,text)"
+                await conn.exec_driver_sql(f"REVOKE EXECUTE ON FUNCTION {signature} FROM PUBLIC")
+                if owner_role:
+                    await conn.exec_driver_sql(f"GRANT EXECUTE ON FUNCTION {signature} TO erp_runtime")
+
                 table_exists = await conn.scalar(
                     text(
                         "SELECT to_regclass("

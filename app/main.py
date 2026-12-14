@@ -315,3 +315,9 @@ app.include_router(fx_router, prefix="/api/v1")
 
 from app.api.v1.reports import router as reports_router
 app.include_router(reports_router, prefix="/api/v1")
+
+from app.services.control_identity import ControlTrace
+app.add_middleware(ControlTrace)
+
+from app.api.v1.control import router as control_router
+app.include_router(control_router, prefix="/api/v1")

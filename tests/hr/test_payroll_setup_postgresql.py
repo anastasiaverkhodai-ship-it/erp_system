@@ -7,7 +7,7 @@ from unittest.mock import patch
 from httpx import ASGITransport, AsyncClient
 import pytest
 import pytest_asyncio
-from sqlalchemy import select
+from sqlalchemy import select, text
 from sqlalchemy.ext.asyncio import async_sessionmaker
 
 from app.core.database import get_db
@@ -139,6 +139,10 @@ async def test_document_metadata_roundtrip_and_rejection(setup_portal):
         assert "PRIVATE" not in records.text and upload["content_base64"] not in records.text
         assert (await api.get(f"payroll-setup/companies/{other}/employees/{pid}/records")).status_code == 404
     async with sessions() as db:
+        assert await db.scalar(text(
+            "SELECT count(*) FROM control_audit WHERE company_id = :cid AND operation = 'VIEW' "
+            "AND entity LIKE '%/records' AND entity_id = :pid AND actor_id IS NOT NULL"
+        ), {"cid": cid, "pid": str(pid)}) == 1
         assert (await db.get(Company, cid)).salary_payment_day == 5
         assert (await db.get(Employee, pid)).employee_number == "A-004"
         assert (await db.get(PayrollPSPDocument, first.json()["id"])).content_bytes == raw

@@ -28,7 +28,7 @@ async def _fx_runtime(_treasury_runtime, request):
             assert await conn.scalar(text("select current_database()")) == _treasury_runtime.database
             assert await conn.scalar(text("show data_directory")) == str(directory / "pg")
             assert not await conn.scalar(text("show listen_addresses"))
-            assert await conn.scalar(text("select version_num from alembic_version")) == "p18fx261214"
+            assert await conn.scalar(text("select version_num from alembic_version")) == "p20ctl261214"
             for privilege, check in (
                 ("INSERT ON public.opening_balances", "has_table_privilege('erp_user','opening_balances','INSERT')"),
                 ("UPDATE (id) ON public.opening_balances",

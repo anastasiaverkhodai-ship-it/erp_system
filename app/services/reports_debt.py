@@ -247,7 +247,7 @@ async def _payments(db, cid, book, items):
         side = "customer" if pay.direction == "incoming" else "supplier"
         p = Position(side, pay.counterparty_id, pay.currency_code, pay.payment_date,
                      f"Платіж {pay.number}", f"Платіж №{pay.id}", -_cents(pay.amount),
-                     contract=pay.contract_id, cancelled=_day(pay.cancelled_at))
+                     contract=pay.contract_id, cancelled=pay.cancellation_entry_date or _day(pay.cancelled_at))
         payments[pay.id] = p
         book.add(p)
     cutoff = datetime.combine(end, time.max, tzinfo=timezone.utc)

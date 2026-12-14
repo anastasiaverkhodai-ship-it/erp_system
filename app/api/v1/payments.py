@@ -480,6 +480,8 @@ async def confirm_payment_endpoint(
 
     except DBAPIError as exc:
         await db.rollback()
+        if getattr(exc.orig, "sqlstate", "") == "23514":
+            raise HTTPException(409, "Перевірте погодження, суму та період платежу.") from None
         if getattr(exc.orig, "sqlstate", "") != "P1717":
             raise
         raise HTTPException(409, "Для цієї заявки скористайтеся казначейством.") from None

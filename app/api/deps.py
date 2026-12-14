@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.database import get_db
 from app.models.user import User
+from app.services.control_identity import identify
 
 
 oauth2_scheme = OAuth2PasswordBearer(
@@ -56,4 +57,5 @@ async def get_current_user(
     if user is None:
         raise credentials_exception
 
+    await identify(db, user.id)
     return user

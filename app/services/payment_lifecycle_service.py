@@ -1,5 +1,6 @@
 from datetime import date, datetime, timezone
 from decimal import Decimal
+from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -655,6 +656,11 @@ async def confirm_payment(
     return payment
 
 
+def _cancellation_date(instant: datetime) -> date:
+    """Use treasury's business day while keeping the original UTC timestamp."""
+    return instant.astimezone(ZoneInfo("Europe/Kyiv")).date()
+
+
 async def cancel_payment(
     db: AsyncSession,
     *,
@@ -713,6 +719,7 @@ async def cancel_payment(
         timezone.utc
     )
 
+    accounting_day = _cancellation_date(cancellation_time)
     if was_confirmed and payment.cash_desk_id is not None:
         from app.services.cash_physical_posting_enforcement import (
             lock_cash_posting_scope,
@@ -723,14 +730,14 @@ async def cancel_payment(
             cash_desk_id=payment.cash_desk_id,
         )
     if was_confirmed:
+        if payment.payment_date > accounting_day:
+            raise PaymentStatusError("Cannot reverse before the original payment date")
         try:
             await reverse_payment_journal_entry(
                 db,
                 company_id=company_id,
                 payment_id=payment.id,
-                reversal_date=(
-                    cancellation_time.date()
-                ),
+                reversal_date=accounting_day,
                 reversed_by=cancelled_by,
             )
         except PaymentJournalError as exc:
@@ -747,11 +754,14 @@ async def cancel_payment(
             db,
             company_id=company_id,
             cash_desk_id=payment.cash_desk_id,
-            as_of_date=cancellation_time.date(),
+            as_of_date=accounting_day,
         )
     payment.status = (
         PaymentStatus.CANCELLED
     )
+
+    if was_confirmed:
+        payment.cancellation_entry_date = accounting_day
 
     payment.cancelled_by = (
         cancelled_by

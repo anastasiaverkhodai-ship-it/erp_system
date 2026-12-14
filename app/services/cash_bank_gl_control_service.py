@@ -1,5 +1,5 @@
 """Payment lifecycle to cash/bank GL turnover, including cancellation dates."""
-from datetime import date
+from datetime import date, timezone
 from decimal import Decimal
 from types import SimpleNamespace
 
@@ -38,7 +38,8 @@ async def reconcile_cash_bank_gl(db, *, company_id, date_from, date_to):
     ranged = aliased(JournalEntry)
     selected = select(Payment.id).where(Payment.company_id == company_id, or_(
         Payment.payment_date.between(date_from,date_to),
-        func.date(Payment.cancelled_at).between(date_from,date_to),
+        func.coalesce(Payment.cancellation_entry_date,
+                      func.date(func.timezone('UTC', Payment.cancelled_at))).between(date_from,date_to),
         select(ranged.id).where(ranged.company_id == company_id, ranged.payment_id == Payment.id,
                               ranged.entry_date.between(date_from,date_to)).exists()
     )).order_by(Payment.id).limit(10001)
@@ -85,7 +86,9 @@ async def reconcile_cash_bank_gl(db, *, company_id, date_from, date_to):
                 continue
             if reversal and applicable and payment.cancelled_at is None:
                 raise ValueError("Cancelled confirmed payment lacks cancellation chronology")
-            event_date=payment.cancelled_at.date() if reversal and payment.cancelled_at else payment.payment_date
+            event_date = payment.payment_date
+            if reversal and payment.cancelled_at:
+                event_date = payment.cancellation_entry_date or payment.cancelled_at.astimezone(timezone.utc).date()
             event=SimpleNamespace(id=payment.id,recognition_date=event_date,
                 amount=payment.amount if applicable else Decimal(0),currency_code=payment.currency_code,
                 reversal_of_id=payment.id if reversal else None)

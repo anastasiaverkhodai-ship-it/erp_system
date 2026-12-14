@@ -47,6 +47,10 @@ class Payment(Base):
     __tablename__ = "payments"
 
     __table_args__ = (
+        CheckConstraint(
+            "cancellation_entry_date IS NULL OR (status = 'cancelled' AND confirmed_at IS NOT NULL AND cancelled_at IS NOT NULL AND cancellation_entry_date >= payment_date AND cancellation_entry_date = (cancelled_at AT TIME ZONE 'Europe/Kyiv')::date)",
+            name="ck_payment_cancellation_day",
+        ),
         UniqueConstraint(
             "company_id",
             "id",
@@ -316,6 +320,10 @@ class Payment(Base):
         ),
         nullable=True,
     )
+
+    # Explicit GL date for new reversals. Existing cancellations retain the
+    # historical UTC rule. Never change their accounting day on upgrade.
+    cancellation_entry_date: Mapped[date | None] = mapped_column(Date, nullable=True)
 
     cancelled_at: Mapped[
         datetime | None

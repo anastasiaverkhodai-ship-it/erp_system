@@ -14,8 +14,11 @@ from test_vat_first_event_postgresql import seed, D1, D4
 
 @pytest.mark.asyncio
 @pytest.mark.skipif(os.getenv('RUN_POSTGRES_E2E')!='1',reason='Set RUN_POSTGRES_E2E=1')
-@pytest.mark.parametrize('destination', ['default', 'bank', 'cash'])
+@pytest.mark.parametrize('destination', ['default', 'bank', 'cash', 'bank_kyiv'])
 async def test_cash_bank_source_control(destination):
+    local_reversal = destination == 'bank_kyiv'
+    if local_reversal:
+        destination = 'bank'
     engine=create_async_engine(settings.database_url,poolclass=NullPool)
     schema='test_cash_control_'+uuid4().hex
     try:
@@ -59,6 +62,11 @@ async def test_cash_bank_source_control(destination):
                     from app.services.payment_journal_service import reverse_payment_journal_entry
                     payment.confirmed_at=datetime.combine(D1, datetime.min.time(), timezone.utc)
                     payment.cancelled_at=datetime.combine(D4, datetime.min.time(), timezone.utc)
+                    if local_reversal:
+                        from datetime import timedelta
+                        # Previous UTC date, D4 in Kyiv. Source must match the D4 posting.
+                        payment.cancelled_at -= timedelta(hours=1)
+                        payment.cancellation_entry_date = D4
                     payment.status='cancelled'
                     payment.cancelled_by=1
                     if destination == 'cash':
