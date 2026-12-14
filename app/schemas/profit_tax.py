@@ -60,8 +60,19 @@ class ProfileCreate(Revision):
     source: Reference
 
 
+class AssetInput(StrictInput):
+    asset_id: RowId
+    tax_group: Literal[4, 5, 6]
+    business_use: bool
+    no_special_rules: bool
+    source: Reference
+
+
 class Difference(StrictInput):
-    kind: Literal["increase", "decrease", "loss", "140.4.8", "140.5.16", "140.6"]
+    kind: Literal["increase", "decrease", "loss", "140.4.8", "140.5.16", "140.6",
+                  "140.6.1", "140.6.3", "provision_create", "provision_use", "provision_reduce"]
+    asset_id: RowId | None = None
+    grant_limit: Annotated[int, Field(gt=0, lt=10**16)] | None = None
     amount: Annotated[int, Field(gt=0, lt=10**16)]
     source: Reference
     line: Reference
@@ -73,6 +84,7 @@ class Calculate(StrictInput):
     differences_mode: Literal["all", "waiver"]
     waiver_source: Reference | None = None
     adjustments: list[Difference] = Field(max_length=250)
+    assets: list[AssetInput] = Field(default_factory=list)
     differences_checked: bool
     previous_draft_id: RowId | None = None
 
@@ -81,8 +93,15 @@ class Calculate(StrictInput):
         waived = self.differences_mode == "waiver"
         if not self.differences_checked or waived != bool(self.waiver_source):
             raise ValueError("Check differences and the decision for any waiver")
-        if waived and any(a.kind in ("increase", "decrease") for a in self.adjustments):
+        if waived and (self.assets or any(a.kind in ("increase", "decrease")
+                                           or a.kind.startswith("provision_") for a in self.adjustments)):
             raise ValueError("Check mandatory exceptions to the waiver")
+        if any((a.asset_id is not None) != (a.kind == "140.6.3") for a in self.adjustments):
+            raise ValueError("Check asset identifier for 3.1.17")
+        if any(a.grant_limit is not None and a.kind != "140.5.16" for a in self.adjustments):
+            raise ValueError("Grant amount outside grant expenses")
+        if len({a.asset_id for a in self.assets}) != len(self.assets):
+            raise ValueError("Duplicate fixed asset")
         keys = {(a.source.casefold(), a.line.casefold()) for a in self.adjustments}
         if len(keys) != len(self.adjustments):
             raise ValueError("Duplicate difference source line")
@@ -94,11 +113,14 @@ class SaveDraft(Revision):
     expected_digest: Digest
 
 
-class AssetReview(StrictInput):
+class AssetReview(AssetInput):
     profile_id: RowId
-    asset_id: RowId
     end: Day
-    tax_group: Literal[4, 5, 6]
-    business_use: bool
-    no_special_rules: bool
+
+
+class PostAccrual(StrictInput):
+    expected_digest: Digest
+    prior_posting_id: RowId | None
     source: Reference
+    confirmed: bool
+    request_key: Key

@@ -92,7 +92,8 @@ async def _check_history(db, asset):
 
 def _posted(journal, when):
     return (journal.status == JournalEntryStatus.POSTED and journal.entry_date == when
-            and journal.reversal_of_id is None and journal.reversed_at is None)
+            and journal.posted_at is not None and journal.reversal_of_id is None
+            and journal.reversed_at is None)
 
 
 async def _purchase(db, asset):
@@ -122,7 +123,7 @@ async def _purchase(db, asset):
             or openings[0].commissioning_date != asset.in_service_date
             or openings[0].cost_snapshot != snapshot):
         raise ProfitTaxRuleError("Не підтверджено дату та склад вартості введення ОЗ.")
-    return journal.id, line.account_id, openings[0].id
+    return journal.id, line.id, line.account_id, openings[0].id
 
 
 async def _journals(db, asset, commissioning_id, capital_id, records):
@@ -152,6 +153,16 @@ async def _journals(db, asset, commissioning_id, capital_id, records):
     return {key[1]: value for key, value in seen.items()}
 
 
+async def _lock_company(db, company_id):
+    """Share the fixed-asset lifecycle lock, including for empty inventories."""
+    company = await db.scalar(select(Company.id).where(
+        Company.id == company_id, Company.is_active.is_(True),
+        Company.chart_of_accounts_template == ChartOfAccountsTemplateType.GENERAL_291
+    ).with_for_update(read=True))
+    if company is None:
+        raise ProfitTaxRuleError("Потрібне активне підприємство із загальним планом рахунків.")
+
+
 async def read_tax_depreciation(
     db: AsyncSession, *, company_id: int, asset_id: int, end: date, tax_group: int,
     business_use: bool, no_special_rules: bool, source: str,
@@ -172,12 +183,7 @@ async def read_tax_depreciation(
     # Serialize with fixed_asset_lifecycle_guard.lock_company. Only read data
     # already flushed by the caller, never flush unrelated pending changes.
     with db.no_autoflush, localcontext(Context(prec=32, rounding=ROUND_HALF_UP)):
-        company = await db.scalar(select(Company.id).where(
-            Company.id == company_id, Company.is_active.is_(True),
-            Company.chart_of_accounts_template == ChartOfAccountsTemplateType.GENERAL_291
-        ).with_for_update(read=True))
-        if company is None:
-            raise ProfitTaxRuleError("Потрібне активне підприємство із загальним планом рахунків.")
+        await _lock_company(db, company_id)
         asset = await db.scalar(select(FixedAsset).join(
             FixedAssetGroup, FixedAssetGroup.id == FixedAsset.asset_group_id
         ).where(FixedAsset.id == asset_id, FixedAsset.company_id == company_id,
@@ -200,7 +206,7 @@ async def read_tax_depreciation(
                 or not _matches(accounts.get(account_ids[2]), ("23", "91", "92", "93", "94"))):
             raise ProfitTaxRuleError("Рахунки ОЗ не відповідають підтвердженій групі або витратам.")
         await _check_history(db, asset)
-        purchase_id, capital_id, opening_id = await _purchase(db, asset)
+        purchase_id, purchase_line, capital_id, opening_id = await _purchase(db, asset)
         model = FixedAssetDepreciation
         records = (await db.scalars(select(model).where(
             *_scope(model, asset), or_(model.period_start <= end, model.posting_date <= end,
@@ -224,6 +230,10 @@ async def read_tax_depreciation(
             months.append(dict(period_end=when.isoformat(), book=str(book), tax=str(tax),
                                depreciation_id=record.id, journal_id=journals[record.id]))
         return dict(company_id=company_id, asset_id=asset_id, end=end.isoformat(),
+                    in_service_date=asset.in_service_date.isoformat(),
+                    original_cost=format(asset.original_cost, ".2f"),
+                    salvage_value=format(asset.salvage_value, ".2f"),
+                    purchase_line_id=purchase_line, commissioning_id=opening_id,
                     tax_group=tax_group, source=source.strip(), tax_life_months=life,
                     book_life_months=asset.useful_life_months, purchase_journal_id=purchase_id,
                     commissioning_journal_id=journals[None], months=months,

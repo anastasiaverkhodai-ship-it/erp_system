@@ -1,0 +1,407 @@
+{
+  "as_of": "2026-12-14",
+  "scope": "Звичайний резидент, юридична особа на загальних підставах. Обрані рядки форми. Реєстр не є XSD або дозволом на подання.",
+  "parent_manifest": "docs/phase14_sources/manifest.json",
+  "forms": {
+    "J0100130": {
+      "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0100130",
+      "sha256": "c662772d4dfdad0ab93a1876f4ac5632cf08b6784b88707c30aaa852c39d6620",
+      "path": "docs/phase14_sources/forms/J0100130.pdf",
+      "pages": 5
+    },
+    "J0110630": {
+      "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0110630",
+      "sha256": "9ee0c83259f0c4e7a17e60359b2f6b4aca7a602a76f57dfffdfba0760267c632",
+      "path": "docs/phase14_sources/forms/J0110630.pdf",
+      "pages": 1
+    },
+    "J0111830": {
+      "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0111830",
+      "sha256": "c53d84c27f333b7164938f9f699b050edef7e873847bca12766184b3fb2012b8",
+      "path": "docs/phase14_sources/forms/J0111830.pdf",
+      "pages": 14
+    }
+  },
+  "tax_code": {
+    "path": "docs/normative_evidence/2026_12_07_completion/psp_matrix/tax_code_retained_20261128.html",
+    "sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+    "edition": "2026-11-28",
+    "additional_fragments": {
+      "14.1.11": {
+        "anchor": "n271",
+        "start": 171177,
+        "end_exclusive": 178451,
+        "sha256": "085b1c2b7c2d4ee1da6a343c0674cacc97387c41987c9510d422f3ccbb05a9fd"
+      },
+      "14.1.277-1": {
+        "anchor": "n18164",
+        "start": 685939,
+        "end_exclusive": 686850,
+        "sha256": "1f151b32e13824da1fd12e321a4cf1c0828d60ebc2ebcf8822759cbf2af5a34f"
+      },
+      "139.1.1": {
+        "anchor": "n10687",
+        "start": 3374297,
+        "end_exclusive": 3375230,
+        "sha256": "0a03288d5b05dca86675de8ceabbe17f9b97689ad0da3b4dade38d6879c79502"
+      },
+      "139.1.2": {
+        "anchor": "n10689",
+        "start": 3375567,
+        "end_exclusive": 3377345,
+        "sha256": "172ffc8f8a29a3b5b9eb1cee1f05a49e6e19ed237a3f96014437978cc675b484"
+      },
+      "139.2.1": {
+        "anchor": "n10693",
+        "start": 3377908,
+        "end_exclusive": 3378897,
+        "sha256": "b932ddebcfb868061f4950f903db6ce3a6e0a3f81778ce959ac5876fa4224bc2"
+      },
+      "139.2.2": {
+        "anchor": "n10696",
+        "start": 3378913,
+        "end_exclusive": 3381214,
+        "sha256": "f4fae5bd4146dcf47a28578025f7ed7aef17933ebc39342396ccde711fafc0a9"
+      },
+      "140.4.4": {
+        "anchor": "n14707",
+        "start": 3406310,
+        "end_exclusive": 3411092,
+        "sha256": "aaa13ef8ba09e4d38f09562e340a13e36490bb5717391590122017d50194a46c"
+      },
+      "140.6.1": {
+        "anchor": "n22992",
+        "start": 3484951,
+        "end_exclusive": 3487698,
+        "sha256": "dcea3e668f294f0a34cacc5ef17e938f057e9aee05418e98528ded342136b67c"
+      },
+      "140.6.2": {
+        "anchor": "n22995",
+        "start": 3487714,
+        "end_exclusive": 3492332,
+        "sha256": "5c7f0503db0ad3502f01f55583b3c5ce6459e54100da9b5b65b2083aaffa071d"
+      },
+      "140.6.3": {
+        "anchor": "n22999",
+        "start": 3492348,
+        "end_exclusive": 3494664,
+        "sha256": "d27bab0c94f31d0000360541a2a69d54a16a1fcdcac709691206cc9e6fde7ce4"
+      },
+      "XX.4.43": {
+        "anchor": "n14457",
+        "start": 7876729,
+        "end_exclusive": 7881116,
+        "sha256": "562a06b91e858ae58311fbb502abb35cb184beb968d6974d9a9e246535ab5337"
+      },
+      "XX.4.43-1": {
+        "anchor": "n17159",
+        "start": 7882113,
+        "end_exclusive": 7892218,
+        "sha256": "79198251c1431d0b385e214506d544a6a2cb7ef30dbf5b33fb8fd687954cede0"
+      },
+      "XX.4.52": {
+        "anchor": "n17172",
+        "start": 7926865,
+        "end_exclusive": 7929791,
+        "sha256": "3913fd207c726fa04fa57e873096a0bca8b3ee6ceb086db2ee42c63957f793a9"
+      }
+    }
+  },
+  "references": {
+    "pku_14_1_277_1": "https://zakon.rada.gov.ua/laws/show/2755-17/ed20261128#n18164",
+    "dps_14": "https://tax.gov.ua/nk/spisok1/",
+    "dps_134_140": "https://www.tax.gov.ua/nk/spisok3/",
+    "dps_transition": "https://tax.gov.ua/nk/rozdil-xx--perehidni-polojen/",
+    "dps_am_kp": "https://www.tax.gov.ua/zakonodavstvo/podatkove-zakonodavstvo/listi-dps/76322.html",
+    "dps_mnma": "https://zir.tax.gov.ua/main/bz/view/?id=35246&src=ques",
+    "dps_losses": "https://if.tax.gov.ua/media-ark/news-ark/977713.html",
+    "dps_grant_test": "https://zir.tax.gov.ua/main/bz/view/?id=43042&src=ques",
+    "dps_grants_2026": "https://zp.tax.gov.ua/media-ark/news-ark/print-1009610.html",
+    "kmu_867": "https://zakon.rada.gov.ua/laws/show/867-2021-%D0%BF",
+    "dps_140_6": "https://tax.gov.ua/zakonodavstvo/podatkove-zakonodavstvo/listi-dps/79563.html",
+    "dps_forms_2026": "https://zir.tax.gov.ua/main/bz/view/?id=44802&src=ques",
+    "instruction_291": "https://zakon.rada.gov.ua/laws/show/z0893-99",
+    "np_sbo_17": "https://zakon.rada.gov.ua/laws/show/z0047-01",
+    "regulation_88": "https://zakon.rada.gov.ua/laws/show/z0168-95",
+    "order_514": "https://mof.gov.ua/storage/files/%D0%9D%D0%B0%D0%BA%D0%B0%D0%B7%20514.pdf",
+    "dps_reversal": "https://od.tax.gov.ua/media-ark/news-ark/771873.html"
+  },
+  "ri": {
+    "id": "J0111830",
+    "rows": {
+      "1.1.1": {
+        "side": "increase",
+        "rule": "138.1",
+        "page": 1,
+        "anchor": "n10664",
+        "description": "Нарахована облікова амортизація ОЗ і НМА. МНМА не включаються.",
+        "retained_under_134_1_1_election": false
+      },
+      "1.2.1": {
+        "side": "decrease",
+        "rule": "138.2",
+        "page": 1,
+        "anchor": "n10668",
+        "description": "Податкова амортизація за п. 138.3 з рядка 1.2.1 графи 5 АМ.",
+        "retained_under_134_1_1_election": false
+      },
+      "1.1.1.1": {
+        "side": "increase",
+        "rule": "138.1",
+        "page": 1,
+        "anchor": "n10665",
+        "description": "Уцінка та втрати від зменшення корисності ОЗ і НМА в межах визнаних витрат.",
+        "retained_under_134_1_1_election": false
+      },
+      "1.2.1.1": {
+        "side": "decrease",
+        "rule": "138.2",
+        "page": 1,
+        "anchor": "n10670",
+        "description": "Дооцінка в межах уцінки, раніше включеної до витрат.",
+        "retained_under_134_1_1_election": false
+      },
+      "1.2.1.2": {
+        "side": "decrease",
+        "rule": "138.2",
+        "page": 1,
+        "anchor": "n14065",
+        "description": "Відновлення корисності в межах попередніх втрат у витратах.",
+        "retained_under_134_1_1_election": false
+      },
+      "1.1.2": {
+        "side": "increase",
+        "rule": "138.1",
+        "page": 1,
+        "anchor": "n10666",
+        "description": "Облікова залишкова вартість ОЗ або НМА у разі продажу чи ліквідації.",
+        "retained_under_134_1_1_election": false
+      },
+      "1.2.2": {
+        "side": "decrease",
+        "rule": "138.2",
+        "page": 1,
+        "anchor": "n10669",
+        "description": "Податкова залишкова вартість за ст. 138 того ж об’єкта при продажу чи ліквідації.",
+        "retained_under_134_1_1_election": false
+      },
+      "1.1.3": {
+        "side": "increase",
+        "rule": "138.1",
+        "page": 1,
+        "anchor": "n14061",
+        "description": "Облікова залишкова вартість невиробничого об’єкта при ліквідації чи продажу. Не повторювати в 1.1.2.",
+        "retained_under_134_1_1_election": false
+      },
+      "1.2.3": {
+        "side": "decrease",
+        "rule": "138.2",
+        "page": 1,
+        "anchor": "n14066",
+        "description": "Тільки при продажу невиробничого об’єкта. Витрати придбання або створення, ремонту та поліпшення обмежені виручкою.",
+        "retained_under_134_1_1_election": false
+      },
+      "1.1.4": {
+        "side": "increase",
+        "rule": "138.1",
+        "page": 1,
+        "anchor": "n14062",
+        "description": "Ремонт або поліпшення невиробничих ОЗ та НМА, включені до поточних витрат. Продовження на с. 2.",
+        "retained_under_134_1_1_election": false
+      },
+      "2.1.1": {
+        "side": "increase",
+        "rule": "139.1.1",
+        "page": 2,
+        "anchor": "n10688",
+        "description": "Витрати на створення забезпечення майбутніх витрат.",
+        "retained_under_134_1_1_election": false
+      },
+      "2.2.1": {
+        "side": "decrease",
+        "rule": "139.1.2",
+        "page": 2,
+        "anchor": "n10690",
+        "description": "Використана частина сформованого забезпечення.",
+        "retained_under_134_1_1_election": false
+      },
+      "2.2.1.1": {
+        "side": "decrease",
+        "rule": "139.1.2",
+        "page": 2,
+        "anchor": "n10691",
+        "description": "Зменшення забезпечення в частині, на яку зріс обліковий фінрезультат.",
+        "retained_under_134_1_1_election": false
+      },
+      "2.1.2": {
+        "side": "increase",
+        "rule": "139.2.1",
+        "page": 2,
+        "anchor": "n10694",
+        "description": "Витрати на резерв сумнівних боргів або очікуваних кредитних збитків.",
+        "retained_under_134_1_1_election": false
+      },
+      "2.1.3": {
+        "side": "increase",
+        "rule": "139.2.1",
+        "page": 2,
+        "anchor": "n10695",
+        "description": "Витрати від списання дебіторської заборгованості понад резерв.",
+        "retained_under_134_1_1_election": false
+      },
+      "2.2.2": {
+        "side": "decrease",
+        "rule": "139.2.2",
+        "page": 2,
+        "anchor": "n14077",
+        "description": "Зменшення такого резерву в сумі збільшення облікового фінрезультату.",
+        "retained_under_134_1_1_election": false
+      },
+      "2.2.3": {
+        "side": "decrease",
+        "rule": "139.2.2",
+        "page": 2,
+        "anchor": "n14078",
+        "description": "Списана заборгованість з підтвердженою ознакою пп. 14.1.11, включно з покритою резервом.",
+        "retained_under_134_1_1_election": false
+      },
+      "3.2.4": {
+        "side": "decrease",
+        "rule": "140.4.4",
+        "page": 3,
+        "anchor": "n14707",
+        "description": "Перенесене непогашене від’ємне значення об’єкта оподаткування минулих років. Для звичайного платника без статусу великого.",
+        "retained_under_134_1_1_election": true
+      },
+      "3.1.14": {
+        "side": "increase",
+        "rule": "140.5.16",
+        "page": 7,
+        "anchor": "n18170",
+        "description": "Витрати періоду за договором бюджетного гранту, профінансовані за його рахунок і в межах суми гранту.",
+        "retained_under_134_1_1_election": true
+      },
+      "3.2.6": {
+        "side": "decrease",
+        "rule": "140.4.8",
+        "page": 7,
+        "anchor": "n18168",
+        "description": "Отриманий бюджетний грант у частині визнаного у звітному періоді доходу.",
+        "retained_under_134_1_1_election": true
+      },
+      "3.1.16": {
+        "side": "increase",
+        "rule": "140.6.1",
+        "page": 7,
+        "anchor": "n22992",
+        "description": "Визнані витрати в періоді визнання за обґрунтованого висновку самого платника щодо обставин пп. 140.6.1. Виключити амортизацію, додану за п. 138.1.",
+        "retained_under_134_1_1_election": true
+      },
+      "3.1.17": {
+        "side": "increase",
+        "rule": "140.6.3",
+        "page": 7,
+        "anchor": "n22999",
+        "description": "Амортизація залучених до відповідної операції активів у періоді залучення лише за фактичного зменшення за п. 138.2 на цю суму.",
+        "retained_under_134_1_1_election": true
+      }
+    },
+    "provision_exclusions": {
+      "rows": [
+        "2.1.1",
+        "2.2.1",
+        "2.2.1.1"
+      ],
+      "excluded": [
+        "Відпустки працівників",
+        "Інші виплати, пов’язані з оплатою праці",
+        "ЄСВ на зазначені виплати"
+      ]
+    },
+    "debt_reserve_limits": "Окреме обмеження пп. 139.2.2 щодо держпідприємств і товариств з державною часткою понад 50 % без погодженої облікової політики не охоплено.",
+    "grants": {
+      "rows": [
+        "3.1.14",
+        "3.2.6"
+      ],
+      "definition": "14.1.277-1",
+      "provider_list": "kmu_867",
+      "order_date": "2021-08-18",
+      "effective": "2021-08-20",
+      "check": "Підтвердити ознаки цільової допомоги і включення надавача до чинного на дату операції переліку. Номер і чинність підтверджено ДПС. Склад переліку не зафіксовано."
+    },
+    "authority_only": {
+      "140.6.2": "Коригування виконує контролюючий орган. Окремого рядка для самостійного нарахування платником у РІ не встановлено."
+    },
+    "totals": {
+      "page": 14,
+      "01": "increase",
+      "02": "decrease",
+      "03": "01 - 02",
+      "target": "J0100130:03"
+    }
+  },
+  "am": {
+    "id": "J0110630",
+    "page": 1,
+    "columns": {
+      "1": "Код рядка",
+      "2": "Номер групи",
+      "3": "Балансова вартість на початок періоду",
+      "4": "Балансова вартість на кінець періоду",
+      "5": "Розрахована податкова амортизація за період"
+    },
+    "code_alphabet": "Кириличні А і Н відтворюють позначення таблиці. Технічні імена XML тут не визначаються.",
+    "fixed_assets": [
+      "А1",
+      "А2",
+      "А3",
+      "А4",
+      "А5",
+      "А6",
+      "А7",
+      "А8",
+      "А9",
+      "А10",
+      "А11",
+      "А12",
+      "А13",
+      "А14",
+      "А15",
+      "А16"
+    ],
+    "crossed_out_3_to_5": [
+      "А1",
+      "А10",
+      "А11",
+      "А13"
+    ],
+    "accelerated_only": [
+      "А3.1",
+      "А4.1",
+      "А5.1",
+      "А9.1"
+    ],
+    "intangibles": [
+      "Н1",
+      "Н2",
+      "Н3",
+      "Н4",
+      "Н5",
+      "Н6"
+    ],
+    "totals": {
+      "А17": "А1–А16",
+      "Н7": "Н1–Н6",
+      "1.2.1": "А17 + Н7",
+      "transfer_column": 5,
+      "target": "J0111830:1.2.1"
+    },
+    "capitalized_interest": {
+      "row": "КП",
+      "basis": "138.3.2",
+      "direct_addition_to_1_2_1": false
+    },
+    "inventory_table_decision_year": 2020
+  }
+}

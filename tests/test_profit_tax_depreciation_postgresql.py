@@ -23,8 +23,8 @@ pytestmark = pytest.mark.asyncio
 _Q1 = date(2026, 3, 31)
 
 
-async def _fixture(db, code="104"):
-    company, actor = await seed_profit_company(db)
+async def _fixture(db, code="104", *, tenant=None):
+    company, actor = tenant or await seed_profit_company(db)
     cid = company.id
     group = FixedAssetGroup(company_id=cid, code="EQ", name="Тестова група")
     db.add(group)

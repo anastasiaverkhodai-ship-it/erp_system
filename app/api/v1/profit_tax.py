@@ -18,8 +18,9 @@ from app.models.company import Company
 from app.models.profit_tax import ProfitTaxDraft
 from app.models.user import User
 from app.models.user_company import user_companies
-from app.schemas.profit_tax import AssetReview, Calculate, ProfileCreate, SaveDraft
+from app.schemas.profit_tax import AssetReview, Calculate, PostAccrual, ProfileCreate, SaveDraft
 from app.services import profit_tax_service as tax
+from app.services.profit_tax_posting import post_accrual, posting_state
 from app.services.profit_tax_rules import ProfitTaxRuleError, period_for
 
 
@@ -53,7 +54,7 @@ class TaxRoute(APIRoute):
             except RequestValidationError as exc:
                 fields = [str(error["loc"][-1]) for error in exc.errors() if error["loc"]]
                 names = [name for name in fields if name in (
-                    "source", "prior_income", "period_end", "adjustments", "amount", "line",
+                    "assets", "grant_limit", "source", "prior_income", "period_end", "adjustments", "amount", "line",
                     "differences_checked", "waiver_source", "reason", "tax_group", "asset_id")]
                 suffix = " (" + ", ".join(sorted(set(names))) + ")" if names else ""
                 raise HTTPException(422, "Перевірте параметри розрахунку" + suffix + ".") from None
@@ -175,4 +176,37 @@ async def depreciation(company_id: CompanyId, db: Session, actor: Reader, data: 
 
 @router.get(prefix + "/drafts/{draft_id}/reconciliation")
 async def reconcile(company_id: CompanyId, draft_id: CompanyId, db: Session, actor: Reader):
-    return await tax.reconcile(db, company_id, draft_id)
+    draft = await _load(db, company_id, draft_id)
+    balance = await tax.reconcile(db, company_id, draft_id)
+    create = (await _has(db, company_id, actor, "journal_entries.create")
+              and await _has(db, company_id, actor, "journal_entries.approve"))
+    reverse = await _has(db, company_id, actor, "journal_entries.reverse")
+    return await posting_state(db, draft, balance, can_create=create, can_reverse=reverse)
+
+
+async def _load(db, company_id, draft_id):
+    row = await db.scalar(select(ProfitTaxDraft).where(
+        ProfitTaxDraft.company_id == company_id, ProfitTaxDraft.id == draft_id))
+    if not row:
+        raise HTTPException(404, "Чернетку не знайдено.")
+    return row
+
+
+@router.get(prefix + "/drafts/{draft_id}/report")
+async def report(company_id: CompanyId, draft_id: CompanyId, db: Session, actor: Reader):
+    return await tax.verified_report(db, await _load(db, company_id, draft_id))
+
+
+@router.post(prefix + "/drafts/{draft_id}/post", dependencies=[
+    Depends(require_company_permission("journal_entries.create")),
+    Depends(require_company_permission("journal_entries.approve")),
+])
+async def accrue(company_id: CompanyId, draft_id: CompanyId, db: Session, actor: Reader, data: PostAccrual):
+    draft = await _load(db, company_id, draft_id)
+    reverse = await _has(db, company_id, actor, "journal_entries.reverse")
+    try:
+        result = await post_accrual(db, draft, actor.id, data, can_reverse=reverse)
+    except PermissionError:
+        raise HTTPException(403, "Потрібне право сторнувати попереднє нарахування.") from None
+    await db.commit()
+    return result

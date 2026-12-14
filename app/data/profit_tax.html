@@ -34,7 +34,10 @@ details{margin-top:18px}.scroll{overflow-x:auto}table{width:100%;border-collapse
 td,th{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 td:last-child,th:last-child{text-align:right;white-space:nowrap}th{font-size:14px;color:#456460}
 #indicators tr:last-child{font-weight:700;color:#125436;background:#e8f4ef}
-#save label{margin-bottom:16px}
+#save label{margin-bottom:16px}#assetList .row{padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+#assetList .grow{overflow-wrap:anywhere}#legacy,#incomplete{color:#88361a}
+#reportArea{padding:18px 0}#reportTable td:nth-child(n+2){text-align:right;white-space:nowrap}
+#downloadReport{display:inline-block;margin-top:12px;color:var(--teal);font-weight:650;text-underline-offset:4px}
 @media(max-width:620px){.bar,main{padding:16px}.card{padding:17px}.grid{grid-template-columns:1fr;gap:13px}
 button,table{font-size:15px}.row{gap:10px}.grow{flex-basis:100%}input,select{font-size:16px}.brand{font-size:17px}#login{margin-top:24px}td,th{padding:8px 4px}}
 </style></head>
@@ -51,7 +54,7 @@ button,table{font-size:15px}.row{gap:10px}.grow{flex-basis:100%}input,select{fon
 </form>
 <div id="workspace" hidden>
 <h1>Податок на прибуток за 2026 рік</h1>
-<p>Внутрішня чернетка для звичайного підприємства. Збереження не створює проводок і не надсилає декларацію.</p>
+<p>Внутрішня чернетка для звичайного підприємства. Збереження не створює проводок і не надсилає декларацію. Нарахування в журналі потребує окремого підтвердження.</p>
 <div class="row"><label class="grow">Підприємство<select id="company" autocomplete="off"></select></label>
 <button id="refresh" type="button" disabled>Оновити дані</button></div>
 <section class="card" id="settings" hidden>
@@ -68,28 +71,20 @@ button,table{font-size:15px}.row{gap:10px}.grow{flex-basis:100%}input,select{fon
 <div class="row"><button class="primary">Зберегти параметри</button><button type="button" id="cancel" hidden>Скасувати</button></div>
 </form>
 </section>
-<form id="calculation" class="card" method="post" autocomplete="off" hidden>
+<section id="calculationArea" class="card" hidden>
 <h2>Розрахунок з початку року</h2>
 <div class="grid">
-<label>Період<select id="period" name="period_end" required></select></label>
-<label>Застосування податкових різниць<select id="mode" name="differences_mode" required>
+<label>Період<select form="calculation" id="period" name="period_end" required></select></label>
+<label>Застосування податкових різниць<select form="calculation" id="mode" name="differences_mode" required>
 <option value="">Оберіть порядок</option>
 <option value="all">Усі застосовні різниці</option>
 <option value="waiver">За рішенням про незастосування</option>
 </select></label>
-<label class="wide" hidden>Рішення про незастосування різниць<input id="waiverSource" name="waiver_source" minlength="3" maxlength="240" placeholder="Реквізити підтвердженого рішення"></label>
+<label class="wide" hidden>Рішення про незастосування різниць<input form="calculation" id="waiverSource" name="waiver_source" minlength="3" maxlength="240" placeholder="Реквізити підтвердженого рішення"></label>
 </div>
 <p id="priorDraft"></p><button id="openDraft" type="button" hidden>Відкрити останню чернетку</button>
-<hr>
-<strong>Податкові різниці</strong>
-<p id="differenceNote">Вкажіть кожну суму в цілих гривнях з початку року разом з її підставою. Якщо різниць немає, залиште перелік порожнім.</p>
-<div id="differences"></div>
-<button id="addDifference" type="button">+ Додати різницю</button>
-<label class="check"><input type="checkbox" id="checked" name="differences_checked" required>Перевірено обраний порядок, повноту різниць, винятки та підтвердні документи. Перехідних операцій з єдиного податку немає, спеціальні правила не застосовуються.</label>
-<button class="primary" id="calculate">Розрахувати</button>
-</form>
-<details class="card" id="assetArea" hidden>
-<summary>Звірити амортизацію основного засобу</summary>
+<details id="assetArea" hidden>
+<summary>Додати основний засіб для розрахунку амортизації</summary>
 <p id="assetPeriod"></p>
 <form id="asset" method="post" autocomplete="off">
 <div class="grid">
@@ -102,10 +97,26 @@ button,table{font-size:15px}.row{gap:10px}.grow{flex-basis:100%}input,select{fon
 </div>
 <label class="check"><input id="businessUse" name="business_use" type="checkbox" required>Об’єкт безперервно використовується в господарській діяльності з моменту введення у 2026 році.</label>
 <label class="check"><input id="ordinary" name="no_special_rules" type="checkbox" required>Метод прямолінійний, початкові бази амортизації однакові, спеціальні правила не застосовуються.</label>
-<button id="reviewAsset">Звірити суми</button>
+<div class="row"><button id="reviewAsset">Перевірити й додати</button><button type="button" id="clearAsset">Очистити поля</button></div>
 <p id="assetResult" role="status"></p>
 </form>
 </details>
+<div id="selectedAssets" hidden>
+<strong>Основні засоби в розрахунку</strong>
+<div id="assetList"></div>
+<p>Під час розрахунку ERP повторно звірить вибрані картки за весь період і перенесе амортизацію у різниці. Ці суми окремо не вводьте.</p>
+</div>
+<hr>
+<form id="calculation" method="post" autocomplete="off">
+<strong>Інші податкові різниці</strong>
+<p id="differenceNote"></p>
+<p id="legacy" role="status" hidden>У чернетці є рядки попередньої версії. Уточніть вид різниці та обов’язкові реквізити перед повторним розрахунком.</p>
+<div id="differences"></div>
+<button id="addDifference" type="button">+ Додати різницю</button>
+<label class="check"><input type="checkbox" id="checked" name="differences_checked" required>Перевірено обраний порядок, повноту різниць, винятки та підтвердні документи. Перехідних операцій з єдиного податку немає, спеціальні правила не застосовуються.</label>
+<button class="primary" id="calculate">Розрахувати</button>
+</form>
+</section>
 <section class="card" id="preview" hidden>
 <h2 id="heading" tabindex="-1">Внутрішня чернетка</h2>
 <p id="totals"></p>
@@ -114,6 +125,25 @@ button,table{font-size:15px}.row{gap:10px}.grow{flex-basis:100%}input,select{fon
 <tbody id="indicators"></tbody>
 </table>
 <p id="negative" hidden>Від’ємна зміна зменшує нарахування. Фактичні платежі та повернення коштів перевіряються окремо.</p>
+<section id="am" hidden>
+<hr>
+<strong>АМ · Амортизація за групами, грн</strong>
+<div class="scroll"><table aria-label="Амортизація за групами">
+<thead><tr><th>Рядок АМ</th><th>На початок</th><th>На кінець</th><th>Податкова амортизація</th></tr></thead>
+<tbody id="amRows"></tbody>
+</table></div>
+<p id="amTransfer"></p>
+</section>
+<section id="ri" hidden>
+<hr>
+<strong>РІ · Різниці, грн</strong>
+<div class="scroll"><table aria-label="Різниці за рядками">
+<thead><tr><th>Рядок РІ</th><th>Дія</th><th>Сума</th></tr></thead>
+<tbody id="riRows"></tbody>
+</table></div>
+<p id="riTransfer"></p>
+</section>
+<p id="incomplete" hidden>Для цієї версії ще не всі різниці розподілено за рядками РІ. Перевірте первинні документи й уточніть дані.</p>
 <details id="detail"><summary id="lineCount">Проводки</summary>
 <div class="scroll"><table aria-label="Рядки Головної книги">
 <thead><tr><th>Дата</th><th>Запис / рядок</th><th>Рахунок</th><th>Група</th><th>Джерело</th><th>Грн</th></tr></thead>
@@ -125,8 +155,31 @@ button,table{font-size:15px}.row{gap:10px}.grow{flex-basis:100%}input,select{fon
 <button class="primary" id="saveDraft">Зберегти чернетку</button>
 </form>
 <p id="saveNote"></p>
+<div class="row">
+<button id="report" type="button" hidden>Переглянути внутрішній звіт</button>
 <button id="reconcile" type="button" hidden>Звірити з проводками</button>
+</div>
+<section id="reportArea" hidden>
+<strong>Внутрішній звіт</strong>
+<p id="reportSummary"></p>
+<div class="scroll"><table id="reportTable" aria-label="Зміни відносно попередньої версії, грн" hidden>
+<thead><tr><th>Показник</th><th>Було</th><th>Стало</th><th>Зміна, грн</th></tr></thead>
+<tbody id="reportRows"></tbody>
+</table></div>
+<a id="downloadReport">Завантажити внутрішній звіт у JSON</a>
+<p>Файл містить показники підприємства й джерела розрахунку. Зберігайте його з обмеженим доступом. Офіційне подання недоступне.</p>
+</section>
 <p id="reconciliation" role="status"></p>
+<p id="postingNote"></p>
+<form id="posting" method="post" autocomplete="off" hidden>
+<hr>
+<strong>Нарахування поточного податку в журналі</strong>
+<p>Лише для відкритого періоду без відстрочених податків. Перевірте, що аналітика рахунку 641 стосується податку на прибуток.</p>
+<p id="postingPlan"></p>
+<label>Номер і дата бухгалтерської довідки<input id="postingSource" name="source" minlength="3" maxlength="240" required></label>
+<label class="check"><input id="confirmed" name="confirmed" type="checkbox" required>Як бухгалтер підтверджую підставу, суму та вказані дії в журналі.</label>
+<button class="primary" id="postDraft">Провести нарахування</button>
+</form>
 </section>
 </div></main>
 <template id="difference">
@@ -134,16 +187,21 @@ button,table{font-size:15px}.row{gap:10px}.grow{flex-basis:100%}input,select{fon
 <legend>Різниця</legend>
 <label>Вид різниці<select name="kind" required>
 <option value="">Оберіть вид</option>
-<option value="increase">Збільшення</option>
-<option value="decrease">Зменшення</option>
+<option value="provision_create">Створення забезпечення (+)</option>
+<option value="provision_use">Використання забезпечення (−)</option>
+<option value="provision_reduce">Зменшення забезпечення (−)</option>
 <option value="loss">Збитки минулих років (−)</option>
-<option value="140.4.8">Підпункт 140.4.8 (−)</option>
-<option value="140.5.16">Підпункт 140.5.16 (+)</option>
-<option value="140.6">Пункт 140.6 (+)</option>
+<option value="140.4.8">140.4.8 · Дохід за бюджетним грантом (−)</option>
+<option value="140.5.16">140.5.16 · Витрати за бюджетним грантом (+)</option>
+<option value="140.6.1">140.6.1 · Неправомірна вигода, витрати (+)</option>
+<option value="140.6.3">140.6.3 · Неправомірна вигода, амортизація (+)</option>
 </select></label>
 <label>Сума, грн<input name="amount" inputmode="numeric" pattern="[1-9][0-9]{0,15}" required></label>
+<small class="wide" hidden></small>
 <label>Документ<input name="source" minlength="3" maxlength="240" required></label>
 <label>Рядок або опис у документі<input name="line" minlength="3" maxlength="240" required></label>
+<label class="wide" hidden>Ліміт гранту за документом, грн<input name="grant_limit" inputmode="numeric" pattern="[1-9][0-9]{0,15}" disabled></label>
+<label class="wide" hidden>Основний засіб з додатка АМ<select name="asset_id" disabled></select></label>
 <button type="button">Прибрати різницю</button>
 </fieldset>
 </template>

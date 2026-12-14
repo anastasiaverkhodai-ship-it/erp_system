@@ -72,3 +72,34 @@ class ProfitTaxDraft(Base):
     digest: Mapped[str] = mapped_column(String(64))
     actor_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+
+
+class ProfitTaxPosting(Base):
+    """Immutable links to the journal. Corrections append a new row for a new revision."""
+    __tablename__ = "profit_tax_postings"
+    __table_args__ = (
+        ForeignKeyConstraint(["company_id", "draft_id"],
+                             ["profit_tax_drafts.company_id", "profit_tax_drafts.id"]),
+        ForeignKeyConstraint(["company_id", "journal_id"],
+                             ["journal_entries.company_id", "journal_entries.id"]),
+        ForeignKeyConstraint(["company_id", "reversal_id"],
+                             ["journal_entries.company_id", "journal_entries.id"]),
+        UniqueConstraint("company_id", "request_key"),
+        UniqueConstraint("draft_id"),
+        UniqueConstraint("journal_id"),
+        UniqueConstraint("reversal_id"),
+        CheckConstraint("length(btrim(source)) >= 3", name="ck_profit_post_source"),
+        CheckConstraint("request_hash ~ '^[0-9a-f]{64}$'", name="ck_profit_post_hash"),
+        CheckConstraint('request_key COLLATE "C" ~ \'^[A-Za-z0-9._:-]{8,100}$\'', name="ck_profit_post_key"),
+        CheckConstraint("journal_id IS NOT NULL OR reversal_id IS NOT NULL", name="ck_profit_post_effect"),
+    )
+    id: Mapped[int] = mapped_column(Identity(always=True), primary_key=True)
+    company_id: Mapped[int]
+    draft_id: Mapped[int]
+    journal_id: Mapped[int | None]
+    reversal_id: Mapped[int | None]
+    actor_id: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    source: Mapped[str] = mapped_column(String(240))
+    request_key: Mapped[str] = mapped_column(String(100))
+    request_hash: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())

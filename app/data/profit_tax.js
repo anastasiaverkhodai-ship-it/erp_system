@@ -37,7 +37,9 @@
     fixed_asset_revaluation_impairment_id:"Переоцінка або зменшення корисності ОЗ",
     accounting_rule_id:"Правило проведення"
   };
-  let token = "", companyId, state, preview, pending, controller;
+  let token = "", companyId, state, preview, pending, controller, reportURL, posting;
+  const assets = new Map();
+  const legacyKinds = {increase:"Збільшення", decrease:"Зменшення", "140.6":"Пункт 140.6"};
   const route = () => "/companies/" + companyId + "/profit-tax";
   const draft = period => state.drafts.find(row => row.period_end === period);
   const previous = () => draft(state.profile.periods[$("period").selectedIndex - 1]);
@@ -55,20 +57,38 @@
     input.required = on;
     if (!on) input.value = "";
   }
+  function clearReport() {
+    show("reportArea", false);
+    if (reportURL) URL.revokeObjectURL(reportURL);
+    reportURL = null;
+    for (const attr of ["href","download"]) $("downloadReport").removeAttribute(attr);
+    display("reportSummary", "");
+    display("reportRows", "");
+  }
+  function clearPosting() {
+    posting = null;
+    show("posting", false);
+    $("posting").reset();
+    for (const id of ["reconciliation","postingPlan","postingNote"]) display(id, "");
+  }
   function invalidate() {
     preview = null;
+    show("report", false);
     show("reconcile", false);
-    display("reconciliation", "");
+    clearReport();
+    clearPosting();
     show("preview", false);
     show("save", false);
     $("save").reset();
     $("detail").open = false;
-    for (const id of ["heading","totals","lineCount","lines","indicators","saveNote"]) display(id, "");
+    for (const id of ["am","ri","incomplete"]) show(id, false);
+    for (const id of ["heading","totals","lineCount","lines","indicators","saveNote",
+                      "amRows","amTransfer","riRows","riTransfer"]) display(id, "");
   }
   function clearCompany() {
     state = companyId = pending = null;
     invalidate();
-    for (const id of ["settings","profile","calculation","edit","openDraft"]) show(id, false);
+    for (const id of ["settings","profile","calculationArea","edit","openDraft","legacy"]) show(id, false);
     for (const id of ["profile","calculation"]) $(id).reset();
     clearAsset();
     for (const id of ["summary","frequency","period","differences","priorDraft"]) display(id, "");
@@ -152,11 +172,10 @@
   function editProfile(on) {
     const profile = state.profile;
     invalidate();
-    clearAsset();
     $("profile").reset();
     show("profile", on);
     show("edit", !on && profile && state.can_configure);
-    show("calculation", !on && profile);
+    show("calculationArea", !on && profile);
     if (!on && profile) modeChanged();
     show("cancel", !!profile);
     requireField("profileReason", !!profile);
@@ -232,11 +251,51 @@
   }
   function clearAsset() {
     $("asset").reset();
+    assets.clear();
+    updateAssetChoices();
+    $("assetList").replaceChildren();
+    show("selectedAssets", false);
     $("assetArea").open = false;
     show("assetArea", false);
     display("assetPeriod", "");
     display("assetResult", "");
   }
+  function selectAsset(item) {
+    check(value("mode") === "all" && item.business_use && item.no_special_rules &&
+      !assets.has(item.asset_id), "Перевірте склад основних засобів.");
+    assets.set(item.asset_id, item);
+    const line = document.createElement("div"), label = document.createElement("span");
+    const remove = document.createElement("button");
+    line.className = "row";
+    label.className = "grow";
+    label.textContent = "ОЗ №" + item.asset_id + " · група " + item.tax_group + " · " + item.source;
+    remove.type = "button";
+    remove.textContent = "Прибрати ОЗ №" + item.asset_id;
+    remove.onclick = () => {
+      changed();
+      assets.delete(item.asset_id);
+      line.remove();
+      show("selectedAssets", assets.size > 0);
+      display("assetResult", "");
+      updateAssetChoices();
+    };
+    line.append(label, remove);
+    $("assetList").append(line);
+    show("selectedAssets", true);
+  }
+  function updateAssetChoices(parent = $("differences")) {
+    for (const select of parent.querySelectorAll('[name="asset_id"]')) {
+      const current = select.value;
+      select.replaceChildren(new Option(assets.size ? "Оберіть картку" : "Спочатку додайте ОЗ", ""));
+      for (const item of assets.values()) select.add(new Option("ОЗ №" + item.asset_id + " · " + item.source, item.asset_id));
+      if (assets.has(Number(current))) select.value = current;
+    }
+  }
+  $("clearAsset").onclick = () => {
+    $("asset").reset();
+    display("assetResult", "");
+    changed();
+  };
   $("asset").oninput = () => {
     display("assetResult", "");
     changed();
@@ -246,20 +305,23 @@
     run(async () => {
       display("assetResult", "");
       changed();
-      const body = {
-        profile_id:state.profile.id, end:value("period"), asset_id:Number(value("assetId")),
+      const item = {
+        asset_id:Number(value("assetId")),
         tax_group:Number(value("assetGroup")), source:value("assetSource"),
         business_use:$("businessUse").checked, no_special_rules:$("ordinary").checked
       };
+      check(!assets.has(item.asset_id), "Цю картку вже додано до розрахунку.");
+      const body = {profile_id:state.profile.id, end:value("period"), ...item};
       check(value("mode") === "all" && body.asset_id <= 2147483647, "Перевірте групу та номер картки.");
       const a = await api(route() + "/depreciation", body);
       check(a.company_id === companyId && a.asset_id === body.asset_id && a.end === body.end &&
         a.tax_group === body.tax_group);
-      display("assetResult", "ОЗ №" + a.asset_id + " · Бухгалтерська амортизація " +
+      selectAsset(item);
+      updateAssetChoices();
+      $("asset").reset();
+      display("assetResult", "Додано ОЗ №" + a.asset_id + " · Бухгалтерська амортизація " +
         money(a.book_depreciation) + " грн (+), податкова " + money(a.tax_depreciation) +
-        " грн (−). Чиста різниця " + money(a.difference) +
-        " грн. Перенесіть суми збільшення і зменшення вручну після звірки загальних сум. " +
-        "Чисту різницю окремо не додавайте. Автоматичного перенесення немає.");
+        " грн (−). Чиста різниця " + money(a.difference) + " грн до округлення підсумків.");
     });
   };
   function modeChanged() {
@@ -267,14 +329,16 @@
     show("assetArea", value("mode") === "all");
     display("assetPeriod", "З початку 2026 року до " + day(value("period")) + " включно.");
     requireField("waiverSource", waived);
-    for (const select of $("differences").querySelectorAll("select")) {
+    for (const select of $("differences").querySelectorAll('[name="kind"]')) {
       for (const item of select.options) {
-        if (["increase","decrease"].includes(item.value)) {
+        if (item.value.startsWith("provision_") || item.value === "140.6.3") {
           item.disabled = waived;
           if (waived && item.selected) select.value = "";
         }
       }
+      differenceFields(select.closest("fieldset"));
     }
+    updateLegacy();
     display("differenceNote", waived ?
       "Зафіксуйте рішення за рік та перевірте обов’язкові винятки. Вкажіть суми у цілих гривнях." :
       "Вкажіть кожну суму в цілих гривнях з початку року разом з її підставою. Якщо різниць немає, залиште перелік порожнім.");
@@ -292,6 +356,7 @@
   function choosePeriod() {
     changed();
     clearAsset();
+    pending = null;
     $("differences").replaceChildren();
     $("addDifference").disabled = false;
     $("mode").value = "";
@@ -299,18 +364,60 @@
     modeChanged();
     previousNote();
   }
+  function differenceFields(row) {
+    const kind = row.elements.kind.value, help = row.querySelector("small");
+    const grant = kind === "140.5.16", depreciation = kind === "140.6.3";
+    for (const [field, needed] of [[row.elements.grant_limit, grant], [row.elements.asset_id, depreciation]]) {
+      field.disabled = field.parentElement.hidden = !needed;
+      field.required = needed;
+      if (!needed) field.value = "";
+    }
+    let text = "";
+    if (kind.startsWith("provision_")) {
+      text = "За пп. 139.1.1–139.1.2 виключіть забезпечення відпусток, оплати праці, відповідного ЄСВ та сумнівних боргів.";
+      if (kind === "provision_reduce") text += " У рядку 2.2.1.1 зазначте лише суму, що збільшила фінансовий результат.";
+    } else if (kind === "140.4.8") {
+      text = "Вкажіть суму отриманого бюджетного гранту, включену в дохід звітного періоду.";
+    } else if (grant) {
+      text = "У полі «Документ» вкажіть договір бюджетного гранту. На весь договір діє один ліміт, навіть якщо внесено кілька рядків.";
+    } else if (kind === "140.6.1") {
+      text = "Лише для операції з ознаками надання неправомірної вигоди службовій особі. Виключіть бухгалтерську амортизацію, яку вже враховано в рядку 1.1.1.";
+    } else if (depreciation) {
+      text = "Оберіть лише ОЗ, залучений до операції за п. 140.6 про неправомірну вигоду. Перевірте суму за цим об’єктом у складі рядка 1.2.1.";
+    }
+    if (grant || kind === "140.4.8") {
+      text += " Перевірте відповідність допомоги визначенню бюджетного гранту в пп. 14.1.277-1 ПКУ та наявність надавача у переліку за постановою КМУ № 867 на відповідну дату.";
+    }
+    help.textContent = text;
+    help.hidden = !text;
+  }
+  function updateLegacy() {
+    show("legacy", Array.from($("differences").children).some(row =>
+      Object.hasOwn(legacyKinds, row.elements.kind.value) ||
+      (row.dataset.missingLimit && row.elements.kind.value === "140.5.16" && !row.elements.grant_limit.value)));
+  }
   function addDifference(data) {
     changed();
     const row = $("difference").content.firstElementChild.cloneNode(true);
+    $("differences").append(row);
+    updateAssetChoices(row);
     if (data) {
-      for (const field of row.querySelectorAll("input,select")) field.value = data[field.name];
+      if (Object.hasOwn(legacyKinds, data.kind)) {
+        const old = new Option(legacyKinds[data.kind] + " · уточніть вид", data.kind);
+        old.disabled = true;
+        row.elements.kind.add(old);
+      }
+      if (data.kind === "140.5.16" && !data.grant_limit) row.dataset.missingLimit = "1";
+      for (const field of row.querySelectorAll("input,select")) field.value = data[field.name] ?? "";
     }
+    row.elements.kind.onchange = () => { differenceFields(row); updateLegacy(); };
+    row.elements.grant_limit.oninput = updateLegacy;
     row.querySelector("button").onclick = () => {
       row.remove();
       $("addDifference").disabled = false;
+      updateLegacy();
       changed();
     };
-    $("differences").append(row);
     $("addDifference").disabled = $("differences").childElementCount >= 250;
     modeChanged();
     if (!data) row.querySelector("select").focus();
@@ -320,21 +427,32 @@
     else changed();
   };
   $("period").onchange = choosePeriod;
+  $("waiverSource").oninput = changed;
   $("mode").onchange = () => { changed(); clearAsset(); modeChanged(); };
   $("addDifference").onclick = () => addDifference();
   function calculation() {
+    check(!value("assetId") && !value("assetGroup") && !value("assetSource") &&
+      !$("businessUse").checked && !$("ordinary").checked,
+      "Спочатку перевірте й додайте картку ОЗ або очистіть поля картки.");
     const adjustments = Array.from($("differences").children, row => {
       const item = {};
-      for (const field of row.querySelectorAll("input,select")) item[field.name] = field.value.trim();
-      item.amount = Number(item.amount);
-      check(Number.isSafeInteger(item.amount) && item.amount > 0, "Вкажіть додатну цілу суму в межах точності форми.");
+      for (const field of row.querySelectorAll("input,select")) {
+        if (!field.disabled) item[field.name] = field.value.trim();
+      }
+      check(!Object.hasOwn(legacyKinds, item.kind), "Уточніть вид різниці з попередньої версії.");
+      for (const key of ["amount","grant_limit","asset_id"]) {
+        if (!(key in item)) continue;
+        item[key] = Number(item[key]);
+        check(Number.isSafeInteger(item[key]) && item[key] > 0, "Перевірте суму, ліміт та номер картки.");
+      }
       return item;
     });
     const waived = value("mode") === "waiver";
     return {
       profile_id:state.profile.id, period_end:value("period"),
       differences_mode:value("mode"), waiver_source:waived ? value("waiverSource") : null,
-      adjustments, differences_checked:$("checked").checked, previous_draft_id:previous()?.id ?? null
+      adjustments, assets:waived ? [] : Array.from(assets.values()),
+      differences_checked:$("checked").checked, previous_draft_id:previous()?.id ?? null
     };
   }
   function row(target, values) {
@@ -352,11 +470,30 @@
     invalidate();
     const last = draft(p.period_end);
     const saved = last?.digest === view.digest;
+    show("report", saved && p.rules === "UA-standard-2026-v2" && p.ri?.complete === true);
     show("reconcile", saved);
     display("heading", "Внутрішня чернетка · " + periodNames[p.period_end] + " 2026");
     display("totals", p.company_name + " · Дохід " + money(p.income) + " грн · Витрати " +
       money(p.expenses) + " грн · Результат до оподаткування " + money(p.result.financial_result) + " грн");
     for (const [code, label] of labels) row("indicators", [code, label, money(p.indicators[code])]);
+    if (p.am?.rows.length) {
+      show("am", true);
+      for (const group of [...p.am.rows, p.am.a17]) {
+        row("amRows", [group.code, money(group.opening), money(group.closing), money(group.tax)]);
+      }
+      display("amTransfer", "Бухгалтерська амортизація " + money(p.am.book_total) +
+        " грн збільшує результат у рядку 1.1.1 РІ. Податкова амортизація " +
+        money(p.am.tax_total) + " грн зменшує його в рядку 1.2.1 РІ.");
+    }
+    if (p.ri) {
+      show("ri", true);
+      for (const item of p.ri.rows) {
+        row("riRows", [item.code, item.side === "increase" ? "Збільшення" : "Зменшення", money(item.amount)]);
+      }
+      display("riTransfer", "Збільшення " + money(p.ri.increase) + " грн − зменшення " +
+        money(p.ri.decrease) + " грн = " + money(p.ri.net) + " грн. Перенесено до рядка 03.");
+    }
+    show("incomplete", p.ri ? !p.ri.complete : p.input.adjustments.length > 0);
     show("negative", p.indicators["19"].startsWith("-"));
     display("lineCount", "Проводки Головної книги (" + p.lines.length + ")");
     for (const item of p.lines) {
@@ -383,17 +520,48 @@
     const view = await api(route() + "/drafts/" + last.id);
     const facts = verify(view).input;
     check(view.id === last.id && view.digest === last.digest);
-    check(facts.adjustments.every(item => Number.isSafeInteger(item.amount)),
+    check(facts.adjustments.every(item => Number.isSafeInteger(item.amount) &&
+      (item.grant_limit == null || Number.isSafeInteger(item.grant_limit))),
       "Сума різниці перевищує точність форми. Виправлення через форму недоступне.");
     choosePeriod();
     $("mode").value = facts.differences_mode;
     modeChanged();
     $("waiverSource").value = facts.waiver_source || "";
+    for (const item of facts.assets || []) selectAsset(item);
     facts.adjustments.forEach(addDifference);
     render(view);
   });
+  $("report").onclick = () => run(async () => {
+    clearReport();
+    const last = draft(value("period"));
+    check(last && !$("report").hidden);
+    const data = await api(route() + "/drafts/" + last.id + "/report");
+    check(data.company_id === companyId && data.period_end === last.period_end &&
+      data.draft_id === last.id && data.revision === last.revision && data.digest === last.digest &&
+      data.kind === "internal" && data.official_generation === "BLOCKED" &&
+      data.rules === "UA-standard-2026-v2" && data.ri?.complete && /^[0-9a-f]{64}$/.test(data.report_digest));
+    const sections = {main:"Основна частина", RI:"РІ", AM:"АМ"};
+    const fields = {amount:"сума", opening:"на початок", closing:"на кінець", tax:"податкова амортизація"};
+    const cell = amount => amount == null ? "—" : money(amount);
+    let summary = data.company_name + " · " + day(data.period_end) + " · версія " + data.revision + ". ";
+    if (data.previous) {
+      summary += "Порівняння з версією " + data.previous.revision + ". " + (data.reason || "") + " ";
+      if (data.compared_sections?.length === 1) summary += "Порівняно лише основну частину. ";
+      summary += data.changes.length ? "Знак «—» означає відсутній рядок." : "Суми не змінилися.";
+    } else summary += "Перша збережена версія.";
+    display("reportSummary", summary);
+    for (const change of data.changes) {
+      row("reportRows", [sections[change.section] + " · " + change.code + " · " + fields[change.field],
+        cell(change.previous), cell(change.current), cell(change.delta)]);
+    }
+    show("reportTable", data.changes.length > 0);
+    reportURL = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], {type:"application/json"}));
+    $("downloadReport").href = reportURL;
+    $("downloadReport").download = "profit-internal-" + companyId + "-" + data.period_end + "-v" + data.revision + ".json";
+    show("reportArea", true);
+  });
   $("reconcile").onclick = () => run(async () => {
-    display("reconciliation", "");
+    clearPosting();
     const last = draft(value("period"));
     check(last && !$("reconcile").hidden);
     const data = await api(route() + "/drafts/" + last.id + "/reconciliation");
@@ -404,7 +572,39 @@
       money(data.recorded) + " грн. Різниця " + money(data.difference) + " грн. " +
       (ids ? "Проводки " + ids + ". " : "Проводок нарахування немає. ") +
       "Звірка не створює проводок. Сплату перевіряйте окремо.");
+    display("postingNote", data.posting_note || "");
+    if (data.can_post !== true || $("report").hidden) return;
+    const prior = data.prior_posting_id;
+    check((prior === null || Number.isSafeInteger(prior) && prior > 0) && typeof data.amount === "string");
+    posting = {id:last.id, digest:last.digest, prior};
+    const plan = (prior ? "Сторнувати проводку за нарахуванням №" + prior + " за її наявності. " : "") +
+      "Сума нового нарахування за період до " + day(last.period_end) + " — " + money(data.amount) + " грн.";
+    display("postingPlan", plan);
+    display("postDraft", prior ? "Сторнувати й провести виправлення" : "Провести нарахування");
+    show("posting", true);
   });
+  $("posting").onsubmit = event => {
+    event.preventDefault();
+    run(async () => {
+      const last = draft(value("period"));
+      check(posting && !$("posting").hidden && posting.id === last?.id && posting.digest === last.digest,
+        "Повторіть звірку перед проведенням.");
+      const source = value("postingSource");
+      check($("confirmed").checked && source.length >= 3, "Підтвердьте нарахування та вкажіть реквізити довідки.");
+      if (!confirm($("company").selectedOptions[0].textContent + "\n" + $("postingPlan").textContent +
+        "\nДовідка " + source + "\nПідтвердити зміни в журналі?")) return;
+      const result = await write("/drafts/" + last.id + "/post", {
+        expected_digest:last.digest, prior_posting_id:posting.prior, source, confirmed:true
+      });
+      check(result.draft_id === last.id);
+      pending = null;
+      clearPosting();
+      display("reconciliation", "Нарахування №" + result.id + " · " + money(result.amount) + " грн." +
+        (result.reversal_id ? " Сторно №" + result.reversal_id + "." : "") +
+        (result.journal_id ? " Проводка №" + result.journal_id + "." : ""));
+      return "Операцію збережено. Для перевірки оновіть звірку.";
+    });
+  };
   $("calculation").onsubmit = event => {
     event.preventDefault();
     run(async () => {

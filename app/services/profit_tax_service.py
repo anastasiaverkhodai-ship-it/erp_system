@@ -13,11 +13,13 @@ from app.models.journal_entry import JournalEntry, JournalEntryStatus
 from app.models.profit_tax import ProfitTaxDraft as Draft, ProfitTaxProfile as Profile
 from app.schemas.profit_tax import Calculate, ProfileCreate, SaveDraft
 from app.services.profit_tax_ledger import read_profit_ledger
+from app.services.profit_tax_am import build_am
+from app.services.profit_tax_ri import project_ri
 from app.services.profit_tax_rules import (
     QUARTER_ENDS, YEAR_END, calculate_profit_tax, period_for,
 )
 
-RULES = "UA-standard-2026-v1"
+RULES = "UA-standard-2026-v2"
 
 
 class TaxConflict(ValueError):
@@ -30,7 +32,17 @@ def fingerprint(data):
 
 
 def request_digest(actor_id, data):
-    return fingerprint([actor_id, data.model_dump(mode="json")])
+    content = data.model_dump(mode="json")
+    if isinstance(data, SaveDraft):
+        # Preserve retries for a request originally hashed by the v1 serializer.
+        facts = content["calculation"]
+        if not facts["assets"]:
+            facts.pop("assets")
+        for item in facts["adjustments"]:
+            for key in ("asset_id", "grant_limit"):
+                if item[key] is None:
+                    item.pop(key)
+    return fingerprint([actor_id, content])
 
 
 async def active_company(db, company_id, *, lock=False):
@@ -114,7 +126,10 @@ async def _previous(db, company_id, data, frequency):
     prior = await latest_draft(db, company_id, QUARTER_ENDS[index - 1])
     if not prior or prior.id != data.previous_draft_id or prior.profile_id != data.profile_id:
         raise TaxConflict("Потрібна актуальна чернетка попереднього періоду цього року.")
-    prior_data = Calculate.model_validate(draft_view(prior)["payload"]["input"])
+    verified = draft_view(prior)["payload"]
+    if verified.get("rules") != RULES or not verified.get("ri", {}).get("complete"):
+        raise TaxConflict("Перевірте рядки РІ та оновіть попередній розрахунок за чинними правилами.")
+    prior_data = Calculate.model_validate(verified["input"])
     if prior_data.period_end != prior.period_end or prior_data.profile_id != prior.profile_id:
         raise TaxConflict("Не збігається період або профіль попередньої чернетки.")
     refreshed = await preview(db, company_id, prior_data)
@@ -150,10 +165,12 @@ async def preview(db: AsyncSession, company_id: int, data: Calculate):
     ledger = await read_profit_ledger(db, company_id=company_id, start=start, end=data.period_end)
     if ledger["warnings"]:
         raise TaxConflict(ledger["warnings"][0])
-    increases = sum((x.amount for x in data.adjustments if x.kind in
-                     {"increase", "140.5.16", "140.6"}), 0)
-    decreases = sum((x.amount for x in data.adjustments if x.kind in
-                     {"decrease", "loss", "140.4.8"}), 0)
+    am = None
+    if data.differences_mode == "all":
+        am = await build_am(db, company_id=company_id, end=data.period_end,
+                            assets=[a.model_dump(mode="json") for a in data.assets])
+    ri = project_ri(data, am)
+    increases, decreases = int(ri["increase"]), int(ri["decrease"])
     result = calculate_profit_tax(
         end=data.period_end, prior_income=profile.prior_income, income=ledger["income"],
         expenses=ledger["expenses"], differences_mode=data.differences_mode,
@@ -164,7 +181,7 @@ async def preview(db: AsyncSession, company_id: int, data: Calculate):
 
     indicators = {
         "01": whole(ledger["income"]), "02": whole(result["financial_result"]),
-        "03": str(increases - decreases), "04": str(result["taxable_result"]),
+        "03": ri["net"], "04": str(result["taxable_result"]),
         "06": str(result["tax"]), "17": str(result["tax"]),
         "18": str(previous), "19": str(result["tax_due"]),
     }
@@ -172,7 +189,7 @@ async def preview(db: AsyncSession, company_id: int, data: Calculate):
         kind="internal", official_generation="BLOCKED", rules=RULES,
         company_id=company_id, company_name=company.name, profile_id=profile.id,
         profile=profile_view(profile), period_start=start.isoformat(), period_end=data.period_end.isoformat(),
-        input=data.model_dump(mode="json"), lines=ledger["lines"],
+        input=data.model_dump(mode="json"), lines=ledger["lines"], am=am, ri=ri,
         income=format(ledger["income"], ".2f"), expenses=format(ledger["expenses"], ".2f"),
         increase=str(increases), decrease=str(decreases), previous_tax=str(previous),
         result={k: str(v) for k, v in result.items()}, indicators=indicators,
@@ -216,13 +233,7 @@ async def reconcile(db, company_id, draft_id):
     row = await db.scalar(select(Draft).where(Draft.id == draft_id, Draft.company_id == company_id))
     if not row:
         raise TaxConflict("Чернетку не знайдено.")
-    last = await latest_draft(db, company_id, row.period_end)
-    if not last or last.id != draft_id:
-        raise TaxConflict("Для звірки оберіть останню редакцію розрахунку.")
-    facts = Calculate.model_validate(draft_view(row)["payload"]["input"])
-    current = await preview(db, company_id, facts)
-    if current["digest"] != row.digest:
-        raise TaxConflict("Джерела змінилися. Перерахуйте податок перед звіркою.")
+    current = await _verified_current(db, row)
     data = await read_current_tax(db, company_id=company_id, start=date(row.tax_year, 1, 1),
                                   end=row.period_end)
     if data is None:
@@ -232,3 +243,36 @@ async def reconcile(db, company_id, draft_id):
     return dict(draft_id=draft_id, expected=format(tax, ".2f"), recorded=format(amount, ".2f"),
                 difference=format(tax - amount, ".2f"), journal_ids=ids,
                 status="matched" if tax == amount else "review")
+
+
+async def _verified_current(db, row):
+    company_id, draft_id = row.company_id, row.id
+    # Same lock order as save_draft. Keep the report and its reconciliation
+    # on one revision, including when a waiver omits the AM worksheet.
+    await db.execute(select(Company.id).where(Company.id == company_id).with_for_update(read=True))
+    await db.execute(select(AccountingPeriod.id).where(
+        AccountingPeriod.company_id == company_id, AccountingPeriod.year == row.period_end.year,
+        AccountingPeriod.month <= row.period_end.month,
+    ).order_by(AccountingPeriod.month).with_for_update(read=True))
+    last = await latest_draft(db, company_id, row.period_end)
+    if not last or last.id != draft_id:
+        raise TaxConflict("Для звірки оберіть останню редакцію розрахунку.")
+    facts = Calculate.model_validate(draft_view(row)["payload"]["input"])
+    current = await preview(db, company_id, facts)
+    if current["digest"] != row.digest:
+        raise TaxConflict("Джерела змінилися. Перерахуйте податок перед звіркою.")
+    return current
+
+
+async def verified_report(db, row):
+    from app.services.profit_tax_report import build_report
+    await _verified_current(db, row)
+    previous = None
+    if row.revision > 1:
+        prior = await db.scalar(select(Draft).where(
+            Draft.company_id == row.company_id, Draft.period_end == row.period_end,
+            Draft.revision == row.revision - 1))
+        if not prior:
+            raise TaxConflict("Відсутня попередня версія.")
+        previous = draft_view(prior)
+    return build_report(draft_view(row), previous=previous)

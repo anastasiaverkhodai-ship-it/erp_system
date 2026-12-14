@@ -307,4 +307,4 @@ from app.models.payroll_product_review import PayrollProductReviewEvent
 
 from app.models.payroll_annex_archive import PayrollAnnexArchive
 
-from app.models.profit_tax import ProfitTaxProfile, ProfitTaxDraft
+from app.models.profit_tax import ProfitTaxProfile, ProfitTaxDraft, ProfitTaxPosting
