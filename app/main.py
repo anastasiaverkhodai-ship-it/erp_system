@@ -321,3 +321,6 @@ app.add_middleware(ControlTrace)
 
 from app.api.v1.control import router as control_router
 app.include_router(control_router, prefix="/api/v1")
+
+from app.api.v1.exchange import router as exchange_router
+app.include_router(exchange_router, prefix="/api/v1")

@@ -88,7 +88,7 @@ async def _reports_runtime(_fx_runtime):
             assert await conn.scalar(text("select current_database()")) == _fx_runtime.database
             assert await conn.scalar(text("show data_directory")) == str(directory / "pg")
             assert not await conn.scalar(text("show listen_addresses"))
-            assert await conn.scalar(text("select version_num from alembic_version")) == "p20ctl261214"
+            assert await conn.scalar(text("select version_num from alembic_version")) == "p21ex261214"
             if not await conn.scalar(text(
                     "SELECT has_column_privilege('erp_user','opening_balances','id','UPDATE')")):
                 await conn.execute(text("GRANT UPDATE (id) ON public.opening_balances TO erp_user"))

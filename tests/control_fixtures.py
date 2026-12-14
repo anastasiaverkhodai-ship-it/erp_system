@@ -22,7 +22,7 @@ async def _control_runtime(_reports_runtime):
             assert await conn.scalar(text("select current_database()")) == _reports_runtime.database
             assert await conn.scalar(text("show data_directory")) == str(directory / "pg")
             assert not await conn.scalar(text("show listen_addresses"))
-            assert await conn.scalar(text("select version_num from alembic_version")) == "p20ctl261214"
+            assert await conn.scalar(text("select version_num from alembic_version")) == "p21ex261214"
             if not await conn.scalar(text("select has_column_privilege('erp_user','accounting_rules','id','UPDATE')")):
                 await conn.execute(text("GRANT UPDATE (id) ON public.accounting_rules TO erp_user"))
                 undo.append("REVOKE UPDATE (id) ON public.accounting_rules FROM erp_user")

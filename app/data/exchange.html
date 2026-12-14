@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ERP · Обмін даними</title>
+<style nonce="__NONCE__">
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{color:#172e31;background:#f3f6f5;--line:#d5e1dd;--teal:#086956;--muted:#516864;
+--dark:#113d39;--pale:#edf5f2;--red:#983d1b;--gold:#794113;font:16px/1.45 system-ui,sans-serif}
+body{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header{background:var(--dark);color:white}
+main,.bar{max-width:1220px;margin:auto;padding:17px 26px}
+main{padding-top:24px;padding-bottom:70px}
+.bar,.row,.tools,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,.between{justify-content:space-between}
+.tools{align-items:flex-end}
+.grow{flex-grow:1;min-width:0}
+.brand{font-size:18px;font-weight:650;letter-spacing:-.4px}
+.mark{background:#96e6c6;color:var(--dark);border-radius:8px;padding:4px 9px;margin-right:8px;font-size:16px}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.2;margin:0}
+h1{font-size:clamp(25px,3vw,32px)}h2{font-size:22px}h3{font-size:17px}
+p,small{color:var(--muted);margin:7px 0 16px;font-size:15px}
+small{display:block;font-size:14px;margin:4px 0}.hint{margin:7px 0 0}
+button,input,select,textarea{font:inherit;border:1px solid #aebfbc;color:inherit;padding:10px 12px;border-radius:9px;
+background:white;max-width:100%;min-width:0;min-height:44px}
+input,select,textarea{display:block;width:100%;margin-top:5px;font-size:16px;font-weight:400}
+input[type=file]{padding:6px;overflow:hidden}
+input::file-selector-button{border:0;border-radius:6px;font:inherit;font-weight:550;padding:6px 9px;cursor:pointer;
+background:var(--pale);color:var(--teal);margin-right:10px}
+textarea{resize:vertical}
+label{display:block;font-weight:600;font-size:14px;min-width:0}
+button,summary{font-weight:620;cursor:pointer;color:var(--teal)}
+button:hover{background:var(--pale)}button.primary{background:var(--teal);border-color:var(--teal);color:white}
+button.primary:hover{background:#034d41}button:disabled,select:disabled,input:disabled{opacity:.65;cursor:default}
+button.danger{color:var(--red);border-color:#dfbcac}button.danger:hover{background:#fff1e9}
+#logout{margin-left:auto;background:transparent;border-color:#94b6ae;color:white;padding:6px 15px;min-height:38px}
+:focus-visible{outline:3px solid #d38b27;outline-offset:2px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:23px;margin-top:17px;min-width:0}
+#login{max-width:455px;margin:7vh auto 0;padding:32px;box-shadow:0 12px 40px #163c3410}
+#login h1{font-size:28px}#login label{margin:18px 0}#login button{width:100%;margin-top:4px}
+#notice:not(:empty){max-height:24vh;overflow:auto;background:#ecf6f1;
+border:1px solid #99caba;padding:10px 16px;color:#0d5342;border-radius:10px;margin-bottom:16px}
+#notice.error:not(:empty){position:sticky;top:8px;z-index:3;background:#fff0eb;color:#892f13;border-color:#eabab0}
+#workspace{min-width:0}
+#company{max-width:520px;min-width:200px}
+#companyBar label{flex:1;min-width:min(210px,100%)}
+#companyBar button{display:inline-flex;align-items:center;gap:8px}
+nav{border-bottom:1px solid #c8d7d2;margin:20px 0 16px;gap:10px}
+nav button{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted);
+padding:10px 13px 12px;font-size:15px;margin-bottom:-1px}
+nav button:hover{background:#e2eee9}
+nav button[aria-pressed=true]{color:var(--teal);border-bottom-color:var(--teal)}
+#metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0 0}
+.metric{border:1px solid var(--line);background:white;border-radius:12px;padding:16px;display:flex;
+align-items:center;gap:14px;color:var(--muted);font-size:14px;font-weight:540}
+.metric strong{display:block;font-size:clamp(21px,2.1vw,27px);font-weight:680;letter-spacing:-.03em;color:#173c36;line-height:1.2}
+.metric svg{width:43px;min-width:43px;height:43px;padding:10px;background:var(--pale);color:var(--teal);border-radius:12px}
+.metric:first-child{background:var(--dark);color:#c5e7db;border-color:var(--dark)}
+.metric:first-child svg{background:#ffffff16;color:#9be5c8}
+.metric:first-child strong{color:white}
+.metric.warn{background:#fff6e6;color:var(--gold);border-color:#f0d7ae}
+.metric.warn svg{color:var(--gold);background:#ffe5b6}
+.metric.warn strong{color:inherit}
+.empty{margin:0;padding:18px;background:var(--pale);color:var(--muted);border-radius:10px}
+.tag{display:inline-block;padding:5px 11px;font-size:13px;font-weight:600;white-space:normal;
+border-radius:20px;color:#096a54;background:#e6f4ef}
+.tag.warn{color:var(--gold);background:#fff2d6}
+.tag.red{color:var(--red);background:#ffede7}
+.tag.gray{color:#496261;background:#eaf1f0}
+.alert{padding:10px 14px;background:#fff6e6;color:var(--gold);border-radius:9px;font-size:14px;margin-top:14px}
+.alert:empty{display:none}
+.scroll{overflow:auto;max-height:540px;margin-top:18px}
+table{width:100%;border-spacing:0;font-size:15px}
+td,th{padding:13px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--muted);background:#eef5f2;position:sticky;top:0;z-index:1}
+th:first-child{border-top-left-radius:9px}th:last-child{border-top-right-radius:9px}
+tr:hover td{background:#f8fbfa}td small{font-size:13px;margin:3px 0 0}
+td button{font-size:14px;padding:8px 11px;min-height:37px}
+td:last-child,th:last-child{text-align:right}
+td:last-child{width:1%;white-space:nowrap}
+#activity{border-top:4px solid var(--teal)}
+#activity .tools{gap:10px}
+#activity .tools label{flex:1;min-width:165px}
+#activity .tools label:first-child{flex:1.6}
+.pager{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px}
+.pager span{color:var(--muted);font-size:14px;margin-right:auto}
+.pager button{padding:8px 12px;min-height:39px;font-size:14px}
+.gap{margin-top:19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+dl{margin:14px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px 16px;
+padding:14px;background:#f4f8f6;border-radius:11px;font-size:15px}
+dt{color:var(--muted)}dd{margin:0;font-weight:580;text-align:right}
+.buttons{justify-content:flex-end;gap:8px;margin-top:18px}
+.buttons button{flex-grow:1}
+summary{padding:6px 0}
+#attempts{padding:0;margin:5px 0;list-style:none}
+#attempts li{border-left:3px solid #b5d8ca;padding:6px 10px 6px 14px;margin:12px 0}
+#attempts .row{font-size:14px;gap:6px}
+.entry label{margin:14px 0}
+.entry button{margin-top:6px}
+.entry input:disabled,.entry select:disabled{opacity:1}
+dialog{width:min(580px,94vw);max-height:92dvh;border:1px solid var(--line);color:inherit;
+border-radius:16px;padding:23px;box-shadow:0 12px 64px #0f332d28}
+dialog::backdrop{background:#14393185}
+dialog h2{max-width:calc(100% - 60px)}
+#close{min-width:44px;font-size:23px;padding:0;line-height:1}
+@media(max-width:780px){
+ main,.bar{padding:15px}.card{padding:16px;margin-top:15px}#login{padding:22px}
+ #metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .grid{grid-template-columns:1fr;gap:0}
+ .metric{padding:13px;font-size:13px;gap:8px}
+ .metric svg{width:32px;min-width:32px;height:32px;padding:7px;border-radius:8px}
+ dialog{padding:18px}
+ nav{gap:5px}nav button{font-size:14px;padding:8px 9px}
+ .scroll{overflow:visible;max-height:none;margin-top:15px}
+ table,tbody,tr,td{display:block}
+ thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+ tr{border-top:1px solid var(--line);padding:11px 0}
+ tr:first-child{border-top-color:#a6c1b6}
+ td{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:7px;padding:6px 0;
+ text-align:right;border:none;font-size:14px}
+ td::before{content:attr(data-label);font-size:13px;color:var(--muted);text-align:left}
+ td:last-child{display:block;padding:9px 0 0;white-space:normal;width:auto}
+ td:last-child::before{display:none}
+ td button{width:100%;min-height:43px;white-space:normal}
+ .tools label{flex-grow:1}
+}
+@media(max-width:470px){
+ .brand{font-size:16px}.mark{font-size:14px;margin-right:5px}.bar{gap:8px}
+ #logout{padding:6px 10px;font-size:14px}
+ #companyBar button{width:100%;justify-content:center}
+ #companyBar label,#company{min-width:0;width:100%}#companyBar label{flex-basis:100%}
+ #activity .tools label,.tools label{flex-basis:100%;min-width:0}
+ nav button{flex:1;padding:8px 4px;font-size:13px}
+ .buttons{flex-direction:column;align-items:stretch}
+ .entry button{width:100%}
+ .metric{padding:10px}
+}
+@media(max-width:359px){.metric svg{display:none}#metrics{gap:7px}}
+</style></head>
+<body>
+<header><div class="bar"><span class="brand"><span class="mark">ERP</span> Обмін даними</span>
+<button id="logout" type="button" hidden>Вийти</button></div></header>
+<main>
+<div role="status" id="notice" aria-live="polite"></div>
+<form id="login" class="card" method="post">
+<h1>Вхід до ERP</h1>
+<p>Приймайте файли, готуйте документи для обміну та перевіряйте стан доставки.</p>
+<label>Робоча пошта<input name="email" type="email" autocomplete="username" required></label>
+<label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="primary">Увійти</button>
+</form>
+<div id="workspace" hidden>
+<div class="tools" id="companyBar">
+<label>Підприємство<select id="company"></select></label>
+<button id="refresh" type="button" disabled>
+<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-7l3 3m0-6v6h-6"/></svg>
+Оновити</button>
+</div>
+<div id="companyArea" hidden>
+<nav aria-label="Обмін">
+<button type="button" data-section="activity" id="activityTab">Файли</button>
+<button type="button" data-section="prepare" id="prepareTab">Імпорт і експорт</button>
+<button type="button" data-section="delivery" id="deliveryTab">Доставка</button>
+</nav>
+<section id="activity" class="card">
+<div class="row between">
+<div class="grow"><h1>Журнал обміну</h1><p class="hint" id="caption"></p></div>
+<button type="button" class="primary" id="new">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 8h14M8 1v14"/></svg>
+Новий обмін</button>
+</div>
+<div id="metrics"></div>
+<div class="tools gap">
+<label>Пошук<input id="search" type="search" placeholder="Назва файлу, номер або хеш" autocomplete="off"></label>
+<label>Тип файлу<select id="kind"></select></label>
+<label>Напрям<select id="flow">
+<option value="">Усі напрями</option><option value="import">Імпорт</option><option value="export">Експорт</option>
+</select></label>
+</div>
+<div class="scroll" id="files"></div>
+<div class="pager" id="filePages"></div>
+<p class="hint">Показники охоплюють завантажені записи. Час за Києвом. Офіційне подання звітності та переказ коштів недоступні.</p>
+</section>
+<section id="prepare" class="grid" hidden>
+<form class="entry card" id="importForm" method="post">
+<h2>Прийняти файл</h2>
+<p>Перевірте підприємство, джерело та вміст перед імпортом.</p>
+<label>Тип даних<select id="inKind" required></select></label>
+<label id="inTargetLabel"><span id="inTargetName"></span><input id="inTarget" type="text" inputmode="numeric" pattern="[1-9][0-9]{0,9}" maxlength="10" autocomplete="off"></label>
+<label>Файл до 640 КіБ<input id="inputFile" type="file" required></label>
+<p id="inHint"></p>
+<button class="primary" id="importButton">Імпортувати</button>
+</form>
+<form class="entry card" id="exportForm" method="post">
+<h2>Підготувати файл</h2>
+<p>Експорт зберігає копію даних у журналі обміну.</p>
+<label>Тип даних<select id="outKind" required></select></label>
+<label><span id="outTargetName"></span><input id="outTarget" required type="text" inputmode="numeric" pattern="[1-9][0-9]{0,9}" maxlength="10" autocomplete="off"></label>
+<p id="outHint"></p>
+<button class="primary" id="exportButton">Підготувати</button>
+</form>
+</section>
+<section id="delivery" class="card" hidden>
+<h2>Доставка сповіщень</h2>
+<p>Канали підприємства отримують повідомлення про файл без його вмісту. Успішна відправка не підтверджує прийняття документа отримувачем.</p>
+<div class="tools">
+<label class="grow">Пошук<input type="search" id="findDelivery" placeholder="Номер, файл або канал" autocomplete="off"></label>
+<label class="grow">Стан<select id="deliveryState"></select></label>
+</div>
+<div class="scroll" id="deliveries"></div>
+<div class="pager" id="deliveryPages"></div>
+</section>
+</div>
+</div>
+</main>
+<dialog id="details" aria-labelledby="fileTitle">
+<div class="row between"><h2 id="fileTitle"></h2><button type="button" id="close" aria-label="Закрити">×</button></div>
+<dl id="facts"></dl>
+<div class="buttons row">
+<button type="button" id="download" class="primary">Завантажити файл</button>
+<button type="button" id="challenge">Дані для підпису</button>
+</div>
+<details id="signing" class="gap"><summary>Перевірити підпис</summary>
+<p>Партнер підписує завантажені дані для підпису ключем Ed25519. Перевірка внутрішня й не засвідчує КЕП. Не передавайте приватний ключ.</p>
+<p id="noKeys" class="alert">Зверніться до адміністратора, щоб налаштувати відкритий ключ партнера.</p>
+<form method="post" class="entry" id="verifyForm">
+<label>Відкритий ключ<select id="key" required></select></label>
+<label>Відокремлений підпис · 64 байти<input type="file" id="sig" required accept=".sig,.bin"></label>
+<button class="primary" id="verify">Перевірити</button>
+</form>
+</details>
+<details id="notification" class="gap"><summary>Сповістити про файл</summary>
+<p>Отримувача визначено в налаштуваннях каналу. Перевірте, кому дозволено передати відомості про файл.</p>
+<p id="noChannels" class="alert">Для підприємства немає налаштованих каналів.</p>
+<form method="post" class="entry" id="sendForm">
+<label>Канал доставки<select id="channel" required></select></label>
+<button class="primary" id="send">Додати до черги</button>
+</form>
+</details>
+<details id="history" class="gap" hidden><summary>Історія доставки</summary>
+<small>Останні події цього файлу за часом Києва. Найновіші вгорі.</small>
+<ol id="attempts"></ol>
+</details>
+</dialog>
+<dialog id="repeat" aria-labelledby="retryTitle">
+<h2 id="retryTitle">Повторити сповіщення?</h2>
+<p id="retryText"></p>
+<div class="buttons row">
+<button id="cancelRetry" type="button">Скасувати</button>
+<button id="retry" class="primary" type="button">Повторити</button>
+</div>
+</dialog>
+<script nonce="__NONCE__">__SCRIPT__</script>
+</body></html>

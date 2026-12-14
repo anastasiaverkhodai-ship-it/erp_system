@@ -1,5 +1,7 @@
 # ERP System
 
+[Зовнішні інтеграції · Блок 21](docs/phase21_progress.md) · [Журнал обміну](docs/phase21_guide.md)
+
 [Внутрішній контроль і погодження · Блок 20](docs/phase20_progress.md) · [Як погодити операцію](docs/phase20_guide.md)
 
 [Звітність та аналітика · Блок 19](docs/phase19_progress.md) · [Інструкція для бухгалтера](docs/phase19_guide.md)
