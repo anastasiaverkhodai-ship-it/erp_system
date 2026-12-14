@@ -19,7 +19,8 @@
   };
   const matches = {
     matched:"Зіставлено", unmatched:"Без відповідності", candidate:"Є варіант", partial:"Частково",
-    ambiguous:"Кілька варіантів", conflict:"Розбіжність", reversed:"Сторновано", payroll:"Зарплатний платіж"
+    ambiguous:"Кілька варіантів", conflict:"Розбіжність", reversed:"Сторновано", payroll:"Зарплатний платіж",
+    fx:"Обмін валют"
   };
   const events = {
     submit:"Подано", approve:"Погоджено", reject:"Відхилено", withdraw:"Відкликано",
@@ -521,7 +522,7 @@
   function bank() {
     const {lines,unmatched_payments,matched_count} = state.reconciliation;
     const mode = value("lineFilter");
-    const attention = line => !["matched","payroll"].includes(line.status);
+    const attention = line => !["matched","payroll","fx"].includes(line.status);
     const rows = lines.filter(line => mode === "all" || mode === "attention" && attention(line) || line.status === mode);
     display("matched","Зіставлено · " + matched_count);
     display("reconcileCount",lines.filter(attention).length || "");

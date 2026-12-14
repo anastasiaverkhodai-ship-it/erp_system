@@ -1,0 +1,65 @@
+{
+  "issuer": "Національний банк України",
+  "documentation": "https://bank.gov.ua/admin_uploads/article/Instr_API_KURS_VAL_data.pdf",
+  "documentation_sha256": "670f762d402ab7c2f57ab6795acf128e30c71b2014b210a6023c28799c58332f",
+  "api": "https://bank.gov.ua/ua/open-data/api-dev",
+  "api_sha256": "01982e84fd418406f0426c8d294d960fd396d7a43cf6edb567d2982b9808e51e",
+  "samples": [
+    {
+      "day": "2019-12-27",
+      "code": "USD",
+      "source": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20191227&end=20191227&valcode=usd&sort=exchangedate&order=desc&json",
+      "response_date_utc": "2026-12-14T20:55:05+00:00",
+      "sha256": "1ecf70c2ef5e79008a788e2aabc0dd3e052f154a851f376177aadccd17bfbf10",
+      "raw": "[\r\n{ \r\n\"exchangedate\":\"27.12.2019\",\"r030\":840,\"cc\":\"USD\",\"txt\":\"Долар США\",\"enname\":null,\"rate\":2329.2885,\"units\":100,\"rate_per_unit\":23.292885,\"group\":\"1\",\"calcdate\":\"26.12.2019\",\"special\":null\r\n }\r\n]\r\n"
+    },
+    {
+      "day": "2019-12-28",
+      "code": "USD",
+      "source": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20191228&end=20191228&valcode=usd&sort=exchangedate&order=desc&json",
+      "response_date_utc": "2026-12-14T20:55:05+00:00",
+      "sha256": "8b216ffc0026a1dcd2a17f4a6a8ed7ada2724be3e75d37c29d3342367bde6a9a",
+      "raw": "[\r\n{ \r\n\"exchangedate\":\"28.12.2019\",\"r030\":840,\"cc\":\"USD\",\"txt\":\"Долар США\",\"enname\":\"United States dollar\",\"rate\":23.6862,\"units\":1,\"rate_per_unit\":23.6862,\"group\":\"1\",\"calcdate\":\"27.12.2019\",\"special\":null\r\n }\r\n]\r\n"
+    },
+    {
+      "day": "2019-12-27",
+      "code": "EUR",
+      "source": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20191227&end=20191227&valcode=eur&sort=exchangedate&order=desc&json",
+      "response_date_utc": "2026-12-14T20:55:16+00:00",
+      "sha256": "afcfbbc3dbbf2c2b348783dc23507ab2081de0bae15675bd05497a073902a603",
+      "raw": "[\r\n{ \r\n\"exchangedate\":\"27.12.2019\",\"r030\":978,\"cc\":\"EUR\",\"txt\":\"Євро\",\"enname\":null,\"rate\":2580.8517,\"units\":100,\"rate_per_unit\":25.808517,\"group\":\"1\",\"calcdate\":\"26.12.2019\",\"special\":null\r\n }\r\n]\r\n"
+    },
+    {
+      "day": "2019-12-28",
+      "code": "EUR",
+      "source": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20191228&end=20191228&valcode=eur&sort=exchangedate&order=desc&json",
+      "response_date_utc": "2026-12-14T20:55:17+00:00",
+      "sha256": "4fdd2d8e87337f2229bf112837efb74b93d2dd1eb68fcaf96af5081f89814c91",
+      "raw": "[\r\n{ \r\n\"exchangedate\":\"28.12.2019\",\"r030\":978,\"cc\":\"EUR\",\"txt\":\"Євро\",\"enname\":\"Euro\",\"rate\":26.422,\"units\":1,\"rate_per_unit\":26.422,\"group\":\"1\",\"calcdate\":\"27.12.2019\",\"special\":null\r\n }\r\n]\r\n"
+    },
+    {
+      "day": "2026-09-06",
+      "code": "EUR",
+      "source": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20260906&end=20260906&valcode=eur&sort=exchangedate&order=desc&json",
+      "response_date_utc": "2026-12-14T20:54:41+00:00",
+      "sha256": "0a63c30cc857cfa4247f10f2eeb3944dec9928167fd3a1176fb91f383be9f16d",
+      "raw": "[\r\n{ \r\n\"exchangedate\":\"06.09.2026\",\"r030\":978,\"cc\":\"EUR\",\"txt\":\"Євро\",\"enname\":\"Euro\",\"rate\":51.9382,\"units\":1,\"rate_per_unit\":51.9382,\"group\":\"1\",\"calcdate\":\"03.09.2026\",\"special\":null\r\n }\r\n]\r\n"
+    },
+    {
+      "day": "2026-12-14",
+      "code": "USD",
+      "source": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20261214&end=20261214&valcode=usd&sort=exchangedate&order=desc&json",
+      "response_date_utc": "2026-12-14T20:54:41+00:00",
+      "sha256": "2782cc3be027d6d246ee4b91d66fa1221ece9bf693e339362837a10200482044",
+      "raw": "[\r\n{ \r\n\"exchangedate\":\"14.12.2026\",\"r030\":840,\"cc\":\"USD\",\"txt\":\"Долар США\",\"enname\":\"US Dollar\",\"rate\":45.2412,\"units\":1,\"rate_per_unit\":45.2412,\"group\":\"1\",\"calcdate\":\"11.12.2026\",\"special\":\"N\"\r\n }\r\n]\r\n"
+    },
+    {
+      "day": "2026-12-14",
+      "code": "EUR",
+      "source": "https://bank.gov.ua/NBU_Exchange/exchange_site?start=20261214&end=20261214&valcode=eur&sort=exchangedate&order=desc&json",
+      "response_date_utc": "2026-12-14T20:54:41+00:00",
+      "sha256": "a5e9bb72cb0c28c41e92350f8fe5559970a304076003015cac300d2d236e7c6d",
+      "raw": "[\r\n{ \r\n\"exchangedate\":\"14.12.2026\",\"r030\":978,\"cc\":\"EUR\",\"txt\":\"Євро\",\"enname\":\"Euro\",\"rate\":48.9931,\"units\":1,\"rate_per_unit\":48.9931,\"group\":\"1\",\"calcdate\":\"11.12.2026\",\"special\":null\r\n }\r\n]\r\n"
+    }
+  ]
+}

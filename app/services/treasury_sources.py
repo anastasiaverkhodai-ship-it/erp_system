@@ -15,6 +15,7 @@ from app.models.bank_statement_reconciliation import (
 )
 from app.models.cash_desk import CashDesk
 from app.models.company import Company
+from app.models.fx import FxEvent
 from app.models.journal_entry import JournalEntry as Entry
 from app.models.journal_entry_line import JournalEntryLine as Leg
 from app.models.payment import Payment
@@ -335,7 +336,30 @@ async def _reconciliation(db, cid, as_of, bank_ids, legs):
                 .where(rr.company_id == cid, rr.bank_statement_line_id.in_(ids))):
             recipients[remittance.bank_statement_line_id] = remittance
     targets, posted, journals = await _targets(db, cid, as_of, bank_ids, legs, list(links.values()))
-    return _control(rows, events, links, recipients, targets, posted, journals)
+    result = _control(rows, events, links, recipients, targets, posted, journals)
+    if not rows:
+        return result
+    reversed_fx = select(FxEvent.reversal_of).where(
+        FxEvent.company_id == cid, FxEvent.reversal_of.is_not(None), FxEvent.day <= as_of)
+    matched = {e.statement_line_id: e for e in await db.scalars(select(FxEvent).where(
+        FxEvent.company_id == cid, FxEvent.statement_line_id.in_(ids),
+        FxEvent.day <= as_of, FxEvent.id.not_in(reversed_fx)))}
+    for line, item in zip(rows, result["lines"], strict=True):
+        claim = matched.get(item["id"])
+        if not claim:
+            continue
+        data = claim.payload
+        direction = -1 if data.get("original_kind", claim.kind) == "buy" else 1
+        if (item["status"] != "unmatched" or line.bank_account_id != data["uah_bank_id"]
+                or str(line.transaction_date) != data["source"]["day"]
+                or line.amount != direction * Decimal(data["actual_uah"])):
+            item.update(status="conflict", warnings=["Звірте первинний документ обміну валюти."], candidate_ids=[])
+        else:
+            item.update(status="fx", unmatched_amount="0.00", warnings=[], candidate_ids=[],
+                        fx_event_id=claim.matched_event_id or claim.id)
+    result["matched_count"] = sum(x["status"] in ("fx", "matched", "payroll") for x in result["lines"])
+    result["unresolved_count"] = len(rows) - result["matched_count"]
+    return result
 
 
 async def read_position(db, company_id: int, as_of: date) -> dict:

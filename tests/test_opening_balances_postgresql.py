@@ -301,6 +301,7 @@ async def test_migration_roundtrip_and_legacy_backfill(opening_engine):
                     ('payroll_bank_batch_allocations', 'payroll_bank_batch_allocations_company_id_journal_entry_id_fkey'),
                     ('profit_tax_postings', 'profit_tax_postings_company_id_journal_id_fkey'),
                     ('profit_tax_postings', 'profit_tax_postings_company_id_reversal_id_fkey'),
+                    ('fx_events', 'fx_events_company_id_journal_id_fkey'),
                     *extra,
                 ):
                     assert sync.execute(text(f'SELECT count(*) FROM {table}')).scalar_one() == 0
