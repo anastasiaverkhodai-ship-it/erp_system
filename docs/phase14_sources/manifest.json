@@ -1,0 +1,486 @@
+{
+  "as_of": "2026-12-14",
+  "scope": "UA. Резидент на загальних підставах, звичайна юридична особа. Довідкові джерела для поточного податку.",
+  "path_base": "repository_root",
+  "editions": {
+    "owner": "Апарат Верховної Ради України",
+    "catalog": "https://data.rada.gov.ua/open/data/doc-update",
+    "url": "https://data.rada.gov.ua/ogd/zak/laws/data/csv/doc-update.zip",
+    "retrieved_at": "2026-12-14T16:12:58.782276+00:00",
+    "bytes": 2587581,
+    "sha256": "02f5afc8d23521e6cf40af87f6ee22d66ca794123e1166159773a2d7b5123910",
+    "archive_member": "doc-update.txt",
+    "member_sha256": "1ce5383a9b093576d18c1aa660378eac163abe850ea1fb9637a8fdb95e75be81",
+    "excerpt_rule": "CP1251 → UTF-8 LF. У порядку acts за nreg вибрати останню ed до 2026 і всі ed 20260101–20261214 включно за зростанням ed. Перша стрічка містить заголовки.",
+    "excerpt": {
+      "path": "docs/phase14_sources/editions.tsv",
+      "bytes": 691,
+      "sha256": "727bb74b523d7bf5d9800250ac84e702f10884a619ce1a82030478edcf48212b"
+    }
+  },
+  "acts": [
+    {
+      "nreg": "2755-17",
+      "title": "Податковий кодекс України № 2755-VI від 02.12.2010",
+      "url": "https://zakon.rada.gov.ua/laws/show/2755-17",
+      "edition": "2026-11-28",
+      "edition_url": "https://data.rada.gov.ua/laws/show/2755-17/ed20261128",
+      "checked": "retained_text_and_edition"
+    },
+    {
+      "nreg": "z1415-15",
+      "title": "Форма декларації з податку на прибуток підприємств, наказ Мінфіну № 897 від 20.10.2015",
+      "url": "https://zakon.rada.gov.ua/laws/show/z1415-15",
+      "edition": "2026-06-24",
+      "edition_url": "https://data.rada.gov.ua/laws/show/z1415-15/ed20260624",
+      "checked": "edition_and_dps_forms"
+    },
+    {
+      "nreg": "z0892-99",
+      "title": "Загальний План рахунків, наказ Мінфіну № 291 від 30.11.1999",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0892-99",
+      "edition": "2022-07-29",
+      "edition_url": "https://data.rada.gov.ua/laws/show/z0892-99/ed20220729",
+      "checked": "edition_and_index"
+    },
+    {
+      "nreg": "z0893-99",
+      "title": "Інструкція із застосування Плану рахунків, наказ Мінфіну № 291 від 30.11.1999",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0893-99",
+      "edition": "2026-11-20",
+      "edition_url": "https://data.rada.gov.ua/laws/show/z0893-99/ed20261120",
+      "checked": "edition_index_and_2026_amendment"
+    },
+    {
+      "nreg": "z0288-00",
+      "title": "НП(С)БО 7 «Основні засоби», наказ Мінфіну № 92 від 27.04.2000",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0288-00",
+      "edition": "2022-07-29",
+      "edition_url": "https://data.rada.gov.ua/laws/show/z0288-00/ed20220729",
+      "checked": "edition_and_index"
+    },
+    {
+      "nreg": "z0047-01",
+      "title": "НП(С)БО 17 «Податок на прибуток», наказ Мінфіну № 353 від 28.12.2000",
+      "url": "https://zakon.rada.gov.ua/laws/show/z0047-01",
+      "edition": "2023-02-17",
+      "edition_url": "https://data.rada.gov.ua/laws/show/z0047-01/ed20230217",
+      "checked": "edition_and_index"
+    }
+  ],
+  "tax_code": {
+    "path": "docs/normative_evidence/2026_12_07_completion/psp_matrix/tax_code_retained_20261128.html",
+    "bytes": 9495660,
+    "sha256": "0df8ed753935e7988d0488467928d3e3f02f57e8ec081f824770cabec323c129",
+    "nreg": "2755-17",
+    "source": "https://zakon.rada.gov.ua/laws/show/2755-17/print",
+    "range_unit": "zero_based_bytes",
+    "selected_fragments": {
+      "14.1.138": {
+        "anchor": "n518",
+        "start": 404490,
+        "end_exclusive": 405870,
+        "sha256": "7a42905db4ca2c4ccab44adeaae290867074f83a3888cc97a17e2d2f2c253668"
+      },
+      "46.6": {
+        "anchor": "n1162",
+        "start": 1741479,
+        "end_exclusive": 1742920,
+        "sha256": "b8f407153505265481e5b7abd2786dc74b3095f1823fb99dfec7b3dcbc3f320d"
+      },
+      "50.1": {
+        "anchor": "n1259",
+        "start": 1811121,
+        "end_exclusive": 1812008,
+        "sha256": "6787bb3f5a346ed3cc5c77f2146bfdf8e076da402daa8daed793aedfef0574f9"
+      },
+      "134.1.1": {
+        "anchor": "n10626",
+        "start": 3189452,
+        "end_exclusive": 3198979,
+        "sha256": "d34e0294da278e3fa33bae52d4ce76e6dd3bb24362e7641331378714c549eaac"
+      },
+      "136.1": {
+        "anchor": "n10643",
+        "start": 3277811,
+        "end_exclusive": 3277943,
+        "sha256": "be657000f746798bdb5cf4849a61a3ffd2fa140850f50b6803d522d91702ea91"
+      },
+      "137.1": {
+        "anchor": "n10653",
+        "start": 3290588,
+        "end_exclusive": 3290919,
+        "sha256": "897e7b795d8ffafee9f514f9aef1ffcf22c7e391a15fd3d4ec23e0d3647da4c5"
+      },
+      "137.4": {
+        "anchor": "n10656",
+        "start": 3292295,
+        "end_exclusive": 3295745,
+        "sha256": "14425e64591a3f2be58636cde4eae0e570e09d87a6bcae8c87d19868d51dedd7"
+      },
+      "137.5 (а–в)": {
+        "anchor": "n10661",
+        "start": 3296053,
+        "end_exclusive": 3297885,
+        "sha256": "d94e28499f490c35105788f2423b054711a92ab40f856930120ec22e39c6a163"
+      },
+      "138.1": {
+        "anchor": "n10663",
+        "start": 3342510,
+        "end_exclusive": 3347082,
+        "sha256": "2e80199b06051444faa906ffa8cefce6ce573a214800f852a9278d368afe5d96"
+      },
+      "138.2": {
+        "anchor": "n10667",
+        "start": 3347439,
+        "end_exclusive": 3352156,
+        "sha256": "2209dec98701427e2bb186c3e53b9d57ff2972dfc24aef2a08ee63953923b275"
+      },
+      "138.3.1–2": {
+        "anchor": "n10672",
+        "start": 3352960,
+        "end_exclusive": 3358483,
+        "sha256": "38b88c3253b8ffd63ff96508ee9d4ab1760bacf2df009e4275b744cf1122a732"
+      },
+      "138.3.3": {
+        "anchor": "n10677",
+        "start": 3359185,
+        "end_exclusive": 3367557,
+        "sha256": "0bf90f72a0fe3b6226ff4a7e30c254b03a5351e1b927a8d102b027c8363402f2"
+      },
+      "138.3.4": {
+        "anchor": "n10682",
+        "start": 3368083,
+        "end_exclusive": 3373310,
+        "sha256": "df7c3b652587a893f9870daec3de218b3435cbefbef24275a1b12a17e6e18ea9"
+      },
+      "138.4": {
+        "anchor": "n15285",
+        "start": 3373326,
+        "end_exclusive": 3373610,
+        "sha256": "ec7cba75e7c4d5fc6324498a82cd5a618aa4854446ed7fea60f214fbb999f3c8"
+      },
+      "140.4.4 (абз. 1)": {
+        "anchor": "n14707",
+        "start": 3406310,
+        "end_exclusive": 3406584,
+        "sha256": "a76e823654484b102269e7ecc7fe0e7176ef925aadf0e87c6e31c621cb9050b3"
+      },
+      "140.4.8": {
+        "anchor": "n18168",
+        "start": 3414971,
+        "end_exclusive": 3415423,
+        "sha256": "c405cc3083f49823053d483848c426346cc81e7555fd3640f199b332b972e2b7"
+      },
+      "140.5.16": {
+        "anchor": "n18170",
+        "start": 3480616,
+        "end_exclusive": 3481324,
+        "sha256": "cf7dc2c66fe14adc1e8ab731bce654c663b542b5523aa6952c63eeb2d3ddefe3"
+      },
+      "140.6": {
+        "anchor": "n22991",
+        "start": 3484662,
+        "end_exclusive": 3494664,
+        "sha256": "071d67f25fe2ab3c09e7687b356f20da6844b3e09b42c6b16b7bdc758fbabe78"
+      }
+    }
+  },
+  "references": {
+    "dps_depreciation_methods": "https://zir.tax.gov.ua/main/bz/view/?id=36177&src=ques",
+    "dps_prior_asset_value_20211210": "https://nvp.tax.gov.ua/media-ark/news-ark/537873.html",
+    "dps_threshold_since_20200523": "https://dp.tax.gov.ua/media-ark/news-ark/435790.html",
+    "dps_section_iii": "https://www.tax.gov.ua/nk/spisok3/",
+    "dps_140_6_since_20250325": "https://tax.gov.ua/nove-pro-podatki--novini-/print-856165.html",
+    "mof_index": "https://www.mof.gov.ua/uk/nacionalni-polozhennja1",
+    "mof_565_20261021_point_1": "https://www.mof.gov.ua/storage/files/%D0%9D%D0%B0%D0%BA%D0%B0%D0%B7%20%E2%84%96%20565.pdf",
+    "rada_listing_565": "https://zakon.rada.gov.ua/laws/main/n20261126",
+    "dps_order": "https://tax.gov.ua/zakonodavstvo/podatkove-zakonodavstvo/nakazi/66630.html",
+    "dps_amendments": "https://tr.tax.gov.ua/media-ark/news-ark/print-1058908.html",
+    "dps_identifiers": "https://kr.tax.gov.ua/media-ark/news-ark/print-1058271.html",
+    "dps_start": "https://zak.tax.gov.ua/media-ark/news-ark/print-1059915.html",
+    "dps_registry": "https://www.tax.gov.ua/data/material/000/006/58768/Forms_deklar.htm",
+    "dps_archived_J0100129": "https://zir.tax.gov.ua/main/bz/view/?id=43517&src=ques"
+  },
+  "local_chart_references": [
+    {
+      "path": "app/services/ukrainian_chart_general_291_source.py",
+      "accounts": [
+        "79",
+        "98"
+      ]
+    },
+    {
+      "path": "app/services/ukrainian_chart_general_291_working_subaccounts_source.py",
+      "accounts": [
+        "641"
+      ]
+    }
+  ],
+  "declaration": {
+    "nreg": "z1415-15",
+    "amendments": [
+      {
+        "order": "186",
+        "issued": "2026-04-06",
+        "effective": "2026-05-08"
+      },
+      {
+        "order": "249",
+        "issued": "2026-05-11",
+        "amended_by": "293",
+        "amendment_issued": "2026-06-02",
+        "effective": "2026-06-24"
+      }
+    ],
+    "legal_entity_id": "J0100130",
+    "electronic_from": "2026-10-01",
+    "first_regular_period": "2026-01-01/2026-09-30",
+    "registry_row_date": "2026-11-30",
+    "forms_type": "official_blank_pdf",
+    "forms": [
+      {
+        "id": "J0100130",
+        "name": "Декларація",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0100130",
+        "retrieved_at": "2026-12-14T16:09:47.333279+00:00",
+        "pages": 5,
+        "path": "docs/phase14_sources/forms/J0100130.pdf",
+        "bytes": 121642,
+        "sha256": "c662772d4dfdad0ab93a1876f4ac5632cf08b6784b88707c30aaa852c39d6620"
+      },
+      {
+        "id": "J0110330",
+        "name": "ЦП",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0110330",
+        "retrieved_at": "2026-12-14T16:10:32.839649+00:00",
+        "pages": 2,
+        "path": "docs/phase14_sources/forms/J0110330.pdf",
+        "bytes": 69206,
+        "sha256": "fa16ba001887c712970c37c6fafcd4f0efa824e47030882009503d14000721ca"
+      },
+      {
+        "id": "J0110630",
+        "name": "АМ",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0110630",
+        "retrieved_at": "2026-12-14T16:10:33.189972+00:00",
+        "pages": 1,
+        "path": "docs/phase14_sources/forms/J0110630.pdf",
+        "bytes": 72329,
+        "sha256": "9ee0c83259f0c4e7a17e60359b2f6b4aca7a602a76f57dfffdfba0760267c632"
+      },
+      {
+        "id": "J0111330",
+        "name": "ПЗ",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0111330",
+        "retrieved_at": "2026-12-14T16:10:33.517770+00:00",
+        "pages": 1,
+        "path": "docs/phase14_sources/forms/J0111330.pdf",
+        "bytes": 61262,
+        "sha256": "b7f9703d845e5054e7e4e1984ee04c0ed2467e9cb764a6a9ee78e242ef40c77a"
+      },
+      {
+        "id": "J0111430",
+        "name": "ЗП",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0111430",
+        "retrieved_at": "2026-12-14T16:10:33.853123+00:00",
+        "pages": 1,
+        "path": "docs/phase14_sources/forms/J0111430.pdf",
+        "bytes": 44732,
+        "sha256": "dd7f0d83d9da77d1ba5024bcede24758dec0e422ec996b46f0f754f799290893"
+      },
+      {
+        "id": "J0111530",
+        "name": "ПН",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0111530",
+        "retrieved_at": "2026-12-14T16:10:34.320159+00:00",
+        "pages": 4,
+        "path": "docs/phase14_sources/forms/J0111530.pdf",
+        "bytes": 86584,
+        "sha256": "a3ee540ec87f08d773117a7bda800a1f3a472ed729aa469789f35229314ffe7a"
+      },
+      {
+        "id": "J0111630",
+        "name": "АВ",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0111630",
+        "retrieved_at": "2026-12-14T16:10:34.679491+00:00",
+        "pages": 1,
+        "path": "docs/phase14_sources/forms/J0111630.pdf",
+        "bytes": 67253,
+        "sha256": "5d9bffea640d6d75adb8639b1d472817840ed3e1a8310da1608b2907070ea2a9"
+      },
+      {
+        "id": "J0111730",
+        "name": "ВП",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0111730",
+        "retrieved_at": "2026-12-14T16:10:35.171916+00:00",
+        "pages": 4,
+        "path": "docs/phase14_sources/forms/J0111730.pdf",
+        "bytes": 93875,
+        "sha256": "be4db06f3caaa88b58bb2d9a9152c0fd714d287a6c47fbc00f036a4898d152a7"
+      },
+      {
+        "id": "J0111830",
+        "name": "РІ",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0111830",
+        "retrieved_at": "2026-12-14T16:10:35.903849+00:00",
+        "pages": 14,
+        "path": "docs/phase14_sources/forms/J0111830.pdf",
+        "bytes": 140794,
+        "sha256": "c53d84c27f333b7164938f9f699b050edef7e873847bca12766184b3fb2012b8"
+      },
+      {
+        "id": "J0112030",
+        "name": "ПП",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0112030",
+        "retrieved_at": "2026-12-14T16:10:36.241893+00:00",
+        "pages": 1,
+        "path": "docs/phase14_sources/forms/J0112030.pdf",
+        "bytes": 59769,
+        "sha256": "96cff4fc9eb603f45ebfd01cdc3620c33d1cdb9d75aa3a9f040993f44dd9e463"
+      },
+      {
+        "id": "J0112830",
+        "name": "ТЦ",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0112830",
+        "retrieved_at": "2026-12-14T16:10:36.654330+00:00",
+        "pages": 1,
+        "path": "docs/phase14_sources/forms/J0112830.pdf",
+        "bytes": 74887,
+        "sha256": "3c4acc4256f67d3ffe5954b41781bddb3d476ef6de8539d83776654df55cbf4a"
+      },
+      {
+        "id": "J0114430",
+        "name": "КІК",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0114430",
+        "retrieved_at": "2026-12-14T16:10:37.013771+00:00",
+        "pages": 1,
+        "path": "docs/phase14_sources/forms/J0114430.pdf",
+        "bytes": 63226,
+        "sha256": "44f50b53ea1bb7a5d9566f7175dea45e15864fcf5a45e99c32cdcc52cdbeecf2"
+      },
+      {
+        "id": "J0114830",
+        "name": "МПЗ",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0114830",
+        "retrieved_at": "2026-12-14T16:10:37.361513+00:00",
+        "pages": 1,
+        "path": "docs/phase14_sources/forms/J0114830.pdf",
+        "bytes": 65604,
+        "sha256": "8e3227235819bb637b2f2c761473e7347c574a45f5d351ebb0bce6a78cda847b"
+      },
+      {
+        "id": "J0114930",
+        "name": "МПЗ-З",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0114930",
+        "retrieved_at": "2026-12-14T16:10:37.748528+00:00",
+        "pages": 2,
+        "path": "docs/phase14_sources/forms/J0114930.pdf",
+        "bytes": 70364,
+        "sha256": "c255921e3d49cd8772ac712998c01cb47a282086844f9402e3d52cd1d3945aa4"
+      },
+      {
+        "id": "J0115030",
+        "name": "ДІЯ",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0115030",
+        "retrieved_at": "2026-12-14T16:10:38.512719+00:00",
+        "pages": 11,
+        "path": "docs/phase14_sources/forms/J0115030.pdf",
+        "bytes": 139267,
+        "sha256": "00c92793abed1ed390834faf11dab54f3117b6a7f8cb3a67fba7808b509391ac"
+      },
+      {
+        "id": "J0115930",
+        "name": "ЩАВ",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0115930",
+        "retrieved_at": "2026-12-14T16:10:38.943416+00:00",
+        "pages": 3,
+        "path": "docs/phase14_sources/forms/J0115930.pdf",
+        "bytes": 76020,
+        "sha256": "f950d18eea93c6f7b2779b7b7441afda783834d1eee437435fc4bf361d00b8fe"
+      },
+      {
+        "id": "J0116030",
+        "name": "БД",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0116030",
+        "retrieved_at": "2026-12-14T16:10:39.524586+00:00",
+        "pages": 4,
+        "path": "docs/phase14_sources/forms/J0116030.pdf",
+        "bytes": 98321,
+        "sha256": "0232e67985127ba3462ba5dfbd9f373b44f4cb0fd52f8ef81469118c5ccb9b4c"
+      },
+      {
+        "id": "J0116530",
+        "name": "ЄП",
+        "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0116530",
+        "retrieved_at": "2026-12-14T16:10:39.894777+00:00",
+        "pages": 2,
+        "path": "docs/phase14_sources/forms/J0116530.pdf",
+        "bytes": 67569,
+        "sha256": "2014d38ab5eb851e778a6b72bf52e4ee49fd16ebadd1dcfd7ee714a8f806115e"
+      }
+    ]
+  },
+  "not_retained": {
+    "np7": {
+      "url": "https://zakon.rada.gov.ua/laws/show/z0288-00/print",
+      "checked_at": "2026-12-14T16:18:24.248978+00:00",
+      "http": 405
+    },
+    "archive_J0100130": {
+      "url": "https://tax.gov.ua/data/material/000/357/453385/j0100130.arj",
+      "checked_at": "2026-12-14T16:08:45.731536+00:00",
+      "http": 403
+    },
+    "pdf_J0100129": {
+      "url": "https://cabinet.tax.gov.ua/ws/api/public/forms/pdf/J0100129",
+      "checked_at": "2026-12-14T16:09:47.529269+00:00",
+      "http": 400
+    },
+    "accounts": {
+      "url": "https://zakon.rada.gov.ua/laws/show/z0892-99/print",
+      "checked_at": "2026-12-14T16:08:46.425674+00:00",
+      "http": 405
+    },
+    "instr": {
+      "url": "https://zakon.rada.gov.ua/laws/show/z0893-99/print",
+      "checked_at": "2026-12-14T16:08:46.491998+00:00",
+      "http": 405
+    },
+    "np17": {
+      "url": "https://zakon.rada.gov.ua/laws/show/z0047-01/print",
+      "checked_at": "2026-12-14T16:08:46.554169+00:00",
+      "http": 405
+    },
+    "form": {
+      "url": "https://tax.gov.ua/data/material/000/232/308592/Osnovna_forma.docx",
+      "checked_at": "2026-12-14T16:08:43.039771+00:00",
+      "http": 403
+    },
+    "ri": {
+      "url": "https://tax.gov.ua/data/material/000/232/308592/Dodatok_R_.docx",
+      "checked_at": "2026-12-14T16:08:43.441677+00:00",
+      "http": 403
+    },
+    "am": {
+      "url": "https://tax.gov.ua/data/material/000/232/308592/Dodatok_AM_621_659.docx",
+      "checked_at": "2026-12-14T16:08:43.847057+00:00",
+      "http": 403
+    },
+    "vp": {
+      "url": "https://tax.gov.ua/data/material/000/232/308592/Dodatok_VP.docx",
+      "checked_at": "2026-12-14T16:08:44.713279+00:00",
+      "http": 403
+    },
+    "zp": {
+      "url": "https://tax.gov.ua/data/material/000/232/308592/dodatok_ZP.docx",
+      "checked_at": "2026-12-14T16:08:45.410283+00:00",
+      "http": 403
+    },
+    "order_565": {
+      "url": "https://www.mof.gov.ua/storage/files/%D0%9D%D0%B0%D0%BA%D0%B0%D0%B7%20%E2%84%96%20565.pdf",
+      "checked_at": "2026-12-14T16:16:03.380228+00:00",
+      "http": 403
+    }
+  }
+}
