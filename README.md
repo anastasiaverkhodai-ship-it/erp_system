@@ -1,5 +1,7 @@
 # ERP System
 
+[Наскрізні тести PostgreSQL · Блок 24](docs/phase24_progress.md) · [Як повторити приймання](docs/phase24_run.md)
+
 [Наскрізна стабілізація · Блок 23](docs/phase23_progress.md) · [Нормативні підстави](docs/phase23_rules.md)
 
 [Робоче місце ERP · Блок 22](docs/phase22_progress.md) · [Як працювати в `/app`](docs/phase22_guide.md)
