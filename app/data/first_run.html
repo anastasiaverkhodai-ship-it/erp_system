@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Майстер запуску · ERP</title>
+  <link rel="stylesheet" href="/first_run.css">
+  <script defer src="/first_run.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true"></span>ERP <small>Майстер запуску</small></div>
+      <div class="local">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-4 0h8"/></svg>
+        На цьому Mac
+      </div>
+    </header>
+    <noscript>Для роботи з майстром увімкніть JavaScript і знову відкрийте програму «ERP».</noscript>
+    <section id="home" hidden>
+      <h1 tabindex="-1">З чого почнемо?</h1>
+      <p class="lead">Ваше підприємство й навчальні приклади зберігаються в окремих базах.</p>
+      <div class="choices">
+        <button id="start" type="button" class="primary" aria-labelledby="start-label">
+          <svg class="tile" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17m0-12h5v12M8 7h3m-3 4h3m-3 4h3m-2 6v-2"/></svg>
+          <span><strong id="start-label">Створити власне підприємство</strong>Внесіть реквізити й створіть особистий вхід.</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+        <button id="open" type="button" class="primary" aria-labelledby="open-label" hidden>
+          <svg class="tile" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-8M3 12h12m-5-5 5 5-5 5"/></svg>
+          <span><strong id="open-label">Увійти до ERP</strong>Використайте свою робочу пошту та пароль.</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+        <button id="demo" type="button" aria-labelledby="demo-label">
+          <svg class="tile" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>
+          <span><strong id="demo-label">Відкрити демоверсію</strong><span id="demo-detail">Спробуйте ERP на тестових даних.</span></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+    <ol id="steps" aria-label="Створення підприємства" hidden>
+      <li><span>1</span>Підприємство</li>
+      <li><span>2</span>Адміністратор</li>
+      <li><span>3</span>Перевірка</li>
+    </ol>
+    <form id="company" method="post" novalidate autocomplete="off" hidden>
+      <h1 tabindex="-1">Реквізити підприємства</h1>
+      <p class="lead">Використовуйте офіційні дані підприємства. Склади, товари й контрагентів можна додати після входу.</p>
+      <div class="fields">
+        <label class="wide">Назва підприємства
+          <input id="name" required maxlength="255" spellcheck="false">
+        </label>
+        <label>Код ЄДРПОУ
+          <input id="edrpou" required inputmode="numeric" pattern="[0-9]{8}" placeholder="8 цифр">
+        </label>
+        <label>День виплати зарплати
+          <select id="salary_payment_day">
+            <option value="1">1 число</option><option value="2">2 число</option>
+            <option value="3">3 число</option><option value="4">4 число</option>
+            <option value="5">5 число</option><option value="6">6 число</option>
+            <option value="7" selected>7 число</option>
+          </select>
+        </label>
+        <label class="wide">ІПН платника ПДВ <small>для платників ПДВ</small>
+          <input id="vat_number" inputmode="numeric" pattern="[0-9]{1,20}" placeholder="Залиште порожнім, якщо не сплачуєте ПДВ">
+        </label>
+      </div>
+      <p class="note">Загальний план рахунків № 291 · Оцінка запасів за методом FIFO</p>
+      <div class="actions">
+        <button id="company-back" type="button">Назад</button>
+        <button id="company-next" type="submit" class="primary">Далі</button>
+      </div>
+    </form>
+    <form id="owner" method="post" novalidate autocomplete="off" hidden>
+      <h1 tabindex="-1">Адміністратор підприємства</h1>
+      <p class="lead">Вкажіть ім’я та пошту людини, яка першою увійде до ERP з правами адміністратора цього підприємства.</p>
+      <div class="fields">
+        <label>Ім’я
+          <input id="first_name" required maxlength="100">
+        </label>
+        <label>Прізвище
+          <input id="last_name" required maxlength="100">
+        </label>
+        <label class="wide">Робоча електронна пошта
+          <input id="email" type="email" required maxlength="254" spellcheck="false" aria-describedby="email-hint">
+          <small id="email-hint">Ця адреса стане вашим логіном.</small>
+        </label>
+      </div>
+      <div class="actions">
+        <button id="owner-back" type="button">Назад</button>
+        <button id="owner-next" type="submit" class="primary">Далі</button>
+      </div>
+    </form>
+    <form id="review" method="post" novalidate autocomplete="off" hidden>
+      <h1 tabindex="-1">Перевірте дані й задайте пароль</h1>
+      <dl>
+        <dt>Підприємство</dt><dd id="company-summary"></dd>
+        <dt>Код ЄДРПОУ</dt><dd id="code-summary"></dd>
+        <dt>ІПН платника ПДВ</dt><dd id="vat-summary"></dd>
+        <dt>День виплати</dt><dd id="day-summary"></dd>
+        <dt>Адміністратор</dt><dd id="owner-summary"></dd>
+        <dt>Логін</dt><dd id="email-summary"></dd>
+      </dl>
+      <div class="fields">
+        <label>Новий пароль
+          <input id="password" type="password" autocomplete="new-password" required minlength="12" aria-describedby="password-hint">
+          <small id="password-hint">Щонайменше 12 символів</small>
+        </label>
+        <label>Повторіть пароль
+          <input id="confirmation" type="password" autocomplete="new-password" required minlength="12">
+        </label>
+      </div>
+      <label class="reveal"><input id="show" type="checkbox"> Показати обидва паролі</label>
+      <p class="note">Після створення відкриється сторінка входу. Увійдіть за вказаною поштою і новим паролем.</p>
+      <div class="actions">
+        <button id="review-back" type="button">Назад</button>
+        <button id="create" type="submit" class="primary">Створити підприємство</button>
+      </div>
+    </form>
+    <p id="status" role="status"></p>
+    <p id="error" role="alert"></p>
+  </main>
+</body>
+</html>

@@ -1,4 +1,5 @@
 """Ukrainian workspace. Discover existing grants, never issue new ones here."""
+import os
 from pathlib import Path
 from typing import Annotated
 
@@ -40,7 +41,11 @@ Actor = Annotated[User, Depends(get_current_user)]
 
 @router.get("/app", include_in_schema=False)
 async def workspace():
-    return Response((DATA / "desk.html").read_bytes(), media_type="text/html", headers=SECURITY)
+    page = (DATA / "desk.html").read_bytes()
+    label = {"office": "Моє підприємство", "demo": "Демоверсія"}.get(os.getenv("ERP_DESKTOP_SPACE"))
+    if label:
+        page = page.replace("Робоче місце".encode(), label.encode())
+    return Response(page, media_type="text/html", headers=SECURITY)
 
 
 @router.get("/app/assets/{name}", include_in_schema=False)

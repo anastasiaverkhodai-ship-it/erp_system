@@ -60,6 +60,17 @@ def _distinct(values, field):
 
 def load_profile(path):
     """No connection, SQL, password or generated identifiers in this step."""
+    try:
+        raw = json.loads(Path(path).read_text(encoding="utf-8-sig"), object_pairs_hook=_unique_pairs)
+    except SetupError:
+        raise
+    except (OSError, ValueError, RecursionError):
+        raise SetupError("Перевірте файл UTF-8 і формат імпорту контрагентів.") from None
+    return validate_profile(raw)
+
+
+def validate_profile(raw):
+    """Same validation for file setup and the local wizard. No temporary profile file."""
     from app.schemas.company import CompanyCreate
     from app.schemas.product import ProductCreate
     from app.schemas.warehouse import WarehouseCreate
@@ -86,7 +97,6 @@ def load_profile(path):
         counterparties: list[dict] = Field(default_factory=list)
 
     try:
-        raw = json.loads(Path(path).read_text(encoding="utf-8-sig"), object_pairs_hook=_unique_pairs)
         _check_data(raw)
         profile = Profile.model_validate(raw)
         company = profile.company

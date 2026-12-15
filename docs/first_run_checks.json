@@ -1,0 +1,141 @@
+{
+  "base_commit": "938266ffc0bbb60985156df19add2af79d02537b",
+  "date": "2026-12-15",
+  "desktop": {
+    "cross_login": 401,
+    "cross_token": 401,
+    "native_signature": "local ad hoc",
+    "packaged_files_checked": 1696,
+    "registration_performed_on_user_install": false,
+    "standalone_trial": true,
+    "training_sequences": 261,
+    "training_tables": 269,
+    "unauthenticated_status": 403
+  },
+  "first_run_browser": {
+    "anonymous_signup": 404,
+    "concurrent": [
+      200,
+      409
+    ],
+    "correct_login": 200,
+    "ids": [
+      [
+        "tests.test_first_run_browser.FirstRunBrowser",
+        "test_create_and_reopen_isolated_company"
+      ],
+      [
+        "tests.test_first_run_browser.FirstRunBrowser",
+        "test_double_submit_one_winner"
+      ]
+    ],
+    "invalid_password": 401,
+    "junit_sha256": "b3d1059131c508677e56ffef9862bad4115b0d6af5f75772a1add86cd621a1f1",
+    "passed": 2,
+    "repeat": 409,
+    "restart": true
+  },
+  "production_accessed": false,
+  "python": "3.12.6",
+  "recovery": {
+    "blocked_after": 17,
+    "blocked_before": 17,
+    "downgrade": "p20ctl261214",
+    "ephemeral_cluster_removed": true,
+    "head": "p21ex261214",
+    "history_count": 16,
+    "matches": true,
+    "permissions": true,
+    "preserved": true,
+    "restart": true,
+    "source": {
+      "catalog": {
+        "rows": 3967,
+        "sha256": "fb34d2b30b8710dfabc95181f6a8dbc8239773306d91e44a0e14d0fd0eb3949f"
+      },
+      "ddl_sha256": "cdb879844a87c4b3c2b90d3d4a6f1974cf5efb418f865402df8af0af4716ead2",
+      "permissions": "7960fb1c743c08310b6d912bcb8db72845a3c9cac27d5dfa377a0d1d83634450",
+      "rows": 21455,
+      "rows_and_counters_sha256": "423878226806b270d4c0a808adbcdd706cce17123a4abf19b2168ce0265e9ee2",
+      "sequences": 261,
+      "tables": 269
+    }
+  },
+  "result": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 10024,
+    "skipped": 0,
+    "warnings": 9578
+  },
+  "runs": {
+    "offline": {
+      "errors": 0,
+      "extra_subtests": 28,
+      "failures": 0,
+      "ids_sha256": "03dcc10dc846eab1ab946e4c6f770c8c62c7a7c0ed435b7563b8e67ecda6de32",
+      "junit_sha256": "a10bf61baa3df7b5790b972ed57b62a8bc14eba8481092bfdb1f817c91edbb99",
+      "passed": 9523,
+      "skipped": 0,
+      "warnings": 2
+    },
+    "postgresql": {
+      "errors": 0,
+      "extra_subtests": 0,
+      "failures": 0,
+      "ids_sha256": "26d4974814e4d3ddea2fa547c23b151eb97c1435ac3d556d4d79a13a864da682",
+      "junit_sha256": "de37d385150f160d91e542680a0cbdeb5ae1a0c482ebb9ee1c1e17d50a974a24",
+      "passed": 377,
+      "skipped": 0,
+      "warnings": 8649
+    },
+    "release_offline": {
+      "errors": 0,
+      "extra_subtests": 36,
+      "failures": 0,
+      "ids_sha256": "3ab167fb41c3e2a1c0c4981725094805720d60abea296dbfec7598e6d3c02a7d",
+      "junit_sha256": "f7856642e1019d5fb8b231fa14ef84f83df4189c440dce039bc23b4727d27a34",
+      "passed": 113,
+      "skipped": 0,
+      "warnings": 0
+    },
+    "release_postgresql": {
+      "errors": 0,
+      "extra_subtests": 0,
+      "failures": 0,
+      "ids_sha256": "b272f5b2015869ac3cd64411294ed7248ce7bf22d96a26b2723bbbe1bd34ca55",
+      "junit_sha256": "67521097908f665f6488ece22af73478b0542cd67e220de42722bc1f6a3a38b3",
+      "passed": 9,
+      "skipped": 0,
+      "warnings": 927
+    }
+  },
+  "status": "PASS",
+  "tested_changes": {
+    "app/api/v1/desk.py": "3849f4a2138842e7d7b4c297a41820044b9d355256c7f8f84700e26ea2865ff3",
+    "app/data/first_run.css": "884443151b87c0d1c45b54a9a61a040df3a27cb3b818fbc6b81d85a4ebb2d97b",
+    "app/data/first_run.html": "a988f944a698b298c5a587f04a34301b75d01ec70bcefd1ed1a3b87353942204",
+    "app/data/first_run.js": "6223e2a11b6b58349a6beb80c8f3400c2676735cf1dbb2b5864cc3709de16840",
+    "docs/first_run.md": "d4aceb178d5cc06ddd8e7c85bb4f820e7b16c762faaf898d02c293af8055d2fb",
+    "scripts/build_first_mac.py": "ad82b75af16945394fd1597ebee8d0a415ae42546508cab359edd91993dfe3d5",
+    "scripts/first_db.py": "880133c35616e4f48615cc4b1ec3642df399280204f2e03aeb178b16518680f7",
+    "scripts/first_db.sql": "ddf2c9b0fd092e412b13d09ca2ce93ce86d355c8ec5a8779c07b86c9eb736f3f",
+    "scripts/first_demo.py": "c34a4e7ecdb912f2872759554988e8a79dae42a0824ed00294a71cf888645631",
+    "scripts/first_icon.m": "c1d4227f3225f3e29211dd201ffba9b60781cb69e17e480f51719e0522ea265e",
+    "scripts/first_mac.m": "6db89e1ef1c9e31604b9f65792ff12572f89f0284c5bf6a31b3e08ccea738b4b",
+    "scripts/first_run.py": "c75fbfb41838244e30dc9a15f6de1228f2e2f9cac440e2e9afcf963058f78d4b",
+    "scripts/release_setup.py": "613be232d91e46258ff5604720ed5319983ad3ba7669077cce9ec14945051b78",
+    "scripts/run_release_acceptance.py": "25085ee5561a4fa580838d87e197d3489c9c1cec9b71672e020dcda23cc9d18f",
+    "tests/test_first_run_browser.py": "3207e6ea34e8964f2a0321f48176e8bf4c7121dff4934085656b63d61d6411d5",
+    "tests/test_release_first_run.py": "9104f07d83e19079cd2ecc87e15132455bfd3db0525a607a3fbff8265082975d"
+  },
+  "tested_source_files": 4045,
+  "tested_tree": "7033eb34cf2499cb184f673c363db8d85069d0ad",
+  "versions": {
+    "SQLAlchemy": "2.0.52",
+    "alembic": "1.19.1",
+    "asyncpg": "0.31.0",
+    "pytest": "9.1.1",
+    "pytest-asyncio": "1.4.0"
+  }
+}
