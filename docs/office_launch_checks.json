@@ -1,0 +1,241 @@
+{
+  "base_commit": "f3d115029893cf1608277e98b68b018fa9ec46b1",
+  "browser_captures": {
+    "budget.png": "1c69a774be1f83759ba6dd0be5cc7a2a31847e07afa13822ddddae2477fcb359",
+    "control.png": "6401a331a244a7e4b51cab6028bda6f5aa08e3736341064d24f1fcfdb862890a",
+    "desk-mobile.png": "137b66430b8983b8cd7277836fb7f681862fdca8098f4c89845ca7f7289939c2",
+    "desk.png": "96bfa29efdc14f495314fdd7bd9a40e1546d4fda844f384cc98216dd2a08e09d",
+    "exchange.png": "003e2cb55d142b36323a068593dcd7ef15480006464c7f1246ad7c9bddc2c6ac",
+    "fx.png": "0df19aa42c612720e9a44a62a449362ca613f2e17cfbc670fc524d90515d0d87",
+    "panel.png": "c70643240f4b0c653674e62166a4b30f2db1aeca2183a0015111ecd3da0eed59",
+    "reports.png": "34d69e839551f1dddc8db21a9e6c066448d571b071ba9ee572aaed06d087d21c",
+    "treasury.png": "e49e9f373c3d5b9da7f8b8310d3f602a666f3a70ff9bc03bfaa7b36483728875"
+  },
+  "date": "2026-12-15",
+  "desktop": {
+    "duplicate_post_history_count": 1,
+    "installed_runtime_restart": true,
+    "native_signature": "local ad hoc",
+    "packaged_files_checked": 1706,
+    "registration_performed_on_user_install": false,
+    "standalone_trial": true,
+    "synthetic_only": true,
+    "verified_copies_on_reopen": 3
+  },
+  "desktop_integration": {
+    "browser_checkpoints": {
+      "check-small.png": "c011156cce3d655a2ce5eb084a098138e92211715676143701b1e0c0e05d219c",
+      "check.png": "f97260e456340877c2cf83db67b99ae161c0a79bb3058e10b00b7fdd3c3dbcf0",
+      "copies.png": "130ea8e4a589545de6912bc430890d44cd9a08c4e8cd2dfdbff6e218f761de37",
+      "detail.png": "e6c0f3a5c854dd4afa960e0209de9cc3ecc52c6863028e0abd41c8eb0fee31fd",
+      "ledger-small.png": "1eb2bbc9ce1d2db062de150220b35e11cfa6747f28ef10388b9112f4d443ca88",
+      "ledger.png": "271aad3da2e8c12167692867053b89a20e4596d74fc88f12a5155912cd3094be",
+      "saved.png": "62031529ac94bc1333425e1b21ffab805a887c47ea59317182ffea5b7002b1e6"
+    },
+    "ids": [
+      [
+        "tests.test_first_run_browser.FirstRunBrowser",
+        "test_create_and_reopen_isolated_company"
+      ],
+      [
+        "tests.test_first_run_browser.FirstRunBrowser",
+        "test_double_submit_one_winner"
+      ],
+      [
+        "tests.test_office_browser",
+        "test_broken_key_refuses_post_and_recovery_unblocks"
+      ],
+      [
+        "tests.test_office_browser",
+        "test_mixed_opening_and_recovery_in_browser"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_archive_path_redirect_rejected"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_authenticated_and_private"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_busy_or_low_disk_preserves_archive"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_corruption_and_wrong_key_rejected_before_extraction"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_demo_and_misdirected_office_rejected"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_failed_verification_never_publishes"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_key_and_directory_permissions"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_missing_key_never_replaced"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_overwrite_rejected"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_relabelled_copy_not_counted_as_recent_success"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_restore_roles_history_and_login"
+      ],
+      [
+        "tests.test_opening_wizard_pg",
+        "test_isolated_opening"
+      ]
+    ],
+    "junit_sha256": "bdb629823fad533076e64e5d331d2e92bf37542e3fd06db80ab1b26035e7cc71",
+    "narrow_screen_scrolled_to_key": "3716549adaa4c57fda79e77e05ceb2aaf73c5b7b0a2013458e84a4780e4dc0bd",
+    "overview_failure_warning": true,
+    "passed": 16,
+    "pre_post_recovery": {
+      "post": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "pre": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tables": [
+        "opening_balances",
+        "stock_lots",
+        "counterparty_open_items",
+        "accounting_periods"
+      ]
+    },
+    "warnings": 102
+  },
+  "production_accessed": false,
+  "python": "3.12.6",
+  "recovery": {
+    "blocked_after": 17,
+    "blocked_before": 17,
+    "downgrade": "p20ctl261214",
+    "ephemeral_cluster_removed": true,
+    "head": "p21ex261214",
+    "history_count": 16,
+    "matches": true,
+    "permissions": true,
+    "preserved": true,
+    "restart": true,
+    "source": {
+      "catalog": {
+        "rows": 3967,
+        "sha256": "fb34d2b30b8710dfabc95181f6a8dbc8239773306d91e44a0e14d0fd0eb3949f"
+      },
+      "ddl_sha256": "cdb879844a87c4b3c2b90d3d4a6f1974cf5efb418f865402df8af0af4716ead2",
+      "permissions": "7960fb1c743c08310b6d912bcb8db72845a3c9cac27d5dfa377a0d1d83634450",
+      "rows": 21455,
+      "rows_and_counters_sha256": "b4c657e4532200b254c88fc165e30672db17425fea9ef7646fc6f15700f905b9",
+      "sequences": 261,
+      "tables": 269
+    }
+  },
+  "result": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 10046,
+    "skipped": 0,
+    "warnings": 9680
+  },
+  "runs": {
+    "offline": {
+      "errors": 0,
+      "extra_subtests": 28,
+      "failures": 0,
+      "ids_sha256": "03dcc10dc846eab1ab946e4c6f770c8c62c7a7c0ed435b7563b8e67ecda6de32",
+      "junit_sha256": "3e7a2bd85ad1b30abaefbfd1868d1d7a6cfa886d3ede1574a316cd09936022f0",
+      "passed": 9523,
+      "skipped": 0,
+      "warnings": 2
+    },
+    "postgresql": {
+      "errors": 0,
+      "extra_subtests": 0,
+      "failures": 0,
+      "ids_sha256": "26d4974814e4d3ddea2fa547c23b151eb97c1435ac3d556d4d79a13a864da682",
+      "junit_sha256": "fd40ee4fa36e87d16eb0f9fd40c2df3d5b3ca72642d5dfc06d5466432b1f6339",
+      "passed": 377,
+      "skipped": 0,
+      "warnings": 8649
+    },
+    "release_offline": {
+      "errors": 0,
+      "extra_subtests": 36,
+      "failures": 0,
+      "ids_sha256": "8935efdd941c80972299c8bdcb9bb81d09b744887f0983291037fa9a904e8d0a",
+      "junit_sha256": "62aea63f1e519e841951c57a8d9fe2c60dc95047b96f6626ccb2b45cfa329986",
+      "passed": 121,
+      "skipped": 0,
+      "warnings": 0
+    },
+    "release_postgresql": {
+      "errors": 0,
+      "extra_subtests": 0,
+      "failures": 0,
+      "ids_sha256": "b272f5b2015869ac3cd64411294ed7248ce7bf22d96a26b2723bbbe1bd34ca55",
+      "junit_sha256": "718df9808a4ce256cc15d2a4abcfb22986838c23e5e7e9f23b2703bada63a918",
+      "passed": 9,
+      "skipped": 0,
+      "warnings": 927
+    }
+  },
+  "status": "PASS",
+  "tested_changes": {
+    "app/api/v1/desk.py": "8daccd58bdfab9ec4baa661a821a3d853fa36100e179b7b3022f4f28528a88f6",
+    "app/api/v1/office_copies.py": "dd387862a48cc10d3f131f7df340a2a00d9732127e894179ff2b34a8201caf3a",
+    "app/api/v1/opening_wizard.py": "223171f2b91ba65037598368efece6650d5405b22c939bbb4a8447b3cb4bb513",
+    "app/data/desk.html": "4bd153bcbfb94159cf1e642c527eb4ac0ed1358860cc53029cc5fe82dd1af323",
+    "app/data/desk.js": "c2a9b72e63820bb18fd24300a90363bfbc86e1655d677d0a614916468aff7aa5",
+    "app/data/desk_admin.js": "aee60be45e4eb709ea6f1130725154901d9b52e694010b32fa3f02ae54b41ea0",
+    "app/data/desk_copies.css": "68d60d44bb41363dd20c4b2cfe95d26d39db391c7869eff00db0497ff07a8be1",
+    "app/data/desk_copies.js": "1967db19be7210391f9019b8859cb6d651211c28ff57bab6c8af0ff391faf479",
+    "app/data/desk_home.js": "ac4be4f848573a8b40723559cd586507990e3523c593fd8ef7858eadd96fc4ad",
+    "app/data/desk_opening.css": "7129478caa9bb1c30bd6e5729c739d4af4a82d0d572d9833a7d06b12a59deef3",
+    "app/data/desk_opening.js": "205188a0b13eeef19b1d2290527f0a29d79c8234cf3ed745e3656e1219211ef6",
+    "app/data/desk_views.js": "393446a734efc1204b272421a476cfffb224d6401628c703374d76af000df407",
+    "app/main.py": "0eabf21362d8a991af505f7d06552c0cdf03a893c6f6c3d3f99df8833d845082",
+    "app/services/desktop_backup.py": "16fe98720d1a74934d76cc8c6f23dd20c26f27d845ad6142cde796f2ae39b1dd",
+    "app/services/opening_wizard.py": "bc5c1d205f65c7797a550f01a7208fd75fd103163aaebc3efc442619da90565d",
+    "docs/office_recovery.md": "607007cbfa111665a9bf4021fb991f8b5348c8fcf6d3b3d805d2e22ece090c14",
+    "scripts/first_db.sql": "37733fc564dfc9955aa5792d2032acda41a071f314a90ae7e46173ca71a6f82a",
+    "scripts/first_mac.m": "25937ff3a959ca68133cebe631c3711cad5afd5aecd786ec8c08713cc91de18b",
+    "scripts/first_run.py": "cdbfc084334c9898b464b5288e6ab75db3055f152b75a7f6e8c70db06d293e4a",
+    "scripts/office_backup.py": "271741086ad41a117e4de1ee465b99f0ea8589737eb48ef2a6a370eb19211fe5",
+    "scripts/office_schedule.py": "2c6f9a7c767539e1faabd8602a694af0724aafc24174b09d1642e30b34e27266",
+    "scripts/release_setup.py": "167002d4776f18542899fcc618fce3dc21d821cc81d97611060b518a897f6c97",
+    "scripts/run_release_acceptance.py": "0c97c13b4bf659a319ba10ec9c4a0fa74a70dc9718e22c1a4da79e2631c17480",
+    "tests/test_office_backup.py": "d4ff80e892a1b84ad35872b50afbd6062c676da445daaae1732e53a3883c2170",
+    "tests/test_office_browser.py": "187e5b486557a08a446ed4ef39ebbbbcec0125bfcf528cedef409de42ea0725b",
+    "tests/test_opening_wizard_pg.py": "ba956b2971adf578a7fa5666e8bc3904f500fc26e4c6fe64e4ef842acbb0cc1b",
+    "tests/test_release_office_schedule.py": "67ff987de972b7c48905db708c6fc711d77e9b35e6ac1ed470285d324e1f4b1d"
+  },
+  "tested_source_files": 4062,
+  "tested_tree": "56916108a51cdf509b06e474e15b4334a1f4a6fc",
+  "versions": {
+    "SQLAlchemy": "2.0.52",
+    "alembic": "1.19.1",
+    "asyncpg": "0.31.0",
+    "pytest": "9.1.1",
+    "pytest-asyncio": "1.4.0"
+  }
+}

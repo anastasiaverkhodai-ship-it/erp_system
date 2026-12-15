@@ -176,4 +176,31 @@ GRANT USAGE ON SEQUENCE public.products_id_seq, public.warehouses_id_seq,
     public.contracts_id_seq, public.bank_accounts_id_seq, public.cash_desks_id_seq,
     public.employees_id_seq, public.employment_contracts_id_seq, public.employment_events_id_seq,
     public.employee_salary_rates_id_seq, public.hr_changes_id_seq TO erp_user;
+-- Local opening wizard. The same API permissions and ledger guards apply.
+GRANT SELECT ON public.year_end_closings, public.purchase_landed_cost_capitalizations,
+    public.fixed_asset_locations, public.fixed_asset_responsible_persons TO erp_user;
+GRANT INSERT ON public.accounting_periods, public.opening_balances, public.opening_balance_details,
+    public.documents, public.document_lines, public.stock_ledger, public.stock_lots,
+    public.stock_balances, public.counterparty_open_items, public.fixed_asset_opening_balances,
+    public.fixed_assets, public.fixed_asset_groups, public.fixed_asset_card_history,
+    public.fixed_asset_locations, public.fixed_asset_responsible_persons TO erp_user;
+GRANT UPDATE (id) ON public.opening_balances TO erp_user;
+GRANT UPDATE (quantity, updated_at) ON public.stock_balances TO erp_user;
+GRANT UPDATE (acquisition_date, in_service_date, original_cost, status, updated_at)
+    ON public.fixed_assets TO erp_user;
+GRANT USAGE ON SEQUENCE public.accounting_periods_id_seq, public.opening_balances_id_seq,
+    public.opening_balance_details_id_seq, public.documents_id_seq, public.document_lines_id_seq,
+    public.stock_ledger_id_seq, public.stock_lots_id_seq, public.stock_balances_id_seq,
+    public.counterparty_open_items_id_seq, public.fixed_asset_opening_balances_id_seq,
+    public.fixed_assets_id_seq, public.fixed_asset_groups_id_seq, public.fixed_asset_card_history_id_seq,
+    public.fixed_asset_locations_id_seq, public.fixed_asset_responsible_persons_id_seq TO erp_user;
+-- Existing journal guards consult these identifiers on every posting.
+GRANT SELECT (company_id, source_kind, request_key, id, created_by, correction_date)
+    ON public.payroll_sick_correction_applications TO erp_user;
+GRANT SELECT (company_id, application_id, journal_entry_id, replacement_calculation_id)
+    ON public.payroll_sick_payroll_revisions TO erp_user;
+GRANT SELECT (company_id, financial_proposal_id, decision, reviewer_id)
+    ON public.payroll_severance_independent_reviews TO erp_user;
+GRANT SELECT (company_id, recognition_journal_id) ON public.payroll_psp_recovery_reviews TO erp_user;
+GRANT UPDATE (stock_document_id) ON public.opening_balance_details TO erp_user;
 COMMIT;

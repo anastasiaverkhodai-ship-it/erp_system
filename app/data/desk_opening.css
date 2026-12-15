@@ -1,0 +1,78 @@
+/* Keep inputs in the workspace, with two-column number fields even on a phone. */
+.ob,.ob-box,.ob-section,.ob-form,.ob-block,.ob-rows,.ob-breakdown{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.ob{max-width:1070px;margin:0 auto;overflow-wrap:anywhere}
+.ob-box{padding:clamp(14px,2.1vw,25px);scroll-margin-top:14px}
+.ob h3{margin:0;font-size:16px;font-weight:625}
+.ob h3+p{margin-top:-9px}
+.ob .warning{margin:0}
+.ob .error:empty,.ob .ob-period:empty,.ob .ob-rows:empty{display:none}
+.ob-steps{display:flex;list-style:none;padding:0 0 16px;margin:0;border-bottom:1px solid var(--border);gap:14px}
+.ob-steps li{display:flex;align-items:center;color:var(--sub);gap:8px;font-size:14px;min-width:0;flex:1}
+.ob-steps li::after{content:"";height:1px;background:var(--border);flex:1}
+.ob-steps li:last-child{flex:0 0 auto}
+.ob-steps [aria-current]{color:var(--accent);font-weight:620}
+.ob-steps b{background:#edf1f4;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;flex:none}
+.ob-steps [aria-current] b{background:var(--accent);color:white}
+.ob-meta,.ob-row,.ob-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 15px}
+.ob input,.ob select{height:42px}
+.ob select{text-overflow:ellipsis}
+.ob input[inputmode=decimal]{text-align:right;font-variant-numeric:tabular-nums}
+.ob label{font-size:13px;justify-content:flex-end}
+.ob .ob-check{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;background:#eef7f4;padding:12px 14px;border-radius:10px;font-size:14px;cursor:pointer}
+.ob .ob-check input[type=checkbox]{width:20px;min-height:0;height:20px;flex:none;accent-color:var(--accent);margin:0}
+.ob-period,.ob-ok{line-height:1.55;font-size:14px}
+.ob-ok{padding:12px 14px;color:#075645;background:var(--mint);border-radius:10px}
+.ob-rows{gap:10px}
+.ob-row{align-items:end;border:1px solid var(--border);border-radius:12px;background:#f8fafb;padding:12px;gap:10px 12px;grid-template-columns:repeat(3,minmax(0,1fr));position:relative}
+.ob-line{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) 34px}
+.ob-stock{grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));padding-top:27px}
+.ob-debt,.ob-asset{padding-top:27px}
+.ob-debt label:nth-last-of-type(4){grid-column:1/-1}
+.ob-asset .ob-wide{grid-column:span 2}
+.ob-row .icon{min-width:32px;min-height:34px;padding:5px;margin-bottom:4px}
+.ob-row:not(.ob-line) .icon{position:absolute;top:3px;right:5px}
+.ob-block{border-bottom:1px solid var(--border);padding-bottom:18px}
+.ob-help{font-size:14px;color:var(--sub);margin:0}
+.ob-form>button,.ob-block>button{justify-self:start;color:var(--accent)}
+.ob-totals{grid-template-columns:repeat(3,minmax(0,1fr));background:#f3f6f7;border-radius:12px;padding:16px;text-align:right;font-variant-numeric:tabular-nums}
+.ob-totals strong{display:block;font-weight:610;font-size:17px}
+.ob-totals>div:last-child{color:var(--accent)}
+.ob-gap>div:last-child{color:#a52c20}
+.ob-nav{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.ob-nav .primary{margin-left:auto;min-width:125px}
+.ob-nav small{max-width:70%}
+.ob-errors{margin:0;background:#fff0d6;color:#754411;padding:13px 20px 13px 32px;border-radius:10px;font-size:14px}
+.ob-errors li+li{margin-top:5px}
+.ob-grid{min-width:0;overflow:auto;max-height:420px;scrollbar-width:thin}
+.ob-grid caption{text-align:left;font-weight:620;font-size:15px;margin-bottom:9px}
+.ob-grid td,.ob-grid th{font-variant-numeric:tabular-nums;text-align:right;padding:10px}
+.ob-grid tr>:first-child{text-align:left}
+.ob-grid td{min-width:110px}
+.ob-grid th{position:sticky;top:0}
+.ob-grid .badge{font-size:13px}
+.ob summary{padding:11px 0;cursor:pointer;font-size:15px;font-weight:580}
+.ob details{min-width:0;border-top:1px solid var(--border)}
+.ob details>p,.ob details>.ob-grid{margin-bottom:16px}
+.ob details.ob-scope{border:none;background:#f4f7f9;border-radius:9px;padding:0 12px}
+.ob .ob-scope summary{font-size:14px;color:var(--accent)}
+.ob .ob-scope p{font-size:14px;color:var(--sub)}
+@media(max-width:850px) {
+  .ob-stock,.ob-asset,.ob-debt{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ob-stock label:first-child,.ob-debt label:first-child{grid-column:span 2}
+  .ob-line{grid-template-columns:repeat(2,minmax(0,1fr));padding-top:25px}
+  .ob-line .ob-wide{grid-column:span 2}
+  .ob-row .icon{position:absolute;top:3px;right:5px}
+}
+@media(max-width:600px) {
+  .ob-steps{gap:4px;justify-content:space-evenly}
+  .ob-steps li,.ob-steps li:last-child{flex:1;flex-direction:column;gap:4px;font-size:12px}
+  .ob-steps li::after{display:none}
+  .ob-form,.ob-block,.ob-box{gap:13px}
+  .ob-meta,.ob-asset,.ob-stock,.ob-debt,.ob-totals{grid-template-columns:minmax(0,1fr)}
+  .ob-stock label:first-child,.ob-debt label:first-child,.ob-asset .ob-wide{grid-column:span 1}
+  .ob-totals>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .ob-totals strong{font-size:15px}
+  .ob-nav{display:grid;grid-template-columns:minmax(0,1fr)}
+  .ob-nav button,.ob-block>button,.ob-nav small{width:100%;max-width:100%}
+  .ob label input,.ob label select{padding-inline:7px;min-width:0;max-width:100%}
+}

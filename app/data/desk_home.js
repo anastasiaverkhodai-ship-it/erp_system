@@ -122,6 +122,18 @@ export async function home(ctx) {
   const heading=el("div","heading",el("h1","","Огляд"));
   const body=el("div","overview");
   $("content").replaceChildren(heading,body);
+  if(ctx.office_copies && ctx.roles.includes("admin") && allowed("companies.update",ctx)) {
+    const warn=()=>{
+      if(!body.isConnected) return;
+      const notice=message("Перевірте резервне копіювання. Останню копію не підтверджено.",
+        btn("Резервні копії",()=>ctx.go("admin","copies")));
+      notice.setAttribute("role","alert");
+      body.before(notice);
+    };
+    ctx.api("/companies/"+ctx.company_id+"/office-copies").then(s=>{
+      if(s.failed || !s.count || Date.parse(s.next_at)<Date.now()-300000) warn();
+    }).catch(warn);
+  }
   const actions=quick(ctx);
   if(!allowed("payments.read",ctx)) {
     const modules=el("div","launch");

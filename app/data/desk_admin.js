@@ -1,3 +1,5 @@
+import {copies} from "./desk_copies.js";
+
 const titles={
   admin:"Адміністратор", director:"Директор", accountant:"Бухгалтер", manager:"Менеджер",
   seller:"Менеджер з продажу", hr_manager:"Кадровик", payroll_deduction_rule_author:"Автор правил утримання",
@@ -48,6 +50,8 @@ export function admin(ctx) {
     {key:"rights",title:"Мої права",local:c=>c.permissions.map(code=>({code})),
       columns:[["code","Код дозволу"]], hint:"Ролі підприємства · "+(ctx.roles.map(roleName).join(", ")||"ще не призначено")},
   ];
+  if(ctx.office_copies && ctx.roles.includes("admin")) views.push(
+    {key:"copies",title:"Резервні копії",permission:"companies.update",render:copies});
   const reviews=["mapping_review.read","mapping_review.policy"];
   if(ctx.permissions.some(k=>reviews.includes(k))) views.push({key:"review",title:"Погодження",
     links:[["Журнал рішень","/api/v1/companies/{company_id}/payroll-mapping-review/panel"]]});

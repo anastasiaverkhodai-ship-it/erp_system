@@ -1,11 +1,13 @@
 import {trade,tradeLookups} from "./desk_trade.js";
 import {finance,financeLookups} from "./desk_finance.js";
 import {admin} from "./desk_admin.js";
+import {openingView} from "./desk_opening.js";
 import {$,el,btn,tools,icon,modal,close,loading,message,allowed,rowsOf,dateText,amount,badge} from "./desk_ui.js";
 
 const sources={...tradeLookups,...financeLookups};
 export function modules(ctx) {
-  return [...trade,...finance,...admin(ctx)].map(m=>({...m,views:m.views.filter(v=>allowed(v,ctx))}))
+  const books=finance.map(m=>m.key==="ledger"?{...m,views:[...m.views,openingView]}:m);
+  return [...trade,...books,...admin(ctx)].map(m=>({...m,views:m.views.filter(v=>allowed(v,ctx))}))
     .filter(m=>m.views.length);
 }
 const scope=(path,ctx)=>path.replace("{company_id}",String(ctx.company_id));
@@ -332,6 +334,7 @@ export async function render(ctx,m,v) {
     }
   }
   try {
+    if(v.render) return await v.render(ctx,region,get);
     if(v.filters) {
       const values=fieldsInto(filters,await prepare(v.filters,ctx,get),ctx);
       if(!region.isConnected) return;

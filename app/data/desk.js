@@ -50,7 +50,7 @@ async function request(path,method="GET",body) {
     if(!login) headers.Authorization="Bearer "+token;
     if(body) headers["Content-Type"]="application/json";
     response=await fetch("/api/v1"+path,{method,headers,cache:"no-store",credentials:"omit",redirect:"error",
-      signal:AbortSignal.any([signal(),AbortSignal.timeout(30000)]),body:body?JSON.stringify(body):undefined});
+      signal:AbortSignal.any([signal(),AbortSignal.timeout(/\/(office-copies|opening-wizard\/post)$/.test(path)?165000:30000)]),body:body?JSON.stringify(body):undefined});
     if(response.status!==204) data=await response.json();
   } catch {
     const text=safe?"Немає відповіді сервера. Перевірте з’єднання.":"Результат невідомий. Закрийте форму й перевірте журнал перед повторною дією.";

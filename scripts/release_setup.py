@@ -145,13 +145,17 @@ def destination(url, expected_database):
     return connection
 
 
-async def _admin(db):
+async def _admin(db, *, office=False):
     from app.models.permission import Permission
     from app.models.role import Role
     from app.models.rbac import role_permissions
     from scripts.seed_role_permissions import ROLE_PERMISSIONS
 
     allowed = set(ROLE_PERMISSIONS["admin"])
+    # The opening service requires post (not the general journal's approve).
+    # Only the first installation of an isolated office has this profile.
+    if office:
+        allowed.add("journal_entries.post")
     role = await db.scalar(select(Role).where(Role.name == "admin"))
     if role is None:
         role = Role(name="admin")
@@ -172,7 +176,7 @@ async def _admin(db):
     return allowed
 
 
-async def _populate(db, profile, password):
+async def _populate(db, profile, password, *, office=False):
     from app.api.v1.companies import create_company
     from app.api.v1.management import _access
     from app.api.v1.products import create_product
@@ -183,7 +187,7 @@ async def _populate(db, profile, password):
     from app.services.control_identity import _BIND
     from app.services import exchange
 
-    expected = await _admin(db)
+    expected = await _admin(db, office=office)
     user = await register_user(RegisterRequest(password=password, **profile.owner.model_dump()), db)
     # identify() supports engine-bound HTTP sessions. Here the owner transaction
     # binds one connection, so use the same local actor statement on that connection.
@@ -204,8 +208,12 @@ async def _populate(db, profile, password):
     return {"company_id": company.id, "user_id": user.id}
 
 
-async def provision(profile, password, url, expected_database):
+async def provision(profile, password, url, expected_database, *, office=False):
     destination_url = destination(url, expected_database)
+    if office:
+        require(expected_database == "erp_workspace" and destination_url.username == "erp_installer"
+                and Path(destination_url.query["host"]).parts[-2:] == ("Office", "cluster"),
+                "Потрібна нова локальна інсталяція ERP.")
     require(isinstance(password, str) and len(password.strip()) >= 12,
             "Виберіть пароль із щонайменше 12 символів.")
     engine = create_async_engine(destination_url, poolclass=NullPool, hide_parameters=True, echo=False)
@@ -230,7 +238,7 @@ async def provision(profile, password, url, expected_database):
                     "База вже містить користувачів або компанії. Налаштування зупинено.")
             async with AsyncSession(bind=conn, join_transaction_mode="create_savepoint",
                                     expire_on_commit=False) as db:
-                return await _populate(db, profile, password)
+                return await _populate(db, profile, password, office=office)
     finally:
         await engine.dispose()
 

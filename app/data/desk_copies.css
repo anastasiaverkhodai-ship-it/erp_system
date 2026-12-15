@@ -1,0 +1,14 @@
+.office-copies{padding:clamp(16px,2.1vw,28px);max-width:880px;line-height:1.55;display:grid;gap:14px}
+.office-copies h2,.office-copies .copy-buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.office-copies h2 svg{color:var(--accent)}
+.office-copies .copy-output,.office-copies .copy-stats{min-width:0;display:grid;gap:16px;overflow-wrap:anywhere}
+.office-copies .copy-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin:0}
+.office-copies dt{font-size:13px}
+.office-copies dd{margin:2px 0 0;font-weight:600;line-height:1.4;font-variant-numeric:tabular-nums}
+.office-copies .copy-ok{background:var(--mint);color:#075643;border-radius:8px;padding:10px 14px;font-weight:550}
+.office-copies details{font-size:13px;overflow-wrap:anywhere}
+.office-copies summary{cursor:pointer;color:var(--accent);font-weight:550}
+.office-copies details p{margin-top:8px}
+.office-copies.copy-guide{margin-top:18px}
+.office-copies ol{margin:0;padding:0 0 0 1.4em}
+.office-copies li+li{margin-top:6px}

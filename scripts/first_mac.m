@@ -37,6 +37,33 @@
         }
     }
 }
+- (void)reveal:(NSMenuItem *)sender {
+    NSString *base = [NSHomeDirectory() stringByAppendingPathComponent:@"Library/Application Support/ERP UA/Office"];
+    NSString *file = [base stringByAppendingPathComponent:sender.tag == 1 ? @"Backups" : @"recovery.key"];
+    if (![NSFileManager.defaultManager fileExistsAtPath:file]) {
+        NSAlert *alert = [NSAlert new];
+        alert.messageText = @"Файл ще не створено";
+        alert.informativeText = @"Увійдіть у власне підприємство та відкрийте Налаштування → Резервні копії.";
+        [alert runModal];
+        return;
+    }
+    NSURL *url = [NSURL fileURLWithPath:file];
+    if (sender.tag == 1) [NSWorkspace.sharedWorkspace openURL:url];
+    else [NSWorkspace.sharedWorkspace activateFileViewerSelectingURLs:@[url]];
+}
+- (NSMenu *)applicationDockMenu:(NSApplication *)application {
+    NSMenu *menu = [NSMenu new];
+    [self addTools:menu];
+    return menu;
+}
+- (void)addTools:(NSMenu *)menu {
+    NSMenuItem *copies = [menu addItemWithTitle:@"Показати резервні копії" action:@selector(reveal:) keyEquivalent:@""];
+    copies.target = self;
+    copies.tag = 1;
+    NSMenuItem *key = [menu addItemWithTitle:@"Показати ключ відновлення" action:@selector(reveal:) keyEquivalent:@""];
+    key.target = self;
+    key.tag = 2;
+}
 - (void)show:(id)sender {
     if (!self.task.running || self.quitting) return;
     @try {
@@ -53,6 +80,7 @@
     [bar addItem:app];
     NSMenu *menu = [[NSMenu alloc] initWithTitle:@"ERP"];
     [menu addItemWithTitle:@"Відкрити ERP" action:@selector(show:) keyEquivalent:@"o"].target = self;
+    [self addTools:menu];
     [menu addItem:NSMenuItem.separatorItem];
     [menu addItemWithTitle:@"Завершити ERP" action:@selector(terminate:) keyEquivalent:@"q"];
     app.submenu = menu;

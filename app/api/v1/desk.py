@@ -24,6 +24,7 @@ DATA = Path(__file__).resolve().parents[2] / "data"
 ASSETS = {
     "desk.css", "desk.js", "desk_views.js", "desk_trade.js", "desk_finance.js",
     "desk_home.js", "desk_ui.js", "desk_admin.js",
+    "desk_opening.css", "desk_opening.js", "desk_copies.js", "desk_copies.css",
 }
 SECURITY = {
     "Cache-Control": "no-store",
@@ -98,6 +99,8 @@ async def rights(company_id: int, db: Session, user: Actor, response: Response):
             if not await reserved_role(db, role):
                 assignable.append(role.name)
     return {
+        **({"office_copies": True} if os.getenv("ERP_DESKTOP_SPACE") == "office"
+           and any(r == "admin" for _, r, _ in result) and "companies.update" in grants else {}),
         "company_id": company_id,
         "roles": sorted({r for _, r, _ in result if r}),
         "permissions": sorted(grants),

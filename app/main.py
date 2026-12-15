@@ -327,3 +327,10 @@ app.include_router(exchange_router, prefix="/api/v1")
 
 from app.api.v1.desk import router as desk_router
 app.include_router(desk_router)
+
+
+from app.api.v1.office_copies import router as office_copies_router
+app.include_router(office_copies_router, prefix="/api/v1")
+
+from app.api.v1.opening_wizard import router as opening_wizard_router
+app.include_router(opening_wizard_router, prefix="/api/v1")

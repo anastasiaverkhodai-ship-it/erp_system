@@ -78,6 +78,7 @@ class Workspace:
         self.directory = directory
         self.started = False
         self.server = None
+        self.backups = None
 
     def prepare(self):
         if not self.started:
@@ -102,6 +103,11 @@ class Workspace:
             return self.url
         env = local_env(self.directory)
         env.update(DATABASE_URL=self.db.url(), ERP_DESKTOP_SPACE=self.label)
+        if self.label == "office":
+            from scripts.office_schedule import OfficeSchedule
+            if self.backups is None:
+                self.backups = OfficeSchedule(self.db)
+            env.update(self.backups.start())
         args = [sys.executable, "-B", "-s", "-m", "scripts.release_server", "--port", "0"]
         self.server = subprocess.Popen(args, cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
                                        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
@@ -132,6 +138,9 @@ class Workspace:
 
     def stop(self):
         self.close_server()
+        if self.backups is not None:
+            self.backups.close()
+            self.backups = None
         if self.started:
             self.db.stop()
             self.started = False
@@ -213,7 +222,7 @@ class Wizard:
                     return error(str(exc), 422)
                 await asyncio.to_thread(self.office.prepare)
                 db = self.office.db
-                await provision(profile, password, db.url(owner=True), db.database)
+                await provision(profile, password, db.url(owner=True), db.database, office=True)
             elif not configured:
                 return error("Спочатку створіть підприємство.", 409)
             return json_reply({"url": await asyncio.to_thread(self.office.launch)})
