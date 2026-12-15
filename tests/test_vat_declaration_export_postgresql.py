@@ -2,8 +2,8 @@
 Real PostgreSQL integration proof for the S11 VAT declaration
 immutable export artifact.
 
-The test uses the repository's real PostgreSQL database connection
-but isolates all test data in a transaction that is rolled back.
+Requires a migrated, disposable PostgreSQL cluster on a private socket.
+Test data lives in a transaction that is rolled back.
 """
 
 from __future__ import annotations
@@ -12,6 +12,7 @@ import hashlib
 import os
 
 import pytest
+import pytest_asyncio
 from fastapi import HTTPException
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -19,6 +20,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 import app.models
 
 from app.core.database import engine
+from profit_tax_fixtures import _profit_runtime
+from phase23_vat_fixtures import export_runtime
 from app.models.company import Company
 from app.models.company_vat_policy import CompanyVatPolicy
 from app.models.user import User
@@ -37,6 +40,14 @@ pytestmark = pytest.mark.skipif(
     os.getenv("RUN_POSTGRES_E2E") != "1",
     reason="Set RUN_POSTGRES_E2E=1",
 )
+
+
+@pytest_asyncio.fixture(autouse=True)
+async def release_connection(export_runtime):
+    try:
+        yield
+    finally:
+        await engine.dispose()
 
 
 def _required_value(column):

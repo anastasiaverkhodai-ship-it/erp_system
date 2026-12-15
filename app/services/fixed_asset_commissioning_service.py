@@ -572,7 +572,7 @@ async def reverse_commissioning(
     previous_context = db.info.get("fixed_asset_commissioning")
     db.info["fixed_asset_commissioning"] = original.id
     try:
-        reversal_entry = await reverse_journal_entry(
+        await reverse_journal_entry(
             db=db, company_id=company_id, journal_entry_id=journal.id,
             reversal_date=reversal_date, reversed_by=reversed_by)
     finally:
@@ -580,8 +580,6 @@ async def reverse_commissioning(
             db.info.pop("fixed_asset_commissioning", None)
         else:
             db.info["fixed_asset_commissioning"] = previous_context
-
-    reversal_entry.fixed_asset_commissioning_id = reversal.id
 
     asset.status = FixedAssetStatus.READY_FOR_COMMISSIONING
     asset.in_service_date = None

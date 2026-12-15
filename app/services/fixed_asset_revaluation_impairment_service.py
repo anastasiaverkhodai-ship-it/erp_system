@@ -462,7 +462,6 @@ async def reverse_fixed_asset_revaluation_impairment(
                 "fixed_asset_revaluation_impairment"
             ] = previous
 
-    reversal_entry.fixed_asset_revaluation_impairment_id = reversal.id
     reversal.journal_entry_id = reversal_entry.id
 
     asset.original_cost = original.original_cost_before

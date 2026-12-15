@@ -1,5 +1,7 @@
 # ERP System
 
+[Наскрізна стабілізація · Блок 23](docs/phase23_progress.md) · [Нормативні підстави](docs/phase23_rules.md)
+
 [Робоче місце ERP · Блок 22](docs/phase22_progress.md) · [Як працювати в `/app`](docs/phase22_guide.md)
 
 [Зовнішні інтеграції · Блок 21](docs/phase21_progress.md) · [Журнал обміну](docs/phase21_guide.md)

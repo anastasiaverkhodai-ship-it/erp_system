@@ -66,6 +66,7 @@ PERMISSIONS = [
     "journal_entries.update",
     "journal_entries.delete",
     "journal_entries.approve",
+    "journal_entries.post",
     "journal_entries.reverse",
     "accounting_rules.read",
     "accounting_rules.create",

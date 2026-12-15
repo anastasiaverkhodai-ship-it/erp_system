@@ -4,6 +4,7 @@ import hashlib
 
 from fastapi import HTTPException, status
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.company import Company
@@ -135,7 +136,7 @@ async def create_or_get_vat_declaration_export(
     if hashlib.sha256(payload).hexdigest() != digest:
         _fail("VAT declaration export hash mismatch")
 
-    existing = await db.scalar(
+    lookup = (
         select(VatDeclarationExportArtifact).where(
             VatDeclarationExportArtifact.company_id
             == company_id,
@@ -152,48 +153,61 @@ async def create_or_get_vat_declaration_export(
         )
     )
 
-    if existing is not None:
-        if (
-            existing.payload != payload
-            or existing.payload_sha256 != digest
-            or existing.payload_size_bytes != size_bytes
-        ):
-            _fail(
-                "Stored VAT declaration export artifact "
-                "does not match deterministic export"
+    existing = await db.scalar(lookup)
+    if existing is None:
+        fields = dict(
+            company_id=company_id,
+            vat_declaration_id=declaration.id,
+            declaration_snapshot_version=(
+                declaration.snapshot_version
+            ),
+            form_code=form.form_code,
+            form_version=form.form_version,
+            export_format=form.export_format,
+            mime_type="application/xml",
+            file_name=(
+                f"{form.form_code}_"
+                f"{declaration.reporting_year}_"
+                f"{declaration.reporting_month:02d}_"
+                f"v{declaration.snapshot_version}.xml"
+            ),
+            payload=payload,
+            payload_sha256=digest,
+            payload_size_bytes=size_bytes,
+            official_xsd_verified=(
+                form.official_xsd_verified
+            ),
+            created_by=created_by,
+        )
+        if db.get_bind().dialect.name == "postgresql":
+            # A concurrent creator may already own the identity. Never overwrite
+            # its bytes or author. At READ COMMITTED a fresh SELECT sees the winner.
+            existing = await db.scalar(
+                pg_insert(VatDeclarationExportArtifact)
+                .values(**fields)
+                .on_conflict_do_nothing(constraint="uq_vdea_identity")
+                .returning(VatDeclarationExportArtifact)
             )
+            if existing is None:
+                existing = await db.scalar(lookup)
+        else:
+            existing = VatDeclarationExportArtifact(**fields)
+            db.add(existing)
+            await db.flush()
+    if existing is None:
+        _fail("VAT declaration export conflict")
 
-        return existing
+    if (
+        existing.payload != payload
+        or existing.payload_sha256 != digest
+        or existing.payload_size_bytes != size_bytes
+    ):
+        _fail(
+            "Stored VAT declaration export artifact "
+            "does not match deterministic export"
+        )
 
-    artifact = VatDeclarationExportArtifact(
-        company_id=company_id,
-        vat_declaration_id=declaration.id,
-        declaration_snapshot_version=(
-            declaration.snapshot_version
-        ),
-        form_code=form.form_code,
-        form_version=form.form_version,
-        export_format=form.export_format,
-        mime_type="application/xml",
-        file_name=(
-            f"{form.form_code}_"
-            f"{declaration.reporting_year}_"
-            f"{declaration.reporting_month:02d}_"
-            f"v{declaration.snapshot_version}.xml"
-        ),
-        payload=payload,
-        payload_sha256=digest,
-        payload_size_bytes=size_bytes,
-        official_xsd_verified=(
-            form.official_xsd_verified
-        ),
-        created_by=created_by,
-    )
-
-    db.add(artifact)
-    await db.flush()
-
-    return artifact
+    return existing
 
 
 async def get_vat_declaration_export(

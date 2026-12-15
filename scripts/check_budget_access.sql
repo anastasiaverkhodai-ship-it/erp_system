@@ -9,7 +9,7 @@ WITH sources AS (
         'journal_entries','journal_entry_lines','accounts','accounting_periods','accounting_rules','documents',
         'sales_recognition_events','sales_return_recognition_events','tax_recognition_events',
         'vat_advance_bridge_events','tax_invoice_correction_lines','fixed_asset_depreciations',
-        'fixed_asset_disposals','payroll_severance_adjustment_journals'
+        'fixed_asset_disposals','payroll_severance_adjustment_journals','fx_events'
     ]) AS rel
 ), checks AS (
     SELECT feature, rel, to_regclass('public.' || rel) AS obj FROM sources

@@ -5,7 +5,7 @@ from app.services.fixed_asset_lifecycle_guard import lock_company, require_chron
 from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 
-from sqlalchemy import select, and_
+from sqlalchemy import select, and_, func
 from sqlalchemy.orm import aliased
 from calendar import monthrange
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -96,36 +96,19 @@ async def _posted_active_total(
     company_id: int,
     fixed_asset_id: int,
 ) -> Decimal:
-    rows = (
-        await db.scalars(
-            select(FixedAssetDepreciation).where(
-                FixedAssetDepreciation.company_id
-                == company_id,
-                FixedAssetDepreciation.fixed_asset_id
-                == fixed_asset_id,
-                FixedAssetDepreciation.reversal_of_id.is_(
-                    None
-                ),
-            )
+    reversal = aliased(FixedAssetDepreciation)
+    total = await db.scalar(
+        select(func.sum(FixedAssetDepreciation.amount)).where(
+            FixedAssetDepreciation.company_id == company_id,
+            FixedAssetDepreciation.fixed_asset_id == fixed_asset_id,
+            FixedAssetDepreciation.reversal_of_id.is_(None),
+            ~select(reversal.id).where(
+                reversal.company_id == company_id,
+                reversal.reversal_of_id == FixedAssetDepreciation.id,
+            ).exists(),
         )
-    ).all()
-
-    total = Decimal("0.00")
-
-    for row in rows:
-        reversal = await db.scalar(
-            select(FixedAssetDepreciation.id).where(
-                FixedAssetDepreciation.company_id
-                == company_id,
-                FixedAssetDepreciation.reversal_of_id
-                == row.id,
-            )
-        )
-
-        if reversal is None:
-            total += Decimal(row.amount)
-
-    return _money(total)
+    )
+    return _money(total if total is not None else Decimal(0))
 
 
 def _next_month(value):
@@ -643,15 +626,13 @@ async def reverse_depreciation(
     previous = db.info.get("fixed_asset_depreciation")
     db.info["fixed_asset_depreciation"] = original.id
     try:
-        reversal_entry = await reverse_journal_entry(db=db, company_id=company_id,
+        await reverse_journal_entry(db=db, company_id=company_id,
             journal_entry_id=journal.id, reversal_date=reversal_date, reversed_by=reversed_by)
     finally:
         if previous is None:
             db.info.pop("fixed_asset_depreciation", None)
         else:
             db.info["fixed_asset_depreciation"] = previous
-
-    reversal_entry.fixed_asset_depreciation_id = reversal.id
 
     await db.flush()
 

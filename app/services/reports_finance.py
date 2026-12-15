@@ -111,6 +111,9 @@ def _cash(items, balances, spec, events):
                 raise ManagementError("Сума валютного платежу не збігається з журналом.")
             incoming, outgoing = max(payment, ZERO), max(-payment, ZERO)
             label = "Валютний платіж"
+        elif event and (event.original or event.kind) == "revalue":
+            # The same valuation may change other bank accounts and open debts.
+            adjustment, label = delta, "Переоцінка валюти"
         elif a.opening_balance_id:
             adjustment, label = delta, "Введення залишків"
         elif internal and not effects:

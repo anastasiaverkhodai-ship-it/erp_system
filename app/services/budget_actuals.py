@@ -2,14 +2,16 @@
 from calendar import monthrange
 from collections import defaultdict
 from datetime import date
-from decimal import Context, Decimal, localcontext
+from decimal import Context, Decimal, InvalidOperation, localcontext
 from itertools import groupby
 
-from sqlalchemy import extract, func, select
+from sqlalchemy import and_, extract, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import aliased
 
 from app.models.accounting_period import AccountingPeriod as Period
 from app.models.company import Company
+from app.models.fx import FxEvent
 from app.models.journal_entry import JournalEntry as Entry, JournalEntryStatus
 # Register the complete foreign-key chain also in metadata-only isolated schemas.
 from app.models.payroll_severance_correction_case import PayrollSeveranceCorrectionCase  # noqa: F401
@@ -35,7 +37,14 @@ def _query(company_id, start, end):
         Adjustment.company_id == Entry.company_id,
         Adjustment.journal_entry_id == func.coalesce(Entry.reversal_of_id, Entry.id),
     ).correlate(Entry).exists()
-    return _statement(company_id, start, end).add_columns(linked.label("severance"))
+    # Both joins are company-scoped and at most 1:1, including next-period reversals.
+    original = aliased(FxEvent)
+    return (_statement(company_id, start, end)
+            .outerjoin(FxEvent, and_(FxEvent.company_id == Entry.company_id, FxEvent.journal_id == Entry.id))
+            .outerjoin(original, and_(original.company_id == Entry.company_id, original.id == FxEvent.reversal_of))
+            .add_columns(linked.label("severance"), func.coalesce(original.kind, FxEvent.kind).label("fx_kind"),
+                         FxEvent.payload["cash_effect"].astext.label("fx_adjustment"),
+                         FxEvent.payload["uah"].astext.label("fx_uah")))
 
 
 def _net(lines):
@@ -128,17 +137,43 @@ def _capex(items, warn):
     return Decimal(0), []
 
 
+def _settlement_line(items, balances):
+    # fx_calculation.settle appends the payment pair after any remeasurement.
+    # The reversal swaps sides and retains line numbers. Cite only the payment.
+    head = items[0]
+    try:
+        adjustment = Decimal(head.fx_adjustment)
+        expected = Decimal(head.fx_uah)
+    except (InvalidOperation, TypeError, ValueError) as exc:
+        raise ManagementLedgerError("Немає однозначного поділу валютного платежу.") from exc
+    pair = items[-2:]
+    payment = _pick(pair, _CASH)
+    if (not adjustment.is_finite() or not expected.is_finite() or expected <= 0
+            or len({r.account_id for r in balances}) != 1 or len(payment) != 1
+            or not any(r.code in ("362", "632") for r in pair) or _net(pair)
+            or abs(_net(payment)) != expected or _net(balances) - _net(payment) != adjustment):
+        raise ManagementLedgerError("Сума валютного платежу не збігається з журналом.")
+    return payment
+
+
 def _cash(items, warn):
     balances = _pick(items, _CASH)
-    if not balances:
+    if items[0].fx_kind == "settle":
+        balances = _settlement_line(items, balances)
+    elif not balances or items[0].fx_kind == "revalue":
+        # A single valuation can also adjust 362/632 for open debts.
         return
-    external = [r for r in items if not r.code.startswith(_CASH + ("333",))]
-    if not external:  # Transfers inside the cash/bank pool including remittances in transit.
-        return
-    if _pick(items, "333") or (any(r.debit for r in balances) and any(r.credit for r in balances)
-                               and any(r.debit for r in external) and any(r.credit for r in external)):
-        warn("Розмежуйте зовнішні платежі та внутрішні перекази")
-        return
+    else:
+        external = [r for r in items if not r.code.startswith(_CASH + ("333",))]
+        # Internal transfers, FX exchanges and remeasurement are not external flows.
+        transit = _pick(items, "333")
+        if not external or (not transit and all(r.code.startswith(("714", "945", "711", "942"))
+                                                for r in external)):
+            return
+        if transit or (any(r.debit for r in balances) and any(r.credit for r in balances)
+                       and any(r.debit for r in external) and any(r.credit for r in external)):
+            warn("Розмежуйте зовнішні платежі та внутрішні перекази")
+            return
     net = _net(balances)
     # Reversing an inflow reduces inflows in the reversal month. It does not
     # constitute an outgoing payment, even if the original is from another year.

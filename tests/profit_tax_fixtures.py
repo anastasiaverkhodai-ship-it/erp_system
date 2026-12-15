@@ -26,7 +26,7 @@ _READ = """
     sales_return_recognition_events tax_recognition_events vat_advance_bridge_events
     tax_invoice_correction_lines
 """.split()
-_LOCK = "accounts companies fixed_asset_acquisition_costs journal_entry_lines".split()
+_LOCK = "accounts companies fixed_asset_acquisition_costs fixed_asset_depreciations journal_entry_lines".split()
 _CHANGE = "fixed_asset_commissionings fixed_assets accounting_periods journal_entries year_end_closings".split()
 
 

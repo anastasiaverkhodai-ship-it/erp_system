@@ -513,9 +513,6 @@ async def reverse_fixed_asset_disposal(
                 "fixed_asset_disposal"
             ] = previous
 
-    reversal_journal.fixed_asset_disposal_id = (
-        reversal.id
-    )
     reversal.journal_entry_id = reversal_journal.id
 
     if original.disposal_fraction < 1:

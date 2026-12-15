@@ -406,6 +406,35 @@ def _resolve_reversal_purchase_return_input_vat_credit_correction_event_id(
     )
 
 
+async def _asset_reversal_links(db, entry, company_id, reversal_date, reversed_by):
+    """Use the lifecycle's flushed reversal as the source of the immutable posting."""
+    from app.models.fixed_asset_commissioning import FixedAssetCommissioning
+    from app.models.fixed_asset_depreciation import FixedAssetDepreciation
+    from app.models.fixed_asset_disposal import FixedAssetDisposal
+    from app.models.fixed_asset_revaluation_impairment import FixedAssetRevaluationImpairment
+
+    links = {}
+    for key, model, when in (
+        ("fixed_asset_commissioning_id", FixedAssetCommissioning, "commissioning_date"),
+        ("fixed_asset_depreciation_id", FixedAssetDepreciation, "posting_date"),
+        ("fixed_asset_disposal_id", FixedAssetDisposal, "disposal_date"),
+        ("fixed_asset_revaluation_impairment_id", FixedAssetRevaluationImpairment, "operation_date"),
+    ):
+        original_id = getattr(entry, key, None)
+        if original_id is None:
+            continue
+        reversal_id = (await db.execute(select(model.id).where(
+            model.company_id == company_id,
+            model.reversal_of_id == original_id,
+            model.created_by == reversed_by,
+            getattr(model, when) == reversal_date,
+        ))).scalar_one_or_none()
+        if links or reversal_id is None:
+            raise AccountingReversalError("Expected one matching fixed asset reversal")
+        links[key] = reversal_id
+    return links
+
+
 async def reverse_journal_entry(
     db: AsyncSession,
     company_id: int,
@@ -914,16 +943,7 @@ async def reverse_journal_entry(
                 None,
             )
         ),
-        fixed_asset_disposal_id=getattr(
-            original_entry,
-            "fixed_asset_disposal_id",
-            None,
-        ),
-        fixed_asset_revaluation_impairment_id=getattr(
-            original_entry,
-            "fixed_asset_revaluation_impairment_id",
-            None,
-        ),
+        **await _asset_reversal_links(db, original_entry, company_id, reversal_date, reversed_by),
         payroll_calculation_id=getattr(
             original_entry,
             "payroll_calculation_id",
