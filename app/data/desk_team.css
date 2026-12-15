@@ -1,0 +1,74 @@
+.team-page,.team-activation,.team-dialog .body,.team-page>div:first-child{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.team-open{margin-top:14px;width:100%;min-height:44px;color:var(--accent)}
+.team-activation{gap:14px}
+.team-activation button{min-height:44px}
+.team-page,.team-dialog .body{overflow-wrap:anywhere}
+.team-panel{padding:clamp(16px,2.1vw,28px)}
+.team-panel h2{display:flex;align-items:center;gap:10px}
+.team-panel h2 svg,.team-history summary,.team-grants summary{color:var(--accent)}
+.team-panel>p{margin-top:12px}
+.team-empty{padding:22px;border-radius:12px;background:var(--canvas);margin-top:18px}
+.team-empty p{margin-top:5px;color:var(--sub);font-size:14px}
+.team-success{padding:11px 14px;border-radius:10px;font-size:14px;font-weight:550;color:#075645;background:var(--mint)}
+.team-success:empty{display:none}
+#entry-status:not(:empty){margin-bottom:18px}
+.team-list{list-style:none;padding:0;margin:18px 0 0}
+table.team-list,.team-list tbody{display:block}
+.team-row td{display:block;min-width:0;max-width:none;padding:0;border:0}
+.team-row td.team-person{display:grid}
+.team-owner td:last-child{text-align:right}
+.team-row,.team-history li{display:grid;gap:16px;align-items:start;padding:18px 0;border-top:1px solid var(--border);grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.95fr) minmax(260px,1.5fr)}
+.team-row:last-child,.team-history li:last-child{padding-bottom:0}
+.team-person,.team-state,.team-picker{display:grid;gap:5px;grid-template-columns:minmax(0,1fr)}
+.team-state{justify-items:start}
+.team-state small{font-variant-numeric:tabular-nums}
+.team-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.team-actions button{min-height:36px;font-size:13px;padding:7px 10px}
+button.team-remove{border-color:transparent;color:#9e332b}
+button.team-remove:hover:not(:disabled){background:#fbe9e9;color:#9e332b}
+button.team-danger{color:#fff;background:#a52c20;border-color:#a52c20}
+button.team-danger:hover:not(:disabled){background:#892118;color:#fff}
+.team-grants summary,.team-history summary{cursor:pointer;font-size:14px;font-weight:550}
+.team-grants summary{font-size:13px}
+.team-grants dl{display:grid;gap:4px 12px;margin:12px 0 0;font-size:13px}
+.team-grants dt{font-weight:550}
+.team-grants dd{color:var(--sub);margin:0 0 5px}
+.team-picker .team-grants{max-height:180px;overflow:auto;background:var(--canvas);padding:11px 14px;border-radius:10px}
+.team-picker .team-grants dl{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+.team-history li{grid-template-columns:minmax(0,.75fr) minmax(0,1fr) minmax(0,1.4fr);font-size:14px;padding-top:12px}
+.team-history time{color:var(--sub)}
+.team-dialog .warning{margin:0;font-size:14px}
+.team-dialog p:empty{display:none}
+#team-code,.auth-setup .auth-secret{font-family:ui-monospace,monospace;font-size:14px;background:var(--canvas);resize:vertical;overflow-wrap:anywhere;letter-spacing:.03em}
+@media(max-width:1180px){
+  .team-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .team-row td:last-child{grid-column:1/-1;text-align:left}
+  .team-actions{justify-content:flex-start}
+}
+@media(max-width:760px){
+  .team-row,.team-history li{grid-template-columns:minmax(0,1fr);gap:9px}
+  .team-row td:nth-child(3){grid-row:1}
+  .team-actions button{min-height:42px}
+  .team-panel .primary{width:100%}
+  .team-row .team-grants dl{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+  .team-dialog .foot button{flex:1}
+  .team-activation{gap:12px}
+  body[data-team] .brand small{white-space:normal}
+}
+.cloud-start{width:min(920px,100%)}
+.cloud-start h1{margin-top:24px;margin-bottom:12px}
+.cloud-columns,.cloud-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.cloud-columns{margin-top:22px}
+.cloud-pair{gap:12px;align-items:end}
+.cloud-fields,.auth-setup{display:grid;gap:14px;align-content:start;min-width:0}
+.cloud-fields h2:not(:first-child){margin-top:8px}
+.cloud-fields .primary{min-height:44px}
+.auth-setup{padding:16px;border:1px solid #c5e0d7;background:#f4faf7;border-radius:12px;gap:12px}
+.auth-setup .auth-secret{background:white;border-color:#accabe}
+.cloud-status>.error{margin:0 0 16px}
+body[data-cloud] #login:not(:has(#login-otp)){display:none}
+@media(max-width:780px){
+  .cloud-columns{grid-template-columns:minmax(0,1fr);gap:22px}
+  .cloud-start{width:min(520px,100%)}
+  .cloud-pair{grid-template-columns:minmax(0,1fr)}
+}

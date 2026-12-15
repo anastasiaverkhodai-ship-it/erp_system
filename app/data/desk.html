@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="/app/assets/desk.css">
   <link rel="stylesheet" href="/app/assets/desk_opening.css">
   <link rel="stylesheet" href="/app/assets/desk_copies.css">
+  <link rel="stylesheet" href="/app/assets/desk_team.css">
+  <link rel="stylesheet" href="/app/assets/desk_network.css">
   <script type="module" src="/app/assets/desk.js"></script>
 </head>
 <body>
@@ -15,7 +17,8 @@
   <div id="entry">
     <section class="signin">
       <div class="brand"><span class="mark" aria-hidden="true"></span>ERP <small>Робоче місце</small></div>
-      <h1>Вхід до системи</h1>
+      <h1 id="entry-title">Вхід до системи</h1>
+      <p class="team-success" role="status" id="entry-status"></p>
       <form id="login" method="post">
         <label>Електронна пошта<input id="email" type="email" autocomplete="username" required maxlength="254"></label>
         <label>Пароль<input id="password" type="password" autocomplete="current-password" required></label>

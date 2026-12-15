@@ -24,6 +24,7 @@ DATA = Path(__file__).resolve().parents[2] / "data"
 ASSETS = {
     "desk.css", "desk.js", "desk_views.js", "desk_trade.js", "desk_finance.js",
     "desk_home.js", "desk_ui.js", "desk_admin.js",
+    "desk_cloud.js", "desk_network.css", "desk_network.js", "desk_team.css", "desk_team.js",
     "desk_opening.css", "desk_opening.js", "desk_copies.js", "desk_copies.css",
 }
 SECURITY = {
@@ -43,7 +44,13 @@ Actor = Annotated[User, Depends(get_current_user)]
 @router.get("/app", include_in_schema=False)
 async def workspace():
     page = (DATA / "desk.html").read_bytes()
-    label = {"office": "Моє підприємство", "demo": "Демоверсія"}.get(os.getenv("ERP_DESKTOP_SPACE"))
+    space = os.getenv("ERP_DESKTOP_SPACE")
+    label = {"office": "Моє підприємство", "demo": "Демоверсія"}.get(space)
+    if space == "office" and os.getenv("ERP_TEAM_CLOUD") == "1":
+        label = "Спільне підприємство"
+        page = page.replace(b"<body>", b'<body data-team="enabled" data-cloud="enabled">', 1)
+    elif space == "office":
+        page = page.replace(b"<body>", b'<body data-team="enabled">', 1)
     if label:
         page = page.replace("Робоче місце".encode(), label.encode())
     return Response(page, media_type="text/html", headers=SECURITY)
@@ -90,7 +97,9 @@ async def rights(company_id: int, db: Session, user: Actor, response: Response):
         raise HTTPException(404, "Підприємство недоступне.")
     grants = {p for _, _, p in result if p}
     assignable = []
-    if "users.create" in grants:
+    office = os.getenv("ERP_DESKTOP_SPACE") == "office"
+    local_admin = office and any(r == "admin" for _, r, _ in result)
+    if not office and "users.create" in grants:
         # Offer only the standard company roles, never a global or a review profile.
         roles = await db.scalars(select(Role).where(Role.name.in_(
             ("admin", "director", "accountant", "manager", "seller", "hr_manager")
@@ -99,8 +108,9 @@ async def rights(company_id: int, db: Session, user: Actor, response: Response):
             if not await reserved_role(db, role):
                 assignable.append(role.name)
     return {
-        **({"office_copies": True} if os.getenv("ERP_DESKTOP_SPACE") == "office"
-           and any(r == "admin" for _, r, _ in result) and "companies.update" in grants else {}),
+        **({"cloud": True} if office and os.getenv("ERP_TEAM_CLOUD") == "1" else {}),
+        **({"office_copies": True} if local_admin and "companies.update" in grants else {}),
+        **({"team_admin": True} if local_admin and "users.create" in grants else {}),
         "company_id": company_id,
         "roles": sorted({r for _, r, _ in result if r}),
         "permissions": sorted(grants),

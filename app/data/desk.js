@@ -1,5 +1,7 @@
 import {$,el,btn,icon,modal,close,message,loading,today} from "./desk_ui.js";
 import {modules,render,edit} from "./desk_views.js";
+import {cloudEntry} from "./desk_cloud.js";
+import {activation} from "./desk_team.js";
 import {home} from "./desk_home.js";
 import {newCompany,roleName} from "./desk_admin.js";
 
@@ -21,6 +23,7 @@ function logout(note="") {
   reset();
   $("shell").hidden=true;
   document.querySelector(".skip").hidden=true;
+  resetActivation();
   $("login").reset();
   $("login-error").textContent=note;
   $("entry").hidden=false;
@@ -42,15 +45,17 @@ function problem(status,body) {
 }
 async function request(path,method="GET",body) {
   const login=path==="/auth/login";
+  const activate=path==="/team/activate";
+  const startup=path==="/cloud/setup" || path==="/cloud/state";
   const safe=method==="GET" || login || path.endsWith("/reports/query");
   const session=epoch;
   let response, data;
   try {
     const headers={Accept:"application/json"};
-    if(!login) headers.Authorization="Bearer "+token;
+    if(!login && !activate && !startup) headers.Authorization="Bearer "+token;
     if(body) headers["Content-Type"]="application/json";
     response=await fetch("/api/v1"+path,{method,headers,cache:"no-store",credentials:"omit",redirect:"error",
-      signal:AbortSignal.any([signal(),AbortSignal.timeout(/\/(office-copies|opening-wizard\/post)$/.test(path)?165000:30000)]),body:body?JSON.stringify(body):undefined});
+      signal:AbortSignal.any([signal(),AbortSignal.timeout(/\/(office-copies|opening-wizard\/post|cloud\/setup)$/.test(path)?165000:30000)]),body:body?JSON.stringify(body):undefined});
     if(response.status!==204) data=await response.json();
   } catch {
     const text=safe?"Немає відповіді сервера. Перевірте з’єднання.":"Результат невідомий. Закрийте форму й перевірте журнал перед повторною дією.";
@@ -58,10 +63,16 @@ async function request(path,method="GET",body) {
   }
   if(epoch!==session) throw new Error("Сеанс змінено.");
   if(!response.ok) {
-    if(response.status===401 && !login) logout(problem(401));
-    if(login && [401,403,422].includes(response.status)) throw new Error("Перевірте пошту й пароль або стан облікового запису.");
+    if(activate && [400,401,403,404,409].includes(response.status)) throw new Error($("accept-otp")?
+      "Перевірте пошту, код запрошення та свіжий код із застосунку. За потреби зверніться до адміністратора.":
+      "Перевірте пошту й одноразовий код. Якщо строк дії коду минув, попросіть адміністратора видати новий.");
+    if(activate && response.status===422) throw new Error("Перевірте пошту, формат коду й довжину пароля.");
+    if(response.status===401 && !login && !startup) logout(problem(401));
+    if(login && [401,403,422].includes(response.status)) throw new Error($("login-otp")?
+      "Перевірте пошту, пароль і код із застосунку. Якщо ви вже використали цей код, дочекайтеся наступного.":
+      "Перевірте пошту й пароль або стан облікового запису.");
     if(!safe && response.status>=500) throw Object.assign(new Error("Не вдалося підтвердити запис. Перевірте журнал перед повторною дією."),{uncertain:true});
-    throw new Error(problem(response.status,data));
+    throw Object.assign(new Error(problem(response.status,data)),{status:response.status});
   }
   return data;
 }
@@ -202,22 +213,27 @@ async function load(id=null,view=["home"],note="",period=today().slice(0,7)) {
     if(stamp===epoch) root.replaceChildren(message(err.message,btn("Спробувати ще",()=>load(id,view))));
   }
 }
+const resetActivation=activation(request,()=>creating);
 $("login").onsubmit=async e=>{
   e.preventDefault();
-  if(creating) return;
+  if(creating || $("login").hidden) return;
   creating=true;
+  $("entry-status").textContent="";
   const b=$("login").querySelector("button");
   b.disabled=true;
   b.textContent="Вхід…";
   $("login-error").textContent="";
   try {
-    const data=await request("/auth/login","POST",{email:$("email").value.trim(),password:$("password").value});
+    const credentials={email:$("email").value.trim(),password:$("password").value};
+    if($("login-otp")) credentials.otp=$("login-otp").value;
+    const data=await request("/auth/login","POST",credentials);
     if(!data?.access_token) throw new Error("Сеанс не відкрито.");
     token=data.access_token;
     $("login").reset();
     await load();
   } catch(err) {
     $("password").value="";
+    if($("login-otp")) $("login-otp").value="";
     $("login-error").textContent=err.message;
   } finally {
     creating=false;
@@ -241,4 +257,5 @@ document.addEventListener("keydown",e=>{
   }
 });
 window.addEventListener("pagehide",()=>logout());
-$("login").querySelector("button").disabled=false;
+if(document.body.dataset.cloud==="enabled") cloudEntry(request);
+else $("login").querySelector("button").disabled=false;

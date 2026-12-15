@@ -203,4 +203,6 @@ GRANT SELECT (company_id, financial_proposal_id, decision, reviewer_id)
     ON public.payroll_severance_independent_reviews TO erp_user;
 GRANT SELECT (company_id, recognition_journal_id) ON public.payroll_psp_recovery_reviews TO erp_user;
 GRANT UPDATE (stock_document_id) ON public.opening_balance_details TO erp_user;
+\ir scripts/team.sql
+\ir scripts/team_otp.sql
 COMMIT;

@@ -90,7 +90,11 @@ async def run(args):
         if args.check:
             emit(status="ready")
             return
-        config = uvicorn.Config(Pilot(app, engine, head), log_config=None, access_log=False,
+        entry = Pilot(app, engine, head)
+        if os.environ.get("ERP_DESKTOP_SPACE") == "office":
+            from app.team_access import OfficeBoundary
+            entry = OfficeBoundary(entry)
+        config = uvicorn.Config(entry, log_config=None, access_log=False,
                                 server_header=False, proxy_headers=False, ws="none", workers=1)
         with listener(args) as sock:
             if args.socket:

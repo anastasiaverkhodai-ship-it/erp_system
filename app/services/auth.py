@@ -1,3 +1,6 @@
+import asyncio
+import os
+
 from fastapi import HTTPException, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -49,12 +52,18 @@ async def login_user(
     db: AsyncSession,
 ) -> dict:
 
-    result = await db.execute(
-        select(User).where(User.email == data.email)
-    )
+    from app.team_access import office
+    if office():
+        result = await db.execute(select(User).where(User.email == data.email.casefold()))
+    else:
+        result = await db.execute(select(User).where(User.email == data.email))
 
     user = result.scalar_one_or_none()
 
+    if office() and (user is None or not user.is_active):
+        # Match the password hashing cost and public response of a failed login.
+        await asyncio.to_thread(hash_password, data.password)
+        raise HTTPException(status_code=401)
     if user is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -67,17 +76,27 @@ async def login_user(
             detail="User account is inactive",
         )
 
-    if not verify_password(
-        data.password,
-        user.password_hash,
-    ):
+    valid = (await asyncio.to_thread(verify_password, data.password, user.password_hash)
+             if office() else verify_password(data.password, user.password_hash))
+    if not valid:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password",
         )
 
+    if office():
+        from app.services.team import team_session
+        version = await team_session(db, user.id, user.password_hash)
+        if version is None:
+            raise HTTPException(status_code=401)
+        if os.environ.get("ERP_TEAM_CLOUD") == "1":
+            from app.cloud_auth import verify_otp
+            await verify_otp(db, user, data.otp)
+        token = create_access_token(user.id, team_version=version)
+    else:
+        token = create_access_token(user.id)
     return {
-        "access_token": create_access_token(user.id),
+        "access_token": token,
         "refresh_token": create_refresh_token(user.id),
         "token_type": "bearer",
     }

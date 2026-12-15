@@ -1,0 +1,295 @@
+{
+  "base_commit": "6d67916674ff44b37a63971001cb9225cb35dd04",
+  "browser_captures": {
+    "budget.png": "1c69a774be1f83759ba6dd0be5cc7a2a31847e07afa13822ddddae2477fcb359",
+    "control.png": "6401a331a244a7e4b51cab6028bda6f5aa08e3736341064d24f1fcfdb862890a",
+    "desk-mobile.png": "137b66430b8983b8cd7277836fb7f681862fdca8098f4c89845ca7f7289939c2",
+    "desk.png": "96bfa29efdc14f495314fdd7bd9a40e1546d4fda844f384cc98216dd2a08e09d",
+    "exchange.png": "e68ccc84f78527eb29fd1585f38e9d5dde51aa57675efdd01cc89d427c3aaa6c",
+    "fx.png": "0df19aa42c612720e9a44a62a449362ca613f2e17cfbc670fc524d90515d0d87",
+    "panel.png": "c70643240f4b0c653674e62166a4b30f2db1aeca2183a0015111ecd3da0eed59",
+    "reports.png": "34d69e839551f1dddc8db21a9e6c066448d571b071ba9ee572aaed06d087d21c",
+    "treasury.png": "e49e9f373c3d5b9da7f8b8310d3f602a666f3a70ff9bc03bfaa7b36483728875"
+  },
+  "date": "2026-12-15",
+  "desktop": {
+    "duplicate_post_history_count": 1,
+    "installed_runtime_restart": true,
+    "native_signature": "local ad hoc",
+    "packaged_files_checked": 1719,
+    "registration_performed_on_user_install": false,
+    "standalone_trial": true,
+    "synthetic_only": true,
+    "verified_copies_on_reopen": 3
+  },
+  "desktop_integration": {
+    "browser_checkpoints": {
+      "team-activation.png": "31388999f7c9bb5071f3a6603b9556dbcde092a65cbe8934e1de61f6533863f7",
+      "team-mobile.png": "5031d7f4f8255951dde21b196a22fd9aefcad520bc473573c9cb4cbe5910a3d7",
+      "team.png": "9e9df5e463761e5c83e4028ddb07ad05fd8869bc23625181c7cfae0b511003de"
+    },
+    "ids": [
+      [
+        "tests.test_first_run_browser.FirstRunBrowser",
+        "test_create_and_reopen_isolated_company"
+      ],
+      [
+        "tests.test_first_run_browser.FirstRunBrowser",
+        "test_double_submit_one_winner"
+      ],
+      [
+        "tests.test_office_browser",
+        "test_broken_key_refuses_post_and_recovery_unblocks"
+      ],
+      [
+        "tests.test_office_browser",
+        "test_mixed_opening_and_recovery_in_browser"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_archive_path_redirect_rejected"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_authenticated_and_private"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_busy_or_low_disk_preserves_archive"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_corruption_and_wrong_key_rejected_before_extraction"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_demo_and_misdirected_office_rejected"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_failed_verification_never_publishes"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_key_and_directory_permissions"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_missing_key_never_replaced"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_overwrite_rejected"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_relabelled_copy_not_counted_as_recent_success"
+      ],
+      [
+        "tests.test_office_backup.OfficeBackup",
+        "test_restore_roles_history_and_login"
+      ],
+      [
+        "tests.test_opening_wizard_pg",
+        "test_isolated_opening"
+      ],
+      [
+        "tests.test_team_browser",
+        "test_private_invitations_expiry_and_reissue"
+      ],
+      [
+        "tests.test_team_browser",
+        "test_concurrent_invite_and_activation_are_single_use"
+      ],
+      [
+        "tests.test_team_browser",
+        "test_employee_boundaries_parallel_operations_and_role_replacement"
+      ],
+      [
+        "tests.test_team_browser",
+        "test_reissue_block_and_restore_preserve_history_and_revoke_sessions"
+      ],
+      [
+        "tests.test_team_browser",
+        "test_admin_and_employee_browsers"
+      ],
+      [
+        "tests.test_cloud_server",
+        "test_hosted"
+      ],
+      [
+        "tests.test_cloud_browser",
+        "test_hosted_owner_invite_second_factor_and_revocation"
+      ],
+      [
+        "tests.test_cloud_backup",
+        "test_separate_scratch_volume_restore"
+      ],
+      [
+        "tests.test_cloud_backup",
+        "test_no_publish_on_volume_failure"
+      ]
+    ],
+    "isolated_cloud_browser": true,
+    "junit_sha256": "337319c2d00464f269245b238f48aec334a9af10eb2935dbf2c2972ea7fbce9e",
+    "otp_replay_denied": true,
+    "passed": 25,
+    "pre_post_recovery": {
+      "post": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "pre": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "tables": [
+        "opening_balances",
+        "stock_lots",
+        "counterparty_open_items",
+        "accounting_periods"
+      ]
+    },
+    "reset_version_checked": true,
+    "simultaneous_users": true,
+    "warnings": 204
+  },
+  "hosting": {
+    "healthcheck": true,
+    "nonroot": true,
+    "public_network_tested": false,
+    "signed_in_with_otp": true,
+    "synthetic_restart": true,
+    "tested_images": [
+      "linux/arm64",
+      "linux/amd64"
+    ],
+    "unmounted_storage_rejected": true
+  },
+  "production_accessed": false,
+  "python": "3.12.6",
+  "recovery": {
+    "blocked_after": 17,
+    "blocked_before": 17,
+    "downgrade": "p20ctl261214",
+    "ephemeral_cluster_removed": true,
+    "head": "p21ex261214",
+    "history_count": 16,
+    "matches": true,
+    "permissions": true,
+    "preserved": true,
+    "restart": true,
+    "source": {
+      "catalog": {
+        "rows": 3967,
+        "sha256": "fb34d2b30b8710dfabc95181f6a8dbc8239773306d91e44a0e14d0fd0eb3949f"
+      },
+      "ddl_sha256": "cdb879844a87c4b3c2b90d3d4a6f1974cf5efb418f865402df8af0af4716ead2",
+      "permissions": "7960fb1c743c08310b6d912bcb8db72845a3c9cac27d5dfa377a0d1d83634450",
+      "rows": 21455,
+      "rows_and_counters_sha256": "b599868053d80a263fa9a611b5e44a761eee2e74d3ac88837e3478b6af6ca400",
+      "sequences": 261,
+      "tables": 269
+    }
+  },
+  "result": {
+    "errors": 0,
+    "failed": 0,
+    "passed": 10065,
+    "skipped": 0,
+    "warnings": 9782
+  },
+  "runs": {
+    "offline": {
+      "errors": 0,
+      "extra_subtests": 28,
+      "failures": 0,
+      "ids_sha256": "03dcc10dc846eab1ab946e4c6f770c8c62c7a7c0ed435b7563b8e67ecda6de32",
+      "junit_sha256": "eaeff52ecc68a008ad5047254173113edf3104034ba533c9208ddda9a648fa97",
+      "passed": 9523,
+      "skipped": 0,
+      "warnings": 2
+    },
+    "postgresql": {
+      "errors": 0,
+      "extra_subtests": 0,
+      "failures": 0,
+      "ids_sha256": "26d4974814e4d3ddea2fa547c23b151eb97c1435ac3d556d4d79a13a864da682",
+      "junit_sha256": "85b5cb61c181390401971ec02d46a0e233bf709454b52a9c61180f8ec9c51c76",
+      "passed": 377,
+      "skipped": 0,
+      "warnings": 8649
+    },
+    "release_offline": {
+      "errors": 0,
+      "extra_subtests": 36,
+      "failures": 0,
+      "ids_sha256": "de3fed7887f87d45621f4b006b36b69915778fd8e99170d60fad2eb5ee1c94a2",
+      "junit_sha256": "db9d2f02906674413a65ffd97540fb46c0f3cf7969e3688825ee6f9e1713ef4e",
+      "passed": 131,
+      "skipped": 0,
+      "warnings": 0
+    },
+    "release_postgresql": {
+      "errors": 0,
+      "extra_subtests": 0,
+      "failures": 0,
+      "ids_sha256": "b272f5b2015869ac3cd64411294ed7248ce7bf22d96a26b2723bbbe1bd34ca55",
+      "junit_sha256": "f42583950caa7bb6a579c9502c902fb5ec8f9bcc765e42220c94bb31e2334bac",
+      "passed": 9,
+      "skipped": 0,
+      "warnings": 927
+    }
+  },
+  "status": "PASS",
+  "tested_changes": {
+    ".dockerignore": "e0e5688caec0d58f3c39d76a1c5364b39ec259e054ad729d6cf89d3fbc3ad2b1",
+    "Dockerfile": "ee7096b740c7034958a3aaf7b8bf94636af7c6bd3cce30fc85b84e2f63d320e1",
+    "app/api/deps.py": "d09e5ae4c458a9166beb1fb3c4f377a09f42d496b8d5841f896eaf8a763acd60",
+    "app/api/v1/desk.py": "cc3a29d8973f5fa09a604ef4566cf576a7b58e4d24f6267d16cf86938f17bf28",
+    "app/api/v1/team.py": "ae381678460d0c478a56b90b7968db3666b3b5627b2f16753ac223d203bd99bd",
+    "app/cloud_auth.py": "33930e61bd1a6f66666dfce073ebd063d2383d42740c203ac62e4cc5de4bd91a",
+    "app/core/security.py": "72ea0798cc5b03eff484b452696f6de3431bdf914fa27e2a98fa8f72795bf7b2",
+    "app/data/desk.html": "f6d338b0cf2340833071a966f9396f0482f2c33740d0aaea2b77264b9f1ab533",
+    "app/data/desk.js": "a5631328eabf773f2ef8154696e1d5a5a974d794364b77e60f0017f06a979928",
+    "app/data/desk_admin.js": "eab44305c02e14fab50153e17898c567f8c27d84a007a047500a82cb48bc4e71",
+    "app/data/desk_cloud.js": "95ff497329d50dfc8848cd86c188a230adc561f640b04e48dfb9fe8de4d5bea4",
+    "app/data/desk_copies.js": "206d138f592445259d52e7132ee2b071fbd668a354b99598c3e4a450f5c0ae3a",
+    "app/data/desk_network.css": "7c77678d2ada7d44f59e0f1c41daffafd29afcc21998c09cf66cec908c997635",
+    "app/data/desk_network.js": "3649ffc4a98bdcde1521359734165e683040034a2c577caf45011c721bffe007",
+    "app/data/desk_team.css": "8d22bc50533e4dd7e3fdf28e9facf721e99190d6c2183200415d247f9f39391e",
+    "app/data/desk_team.js": "1e4716fb03cf4f9d94f38c756a11094969123f37cee7d3c211eef314cdc94036",
+    "app/main.py": "a5a801f5fd87e74a03c16b75aaa774c8f5c1474d807a4f171f9cd81f4f0f09de",
+    "app/schemas/auth.py": "e524abaff8507104abd163910638ba366fad40d3f607c57f65bb9e92795bb8c7",
+    "app/services/auth.py": "1453e7e99b3299c89e664d6a384af3114c3b26c60c39213ce00c15a31c519d5a",
+    "app/services/team.py": "7a62ca01e831f776b316e075df4b0bea93174b061de79473db810526169b8d29",
+    "app/team_access.py": "ed80b74be217c2529218c20aebda6afbe873afec9bf6bdccbab354ea52f8e572",
+    "scripts/cloud_server.py": "54b8d5f5af601367a44443a3f78003d680643a92a28135dc8f5b1f8565707bea",
+    "scripts/cloud_start.sh": "1df240fdcfa0177d562558ae1805dc3e93b6aac90a097fb3472f16f8ef647197",
+    "scripts/first_db.sql": "70a630c11f70c475d19623e21270b840c1e7645fc8e67bb3ad4c645869feb273",
+    "scripts/office_backup.py": "ccdc1580ff08a78690dd465ee90072bbf6aa4323573f21029bd83b0a642150e4",
+    "scripts/release_server.py": "5752aa0ba08aa163e9d10464ccfa14febd5271c5ab70acf37f4ce819f98a48c4",
+    "scripts/release_setup.py": "35b746a0922bbe1b3faefe2ed8e5bf503d4b98fa53c31c6108c859b757daf64f",
+    "scripts/run_release_acceptance.py": "fb58fb4cbf3c088f63eb2390dcd6bb2f6714cd9440051669ed79348a2712d720",
+    "scripts/team.sql": "07ef0d26c93f0e2c336ab1aee5459b3e4090300bfd2273c5094f1f74e3347789",
+    "scripts/team_otp.sql": "2bc57e53650644e6bd33c07bfbf5278dc9b38b07951098faa02bad9045229a5e",
+    "tests/test_cloud_backup.py": "a3d57fb123ad2d9d96cc3d606bb90b355e26e839305d67d87c9968127e12f226",
+    "tests/test_cloud_browser.py": "60025a39efe0e63c25f20481acbb0c057a4eb2c684aa742059dd651edc08c061",
+    "tests/test_cloud_server.py": "13ba4d47b9386bf6e680386d21f6a0aa2896f9122f3e6bf9beea25f0b18388bc",
+    "tests/test_release_team.py": "4b113fd5f419e76504ab5754a11b07adf3b8acf4abe45acd80ba91b9b2267ae2",
+    "tests/test_team_browser.py": "3bc065879a11a762e824d4ccccf21788e750f6e3f55bc194e7983ddb4a6a98e9"
+  },
+  "tested_source_files": 4085,
+  "tested_tree": "b82c5cd99142d0cb45790cdc9e0569cdf9f6cbf2",
+  "versions": {
+    "SQLAlchemy": "2.0.52",
+    "alembic": "1.19.1",
+    "asyncpg": "0.31.0",
+    "pytest": "9.1.1",
+    "pytest-asyncio": "1.4.0"
+  }
+}

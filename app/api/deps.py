@@ -57,5 +57,13 @@ async def get_current_user(
     if user is None:
         raise credentials_exception
 
+    from app.team_access import office
+    if office():
+        from app.services.team import team_session
+        version = await team_session(db, user.id)
+        if (version is None or type(payload.get("team_version")) is not int
+                or version != payload["team_version"]):
+            raise credentials_exception
+
     await identify(db, user.id)
     return user

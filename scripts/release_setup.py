@@ -145,26 +145,19 @@ def destination(url, expected_database):
     return connection
 
 
-async def _admin(db, *, office=False):
+async def _ensure_role(db, role_name, allowed):
     from app.models.permission import Permission
     from app.models.role import Role
     from app.models.rbac import role_permissions
-    from scripts.seed_role_permissions import ROLE_PERMISSIONS
-
-    allowed = set(ROLE_PERMISSIONS["admin"])
-    # The opening service requires post (not the general journal's approve).
-    # Only the first installation of an isolated office has this profile.
-    if office:
-        allowed.add("journal_entries.post")
-    role = await db.scalar(select(Role).where(Role.name == "admin"))
+    role = await db.scalar(select(Role).where(Role.name == role_name))
     if role is None:
-        role = Role(name="admin")
+        role = Role(name=role_name)
         db.add(role)
         await db.flush()
     current = set(await db.scalars(select(Permission.name).join(
         role_permissions, role_permissions.c.permission_id == Permission.id
     ).where(role_permissions.c.role_id == role.id)))
-    require(current <= allowed, "Роль admin містить непередбачені дозволи.")
+    require(current <= allowed, f"Роль {role_name} містить непередбачені дозволи.")
     permissions = {p.name: p for p in await db.scalars(select(Permission).where(Permission.name.in_(allowed)))}
     for name in sorted(allowed - permissions.keys()):
         permissions[name] = Permission(name=name)
@@ -173,6 +166,28 @@ async def _admin(db, *, office=False):
     if allowed - current:
         await db.execute(role_permissions.insert(), [
             dict(role_id=role.id, permission_id=permissions[name].id) for name in sorted(allowed - current)])
+    return role.id
+
+
+async def _admin(db, *, office=False):
+    from sqlalchemy import text
+    from scripts.seed_role_permissions import ROLE_PERMISSIONS
+
+    allowed = set(ROLE_PERMISSIONS["admin"])
+    if office:
+        allowed.add("journal_entries.post")
+    await _ensure_role(db, "admin", allowed)
+    if office:
+        # Keep each employee profile within the owner's scope, with no administration.
+        for name in ("director", "accountant", "manager", "seller"):
+            rights = {p for p in ROLE_PERMISSIONS[name] if p in allowed
+                      and not p.startswith(("users.", "companies."))}
+            rights.add("companies.read")
+            rid = await _ensure_role(db, name, rights)
+            await db.execute(text("""
+                INSERT INTO erp_team.profiles (role_id,name,permissions)
+                VALUES (:rid,:name,:rights)
+            """), dict(rid=rid, name=name, rights=sorted(rights)))
     return allowed
 
 
@@ -208,7 +223,7 @@ async def _populate(db, profile, password, *, office=False):
     return {"company_id": company.id, "user_id": user.id}
 
 
-async def provision(profile, password, url, expected_database, *, office=False):
+async def provision(profile, password, url, expected_database, *, office=False, factors=None):
     destination_url = destination(url, expected_database)
     if office:
         require(expected_database == "erp_workspace" and destination_url.username == "erp_installer"
@@ -238,7 +253,15 @@ async def provision(profile, password, url, expected_database, *, office=False):
                     "База вже містить користувачів або компанії. Налаштування зупинено.")
             async with AsyncSession(bind=conn, join_transaction_mode="create_savepoint",
                                     expire_on_commit=False) as db:
-                return await _populate(db, profile, password, office=office)
+                if office:
+                    profile.owner.email = profile.owner.email.casefold()
+                result = await _populate(db, profile, password, office=office)
+                if factors is not None:
+                    require(office, "Невірна база для двоетапного входу.")
+                    from app.cloud_auth import activate_otp
+                    await activate_otp(db, profile.owner.email, *factors)
+                    await db.commit()
+                return result
     finally:
         await engine.dispose()
 

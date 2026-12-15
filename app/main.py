@@ -334,3 +334,7 @@ app.include_router(office_copies_router, prefix="/api/v1")
 
 from app.api.v1.opening_wizard import router as opening_wizard_router
 app.include_router(opening_wizard_router, prefix="/api/v1")
+
+from app.api.v1.team import router as team_router
+
+app.include_router(team_router, prefix="/api/v1")

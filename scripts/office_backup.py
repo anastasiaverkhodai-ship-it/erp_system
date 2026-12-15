@@ -1,8 +1,8 @@
-"""Local, authenticated backups for the desktop Office cluster only.
+"""Authenticated backups for one private Office cluster.
 
 A v1 archive is an authenticated header, AES-256-GCM encrypted tar.gz and a
 16-byte tag. The separately protected recovery.key must never accompany an
-archive to an untrusted destination. Only the desktop broker uses this module.
+archive to an untrusted destination. The broker owns the files.
 """
 from contextlib import contextmanager
 from datetime import datetime, timezone
@@ -197,6 +197,25 @@ def backup_status(db):
         raise BackupError("verification_failed") from None
 
 
+def _publish_cloud(source, final, key, details, identity):
+    """Only ciphertext reaches the persistent volume. Verify the copy before publication."""
+    folder = final.parent
+    _space(folder, details["bytes"])
+    temporary = folder / (".sealed-" + secrets.token_hex(16))
+    out = _new_file(temporary)
+    try:
+        with out, source.open("rb") as incoming:
+            shutil.copyfileobj(incoming, out, length=_BLOCK)
+            out.flush()
+            os.fsync(out.fileno())
+        copied, system_id, _ = _authenticate(temporary, key)
+        _check(copied == details and system_id == identity)
+        _space(folder, 0)
+        os.link(temporary, final)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
 def make_backup(db):
     """Publish only a complete, verified archive. No expiry or automatic deletion."""
     try:
@@ -214,15 +233,20 @@ def make_backup(db):
                     AND NOT EXISTS (SELECT FROM pg_tablespace WHERE spcname NOT IN ('pg_default','pg_global'))
             """)
             _check(size.isdigit(), "wrong_installation")
-            _space(root, int(size) * 2 + 96 * _BLOCK)
+            cloud = os.environ.get("ERP_TEAM_CLOUD") == "1"
+            scratch = Path("/tmp").resolve(strict=True) if cloud else root
+            _space(scratch, int(size) * 2 + 96 * _BLOCK)
+            if cloud:
+                _space(folder, 0)
             key = _ensure_key(root, folder)
             paths = _archives(folder)
             if paths:
                 # A misplaced key or a corrupt prior copy must not look like a healthy archive set.
                 _, previous, _ = _authenticate(paths[-1], key)
                 _check(previous == int(local.identity), "wrong_installation")
-            with tempfile.TemporaryDirectory(prefix=".staging-", dir=root) as temp:
+            with tempfile.TemporaryDirectory(prefix=".staging-", dir=scratch) as temp:
                 stage = Path(temp)
+                private_directory(stage)
                 bundle = stage / "bundle"
                 bundle.mkdir(mode=0o700)
                 pg = bundle / "pg"
@@ -239,8 +263,11 @@ def make_backup(db):
                 _check(checked == identity)
                 final = folder / f"office-{stamp}-{secrets.token_hex(6)}.erpbackup"
                 _check(not paths or paths[-1].name < final.name, "clock_changed")
-                os.link(target, final)  # Atomic no-replace publication on this filesystem.
-                target.unlink()
+                if cloud:
+                    _publish_cloud(target, final, key, details, identity)
+                else:
+                    os.link(target, final)  # Atomic no-replace publication on this filesystem.
+                    target.unlink()
                 _sync(folder)
                 return _report(final, len(paths) + 1, details)
     except BackupError:

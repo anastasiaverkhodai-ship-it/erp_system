@@ -1,3 +1,4 @@
+import {team} from "./desk_team.js";
 import {copies} from "./desk_copies.js";
 
 const titles={
@@ -38,6 +39,7 @@ export function admin(ctx) {
         ["salary_payment_day","День виплати"],["inventory_valuation_method","Запаси",valuation],
         ["chart_of_accounts_template","План рахунків",chart]],
       create:companyEdit},
+    ctx.team_admin ? {key:"users",title:"Користувачі",permission:"users.create",render:(c,t)=>team(c,t,roleName)} :
     {key:"users",title:"Користувачі",permission:"users.read",path:users,
       columns:[[(u)=>u.first_name+" "+u.last_name,"Ім’я"],["email","Електронна пошта"],
         [u=>u.roles.map(roleName).join(", "),"Ролі"],["is_active","Активність",{true:"Активно",false:"Неактивно"}]],

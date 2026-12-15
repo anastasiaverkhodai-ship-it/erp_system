@@ -11,6 +11,7 @@ class RegisterRequest(BaseModel):
 class LoginRequest(BaseModel):
     email: EmailStr
     password: str
+    otp: str | None = None
 
 
 class TokenResponse(BaseModel):
