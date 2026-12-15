@@ -1,5 +1,7 @@
 # ERP System
 
+[Фінальний запуск ERP](docs/release_progress.md) · [Налаштування](docs/release_setup.md) · [Перевірка бухгалтером і бізнесом](docs/release_acceptance.md)
+
 [Наскрізні тести PostgreSQL · Блок 24](docs/phase24_progress.md) · [Як повторити приймання](docs/phase24_run.md)
 
 [Наскрізна стабілізація · Блок 23](docs/phase23_progress.md) · [Нормативні підстави](docs/phase23_rules.md)

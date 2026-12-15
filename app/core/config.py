@@ -1,3 +1,5 @@
+import os
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -16,4 +18,5 @@ class Settings(BaseSettings):
     )
 
 
-settings = Settings()
+PILOT = os.environ.get("ERP_RELEASE_PROFILE") == "pilot"
+settings = Settings(_env_file=None) if PILOT else Settings()

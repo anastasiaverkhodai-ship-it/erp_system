@@ -5,12 +5,13 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.orm import DeclarativeBase
 
-from app.core.config import settings
+from app.core.config import PILOT, settings
 
 
 engine = create_async_engine(
     settings.database_url,
-    echo=True,
+    echo=not PILOT,
+    **({"pool_pre_ping": True, "connect_args": {"server_settings": {"search_path": "public"}}} if PILOT else {}),
     hide_parameters=True,  # Never echo reviewer identities or payroll evidence.
 )
 

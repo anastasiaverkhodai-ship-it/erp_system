@@ -1,0 +1,11 @@
+{
+  "company": {"name": "Синтетичне підприємство", "edrpou": "00000001"},
+  "owner": {"first_name": "Тест", "last_name": "Адміністратор", "email": "owner@example.com"},
+  "warehouses": [{"name": "Основний склад"}],
+  "products": [{"name": "Тестовий товар", "sku": "T-01", "base_uom_code": "pcs"}],
+  "counterparties": [
+    {"format": "erp.exchange.v1", "kind": "counterparty", "data": {
+      "name": "Тестовий постачальник", "edrpou": "00000002", "counterparty_type": "supplier"
+    }}
+  ]
+}
