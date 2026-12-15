@@ -48,6 +48,11 @@ GENERAL_291_WORKING_SUBACCOUNTS_V1 = (
         parent_code="64",
     ),
     UkrainianWorkingSubaccountSource(
+        code="642",
+        name="Розрахунки за обов'язковими платежами",
+        parent_code="64",
+    ),
+    UkrainianWorkingSubaccountSource(
         code="643",
         name="Податкові зобов'язання",
         parent_code="64",

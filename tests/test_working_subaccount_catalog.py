@@ -17,6 +17,7 @@ GENERAL_CHILD_PARENT = {
     "378": "37",
     "631": "63",
     "641": "64",
+    "642": "64",
     "643": "64",
     "644": "64",
     "681": "68",
@@ -37,7 +38,7 @@ def test_general_working_catalog_count() -> None:
         )
     )
 
-    assert catalog.count == 97
+    assert catalog.count == 98
     assert len(catalog.roots()) == 84
 
 

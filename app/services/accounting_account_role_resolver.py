@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.account import Account
 from app.models.company import Company
+from app.services.chart_of_accounts_template_types import ChartOfAccountsTemplateType
 from app.services.accounting_account_roles import (
     AccountingAccountRole,
 )
@@ -35,6 +36,33 @@ class AccountingRoleAccountInvalidError(
     AccountingAccountRoleResolutionError
 ):
     pass
+
+
+_PAYROLL_TAX_ROLES = frozenset((
+    AccountingAccountRole.PAYROLL_PIT_PAYABLE,
+    AccountingAccountRole.PAYROLL_MILITARY_LEVY_PAYABLE,
+))
+
+
+def _payroll_tax_codes(role_to_code, by_code):
+    """Distinguish a flat legacy ledger from the hierarchical 291 chart."""
+    parent = by_code.get("64")
+    if parent is None or not parent.is_system or not parent.is_active or parent.account_type != "liability":
+        raise AccountingRoleAccountInvalidError("Missing or invalid system account 64")
+    # Older standalone payroll ledgers used a system leaf 64. Never route
+    # around a blocked, partial or incorrectly linked chart by falling back.
+    if parent.is_postable:
+        if any(code != "64" and code.startswith("64") for code in by_code):
+            raise AccountingRoleAccountInvalidError("Postable 64 conflicts with its subaccounts")
+        return {r: ("64" if r in _PAYROLL_TAX_ROLES else c) for r, c in role_to_code.items()}
+
+    for code in ("641", "642"):
+        leaf = by_code.get(code)
+        if (leaf is None or leaf.parent_id != parent.id or not leaf.is_system or not leaf.is_active
+                or not leaf.is_postable or leaf.account_type != "liability"
+                or leaf.normal_balance != "debit_credit"):
+            raise AccountingRoleAccountInvalidError(f"Invalid payroll tax subaccount {code} under 64")
+    return role_to_code
 
 
 async def resolve_company_account_roles(
@@ -125,6 +153,12 @@ async def resolve_company_account_roles(
         )
     )
 
+    split_payroll = (profile.template_type == ChartOfAccountsTemplateType.GENERAL_291
+                     and not _PAYROLL_TAX_ROLES.isdisjoint(role_to_code))
+    selection = Account.code.in_(codes)
+    if split_payroll:
+        selection = selection | Account.code.like("64%")
+
     accounts = tuple(
         (
             await db.execute(
@@ -133,9 +167,7 @@ async def resolve_company_account_roles(
                 ).where(
                     Account.company_id
                     == company_id,
-                    Account.code.in_(
-                        codes
-                    ),
+                    selection,
                 )
             )
         ).scalars().all()
@@ -146,6 +178,9 @@ async def resolve_company_account_roles(
         for account
         in accounts
     }
+
+    if split_payroll:
+        role_to_code = _payroll_tax_codes(role_to_code, account_by_code)
 
     resolved: dict[
         AccountingAccountRole,

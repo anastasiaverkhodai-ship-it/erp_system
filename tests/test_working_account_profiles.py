@@ -73,9 +73,9 @@ def test_general_291_working_profile_mapping() -> None:
         AccountingAccountRole.PAYROLL_DEDUCTION_PAYABLE:
             "68",
         AccountingAccountRole.PAYROLL_PIT_PAYABLE:
-            "64",
+            "641",
         AccountingAccountRole.PAYROLL_MILITARY_LEVY_PAYABLE:
-            "64",
+            "642",
         AccountingAccountRole.PAYROLL_USC_PAYABLE:
             "65",
     }

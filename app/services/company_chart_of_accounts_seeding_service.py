@@ -236,3 +236,45 @@ async def seed_company_chart_of_accounts(
         await session.flush()
 
     return tuple(created_accounts)
+
+
+async def upgrade_payroll_tax_subaccount(*, session: AsyncSession, company_id: int) -> bool:
+    """Add only 642 to a verified pre-split general chart. Caller owns the transaction."""
+    from app.services.chart_of_accounts_template_types import ChartOfAccountsTemplateType
+
+    await lock_account_hierarchy(session=session, company_id=company_id)
+    company = await session.scalar(select(Company).where(
+        Company.id == company_id, Company.is_active.is_(True),
+    ).with_for_update().execution_options(populate_existing=True))
+    if company is None or company.chart_of_accounts_template != ChartOfAccountsTemplateType.GENERAL_291:
+        raise CompanyChartOfAccountsMismatchError("Active general_291 company required")
+    chart = build_ukrainian_working_system_account_catalog(company.chart_of_accounts_template)
+    definitions = {d.code: d for d in chart.seed_order()}
+    rows = (await session.scalars(select(Account).where(
+        Account.company_id == company_id,
+        Account.is_system.is_(True) | Account.code.in_(tuple(definitions)),
+    ).order_by(Account.code).with_for_update().execution_options(populate_existing=True))).all()
+    accounts = {row.code: row for row in rows}
+    if set(accounts) not in (set(definitions), set(definitions) - {"642"}):
+        raise CompanyChartOfAccountsMismatchError("Unexpected system chart. Review before upgrade")
+    for code, row in accounts.items():
+        spec = definitions[code]
+        if not row.is_system:
+            raise CompanyChartOfAccountsConflictError(f"Existing user account {code} cannot be replaced")
+        if not code.startswith("64"):
+            continue
+        if (not row.is_active or row.account_type != spec.account_type or row.normal_balance != spec.normal_balance
+                or row.is_postable != spec.is_postable or row.name != spec.name
+                or row.parent_id != (accounts["64"].id if spec.parent_code else None)):
+            raise CompanyChartOfAccountsMismatchError(f"Nonstandard account {code}. Review before upgrade")
+    if "642" in accounts:
+        return False
+
+    spec = definitions["642"]
+    session.add(Account(
+        company_id=company_id, code=spec.code, name=spec.name, account_type=spec.account_type,
+        normal_balance=spec.normal_balance, parent_id=accounts["64"].id,
+        is_postable=spec.is_postable, is_system=True, is_active=True,
+    ))
+    await session.flush()
+    return True

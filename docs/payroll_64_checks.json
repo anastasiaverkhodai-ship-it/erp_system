@@ -1,0 +1,2484 @@
+{
+  "additional": {
+    "cases": [
+      [
+        "tests.hr.test_payroll_tax_remittance",
+        "test_partial_tax_payments_no_duplicate_posting_and_reversal_guard[personal_income_tax-total0]"
+      ],
+      [
+        "tests.hr.test_payroll_tax_remittance",
+        "test_partial_tax_payments_no_duplicate_posting_and_reversal_guard[military_levy-total1]"
+      ],
+      [
+        "tests.hr.test_payroll_tax_remittance",
+        "test_partial_tax_payments_no_duplicate_posting_and_reversal_guard[unified_social_contribution-total2]"
+      ],
+      [
+        "tests.hr.test_payroll_tax_remittance",
+        "test_component_and_company_isolation_and_full_payment_reconciliation"
+      ],
+      [
+        "tests.hr.test_payroll_tax_remittance",
+        "test_later_reversal_does_not_release_earlier_tax_capacity"
+      ],
+      [
+        "tests.hr.test_payroll_tax_remittance",
+        "test_funding_http_permissions_and_no_duplicate_posting"
+      ],
+      [
+        "tests.hr.test_payroll_tax_remittance",
+        "test_concurrent_tax_attribution_cannot_exceed_liability"
+      ],
+      [
+        "tests.hr.test_payroll_integrated_settlement_postgresql",
+        "test_two_accounts_three_taxes_correction_and_reversal_preserve_payroll[ordinary]"
+      ],
+      [
+        "tests.hr.test_payroll_integrated_settlement_postgresql",
+        "test_two_accounts_three_taxes_correction_and_reversal_preserve_payroll[external-child-care-excluded-period]"
+      ]
+    ],
+    "junit_sha256": "6b57c9700408cd4c2b10e61554c96043a7d98b9df100c3370aea866135dc9183",
+    "warnings": 286
+  },
+  "base_commit": "f573cfb7a200790d204fe1baa01813e19f20d7b6",
+  "browser_captures": {
+    "budget.png": "1c69a774be1f83759ba6dd0be5cc7a2a31847e07afa13822ddddae2477fcb359",
+    "control.png": "6401a331a244a7e4b51cab6028bda6f5aa08e3736341064d24f1fcfdb862890a",
+    "desk-mobile.png": "137b66430b8983b8cd7277836fb7f681862fdca8098f4c89845ca7f7289939c2",
+    "desk.png": "96bfa29efdc14f495314fdd7bd9a40e1546d4fda844f384cc98216dd2a08e09d",
+    "exchange.png": "5b63c977c2900f77663f394c9e32c4d06edd72e462f959a4e92eb29c8a84c04c",
+    "fx.png": "0df19aa42c612720e9a44a62a449362ca613f2e17cfbc670fc524d90515d0d87",
+    "panel.png": "c70643240f4b0c653674e62166a4b30f2db1aeca2183a0015111ecd3da0eed59",
+    "reports.png": "34d69e839551f1dddc8db21a9e6c066448d571b071ba9ee572aaed06d087d21c",
+    "treasury.png": "e49e9f373c3d5b9da7f8b8310d3f602a666f3a70ff9bc03bfaa7b36483728875"
+  },
+  "date": "2026-12-15",
+  "demo": {
+    "approval_created": false,
+    "company_view_checks": 57,
+    "credits": {
+      "641": "14400.00",
+      "642": "4000.00",
+      "65": "17600.00",
+      "66": "61600.00"
+    },
+    "entries": 3,
+    "gross": "80000.00",
+    "original_content_matched": true,
+    "paid": "0.00",
+    "panels": [
+      "budget",
+      "control",
+      "exchange",
+      "fx",
+      "management",
+      "profit-tax",
+      "reports",
+      "treasury"
+    ],
+    "posting_date": "2026-11-30",
+    "prior_user_data_preserved": true,
+    "private_rehearsal_checks": [
+      "cross-tax allocation rejected",
+      "replay idempotent",
+      "partial payment",
+      "reversal"
+    ],
+    "views": [
+      "admin/company",
+      "admin/rights",
+      "admin/users",
+      "assets/cards",
+      "assets/groups",
+      "assets/locations",
+      "assets/movement",
+      "assets/responsible",
+      "bank/accounts",
+      "bank/payments",
+      "bank/statements",
+      "bank/unassigned",
+      "budget/management",
+      "budget/plans",
+      "cash/desks",
+      "cash/payments",
+      "catalog/contracts",
+      "catalog/counterparties",
+      "catalog/products",
+      "ledger/accounts",
+      "ledger/journal",
+      "ledger/periods",
+      "ledger/tax",
+      "payroll/employees",
+      "payroll/periods",
+      "payroll/register",
+      "purchases/invoices",
+      "purchases/orders",
+      "purchases/positions",
+      "reports/catalog",
+      "reports/trial",
+      "sales/invoices",
+      "sales/orders",
+      "sales/positions",
+      "services/panels",
+      "stock/balances",
+      "stock/documents",
+      "stock/movements",
+      "stock/positions",
+      "stock/warehouses",
+      "vat/declarations",
+      "vat/invoices",
+      "vat/register"
+    ]
+  },
+  "intermediate": [
+    "Old budget projection rejected 641 and 642 in isolated full-company drill. Fixed and replayed.",
+    "Working profile test expected 64 for both payroll taxes. Updated general plan expectations and catalog. Full rerun."
+  ],
+  "offline": {
+    "python": "3.12.6",
+    "runs": {
+      "offline": {
+        "baseline_count": 9490,
+        "baseline_replayed": true,
+        "errors": 0,
+        "extra_subtests": 28,
+        "failures": 0,
+        "files": [
+          "tests/accounting/test_fixed_asset_depreciation_contract.py",
+          "tests/accounting/test_fixed_asset_opening_balance_contract.py",
+          "tests/test_accounting_controls.py",
+          "tests/test_accounting_period_hardening.py",
+          "tests/test_accounting_posting_validation.py",
+          "tests/test_accounting_reversal_customer_advance_source_override.py",
+          "tests/test_accounting_reversal_input_vat_fulfillment_bridge_source_override.py",
+          "tests/test_accounting_reversal_purchase_return_source_override.py",
+          "tests/test_accounting_reversal_sales_return_cost_source_override.py",
+          "tests/test_accounting_reversal_sales_return_source_override.py",
+          "tests/test_accounting_reversal_sales_source_override.py",
+          "tests/test_accounting_reversal_supplier_advance_source_override.py",
+          "tests/test_accounting_reversal_tax_source_override.py",
+          "tests/test_accounting_reversal_vat_advance_bridge_source_override.py",
+          "tests/test_bank_account_foundation.py",
+          "tests/test_bank_account_hardening.py",
+          "tests/test_bank_account_service.py",
+          "tests/test_bank_statement_foundation.py",
+          "tests/test_bank_statement_payment_api_contract.py",
+          "tests/test_bank_statement_payment_orchestration.py",
+          "tests/test_bank_statement_reconciliation_foundation.py",
+          "tests/test_bank_statement_reconciliation_service.py",
+          "tests/test_bank_statement_service.py",
+          "tests/test_cash_desk_foundation.py",
+          "tests/test_cash_desk_hardening.py",
+          "tests/test_cash_desk_service.py",
+          "tests/test_cash_document_foundation.py",
+          "tests/test_cash_document_hardening.py",
+          "tests/test_cash_document_payment_api_contract.py",
+          "tests/test_cash_document_payment_orchestration.py",
+          "tests/test_cash_document_service.py",
+          "tests/test_chart_of_accounts.py",
+          "tests/test_company_default_accounting_rules_service.py",
+          "tests/test_contract_api_routes.py",
+          "tests/test_contract_foundation.py",
+          "tests/test_counterparty_api_routes.py",
+          "tests/test_counterparty_foundation.py",
+          "tests/test_counterparty_open_item_api_contract.py",
+          "tests/test_counterparty_open_item_persistence_foundation.py",
+          "tests/test_counterparty_open_item_service.py",
+          "tests/test_customer_advance_clearing_accounting_service.py",
+          "tests/test_customer_advance_clearing_calculation_service.py",
+          "tests/test_customer_advance_clearing_journal_service.py",
+          "tests/test_customer_advance_clearing_lifecycle_hooks.py",
+          "tests/test_customer_advance_clearing_lifecycle_service.py",
+          "tests/test_customer_advance_clearing_persistence_service.py",
+          "tests/test_customer_advance_clearing_reconciliation_service.py",
+          "tests/test_customer_economic_receivable_loader_sales_return.py",
+          "tests/test_customer_economic_receivable_loader_service.py",
+          "tests/test_document_gl_control.py",
+          "tests/test_document_reversal_fulfillment_guard.py",
+          "tests/test_event_gl_control.py",
+          "tests/test_general_ledger_api_contract.py",
+          "tests/test_general_ledger_service.py",
+          "tests/test_input_tax_recognition_calculation_service.py",
+          "tests/test_input_tax_recognition_candidate_loader_service.py",
+          "tests/test_input_tax_recognition_evidence_allocation_service.py",
+          "tests/test_input_tax_recognition_gl_journal_service.py",
+          "tests/test_input_tax_recognition_lifecycle_service.py",
+          "tests/test_input_tax_recognition_persistence_service.py",
+          "tests/test_input_tax_recognition_reconciliation_service.py",
+          "tests/test_input_vat_accounting_service.py",
+          "tests/test_input_vat_credit_eligibility.py",
+          "tests/test_input_vat_fulfillment_bridge_business_hooks.py",
+          "tests/test_input_vat_fulfillment_bridge_calculation_service.py",
+          "tests/test_input_vat_fulfillment_bridge_event_model.py",
+          "tests/test_input_vat_fulfillment_bridge_journal_service.py",
+          "tests/test_input_vat_fulfillment_bridge_lifecycle_service.py",
+          "tests/test_input_vat_fulfillment_bridge_persistence_service.py",
+          "tests/test_input_vat_fulfillment_bridge_reconciliation_service.py",
+          "tests/test_inventory_count_calculation_service.py",
+          "tests/test_inventory_count_event_model.py",
+          "tests/test_inventory_count_history_service.py",
+          "tests/test_inventory_count_persistence_service.py",
+          "tests/test_inventory_count_reconciliation_executor.py",
+          "tests/test_inventory_count_reconciliation_service.py",
+          "tests/test_invoice_fulfillment_allocation_api_contract.py",
+          "tests/test_invoice_fulfillment_allocation_api_dispatch.py",
+          "tests/test_invoice_fulfillment_allocation_api_schemas.py",
+          "tests/test_invoice_fulfillment_allocation_persistence_foundation.py",
+          "tests/test_invoice_fulfillment_allocation_reversal_service.py",
+          "tests/test_invoice_fulfillment_allocation_service.py",
+          "tests/test_invoice_tax_calculation_service.py",
+          "tests/test_journal_entry_accounting_source_foundation.py",
+          "tests/test_journal_entry_customer_advance_clearing_source_model.py",
+          "tests/test_journal_entry_input_vat_fulfillment_bridge_source_model.py",
+          "tests/test_journal_entry_purchase_return_input_vat_credit_correction_source_model.py",
+          "tests/test_journal_entry_purchase_return_recognition_source_model.py",
+          "tests/test_journal_entry_sales_recognition_source.py",
+          "tests/test_journal_entry_sales_return_cost_restoration_source_model.py",
+          "tests/test_journal_entry_sales_return_recognition_source_model.py",
+          "tests/test_journal_entry_supplier_advance_clearing_source_model.py",
+          "tests/test_journal_entry_tax_recognition_source.py",
+          "tests/test_landed_cost_inventory_lifecycle.py",
+          "tests/test_migration_database_url_contract.py",
+          "tests/test_migration_owner_role_contract.py",
+          "tests/test_opening_balances.py",
+          "tests/test_payment_accounting_service.py",
+          "tests/test_payment_api_contract.py",
+          "tests/test_payment_bank_account_final_hardening.py",
+          "tests/test_payment_bank_account_routing.py",
+          "tests/test_payment_cash_desk_final_hardening.py",
+          "tests/test_payment_cash_desk_routing.py",
+          "tests/test_payment_journal_service.py",
+          "tests/test_payment_lifecycle_service.py",
+          "tests/test_payment_rbac_configuration.py",
+          "tests/test_payment_settlement_persistence_foundation.py",
+          "tests/test_payment_settlement_service.py",
+          "tests/test_pricing_master_foundation.py",
+          "tests/test_product_base_uom_foundation.py",
+          "tests/test_purchase_gl_control.py",
+          "tests/test_purchase_landed_cost_allocation_calculation_service.py",
+          "tests/test_purchase_landed_cost_flow_service.py",
+          "tests/test_purchase_landed_cost_persistence_service.py",
+          "tests/test_purchase_order_cancellation_service.py",
+          "tests/test_purchase_order_confirmation_service.py",
+          "tests/test_purchase_order_fulfillment_reversal_service.py",
+          "tests/test_purchase_order_fulfillment_service.py",
+          "tests/test_purchase_quote_comparison.py",
+          "tests/test_purchase_receipt_accounting_price_service.py",
+          "tests/test_purchase_return_input_vat_credit_correction_accounting_service.py",
+          "tests/test_purchase_return_input_vat_credit_correction_calculation_service.py",
+          "tests/test_purchase_return_input_vat_credit_correction_event_model.py",
+          "tests/test_purchase_return_input_vat_credit_correction_journal_service.py",
+          "tests/test_purchase_return_input_vat_credit_correction_lifecycle_service.py",
+          "tests/test_purchase_return_input_vat_credit_correction_persistence_service.py",
+          "tests/test_purchase_return_input_vat_credit_correction_reconciliation_service.py",
+          "tests/test_purchase_return_recognition_accounting_service.py",
+          "tests/test_purchase_return_recognition_calculation_service.py",
+          "tests/test_purchase_return_recognition_event_model.py",
+          "tests/test_purchase_return_recognition_journal_service.py",
+          "tests/test_purchase_return_recognition_lifecycle_service.py",
+          "tests/test_purchase_return_recognition_persistence_service.py",
+          "tests/test_purchase_return_recognition_reconciliation_service.py",
+          "tests/test_purchase_return_vat_adjustment_accounting_service.py",
+          "tests/test_purchase_return_vat_adjustment_calculation_service.py",
+          "tests/test_purchase_return_vat_adjustment_event_model.py",
+          "tests/test_purchase_return_vat_adjustment_journal_service.py",
+          "tests/test_purchase_return_vat_adjustment_lifecycle_service.py",
+          "tests/test_purchase_return_vat_adjustment_persistence_service.py",
+          "tests/test_purchase_return_vat_adjustment_reconciliation_service.py",
+          "tests/test_purchase_value_correction_allocation_calculation_service.py",
+          "tests/test_purchase_value_correction_allocation_event_model.py",
+          "tests/test_purchase_value_correction_allocation_persistence_service.py",
+          "tests/test_purchase_value_correction_allocation_reconciliation_service.py",
+          "tests/test_purchase_value_correction_fifo_accounting_service.py",
+          "tests/test_purchase_value_correction_fifo_impact_calculation_service.py",
+          "tests/test_purchase_value_correction_fifo_impact_event_model.py",
+          "tests/test_purchase_value_correction_fifo_impact_reconciliation_service.py",
+          "tests/test_purchase_value_correction_fifo_impact_transfer_provenance_validation.py",
+          "tests/test_purchase_value_correction_fifo_journal_service.py",
+          "tests/test_purchase_value_correction_fifo_lifecycle_service.py",
+          "tests/test_purchase_value_correction_fifo_transfer_calculation_integration.py",
+          "tests/test_purchase_value_correction_fifo_transfer_orchestration_service.py",
+          "tests/test_purchase_value_correction_fifo_transfer_reconciliation_wiring.py",
+          "tests/test_purchase_value_correction_fifo_transfer_routing_service.py",
+          "tests/test_purchase_value_correction_fifo_transfer_slice_service.py",
+          "tests/test_purchase_value_correction_fifo_transfer_topology_service.py",
+          "tests/test_purchase_value_correction_input_vat_credit_correction_calculation_service.py",
+          "tests/test_purchase_value_correction_moving_average_accounting_service.py",
+          "tests/test_purchase_value_correction_moving_average_effective_issue_calculation_service.py",
+          "tests/test_purchase_value_correction_moving_average_effective_projection_service.py",
+          "tests/test_purchase_value_correction_moving_average_issue_integration_service.py",
+          "tests/test_purchase_value_correction_moving_average_journal_service.py",
+          "tests/test_purchase_value_correction_moving_average_lifecycle_service.py",
+          "tests/test_purchase_value_correction_moving_average_peer_effective_projection_service.py",
+          "tests/test_purchase_value_correction_moving_average_peer_reconciliation_service.py",
+          "tests/test_purchase_value_correction_moving_average_peer_replay_service.py",
+          "tests/test_purchase_value_correction_moving_average_peer_source_loader.py",
+          "tests/test_purchase_value_correction_moving_average_replay_calculation_service.py",
+          "tests/test_purchase_value_correction_moving_average_replay_persistence_service.py",
+          "tests/test_purchase_value_correction_moving_average_replay_reconciliation_service.py",
+          "tests/test_purchase_value_correction_moving_average_replay_source_loader.py",
+          "tests/test_purchase_value_correction_moving_average_return_calculation_service.py",
+          "tests/test_purchase_value_correction_moving_average_sales_return_baseline_service.py",
+          "tests/test_purchase_value_correction_moving_average_sales_return_lifecycle_service.py",
+          "tests/test_purchase_value_correction_moving_average_sales_return_reconciliation_service.py",
+          "tests/test_purchase_value_correction_moving_average_sales_return_source_loader.py",
+          "tests/test_purchase_value_correction_moving_average_sales_return_target_service.py",
+          "tests/test_purchase_value_correction_moving_average_target_reconciliation_service.py",
+          "tests/test_purchase_value_correction_moving_average_transfer_composition_service.py",
+          "tests/test_purchase_value_correction_moving_average_transfer_destination_replay_service.py",
+          "tests/test_purchase_value_correction_moving_average_transfer_persistence_identity.py",
+          "tests/test_purchase_value_correction_moving_average_transfer_reconciliation_wiring.py",
+          "tests/test_purchase_value_correction_moving_average_transfer_routing_service.py",
+          "tests/test_purchase_value_correction_supplier_vat_liability_calculation_service.py",
+          "tests/test_purchase_value_correction_supplier_vat_overlay_service.py",
+          "tests/test_purchase_value_correction_vat_adjustment_calculation_service.py",
+          "tests/test_purchase_value_correction_vat_rk_journal_service.py",
+          "tests/test_purchase_value_correction_vat_supplier_clearing_lifecycle_service.py",
+          "tests/test_reservation_persistence_foundation.py",
+          "tests/test_reservation_persistence_service.py",
+          "tests/test_sales_ar_aging_calculation_service.py",
+          "tests/test_sales_ar_aging_projection_service.py",
+          "tests/test_sales_credit_control_service.py",
+          "tests/test_sales_discount_integration.py",
+          "tests/test_sales_discount_service.py",
+          "tests/test_sales_fulfillment_accounting_rule_guard.py",
+          "tests/test_sales_order_cancellation_service.py",
+          "tests/test_sales_order_confirmation_service.py",
+          "tests/test_sales_order_reference_revalidation.py",
+          "tests/test_sales_pricing_contract.py",
+          "tests/test_sales_profitability_calculation_service.py",
+          "tests/test_sales_profitability_projection_service.py",
+          "tests/test_sales_recognition_accounting_service.py",
+          "tests/test_sales_recognition_calculation_service.py",
+          "tests/test_sales_recognition_journal_service.py",
+          "tests/test_sales_recognition_lifecycle_hooks.py",
+          "tests/test_sales_recognition_lifecycle_service.py",
+          "tests/test_sales_recognition_persistence_executor.py",
+          "tests/test_sales_recognition_persistence_service.py",
+          "tests/test_sales_recognition_reconciliation_service.py",
+          "tests/test_sales_return_cost_calculation_service.py",
+          "tests/test_sales_return_cost_restoration_accounting_service.py",
+          "tests/test_sales_return_cost_restoration_event_models.py",
+          "tests/test_sales_return_cost_restoration_journal_service.py",
+          "tests/test_sales_return_cost_restoration_lifecycle_service.py",
+          "tests/test_sales_return_cost_restoration_persistence_service.py",
+          "tests/test_sales_return_cost_restoration_reconciliation_service.py",
+          "tests/test_sales_return_customer_advance_reconciliation_operational.py",
+          "tests/test_sales_return_operational_service.py",
+          "tests/test_sales_return_pvc_moving_average_operational_integration.py",
+          "tests/test_sales_return_recognition_accounting_service.py",
+          "tests/test_sales_return_recognition_event_model.py",
+          "tests/test_sales_return_recognition_journal_service.py",
+          "tests/test_sales_return_recognition_lifecycle_service.py",
+          "tests/test_sales_return_recognition_persistence_service.py",
+          "tests/test_sales_return_recognition_reconciliation_service.py",
+          "tests/test_sales_return_stock_cost_reversal_service.py",
+          "tests/test_sales_return_stock_restoration_service.py",
+          "tests/test_sales_return_warehouse_quantity_service.py",
+          "tests/test_supplier_advance_clearing_accounting_service.py",
+          "tests/test_supplier_advance_clearing_calculation_service.py",
+          "tests/test_supplier_advance_clearing_event_model.py",
+          "tests/test_supplier_advance_clearing_journal_service.py",
+          "tests/test_supplier_advance_clearing_lifecycle_service.py",
+          "tests/test_supplier_advance_clearing_persistence_service.py",
+          "tests/test_supplier_advance_clearing_reconciliation_service.py",
+          "tests/test_supplier_economic_liability_calculation_service.py",
+          "tests/test_tax_calculation_model_foundation.py",
+          "tests/test_tax_credit_evidence_lifecycle_service.py",
+          "tests/test_tax_credit_evidence_lock_order.py",
+          "tests/test_tax_credit_evidence_model_foundation.py",
+          "tests/test_tax_credit_evidence_persistence_service.py",
+          "tests/test_tax_invoice_api_atomicity.py",
+          "tests/test_tax_invoice_correction_api.py",
+          "tests/test_tax_invoice_correction_services.py",
+          "tests/test_tax_invoice_output_services.py",
+          "tests/test_tax_recognition_accounting_service.py",
+          "tests/test_tax_recognition_direction_dispatch.py",
+          "tests/test_tax_recognition_event_model_foundation.py",
+          "tests/test_tax_recognition_event_tax_credit_evidence_source.py",
+          "tests/test_tax_recognition_journal_service.py",
+          "tests/test_tax_recognition_lifecycle_hooks.py",
+          "tests/test_tax_recognition_lifecycle_service.py",
+          "tests/test_tax_recognition_orchestration_service.py",
+          "tests/test_tax_recognition_persistence_service.py",
+          "tests/test_tax_recognition_reconciliation_service.py",
+          "tests/test_trade_document_api_routes.py",
+          "tests/test_trade_document_foundation.py",
+          "tests/test_trade_document_lifecycle_api_dispatch.py",
+          "tests/test_trade_document_line_tax_config.py",
+          "tests/test_trade_document_line_tax_price_mode.py",
+          "tests/test_trade_document_schemas.py",
+          "tests/test_trade_document_types.py",
+          "tests/test_trade_document_validation.py",
+          "tests/test_trade_fulfillment_persistence_foundation.py",
+          "tests/test_trade_fulfillment_reversal_api_contract.py",
+          "tests/test_trade_fulfillment_reversal_service.py",
+          "tests/test_trade_fulfillment_service.py",
+          "tests/test_trade_fulfillment_target_types.py",
+          "tests/test_trade_invoice_lifecycle_service.py",
+          "tests/test_trade_return_calculation_service.py",
+          "tests/test_trade_return_correction_event_models.py",
+          "tests/test_trial_balance_api_contract.py",
+          "tests/test_trial_balance_service.py",
+          "tests/test_ukrainian_vat_rate_catalog.py",
+          "tests/test_vat_advance_bridge_accounting_service.py",
+          "tests/test_vat_advance_bridge_calculation_service.py",
+          "tests/test_vat_advance_bridge_event_model_foundation.py",
+          "tests/test_vat_advance_bridge_journal_entry_source_model_foundation.py",
+          "tests/test_vat_advance_bridge_journal_service.py",
+          "tests/test_vat_advance_bridge_lifecycle_hooks.py",
+          "tests/test_vat_advance_bridge_lifecycle_service.py",
+          "tests/test_vat_advance_bridge_persistence_executor.py",
+          "tests/test_vat_advance_bridge_persistence_service.py",
+          "tests/test_vat_advance_bridge_reconciliation_service.py",
+          "tests/test_vat_completion_controls.py",
+          "tests/test_vat_declaration_api_contract.py",
+          "tests/test_vat_declaration_export_persistence_contract.py",
+          "tests/test_vat_declaration_form_export.py",
+          "tests/test_vat_declaration_services.py",
+          "tests/test_vat_first_event_overlap.py",
+          "tests/test_vat_register.py",
+          "tests/test_vat_settings_policy.py",
+          "tests/test_warehouse_transfer_calculation_service.py",
+          "tests/test_warehouse_transfer_default_factory_reversal_executor.py",
+          "tests/test_warehouse_transfer_default_factory_wiring.py",
+          "tests/test_warehouse_transfer_document_reversal_service.py",
+          "tests/test_warehouse_transfer_event_model.py",
+          "tests/test_warehouse_transfer_history_service.py",
+          "tests/test_warehouse_transfer_inventory_count_migration.py",
+          "tests/test_warehouse_transfer_moving_average_exact_receipt_value.py",
+          "tests/test_warehouse_transfer_persistence_service.py",
+          "tests/test_warehouse_transfer_posting_service.py",
+          "tests/test_warehouse_transfer_real_factory_reversal.py",
+          "tests/test_warehouse_transfer_real_physical_factory.py",
+          "tests/test_warehouse_transfer_reconciliation_executor.py",
+          "tests/test_warehouse_transfer_reconciliation_service.py",
+          "tests/test_warehouse_transfer_source_valuation_loader.py",
+          "tests/test_warehouse_transfer_valuation_calculation_service.py",
+          "tests/test_warehouse_transfer_valuation_layer_model.py",
+          "tests/test_working_account_profiles.py",
+          "tests/test_working_subaccount_catalog.py",
+          "tests/test_year_end_closing.py",
+          "tests/hr/test_acquire_payroll_minfin_2026.py",
+          "tests/hr/test_cash_payment_gl_evidence.py",
+          "tests/hr/test_cash_payroll_gl_evidence.py",
+          "tests/hr/test_cash_physical_chronology_core.py",
+          "tests/hr/test_employee_salary_rates.py",
+          "tests/hr/test_employment_event_api.py",
+          "tests/hr/test_hr_change_decimal_serialization.py",
+          "tests/hr/test_import_payroll_official_sources_offline.py",
+          "tests/hr/test_p13_protected_snapshot_owner_migration.py",
+          "tests/hr/test_payroll_advance_api_access.py",
+          "tests/hr/test_payroll_advance_monthly_tax_clearing.py",
+          "tests/hr/test_payroll_advance_multiline_guard_contract.py",
+          "tests/hr/test_payroll_advance_tax_settlement_api.py",
+          "tests/hr/test_payroll_advance_tax_source_proof.py",
+          "tests/hr/test_payroll_aggregate_snapshot.py",
+          "tests/hr/test_payroll_aggregate_unchanged.py",
+          "tests/hr/test_payroll_annex_correction_control.py",
+          "tests/hr/test_payroll_annex_d1_amounts.py",
+          "tests/hr/test_payroll_annex_month_review.py",
+          "tests/hr/test_payroll_annex_native.py",
+          "tests/hr/test_payroll_annex_panel.py",
+          "tests/hr/test_payroll_annex_personnel_check.py",
+          "tests/hr/test_payroll_annex_retention.py",
+          "tests/hr/test_payroll_attendance_correction_api.py",
+          "tests/hr/test_payroll_attendance_payroll_replay.py",
+          "tests/hr/test_payroll_correction_additional_source_proof.py",
+          "tests/hr/test_payroll_correction_basis.py",
+          "tests/hr/test_payroll_correction_historical_salary_proof.py",
+          "tests/hr/test_payroll_correction_minimum_wage_proof.py",
+          "tests/hr/test_payroll_correction_minimum_wage_rederivation.py",
+          "tests/hr/test_payroll_correction_multirevision_delta.py",
+          "tests/hr/test_payroll_correction_multirevision_snapshot.py",
+          "tests/hr/test_payroll_correction_provenance_coverage.py",
+          "tests/hr/test_payroll_correction_provenance_integration.py",
+          "tests/hr/test_payroll_correction_recalculation_contract.py",
+          "tests/hr/test_payroll_correction_source_evidence.py",
+          "tests/hr/test_payroll_cross_calculation_allocation.py",
+          "tests/hr/test_payroll_cross_calculation_posting.py",
+          "tests/hr/test_payroll_custody_role_security.py",
+          "tests/hr/test_payroll_d5_2026_reconciliation.py",
+          "tests/hr/test_payroll_d5_amendment_reconciliation.py",
+          "tests/hr/test_payroll_d5_annex_and_corrections.py",
+          "tests/hr/test_payroll_d5_annex_chain_review.py",
+          "tests/hr/test_payroll_d5_annex_event_reconciliation.py",
+          "tests/hr/test_payroll_d5_annex_normative_binding.py",
+          "tests/hr/test_payroll_d5_approved_registry.py",
+          "tests/hr/test_payroll_d5_classifier_guard.py",
+          "tests/hr/test_payroll_d5_correction_chain.py",
+          "tests/hr/test_payroll_d5_correction_reconciliation.py",
+          "tests/hr/test_payroll_d5_database_category_transition.py",
+          "tests/hr/test_payroll_d5_database_correction_chain.py",
+          "tests/hr/test_payroll_d5_database_field_projection.py",
+          "tests/hr/test_payroll_d5_event_field_candidate.py",
+          "tests/hr/test_payroll_d5_event_inventory.py",
+          "tests/hr/test_payroll_d5_field_definition_review.py",
+          "tests/hr/test_payroll_d5_full_source_extraction.py",
+          "tests/hr/test_payroll_d5_hire_intake.py",
+          "tests/hr/test_payroll_d5_hr_event_intake.py",
+          "tests/hr/test_payroll_d5_normative_acceptance.py",
+          "tests/hr/test_payroll_d5_normative_content_review.py",
+          "tests/hr/test_payroll_d5_normative_readiness_integration.py",
+          "tests/hr/test_payroll_d5_original_source_binding.py",
+          "tests/hr/test_payroll_d5_period_coverage.py",
+          "tests/hr/test_payroll_d5_period_source_review.py",
+          "tests/hr/test_payroll_d5_position_provenance.py",
+          "tests/hr/test_payroll_d5_profession_effective_history.py",
+          "tests/hr/test_payroll_d5_profession_history.py",
+          "tests/hr/test_payroll_d5_professional_history.py",
+          "tests/hr/test_payroll_d5_regulatory_review_bridge.py",
+          "tests/hr/test_payroll_d5_scoped_field_evidence.py",
+          "tests/hr/test_payroll_d5_source_admission.py",
+          "tests/hr/test_payroll_d5_source_bound_readiness.py",
+          "tests/hr/test_payroll_d5_source_coverage.py",
+          "tests/hr/test_payroll_d5_source_history_binding.py",
+          "tests/hr/test_payroll_d5_source_integrity.py",
+          "tests/hr/test_payroll_d5_temporal_overlap_guard.py",
+          "tests/hr/test_payroll_d5_trusted_classifier.py",
+          "tests/hr/test_payroll_d5_verified_mapping.py",
+          "tests/hr/test_payroll_d5_verified_review_snapshot.py",
+          "tests/hr/test_payroll_d6_evidence_api.py",
+          "tests/hr/test_payroll_d6_evidence_contract.py",
+          "tests/hr/test_payroll_d6_workplace_evidence.py",
+          "tests/hr/test_payroll_dated_component_preview.py",
+          "tests/hr/test_payroll_dated_component_verified.py",
+          "tests/hr/test_payroll_dated_income_allocation.py",
+          "tests/hr/test_payroll_dated_income_allocation_validation.py",
+          "tests/hr/test_payroll_dated_monthly_tax_aggregation.py",
+          "tests/hr/test_payroll_dated_statutory_plan.py",
+          "tests/hr/test_payroll_dated_statutory_verified_plan.py",
+          "tests/hr/test_payroll_deduction_accounting_guard.py",
+          "tests/hr/test_payroll_deduction_accounting_orchestrator.py",
+          "tests/hr/test_payroll_deduction_accounting_preflight.py",
+          "tests/hr/test_payroll_deduction_activation_policy.py",
+          "tests/hr/test_payroll_deduction_aggregate_safety.py",
+          "tests/hr/test_payroll_deduction_aggregation_db_integration.py",
+          "tests/hr/test_payroll_deduction_aggregation_integration.py",
+          "tests/hr/test_payroll_deduction_aggregation_policy.py",
+          "tests/hr/test_payroll_deduction_aggregation_service.py",
+          "tests/hr/test_payroll_deduction_approval_preflight_service.py",
+          "tests/hr/test_payroll_deduction_batch_limit_preview.py",
+          "tests/hr/test_payroll_deduction_controlled_preview.py",
+          "tests/hr/test_payroll_deduction_d1_authorization_boundary.py",
+          "tests/hr/test_payroll_deduction_d3_accounting_boundary.py",
+          "tests/hr/test_payroll_deduction_evidence_policy.py",
+          "tests/hr/test_payroll_deduction_evidence_service.py",
+          "tests/hr/test_payroll_deduction_evidence_verification_service.py",
+          "tests/hr/test_payroll_deduction_evidence_write_service.py",
+          "tests/hr/test_payroll_deduction_http_conflict_asgi.py",
+          "tests/hr/test_payroll_deduction_legal_classification.py",
+          "tests/hr/test_payroll_deduction_legal_evidence_contract.py",
+          "tests/hr/test_payroll_deduction_legal_limit_service.py",
+          "tests/hr/test_payroll_deduction_legal_rule_contract.py",
+          "tests/hr/test_payroll_deduction_limit_policy.py",
+          "tests/hr/test_payroll_deduction_payment_allocator.py",
+          "tests/hr/test_payroll_deduction_read_side_safety.py",
+          "tests/hr/test_payroll_deduction_remainder_ledger.py",
+          "tests/hr/test_payroll_deduction_remainder_reconciliation.py",
+          "tests/hr/test_payroll_deduction_remainder_schema.py",
+          "tests/hr/test_payroll_deduction_remainder_service.py",
+          "tests/hr/test_payroll_deduction_remittance_db_bridge.py",
+          "tests/hr/test_payroll_deduction_remittance_hardening.py",
+          "tests/hr/test_payroll_deduction_remittance_persistence_contract.py",
+          "tests/hr/test_payroll_deduction_remittance_readiness.py",
+          "tests/hr/test_payroll_deduction_remittance_reconciliation.py",
+          "tests/hr/test_payroll_deduction_remittance_rules.py",
+          "tests/hr/test_payroll_deduction_remittance_schema.py",
+          "tests/hr/test_payroll_deduction_rule_approval_contract.py",
+          "tests/hr/test_payroll_deduction_rule_approval_write_service.py",
+          "tests/hr/test_payroll_deduction_trusted_approval_service.py",
+          "tests/hr/test_payroll_deduction_verified_limit.py",
+          "tests/hr/test_payroll_disbursement_severance_guard.py",
+          "tests/hr/test_payroll_employment_expansion_api.py",
+          "tests/hr/test_payroll_employment_recovery.py",
+          "tests/hr/test_payroll_external_disjoint_window.py",
+          "tests/hr/test_payroll_external_first_day_window.py",
+          "tests/hr/test_payroll_external_insurance.py",
+          "tests/hr/test_payroll_external_replacement_proof.py",
+          "tests/hr/test_payroll_hardening.py",
+          "tests/hr/test_payroll_historical_freeze_insert_contract.py",
+          "tests/hr/test_payroll_historical_source_freeze_contract.py",
+          "tests/hr/test_payroll_income_classification_api.py",
+          "tests/hr/test_payroll_income_classification_proof.py",
+          "tests/hr/test_payroll_independent_review_bundle.py",
+          "tests/hr/test_payroll_insert_freeze_contract.py",
+          "tests/hr/test_payroll_insurance_rules.py",
+          "tests/hr/test_payroll_leave_allocation.py",
+          "tests/hr/test_payroll_leave_change_plan.py",
+          "tests/hr/test_payroll_leave_correction_api.py",
+          "tests/hr/test_payroll_leave_entitlement_math.py",
+          "tests/hr/test_payroll_leave_payroll_replay.py",
+          "tests/hr/test_payroll_mapping_review.py",
+          "tests/hr/test_payroll_minimum_wage.py",
+          "tests/hr/test_payroll_minimum_wage_month_correction_api.py",
+          "tests/hr/test_payroll_multiline_financial_consumers_contract.py",
+          "tests/hr/test_payroll_multiline_guard_contract.py",
+          "tests/hr/test_payroll_paid_income_calculation.py",
+          "tests/hr/test_payroll_paid_income_snapshot.py",
+          "tests/hr/test_payroll_payment_tax_allocation_candidate.py",
+          "tests/hr/test_payroll_payment_tax_allocation_correction.py",
+          "tests/hr/test_payroll_payment_tax_allocation_review.py",
+          "tests/hr/test_payroll_payment_tax_document_integrity.py",
+          "tests/hr/test_payroll_payment_tax_evidence.py",
+          "tests/hr/test_payroll_payment_tax_external_binding.py",
+          "tests/hr/test_payroll_payment_tax_external_signature.py",
+          "tests/hr/test_payroll_payment_tax_independent_source_audit.py",
+          "tests/hr/test_payroll_payment_tax_payment_claim_guard.py",
+          "tests/hr/test_payroll_payment_tax_receipt_registry.py",
+          "tests/hr/test_payroll_payment_tax_secure_custody.py",
+          "tests/hr/test_payroll_personnel_reporting_facts.py",
+          "tests/hr/test_payroll_personnel_reporting_facts_api.py",
+          "tests/hr/test_payroll_private_socket_contract.py",
+          "tests/hr/test_payroll_psp_advance_partial.py",
+          "tests/hr/test_payroll_psp_annual_disclosure.py",
+          "tests/hr/test_payroll_psp_api.py",
+          "tests/hr/test_payroll_psp_budget_comparison.py",
+          "tests/hr/test_payroll_psp_child_documentation.py",
+          "tests/hr/test_payroll_psp_claim_selection.py",
+          "tests/hr/test_payroll_psp_combined_recovery.py",
+          "tests/hr/test_payroll_psp_employment_episodes.py",
+          "tests/hr/test_payroll_psp_lifecycle.py",
+          "tests/hr/test_payroll_psp_native_proof.py",
+          "tests/hr/test_payroll_psp_personal_reconciliation.py",
+          "tests/hr/test_payroll_psp_prior_employer.py",
+          "tests/hr/test_payroll_psp_recalculation_api.py",
+          "tests/hr/test_payroll_psp_recalculation_contract.py",
+          "tests/hr/test_payroll_psp_recovery_api.py",
+          "tests/hr/test_payroll_psp_recovery_paid_envelope.py",
+          "tests/hr/test_payroll_psp_recovery_paid_plan.py",
+          "tests/hr/test_payroll_psp_recovery_plan.py",
+          "tests/hr/test_payroll_psp_recovery_schema.py",
+          "tests/hr/test_payroll_psp_resolver.py",
+          "tests/hr/test_payroll_receipt_authenticated_channel.py",
+          "tests/hr/test_payroll_receipt_jwt_http_boundary.py",
+          "tests/hr/test_payroll_register_api.py",
+          "tests/hr/test_payroll_regulatory_2026_normative_controls.py",
+          "tests/hr/test_payroll_regulatory_4df_activities.py",
+          "tests/hr/test_payroll_regulatory_4df_combined_source_binding.py",
+          "tests/hr/test_payroll_regulatory_4df_d6_acceptance_review.py",
+          "tests/hr/test_payroll_regulatory_4df_d6_evidence_gate.py",
+          "tests/hr/test_payroll_regulatory_4df_form_contract.py",
+          "tests/hr/test_payroll_regulatory_4df_independent_provenance.py",
+          "tests/hr/test_payroll_regulatory_4df_integrity.py",
+          "tests/hr/test_payroll_regulatory_4df_payment_bound_writer.py",
+          "tests/hr/test_payroll_regulatory_4df_projection.py",
+          "tests/hr/test_payroll_regulatory_4df_review_export_api.py",
+          "tests/hr/test_payroll_regulatory_4df_review_export_http.py",
+          "tests/hr/test_payroll_regulatory_4df_source_binding.py",
+          "tests/hr/test_payroll_regulatory_4df_split_allocation.py",
+          "tests/hr/test_payroll_regulatory_4df_taxpayer_identity.py",
+          "tests/hr/test_payroll_regulatory_4df_termination_proof.py",
+          "tests/hr/test_payroll_regulatory_active_financial_review.py",
+          "tests/hr/test_payroll_regulatory_activity_return.py",
+          "tests/hr/test_payroll_regulatory_artifact.py",
+          "tests/hr/test_payroll_regulatory_artifact_api.py",
+          "tests/hr/test_payroll_regulatory_artifact_financial.py",
+          "tests/hr/test_payroll_regulatory_artifact_header.py",
+          "tests/hr/test_payroll_regulatory_c071c_integration.py",
+          "tests/hr/test_payroll_regulatory_c071c_slice_contract.py",
+          "tests/hr/test_payroll_regulatory_c071e_generated_guard.py",
+          "tests/hr/test_payroll_regulatory_combined_financial_review.py",
+          "tests/hr/test_payroll_regulatory_correction_delta.py",
+          "tests/hr/test_payroll_regulatory_correction_projection.py",
+          "tests/hr/test_payroll_regulatory_correction_report_control.py",
+          "tests/hr/test_payroll_regulatory_correction_review.py",
+          "tests/hr/test_payroll_regulatory_correction_snapshot_store.py",
+          "tests/hr/test_payroll_regulatory_d1_completeness.py",
+          "tests/hr/test_payroll_regulatory_d1_dated_sources.py",
+          "tests/hr/test_payroll_regulatory_d1_evidence_bound_writer.py",
+          "tests/hr/test_payroll_regulatory_d1_review_projection.py",
+          "tests/hr/test_payroll_regulatory_d1_tax_controlled_writer.py",
+          "tests/hr/test_payroll_regulatory_d5_d6_evidence_bound_writer.py",
+          "tests/hr/test_payroll_regulatory_d5_d6_source_control.py",
+          "tests/hr/test_payroll_regulatory_d5_d6_workflow.py",
+          "tests/hr/test_payroll_regulatory_d6_live_hr_binding.py",
+          "tests/hr/test_payroll_regulatory_d6_physical_intervals.py",
+          "tests/hr/test_payroll_regulatory_dated_4df.py",
+          "tests/hr/test_payroll_regulatory_document_evidence.py",
+          "tests/hr/test_payroll_regulatory_draft_archive.py",
+          "tests/hr/test_payroll_regulatory_financial_reconciliation.py",
+          "tests/hr/test_payroll_regulatory_form_document.py",
+          "tests/hr/test_payroll_regulatory_form_fields.py",
+          "tests/hr/test_payroll_regulatory_form_row_writer.py",
+          "tests/hr/test_payroll_regulatory_form_version_gate.py",
+          "tests/hr/test_payroll_regulatory_generated_integrity.py",
+          "tests/hr/test_payroll_regulatory_hr_snapshot_store.py",
+          "tests/hr/test_payroll_regulatory_income_source_binding.py",
+          "tests/hr/test_payroll_regulatory_internal_reconciliation.py",
+          "tests/hr/test_payroll_regulatory_internal_snapshot_writer.py",
+          "tests/hr/test_payroll_regulatory_mapping_registry.py",
+          "tests/hr/test_payroll_regulatory_native_psp_4df.py",
+          "tests/hr/test_payroll_regulatory_normative_evidence.py",
+          "tests/hr/test_payroll_regulatory_official_field_catalogue.py",
+          "tests/hr/test_payroll_regulatory_period_coverage.py",
+          "tests/hr/test_payroll_regulatory_persisted_allocation.py",
+          "tests/hr/test_payroll_regulatory_persisted_correction_delta.py",
+          "tests/hr/test_payroll_regulatory_persisted_internal_bridge.py",
+          "tests/hr/test_payroll_regulatory_personnel_projection.py",
+          "tests/hr/test_payroll_regulatory_personnel_snapshot.py",
+          "tests/hr/test_payroll_regulatory_pit_levy_evidence_writer.py",
+          "tests/hr/test_payroll_regulatory_positive_allocation.py",
+          "tests/hr/test_payroll_regulatory_posted_evidence_contract.py",
+          "tests/hr/test_payroll_regulatory_readiness_api.py",
+          "tests/hr/test_payroll_regulatory_revision_chain_review.py",
+          "tests/hr/test_payroll_regulatory_security_readiness.py",
+          "tests/hr/test_payroll_regulatory_source_reconciliation.py",
+          "tests/hr/test_payroll_regulatory_source_snapshot_service.py",
+          "tests/hr/test_payroll_regulatory_unified_review.py",
+          "tests/hr/test_payroll_regulatory_withholding_source_reconciliation.py",
+          "tests/hr/test_payroll_regulatory_xml_period.py",
+          "tests/hr/test_payroll_regulatory_xsd_contract.py",
+          "tests/hr/test_payroll_retained_employment_state.py",
+          "tests/hr/test_payroll_review_return.py",
+          "tests/hr/test_payroll_runtime_role_security.py",
+          "tests/hr/test_payroll_secondary_sick_basis.py",
+          "tests/hr/test_payroll_secondary_sick_monthly_limit.py",
+          "tests/hr/test_payroll_severance_adjustment_journal.py",
+          "tests/hr/test_payroll_severance_average_earnings.py",
+          "tests/hr/test_payroll_severance_corrected_source_reconciliation.py",
+          "tests/hr/test_payroll_severance_corrected_tax_evidence.py",
+          "tests/hr/test_payroll_severance_correction_case.py",
+          "tests/hr/test_payroll_severance_database_average.py",
+          "tests/hr/test_payroll_severance_dated_tax_allocation.py",
+          "tests/hr/test_payroll_severance_execution_api.py",
+          "tests/hr/test_payroll_severance_execution_readiness.py",
+          "tests/hr/test_payroll_severance_financial_approval_gate.py",
+          "tests/hr/test_payroll_severance_financial_delta_ledger.py",
+          "tests/hr/test_payroll_severance_financial_guard.py",
+          "tests/hr/test_payroll_severance_financial_proposal.py",
+          "tests/hr/test_payroll_severance_idempotent_replay.py",
+          "tests/hr/test_payroll_severance_income_classification.py",
+          "tests/hr/test_payroll_severance_independent_review.py",
+          "tests/hr/test_payroll_severance_minimum_wage_provenance.py",
+          "tests/hr/test_payroll_severance_mixed_financial_snapshot.py",
+          "tests/hr/test_payroll_severance_mixed_source_coverage.py",
+          "tests/hr/test_payroll_severance_monthly_sources.py",
+          "tests/hr/test_payroll_severance_multiline_guard.py",
+          "tests/hr/test_payroll_severance_net_tax_settlement.py",
+          "tests/hr/test_payroll_severance_order100_classifier.py",
+          "tests/hr/test_payroll_severance_order100_minimum_eligibility.py",
+          "tests/hr/test_payroll_severance_postpaid_correction_package.py",
+          "tests/hr/test_payroll_severance_postpayment_assessment.py",
+          "tests/hr/test_payroll_severance_postpayment_funding.py",
+          "tests/hr/test_payroll_severance_postpayment_guard.py",
+          "tests/hr/test_payroll_severance_postpayment_position.py",
+          "tests/hr/test_payroll_severance_snapshot_integration.py",
+          "tests/hr/test_payroll_severance_snapshot_persistence_contract.py",
+          "tests/hr/test_payroll_severance_snapshot_persistence_service.py",
+          "tests/hr/test_payroll_severance_statutory_snapshot.py",
+          "tests/hr/test_payroll_severance_tax_classification.py",
+          "tests/hr/test_payroll_severance_trusted_classification.py",
+          "tests/hr/test_payroll_severance_verified_basis_service.py",
+          "tests/hr/test_payroll_severance_verified_correction_service.py",
+          "tests/hr/test_payroll_severance_verified_source_service.py",
+          "tests/hr/test_payroll_severance_verified_tax_bridge.py",
+          "tests/hr/test_payroll_sick_allocation.py",
+          "tests/hr/test_payroll_sick_child_care.py",
+          "tests/hr/test_payroll_sick_correction_application_api.py",
+          "tests/hr/test_payroll_sick_correction_plan.py",
+          "tests/hr/test_payroll_sick_financial_replay_bridge.py",
+          "tests/hr/test_payroll_sick_limit_review.py",
+          "tests/hr/test_payroll_sick_linked_replay_service.py",
+          "tests/hr/test_payroll_sick_payroll_replay.py",
+          "tests/hr/test_payroll_sick_payroll_revision_basis.py",
+          "tests/hr/test_payroll_sick_payroll_revision_writer.py",
+          "tests/hr/test_payroll_snapshot_runtime_security_contract.py",
+          "tests/hr/test_payroll_social_leave.py",
+          "tests/hr/test_payroll_source_api.py",
+          "tests/hr/test_payroll_tax_cross_allocation_contract.py",
+          "tests/hr/test_payroll_tax_evidence_api.py",
+          "tests/hr/test_payroll_tax_evidence_review_audit.py",
+          "tests/hr/test_payroll_tax_evidence_service.py",
+          "tests/hr/test_payroll_tax_policy_correction_api.py",
+          "tests/hr/test_payroll_tax_policy_correction_bridge.py",
+          "tests/hr/test_payroll_taxpayer_identity_review_contract.py",
+          "tests/hr/test_payroll_termination_severance_lines.py",
+          "tests/hr/test_payroll_termination_severance_policy.py",
+          "tests/hr/test_payroll_termination_severance_preflight.py",
+          "tests/hr/test_payroll_termination_severance_source_contract.py",
+          "tests/hr/test_phase13_copy_runner_roles.py",
+          "tests/hr/test_phase13_d6_grant_migration.py",
+          "tests/hr/test_phase13_paid_income_component_negative.py",
+          "tests/hr/test_phase13_paid_income_delivery_guards.py",
+          "tests/hr/test_regression_copy_cleanup.py",
+          "tests/hr/test_payroll_setup.py",
+          "tests/test_profit_tax.py",
+          "tests/test_profit_tax_rules.py",
+          "tests/test_profit_tax_ledger.py",
+          "tests/test_profit_tax_depreciation.py",
+          "tests/test_profit_tax_sources.py",
+          "tests/test_profit_tax_am.py",
+          "tests/test_profit_tax_ri.py",
+          "tests/test_profit_tax_report.py",
+          "tests/test_profit_tax_ri_sources.py",
+          "tests/test_profit_tax_xml.py",
+          "tests/test_profit_tax_xsd_sources.py",
+          "tests/test_profit_tax_xml_fields.py",
+          "tests/test_management_analysis.py",
+          "tests/test_management_sales.py",
+          "tests/test_management_ledger.py",
+          "tests/test_management_sources.py",
+          "tests/test_budget_analysis.py",
+          "tests/test_budget_actuals.py",
+          "tests/test_budget_sources.py",
+          "tests/test_treasury_forecast.py",
+          "tests/test_treasury_sources.py",
+          "tests/test_treasury_sources_ledger.py",
+          "tests/test_fx_rates.py",
+          "tests/test_fx_sources.py",
+          "tests/test_fx_calculation.py",
+          "tests/test_reports.py",
+          "tests/test_reports_sources.py",
+          "tests/test_reports_stock.py",
+          "tests/test_reports_debt.py",
+          "tests/test_control.py",
+          "tests/test_control_sources.py",
+          "tests/test_exchange_data.py",
+          "tests/test_exchange_sources.py",
+          "tests/test_exchange_transport.py",
+          "tests/test_exchange_dps.py",
+          "tests/test_exchange.py",
+          "tests/test_desk.py",
+          "tests/test_desk_trade.py",
+          "tests/test_desk_finance.py",
+          "tests/test_desk_sources.py",
+          "tests/test_phase23_sources.py",
+          "tests/test_phase23_access.py",
+          "tests/test_phase24_runner.py",
+          "tests/test_phase24_sources.py"
+        ],
+        "ids_sha256": "03dcc10dc846eab1ab946e4c6f770c8c62c7a7c0ed435b7563b8e67ecda6de32",
+        "junit_sha256": "a20fc39ba9fa092687ed5b2006fe74e3c808c8985f3a532b334a47caa2da1a95",
+        "passed": 9523,
+        "phase24": {
+          "tests.test_phase24_runner": 7,
+          "tests.test_phase24_sources": 26
+        },
+        "skipped": 0,
+        "warnings": 2
+      },
+      "release_offline": {
+        "errors": 0,
+        "extra_subtests": 36,
+        "failures": 0,
+        "files": [
+          "tests/test_release_documents.py",
+          "tests/test_release_server.py",
+          "tests/test_release_setup.py",
+          "tests/test_release_recovery.py",
+          "tests/test_release_install.py",
+          "tests/test_release_payroll_64.py"
+        ],
+        "ids_sha256": "86a843aa11c91ab75323c0fd84cd0b7bd40cb90477093d387e3c5524a7128f35",
+        "junit_sha256": "588baa7bd7684b6d9fc23cc6a2bebf5a5c6a06e294ea0d01476835948721482c",
+        "passed": 80,
+        "skipped": 0,
+        "warnings": 0
+      }
+    },
+    "status": "PASS",
+    "steps": [
+      {
+        "exit": 0,
+        "name": "release_offline",
+        "rejection": null,
+        "seconds": 11.48,
+        "sha256": "fbc2a61fbe0b7a8a980d4e2410b309173ed1658e90a9dd43005deb1e3f530be9"
+      },
+      {
+        "exit": 0,
+        "name": "offline",
+        "rejection": null,
+        "seconds": 93.14,
+        "sha256": "9b762b20ce80c92593b494abd08bd9e3a646d90eff22db2574936e31073e940e"
+      }
+    ],
+    "suite": "offline",
+    "tree": "344da2735a5f6e32cef7085df50a7382730d8f3c",
+    "versions": {
+      "SQLAlchemy": "2.0.52",
+      "alembic": "1.19.1",
+      "asyncpg": "0.31.0",
+      "pytest": "9.1.1",
+      "pytest-asyncio": "1.4.0"
+    }
+  },
+  "post_run_files": [
+    "docs/payroll_64_result.md",
+    "docs/payroll_64_checks.json"
+  ],
+  "postgresql": {
+    "access": {
+      "preflight": {
+        "budget": "bc0a7f5251de4f8d7da3563a3baddaa178c246b229231e7e5c0cabc3a7dfda66",
+        "control": "2b09f1b6d41a48ccd45c6736b0790f57e78d54cac59fce6f3d57f15ad0e1698f",
+        "exchange": "87f3a41c34ab8c9ae8d831a06bd25d70982a691c63fc312c0d590ee616fa2ef0",
+        "fx": "34fe0138b98f4fb00afd8d46841b9990bf4cfad3dacf7cf1b358efd264c04f00",
+        "management": "25ded282bdfbc98b7c9a2e4090ac0de281a7536914fbec97e222d98ee354ee1b",
+        "profit_tax": "bfafb0f5f25957afb25b4c6f11372c8699adad2a757cdcaf13f56d9249e917a2",
+        "reports": "16c65c405e040ca8c58b63d15f7f47a104c4f49de1cf42a0bb1afca1f386c077",
+        "treasury": "0248782d3d9ed5496bf050c80052a09f7a832bd93fb9bb79aa466c163915fede"
+      },
+      "rows": 5797,
+      "sha256": "2c24139bde6f778f4b7b41d509be7f05853cd381944c5557d38b1a79c2230aec"
+    },
+    "catalog": {
+      "rows": 1593,
+      "sha256": "c5d059518deba51417080710a301594ce9ad59f06c7ec2907c6b1b29c16051dc"
+    },
+    "cluster_removed": true,
+    "downgrade": "p20ctl261214",
+    "head": "p21ex261214",
+    "history": {
+      "control_audit": {
+        "rows": 11735,
+        "sha256": "ce754d8641d1db1525a5be91b527cafc6efdd8b5d0881957f46ced88639b5913"
+      },
+      "control_events": {
+        "rows": 93,
+        "sha256": "bccd153662be2f7a51811ddf31f60e72fb297c7a6970a23a1a3cb956af601fbe"
+      },
+      "counterparty_open_items": {
+        "rows": 11,
+        "sha256": "64e990fe0d75ee1aa31262137346a61ca28983d3d0b6e628b42339ec0f9f485b"
+      },
+      "exchange_events": {
+        "rows": 34,
+        "sha256": "5f0acd0eb07179ffa9bd3b481cc74b79f1b1ff37a532aa7ca730a5c790b7e81f"
+      },
+      "exchange_files": {
+        "rows": 36,
+        "sha256": "da96704d7885880ff504ca5fc64841d5c7cf00bbcc5049f958fcd6b4388ec978"
+      },
+      "fx_events": {
+        "rows": 64,
+        "sha256": "95af91371d19fd356b28dfd790080cc495de27d1c262441202a0af32337df8e0"
+      },
+      "journal_entries": {
+        "rows": 469,
+        "sha256": "698742fc65fcb58170beb0ddb70627336d9f5af934c141740a29e26a21a92131"
+      },
+      "journal_entry_lines": {
+        "rows": 1059,
+        "sha256": "339f3ae649487afbdb55e8c02047dbae16d86a6f992b696b3e0cb23d28c8205c"
+      },
+      "payment_settlement_allocations": {
+        "rows": 13,
+        "sha256": "c070902554554db859df651d79c21c58fda2b857430314ca18de0fd77b296274"
+      },
+      "payments": {
+        "rows": 77,
+        "sha256": "bac5f4ef1c70fe367356f21d7bc8ade16ec5f1f3cfc8dc168d8e51ba7f06691a"
+      },
+      "payroll_calculations": {
+        "rows": 8,
+        "sha256": "450e9051d21d262364096c0ea7139f38002a4db2ea1877f5a002692c136a016c"
+      },
+      "payroll_disbursements": {
+        "rows": 8,
+        "sha256": "99a671f3642b23de921ca027dda65376794a34eb84978c78573d34d9d49b3e98"
+      },
+      "stock_lots": {
+        "rows": 10,
+        "sha256": "c682a09523ba9c2c88cc77cd8cc636e6ad335805bd780ce9e51edb9944ddae2c"
+      },
+      "trade_documents": {
+        "rows": 38,
+        "sha256": "601501ede46e740ae058310b4f82e7ef7b44f7666b944dc636e19b4c2e6c1dd4"
+      },
+      "vat_declaration_export_artifacts": {
+        "rows": 4,
+        "sha256": "34b151402eeeecaaac34cc161139f445272e276a8236e620a3501696bb6e1bee"
+      },
+      "vat_declarations": {
+        "rows": 5,
+        "sha256": "21fda779a5fb64e91033a53f790af52c85a2bd7c56a3f0c083434341a41a8ab0"
+      }
+    },
+    "legacy_preserved": true,
+    "pilot": {
+      "counterparty_created": true,
+      "matching_application_data": true,
+      "no_role_writes": true,
+      "pilot_recovery": {
+        "archive_sha256": "b576db98ae4afca76d5b4e2574f148080743ac0aab592aaa49eb2e8f8f06cf46",
+        "backup_and_target_removed": true,
+        "bytes": 3060311,
+        "no_role_writes": true,
+        "preflight": {
+          "budget": 0,
+          "control": 0,
+          "exchange": 0,
+          "fx": 0,
+          "management": 0,
+          "profit_tax": 0,
+          "reports": 0,
+          "treasury": 0
+        },
+        "restored": {
+          "catalog": {
+            "rows": 4076,
+            "sha256": "3b936b9d59a38a46543337964a2cd55301ff05436cd585f67f5c9bd4b6f5a730"
+          },
+          "ddl_sha256": "cdb879844a87c4b3c2b90d3d4a6f1974cf5efb418f865402df8af0af4716ead2",
+          "permissions": "2f43f2f1d771021508855d1dea559d3f6a4ee0c1f539896a0fd7b69163bd3a15",
+          "rows": 479,
+          "rows_and_counters_sha256": "60feb9f97d104f074852245bad20e1141a093afc2acf587bdadbf36421978afe",
+          "sequences": 261,
+          "tables": 269
+        },
+        "server": {
+          "check": true,
+          "counts": {
+            "counterparties": 2,
+            "products": 1,
+            "warehouses": 1
+          },
+          "cross_company_denied": true,
+          "login": true,
+          "previous_token_rejected": true,
+          "private_socket": true,
+          "public_registration_blocked": true,
+          "shutdown": true
+        },
+        "source": {
+          "catalog": {
+            "rows": 4076,
+            "sha256": "3b936b9d59a38a46543337964a2cd55301ff05436cd585f67f5c9bd4b6f5a730"
+          },
+          "ddl_sha256": "cdb879844a87c4b3c2b90d3d4a6f1974cf5efb418f865402df8af0af4716ead2",
+          "permissions": "2f43f2f1d771021508855d1dea559d3f6a4ee0c1f539896a0fd7b69163bd3a15",
+          "rows": 479,
+          "rows_and_counters_sha256": "60feb9f97d104f074852245bad20e1141a093afc2acf587bdadbf36421978afe",
+          "sequences": 261,
+          "tables": 269
+        },
+        "steps": [
+          {
+            "exit": 0,
+            "name": "database_identity",
+            "rejection": null,
+            "seconds": 0.03,
+            "sha256": "9f3c5a04c4d15ba804222623fa27cc85b38a4ef0911247dd7018ca1e0ed99a99"
+          },
+          {
+            "exit": 0,
+            "name": "all_relations",
+            "rejection": null,
+            "seconds": 0.22,
+            "sha256": "4c8fffa75df591ebeb6d1fe4cc2f51013716dffd28e4e367dd2085589f792c84"
+          },
+          {
+            "exit": 0,
+            "name": "object_definitions",
+            "rejection": null,
+            "seconds": 0.28,
+            "sha256": "f4a0b9d417c842d44173b599b97d6b9d9c84db6b054804464fb31083a598da2b"
+          },
+          {
+            "exit": 0,
+            "name": "structure",
+            "rejection": null,
+            "seconds": 0.04,
+            "sha256": "012b66a08f17d2e08922f77d2ac7cd3e1278d4d7e9afdbd27220d979bb4b8084"
+          },
+          {
+            "exit": 0,
+            "name": "acl",
+            "rejection": null,
+            "seconds": 0.02,
+            "sha256": "d0b7250230dd9028183db35e1451322f3527e0f3d83ffa9b63bf5dcf434c519b"
+          },
+          {
+            "exit": 0,
+            "name": "dump",
+            "rejection": null,
+            "seconds": 0.25,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "exit": 0,
+            "name": "toc",
+            "rejection": null,
+            "seconds": 0.05,
+            "sha256": "b9d8b21367740457ef07668302cc0508c9e3af94b649e251a432b6328d4e251d"
+          },
+          {
+            "exit": 0,
+            "name": "init",
+            "rejection": null,
+            "seconds": 0.65,
+            "sha256": "5c56a7109ad1a7b9c2c654974261f067e5b7a84e632d9f1a5e369e1fc5b3455e"
+          },
+          {
+            "exit": 0,
+            "name": "start",
+            "rejection": null,
+            "seconds": 0.13,
+            "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+          },
+          {
+            "exit": 0,
+            "name": "target",
+            "rejection": null,
+            "seconds": 0.02,
+            "sha256": "e439630c93e83cef9084049b90055e1fae3493ac67e78fac56af1d3f4bf07b56"
+          },
+          {
+            "exit": 0,
+            "name": "roles",
+            "rejection": null,
+            "seconds": 0.06,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "exit": 0,
+            "name": "restore",
+            "rejection": null,
+            "seconds": 1.15,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "exit": 0,
+            "name": "database_identity",
+            "rejection": null,
+            "seconds": 0.02,
+            "sha256": "19f82e7119a9033cd7cfd903cb0c9aa46145c4dd19b44418662b7ea779e98862"
+          },
+          {
+            "exit": 0,
+            "name": "all_relations",
+            "rejection": null,
+            "seconds": 0.1,
+            "sha256": "4c8fffa75df591ebeb6d1fe4cc2f51013716dffd28e4e367dd2085589f792c84"
+          },
+          {
+            "exit": 0,
+            "name": "object_definitions",
+            "rejection": null,
+            "seconds": 0.28,
+            "sha256": "f4a0b9d417c842d44173b599b97d6b9d9c84db6b054804464fb31083a598da2b"
+          },
+          {
+            "exit": 0,
+            "name": "structure",
+            "rejection": null,
+            "seconds": 0.06,
+            "sha256": "1f0355ff5fa53fac0f4178798037422e143e55953f5e4e46e47b72520e2d1cfa"
+          },
+          {
+            "exit": 0,
+            "name": "acl",
+            "rejection": null,
+            "seconds": 0.05,
+            "sha256": "d0b7250230dd9028183db35e1451322f3527e0f3d83ffa9b63bf5dcf434c519b"
+          },
+          {
+            "exit": 0,
+            "name": "schema",
+            "rejection": null,
+            "seconds": 2.01,
+            "sha256": "406f617465fc61985d834c2e54fdd2b34307bd0572c8d0e38a082cf9646ddd91"
+          },
+          {
+            "exit": 0,
+            "name": "head",
+            "rejection": null,
+            "seconds": 0.03,
+            "sha256": "2901d577191ebbaecb42b077fbe9d99512ad61dc4436ce0b80940d7944fa4e3a"
+          },
+          {
+            "exit": 0,
+            "name": "access_profit_tax",
+            "rejection": null,
+            "seconds": 0.01,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "exit": 0,
+            "name": "access_management",
+            "rejection": null,
+            "seconds": 0.02,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "exit": 0,
+            "name": "access_budget",
+            "rejection": null,
+            "seconds": 0.02,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "exit": 0,
+            "name": "access_treasury",
+            "rejection": null,
+            "seconds": 0.03,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "exit": 0,
+            "name": "access_fx",
+            "rejection": null,
+            "seconds": 0.02,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "exit": 0,
+            "name": "access_reports",
+            "rejection": null,
+            "seconds": 0.01,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "exit": 0,
+            "name": "access_control",
+            "rejection": null,
+            "seconds": 0.01,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "exit": 0,
+            "name": "access_exchange",
+            "rejection": null,
+            "seconds": 0.02,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "exit": 0,
+            "name": "no_role_writes",
+            "rejection": null,
+            "seconds": 0.01,
+            "sha256": "fe8edeeb98cc6d3b93cf2d57000254b84bd9eba34b4df7ce4b87db8b937b7703"
+          },
+          {
+            "exit": 0,
+            "name": "shutdown",
+            "rejection": null,
+            "seconds": 0.32,
+            "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+          }
+        ]
+      },
+      "preflight": {
+        "budget": 0,
+        "control": 0,
+        "exchange": 0,
+        "fx": 0,
+        "management": 0,
+        "profit_tax": 0,
+        "reports": 0,
+        "treasury": 0
+      },
+      "server": {
+        "check": true,
+        "counts": {
+          "counterparties": 2,
+          "products": 1,
+          "warehouses": 1
+        },
+        "cross_company_denied": true,
+        "login": true,
+        "previous_token_rejected": false,
+        "private_socket": true,
+        "public_registration_blocked": true,
+        "shutdown": true
+      },
+      "setup_verified": true,
+      "source": {
+        "steps": [
+          {
+            "exit": 0,
+            "name": "database_identity",
+            "rejection": null,
+            "seconds": 0.03,
+            "sha256": "5c302a256ed49e8d2023c8f247c99cbe20f5ff90588778ce372f9a0134c42183"
+          },
+          {
+            "exit": 0,
+            "name": "create_pilot",
+            "rejection": null,
+            "seconds": 0.11,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "status": "PASS",
+      "steps": [
+        {
+          "exit": 0,
+          "name": "database_identity",
+          "rejection": null,
+          "seconds": 0.03,
+          "sha256": "9f3c5a04c4d15ba804222623fa27cc85b38a4ef0911247dd7018ca1e0ed99a99"
+        },
+        {
+          "exit": 0,
+          "name": "pilot_upgrade",
+          "rejection": null,
+          "seconds": 3.2,
+          "sha256": "6857eebbadfbaedd8addf8466d791abbca226593aa8b9669b64eb39ccaa77a1a"
+        },
+        {
+          "exit": 0,
+          "name": "pilot_head",
+          "rejection": null,
+          "seconds": 0.02,
+          "sha256": "2901d577191ebbaecb42b077fbe9d99512ad61dc4436ce0b80940d7944fa4e3a"
+        },
+        {
+          "exit": 0,
+          "name": "pilot_grants",
+          "rejection": null,
+          "seconds": 0.02,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "name": "access_profit_tax",
+          "rejection": null,
+          "seconds": 0.02,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "name": "access_management",
+          "rejection": null,
+          "seconds": 0.01,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "name": "access_budget",
+          "rejection": null,
+          "seconds": 0.01,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "name": "access_treasury",
+          "rejection": null,
+          "seconds": 0.02,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "name": "access_fx",
+          "rejection": null,
+          "seconds": 0.01,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "name": "access_reports",
+          "rejection": null,
+          "seconds": 0.01,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "name": "access_control",
+          "rejection": null,
+          "seconds": 0.02,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "name": "access_exchange",
+          "rejection": null,
+          "seconds": 0.02,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "name": "no_role_writes",
+          "rejection": null,
+          "seconds": 0.02,
+          "sha256": "fe8edeeb98cc6d3b93cf2d57000254b84bd9eba34b4df7ce4b87db8b937b7703"
+        },
+        {
+          "exit": 0,
+          "name": "foreign_company",
+          "rejection": null,
+          "seconds": 0.02,
+          "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+        }
+      ],
+      "synthetic_only": true
+    },
+    "postgresql": "16.15 (Homebrew)",
+    "python": "3.12.6",
+    "recovery": {
+      "access_verified": true,
+      "archive_sha256": "2d7c06b467358d7a86087be8d3ba030a9bd675d96c6e78775e08d22ef4027d30",
+      "backup_and_target_removed": true,
+      "bytes": 3842079,
+      "guards_verified": true,
+      "restored": {
+        "catalog": {
+          "rows": 3967,
+          "sha256": "fb34d2b30b8710dfabc95181f6a8dbc8239773306d91e44a0e14d0fd0eb3949f"
+        },
+        "ddl_sha256": "cdb879844a87c4b3c2b90d3d4a6f1974cf5efb418f865402df8af0af4716ead2",
+        "permissions": "7960fb1c743c08310b6d912bcb8db72845a3c9cac27d5dfa377a0d1d83634450",
+        "rows": 21455,
+        "rows_and_counters_sha256": "57faa21443da259df795f919a3f1cc41d62e12fc30789eb070e842c32875a621",
+        "sequences": 261,
+        "tables": 269
+      },
+      "source": {
+        "catalog": {
+          "rows": 3967,
+          "sha256": "fb34d2b30b8710dfabc95181f6a8dbc8239773306d91e44a0e14d0fd0eb3949f"
+        },
+        "ddl_sha256": "cdb879844a87c4b3c2b90d3d4a6f1974cf5efb418f865402df8af0af4716ead2",
+        "permissions": "7960fb1c743c08310b6d912bcb8db72845a3c9cac27d5dfa377a0d1d83634450",
+        "rows": 21455,
+        "rows_and_counters_sha256": "57faa21443da259df795f919a3f1cc41d62e12fc30789eb070e842c32875a621",
+        "sequences": 261,
+        "tables": 269
+      },
+      "steps": [
+        {
+          "exit": 0,
+          "name": "database_identity",
+          "rejection": null,
+          "seconds": 0.01,
+          "sha256": "5c302a256ed49e8d2023c8f247c99cbe20f5ff90588778ce372f9a0134c42183"
+        },
+        {
+          "exit": 0,
+          "name": "all_relations",
+          "rejection": null,
+          "seconds": 0.32,
+          "sha256": "e0338b1f9dc66210541c15a7fab5a5324e2e97cb2489751d2ad9141500426195"
+        },
+        {
+          "exit": 0,
+          "name": "object_definitions",
+          "rejection": null,
+          "seconds": 0.34,
+          "sha256": "f4a0b9d417c842d44173b599b97d6b9d9c84db6b054804464fb31083a598da2b"
+        },
+        {
+          "exit": 0,
+          "name": "structure",
+          "rejection": null,
+          "seconds": 0.13,
+          "sha256": "bee99377e585e87d315e9212c475ac37f87e57e1d7beb2c30acb7670f2a0e49e"
+        },
+        {
+          "exit": 0,
+          "name": "acl",
+          "rejection": null,
+          "seconds": 0.08,
+          "sha256": "3368af5af4e4155925adc8c85cc10f42a733da49695f7f74c1f7af63926b6bd4"
+        },
+        {
+          "exit": 0,
+          "name": "dump",
+          "rejection": null,
+          "seconds": 0.56,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "name": "toc",
+          "rejection": null,
+          "seconds": 0.04,
+          "sha256": "9c9aa2a4cc5cb0f7e72dcd7253be2858543aea7f015c9fd090f9c19bcd57949d"
+        },
+        {
+          "exit": 0,
+          "name": "init",
+          "rejection": null,
+          "seconds": 0.58,
+          "sha256": "897a78ce851d4640073869afac0d1f512e9410d0d9bc2a2455dea3e96a4e5b0e"
+        },
+        {
+          "exit": 0,
+          "name": "start",
+          "rejection": null,
+          "seconds": 0.13,
+          "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+        },
+        {
+          "exit": 0,
+          "name": "target",
+          "rejection": null,
+          "seconds": 0.02,
+          "sha256": "c7b0fe03e7776533e771355a4ffd2760baa1d74548ca145ce5bc5fdef4c2c23a"
+        },
+        {
+          "exit": 0,
+          "name": "roles",
+          "rejection": null,
+          "seconds": 0.05,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "name": "restore",
+          "rejection": null,
+          "seconds": 1.16,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "exit": 0,
+          "name": "database_identity",
+          "rejection": null,
+          "seconds": 0.02,
+          "sha256": "e148e7444de6e1db8a4384bb2b513bc38650913bde6574d332efecbc7cc64e14"
+        },
+        {
+          "exit": 0,
+          "name": "all_relations",
+          "rejection": null,
+          "seconds": 0.2,
+          "sha256": "e0338b1f9dc66210541c15a7fab5a5324e2e97cb2489751d2ad9141500426195"
+        },
+        {
+          "exit": 0,
+          "name": "object_definitions",
+          "rejection": null,
+          "seconds": 0.24,
+          "sha256": "f4a0b9d417c842d44173b599b97d6b9d9c84db6b054804464fb31083a598da2b"
+        },
+        {
+          "exit": 0,
+          "name": "structure",
+          "rejection": null,
+          "seconds": 0.03,
+          "sha256": "b0ccaf083efe2629dc10340c4c40884a6ff63d10c0e1c7a3149e47aadfaddc81"
+        },
+        {
+          "exit": 0,
+          "name": "acl",
+          "rejection": null,
+          "seconds": 0.02,
+          "sha256": "3368af5af4e4155925adc8c85cc10f42a733da49695f7f74c1f7af63926b6bd4"
+        },
+        {
+          "exit": 0,
+          "name": "schema",
+          "rejection": null,
+          "seconds": 1.72,
+          "sha256": "98f7b79a838f0ba2ef381a8edfb15e629b6c4d4368653df0a506bad2af3054c5"
+        },
+        {
+          "exit": 0,
+          "name": "head",
+          "rejection": null,
+          "seconds": 0.02,
+          "sha256": "2901d577191ebbaecb42b077fbe9d99512ad61dc4436ce0b80940d7944fa4e3a"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_update_fx_events",
+          "rejection": "Immutable FX history",
+          "seconds": 0.02,
+          "sha256": "6ee61b6f9886476db3bf17a0dfb0dae918dcd7f90448a39458f9e91d07ac5d9f"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_delete_fx_events",
+          "rejection": "Immutable FX history",
+          "seconds": 0.02,
+          "sha256": "6ee61b6f9886476db3bf17a0dfb0dae918dcd7f90448a39458f9e91d07ac5d9f"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_truncate_fx_events",
+          "rejection": "Immutable FX history",
+          "seconds": 0.02,
+          "sha256": "6ee61b6f9886476db3bf17a0dfb0dae918dcd7f90448a39458f9e91d07ac5d9f"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_update_control_events",
+          "rejection": "Immutable approval history",
+          "seconds": 0.02,
+          "sha256": "5621f3d41c64b930a1b93939c78afdd4e5ec55ef3eb3a90b0d67aecc6c2cd8a0"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_delete_control_events",
+          "rejection": "Immutable approval history",
+          "seconds": 0.02,
+          "sha256": "5621f3d41c64b930a1b93939c78afdd4e5ec55ef3eb3a90b0d67aecc6c2cd8a0"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_truncate_control_events",
+          "rejection": "Immutable approval history",
+          "seconds": 0.02,
+          "sha256": "5621f3d41c64b930a1b93939c78afdd4e5ec55ef3eb3a90b0d67aecc6c2cd8a0"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_update_control_audit",
+          "rejection": "Immutable control audit history",
+          "seconds": 0.01,
+          "sha256": "74b40ae3a9216fa9ee3090cd2f2c5aea0d342d71dd89f7b59ea7a938bcaabbb6"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_delete_control_audit",
+          "rejection": "Immutable control audit history",
+          "seconds": 0.01,
+          "sha256": "74b40ae3a9216fa9ee3090cd2f2c5aea0d342d71dd89f7b59ea7a938bcaabbb6"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_truncate_control_audit",
+          "rejection": "Immutable control audit history",
+          "seconds": 0.01,
+          "sha256": "74b40ae3a9216fa9ee3090cd2f2c5aea0d342d71dd89f7b59ea7a938bcaabbb6"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_update_exchange_files",
+          "rejection": "Immutable exchange history",
+          "seconds": 0.02,
+          "sha256": "1616de5830ce272596f36785f365b767377526f6e38ca8554ddce39edf58add1"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_delete_exchange_files",
+          "rejection": "Immutable exchange history",
+          "seconds": 0.02,
+          "sha256": "1616de5830ce272596f36785f365b767377526f6e38ca8554ddce39edf58add1"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_truncate_exchange_files",
+          "rejection": "Immutable exchange history",
+          "seconds": 0.02,
+          "sha256": "1616de5830ce272596f36785f365b767377526f6e38ca8554ddce39edf58add1"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_update_exchange_events",
+          "rejection": "Immutable exchange history",
+          "seconds": 0.02,
+          "sha256": "1616de5830ce272596f36785f365b767377526f6e38ca8554ddce39edf58add1"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_delete_exchange_events",
+          "rejection": "Immutable exchange history",
+          "seconds": 0.02,
+          "sha256": "1616de5830ce272596f36785f365b767377526f6e38ca8554ddce39edf58add1"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_truncate_exchange_events",
+          "rejection": "Immutable exchange history",
+          "seconds": 0.02,
+          "sha256": "1616de5830ce272596f36785f365b767377526f6e38ca8554ddce39edf58add1"
+        },
+        {
+          "exit": 3,
+          "name": "blocked_fk",
+          "rejection": "cannot truncate a table referenced in a foreign key constraint",
+          "seconds": 0.01,
+          "sha256": "da30c8f1475a20b602451d0e2ab56a2e5737fd60679547dbcd766e9c1d16ab3b"
+        },
+        {
+          "exit": 1,
+          "name": "blocked_downgrade",
+          "rejection": "Cannot remove exchange history",
+          "seconds": 1.01,
+          "sha256": "299ac61d89db27d6adcde41db7b3adcf953b9c16e5cb527477ab9091f98cccc5"
+        },
+        {
+          "exit": 0,
+          "name": "guarded",
+          "rejection": null,
+          "seconds": 0.1,
+          "sha256": "65b98f3c2f7a754f2a8ab95e417a0ed8a3f3338d5c1d2a02647d622101aae482"
+        },
+        {
+          "exit": 0,
+          "name": "grants_recovered",
+          "rejection": null,
+          "seconds": 0.03,
+          "sha256": "f60c88660aee4176239f5224167c198faf3c77cbd291c56c2b95eca0acc8cc06"
+        },
+        {
+          "exit": 0,
+          "name": "profit_tax_recovered",
+          "rejection": null,
+          "seconds": 0.01,
+          "sha256": "fb533f7351e5d3de966165d5657e09bee7fcfb8afbcb4befd305f53f8a6d37f0"
+        },
+        {
+          "exit": 0,
+          "name": "management_recovered",
+          "rejection": null,
+          "seconds": 0.01,
+          "sha256": "a06ffe1c9cfea194538a58cf1bd236512e54b949620b373d80c0189f7de4ff8c"
+        },
+        {
+          "exit": 0,
+          "name": "budget_recovered",
+          "rejection": null,
+          "seconds": 0.01,
+          "sha256": "ce0dcce72547a530aecb2800b16157d007e2451bcbe98fdc725ddc48103a1a38"
+        },
+        {
+          "exit": 0,
+          "name": "treasury_recovered",
+          "rejection": null,
+          "seconds": 0.01,
+          "sha256": "914a56911057c360277f437a87ab5ab0c2e73e6c5ef8911042bef6b34dfe3763"
+        },
+        {
+          "exit": 0,
+          "name": "fx_recovered",
+          "rejection": null,
+          "seconds": 0.01,
+          "sha256": "2e5a32f6d9e9b57b171a8a70ee48fc92a3cae05c5407f320ae864eb4ca4c7f86"
+        },
+        {
+          "exit": 0,
+          "name": "reports_recovered",
+          "rejection": null,
+          "seconds": 0.01,
+          "sha256": "52a8cc27c7df000b2a0c208dcce4807c67e3d6df0b6b4dd1db0ed78158e57334"
+        },
+        {
+          "exit": 0,
+          "name": "control_recovered",
+          "rejection": null,
+          "seconds": 0.01,
+          "sha256": "240aa9d54e93bd55fbf2429908066a93267821953adcb711fe96e33ea7642252"
+        },
+        {
+          "exit": 0,
+          "name": "exchange_recovered",
+          "rejection": null,
+          "seconds": 0.01,
+          "sha256": "4902df601956d1a9265ab3f2916c9f7e190b91bca50eef9373c827b76adebbb9"
+        },
+        {
+          "exit": 0,
+          "name": "shutdown",
+          "rejection": null,
+          "seconds": 0.22,
+          "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+        }
+      ]
+    },
+    "restart_verified": true,
+    "runs": {
+      "postgresql": {
+        "baseline_count": 369,
+        "baseline_replayed": true,
+        "errors": 0,
+        "extra_subtests": 0,
+        "failures": 0,
+        "files": [
+          "tests/test_profit_tax_ledger_postgresql.py",
+          "tests/test_profit_tax_depreciation_postgresql.py",
+          "tests/test_profit_tax_postgresql.py",
+          "tests/test_payroll_payslip_postgresql.py",
+          "tests/hr/test_payroll_setup_postgresql.py",
+          "tests/profit_tax_browser.py",
+          "tests/test_profit_tax_am_postgresql.py",
+          "tests/test_profit_tax_ri_postgresql.py",
+          "tests/test_profit_tax_posting_postgresql.py",
+          "tests/test_profit_tax_report_postgresql.py",
+          "tests/accounting/test_fixed_asset_revaluation_impairment_postgresql.py",
+          "tests/accounting/test_fixed_asset_repair_improvement_postgresql.py",
+          "tests/accounting/test_fixed_asset_disposal_postgresql.py",
+          "tests/phase24_journal.py",
+          "tests/test_profit_tax_xml_postgresql.py",
+          "tests/test_management_ledger_postgresql.py",
+          "tests/test_management_sales_postgresql.py",
+          "tests/test_management_postgresql.py",
+          "tests/management_browser.py",
+          "tests/test_budget_postgresql.py",
+          "tests/test_budget_actuals_postgresql.py",
+          "tests/budget_browser.py",
+          "tests/test_opening_balances_postgresql.py",
+          "tests/test_year_end_closing_postgresql.py",
+          "tests/test_treasury_sources_postgresql.py",
+          "tests/test_treasury_postgresql.py",
+          "tests/treasury_browser.py",
+          "tests/test_cash_bank_gl_control_postgresql.py",
+          "tests/phase24_cash.py",
+          "tests/test_treasury_history_postgresql.py",
+          "tests/test_fx_opening_postgresql.py",
+          "tests/test_fx_control_postgresql.py",
+          "tests/test_fx_payable_postgresql.py",
+          "tests/test_fx_postgresql.py",
+          "tests/fx_browser.py",
+          "tests/test_vat_register_postgresql.py",
+          "tests/test_reports_debt_postgresql.py",
+          "tests/test_reports_stock_postgresql.py",
+          "tests/test_reports_postgresql.py",
+          "tests/reports_browser.py",
+          "tests/test_control_postgresql.py",
+          "tests/test_control_documents_postgresql.py",
+          "tests/test_control_audit_postgresql.py",
+          "tests/control_browser.py",
+          "tests/test_exchange_postgresql.py",
+          "tests/test_exchange_data_postgresql.py",
+          "tests/test_exchange_documents_postgresql.py",
+          "tests/exchange_browser.py",
+          "tests/test_desk_postgresql.py",
+          "tests/test_desk_trade_postgresql.py",
+          "tests/test_desk_finance_postgresql.py",
+          "tests/desk_browser.py",
+          "tests/test_vat_first_event_postgresql.py",
+          "tests/test_tax_invoice_postgresql.py",
+          "tests/test_tax_invoice_correction_postgresql.py",
+          "tests/test_output_vat_gl_control_postgresql.py",
+          "tests/test_input_vat_credit_claims_postgresql.py",
+          "tests/test_input_vat_gl_control_postgresql.py",
+          "tests/test_vat_declaration_postgresql.py",
+          "tests/test_vat_declaration_export_postgresql.py",
+          "tests/accounting/test_fixed_asset_audit_regressions.py",
+          "tests/accounting/test_fixed_asset_commissioning.py",
+          "tests/accounting/test_fixed_asset_reports.py",
+          "tests/test_phase23_asset_disposal_postgresql.py",
+          "tests/test_phase23_asset_lifecycle_postgresql.py",
+          "tests/test_phase23_assets_postgresql.py",
+          "tests/test_phase23_budget_postgresql.py",
+          "tests/test_phase23_payroll_postgresql.py",
+          "tests/test_phase23_trade_postgresql.py",
+          "tests/test_phase23_vat_postgresql.py",
+          "tests/test_phase24_trade_postgresql.py",
+          "tests/test_phase24_vat_postgresql.py",
+          "tests/test_phase24_finance_postgresql.py",
+          "tests/test_phase24_history_postgresql.py"
+        ],
+        "ids_sha256": "26d4974814e4d3ddea2fa547c23b151eb97c1435ac3d556d4d79a13a864da682",
+        "junit_sha256": "a4471aec1f20f70b0419d8b4304ee8ffd910ae9300d42e59e29dc4215ab0177a",
+        "passed": 377,
+        "phase24": {
+          "tests.test_phase24_finance_postgresql": 2,
+          "tests.test_phase24_history_postgresql": 2,
+          "tests.test_phase24_trade_postgresql": 2,
+          "tests.test_phase24_vat_postgresql": 2
+        },
+        "skipped": 0,
+        "warnings": 8649
+      },
+      "release_postgresql": {
+        "errors": 0,
+        "extra_subtests": 0,
+        "failures": 0,
+        "files": [
+          "tests/test_release_server_postgresql.py",
+          "tests/test_release_payroll_64_postgresql.py",
+          "tests/test_release_setup_postgresql.py"
+        ],
+        "ids_sha256": "b272f5b2015869ac3cd64411294ed7248ce7bf22d96a26b2723bbbe1bd34ca55",
+        "junit_sha256": "9ef7c316f76aff000b9655b5c31652edfb2c5e1b8660b8a9f3ee91ef44f9385f",
+        "passed": 9,
+        "skipped": 0,
+        "warnings": 927
+      }
+    },
+    "status": "PASS",
+    "steps": [
+      {
+        "exit": 0,
+        "name": "init",
+        "rejection": null,
+        "seconds": 0.78,
+        "sha256": "ade717bddf5178759eed264c7de80ecd06175e0f163edb417ccd405a575bffe7"
+      },
+      {
+        "exit": 0,
+        "name": "start",
+        "rejection": null,
+        "seconds": 0.13,
+        "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+      },
+      {
+        "exit": 0,
+        "name": "identity",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "d4c3604db6af7617b7ed105a5ff3dc81a58af939a84b3e01925214d075abdb0a"
+      },
+      {
+        "exit": 0,
+        "name": "roles",
+        "rejection": null,
+        "seconds": 0.07,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "exit": 0,
+        "name": "version",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "d9a09bf9f1cd7ffb292dc9d39f5c1e500e7cb71fd8b718b267b88ff7762898c3"
+      },
+      {
+        "exit": 0,
+        "name": "base",
+        "rejection": null,
+        "seconds": 3.33,
+        "sha256": "226bca7d1ad65324e71cc4a83c59a1b65a247584c7f6acfd6586253cddfb9a4a"
+      },
+      {
+        "exit": 0,
+        "name": "seed",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "exit": 0,
+        "name": "legacy_before",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "1419f9a583c82a2618e5d959f83620dd9fde884de056b440ee103d0703c8597e"
+      },
+      {
+        "exit": 0,
+        "name": "upgrade",
+        "rejection": null,
+        "seconds": 1.22,
+        "sha256": "410ebce81c83edff5802a9c9226201dbf84f7b47af1277ea9f43a21714986daa"
+      },
+      {
+        "exit": 0,
+        "name": "head",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "2901d577191ebbaecb42b077fbe9d99512ad61dc4436ce0b80940d7944fa4e3a"
+      },
+      {
+        "exit": 0,
+        "name": "schema",
+        "rejection": null,
+        "seconds": 2.0,
+        "sha256": "6be53962288d401218289d62256c8fe3265cabdf8122f4cfad061447be44af73"
+      },
+      {
+        "exit": 0,
+        "name": "catalog_before",
+        "rejection": null,
+        "seconds": 0.05,
+        "sha256": "53e31c6ce94fac62289a50102fecef0428b4ed415d952251c8c1f4d3bf80ab2f"
+      },
+      {
+        "exit": 0,
+        "name": "down",
+        "rejection": null,
+        "seconds": 1.11,
+        "sha256": "99825ec4a91ea1a0cf29566b78c701b7a6984e94f02f0eeb64193c9a0d803f7b"
+      },
+      {
+        "exit": 0,
+        "name": "down_head",
+        "rejection": null,
+        "seconds": 0.01,
+        "sha256": "70ae851ef2033528a5142ec59e91d5fb0fc3d126071d73f0c0df75aa9bf3ea45"
+      },
+      {
+        "exit": 0,
+        "name": "down_structure",
+        "rejection": null,
+        "seconds": 0.01,
+        "sha256": "fe8edeeb98cc6d3b93cf2d57000254b84bd9eba34b4df7ce4b87db8b937b7703"
+      },
+      {
+        "exit": 0,
+        "name": "restore",
+        "rejection": null,
+        "seconds": 1.08,
+        "sha256": "410ebce81c83edff5802a9c9226201dbf84f7b47af1277ea9f43a21714986daa"
+      },
+      {
+        "exit": 0,
+        "name": "restored_schema",
+        "rejection": null,
+        "seconds": 1.76,
+        "sha256": "22865822273919f07135cd1fff6fc25d3b429157d670c8ab757decac2c5fc3f2"
+      },
+      {
+        "exit": 0,
+        "name": "catalog_after",
+        "rejection": null,
+        "seconds": 0.03,
+        "sha256": "53e31c6ce94fac62289a50102fecef0428b4ed415d952251c8c1f4d3bf80ab2f"
+      },
+      {
+        "exit": 0,
+        "name": "legacy_after",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "1419f9a583c82a2618e5d959f83620dd9fde884de056b440ee103d0703c8597e"
+      },
+      {
+        "exit": 0,
+        "name": "grants_before",
+        "rejection": null,
+        "seconds": 0.03,
+        "sha256": "f60c88660aee4176239f5224167c198faf3c77cbd291c56c2b95eca0acc8cc06"
+      },
+      {
+        "exit": 0,
+        "name": "profit_tax_before",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "fb533f7351e5d3de966165d5657e09bee7fcfb8afbcb4befd305f53f8a6d37f0"
+      },
+      {
+        "exit": 0,
+        "name": "management_before",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "a06ffe1c9cfea194538a58cf1bd236512e54b949620b373d80c0189f7de4ff8c"
+      },
+      {
+        "exit": 0,
+        "name": "budget_before",
+        "rejection": null,
+        "seconds": 0.01,
+        "sha256": "ce0dcce72547a530aecb2800b16157d007e2451bcbe98fdc725ddc48103a1a38"
+      },
+      {
+        "exit": 0,
+        "name": "treasury_before",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "914a56911057c360277f437a87ab5ab0c2e73e6c5ef8911042bef6b34dfe3763"
+      },
+      {
+        "exit": 0,
+        "name": "fx_before",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "2e5a32f6d9e9b57b171a8a70ee48fc92a3cae05c5407f320ae864eb4ca4c7f86"
+      },
+      {
+        "exit": 0,
+        "name": "reports_before",
+        "rejection": null,
+        "seconds": 0.01,
+        "sha256": "52a8cc27c7df000b2a0c208dcce4807c67e3d6df0b6b4dd1db0ed78158e57334"
+      },
+      {
+        "exit": 0,
+        "name": "control_before",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "240aa9d54e93bd55fbf2429908066a93267821953adcb711fe96e33ea7642252"
+      },
+      {
+        "exit": 0,
+        "name": "exchange_before",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "4902df601956d1a9265ab3f2916c9f7e190b91bca50eef9373c827b76adebbb9"
+      },
+      {
+        "exit": 0,
+        "name": "database_identity",
+        "rejection": null,
+        "seconds": 0.01,
+        "sha256": "5c302a256ed49e8d2023c8f247c99cbe20f5ff90588778ce372f9a0134c42183"
+      },
+      {
+        "exit": 0,
+        "name": "install_database",
+        "rejection": null,
+        "seconds": 0.08,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "exit": 0,
+        "name": "install_schema",
+        "rejection": null,
+        "seconds": 3.0,
+        "sha256": "6857eebbadfbaedd8addf8466d791abbca226593aa8b9669b64eb39ccaa77a1a"
+      },
+      {
+        "exit": 0,
+        "name": "release_postgresql",
+        "rejection": null,
+        "seconds": 13.75,
+        "sha256": "e7660e89296eb76a036d9a3f51b3d5957e24e9f8693ba670546050ba78dba0d6"
+      },
+      {
+        "exit": 0,
+        "name": "postgresql",
+        "rejection": null,
+        "seconds": 341.66,
+        "sha256": "32d27c2c78045378f2276b465c0199aa3e5ebd3fe6dc610c8369f863e8428fea"
+      },
+      {
+        "exit": 0,
+        "name": "saved",
+        "rejection": null,
+        "seconds": 0.25,
+        "sha256": "65b98f3c2f7a754f2a8ab95e417a0ed8a3f3338d5c1d2a02647d622101aae482"
+      },
+      {
+        "exit": 0,
+        "name": "grants_saved",
+        "rejection": null,
+        "seconds": 0.03,
+        "sha256": "f60c88660aee4176239f5224167c198faf3c77cbd291c56c2b95eca0acc8cc06"
+      },
+      {
+        "exit": 0,
+        "name": "profit_tax_saved",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "fb533f7351e5d3de966165d5657e09bee7fcfb8afbcb4befd305f53f8a6d37f0"
+      },
+      {
+        "exit": 0,
+        "name": "management_saved",
+        "rejection": null,
+        "seconds": 0.01,
+        "sha256": "a06ffe1c9cfea194538a58cf1bd236512e54b949620b373d80c0189f7de4ff8c"
+      },
+      {
+        "exit": 0,
+        "name": "budget_saved",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "ce0dcce72547a530aecb2800b16157d007e2451bcbe98fdc725ddc48103a1a38"
+      },
+      {
+        "exit": 0,
+        "name": "treasury_saved",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "914a56911057c360277f437a87ab5ab0c2e73e6c5ef8911042bef6b34dfe3763"
+      },
+      {
+        "exit": 0,
+        "name": "fx_saved",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "2e5a32f6d9e9b57b171a8a70ee48fc92a3cae05c5407f320ae864eb4ca4c7f86"
+      },
+      {
+        "exit": 0,
+        "name": "reports_saved",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "52a8cc27c7df000b2a0c208dcce4807c67e3d6df0b6b4dd1db0ed78158e57334"
+      },
+      {
+        "exit": 0,
+        "name": "control_saved",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "240aa9d54e93bd55fbf2429908066a93267821953adcb711fe96e33ea7642252"
+      },
+      {
+        "exit": 0,
+        "name": "exchange_saved",
+        "rejection": null,
+        "seconds": 0.01,
+        "sha256": "4902df601956d1a9265ab3f2916c9f7e190b91bca50eef9373c827b76adebbb9"
+      },
+      {
+        "exit": 0,
+        "name": "committed",
+        "rejection": null,
+        "seconds": 0.11,
+        "sha256": "65b98f3c2f7a754f2a8ab95e417a0ed8a3f3338d5c1d2a02647d622101aae482"
+      },
+      {
+        "exit": 0,
+        "name": "stop_for_restart",
+        "rejection": null,
+        "seconds": 3.66,
+        "sha256": "d2bc0c42c820b47e046ae17c3754a295b36d97c94bc07f069d0ae1a76e9b9c16"
+      },
+      {
+        "exit": 0,
+        "name": "restart",
+        "rejection": null,
+        "seconds": 0.13,
+        "sha256": "66afd0411ccc09366e99fdd99b85f21899c8d2d064f5835126859618802153ad"
+      },
+      {
+        "exit": 0,
+        "name": "reopened",
+        "rejection": null,
+        "seconds": 0.03,
+        "sha256": "d4c3604db6af7617b7ed105a5ff3dc81a58af939a84b3e01925214d075abdb0a"
+      },
+      {
+        "exit": 0,
+        "name": "recovered",
+        "rejection": null,
+        "seconds": 0.12,
+        "sha256": "65b98f3c2f7a754f2a8ab95e417a0ed8a3f3338d5c1d2a02647d622101aae482"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_update_fx_events",
+        "rejection": "Immutable FX history",
+        "seconds": 0.02,
+        "sha256": "6ee61b6f9886476db3bf17a0dfb0dae918dcd7f90448a39458f9e91d07ac5d9f"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_delete_fx_events",
+        "rejection": "Immutable FX history",
+        "seconds": 0.02,
+        "sha256": "6ee61b6f9886476db3bf17a0dfb0dae918dcd7f90448a39458f9e91d07ac5d9f"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_truncate_fx_events",
+        "rejection": "Immutable FX history",
+        "seconds": 0.02,
+        "sha256": "6ee61b6f9886476db3bf17a0dfb0dae918dcd7f90448a39458f9e91d07ac5d9f"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_update_control_events",
+        "rejection": "Immutable approval history",
+        "seconds": 0.02,
+        "sha256": "5621f3d41c64b930a1b93939c78afdd4e5ec55ef3eb3a90b0d67aecc6c2cd8a0"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_delete_control_events",
+        "rejection": "Immutable approval history",
+        "seconds": 0.01,
+        "sha256": "5621f3d41c64b930a1b93939c78afdd4e5ec55ef3eb3a90b0d67aecc6c2cd8a0"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_truncate_control_events",
+        "rejection": "Immutable approval history",
+        "seconds": 0.02,
+        "sha256": "5621f3d41c64b930a1b93939c78afdd4e5ec55ef3eb3a90b0d67aecc6c2cd8a0"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_update_control_audit",
+        "rejection": "Immutable control audit history",
+        "seconds": 0.01,
+        "sha256": "74b40ae3a9216fa9ee3090cd2f2c5aea0d342d71dd89f7b59ea7a938bcaabbb6"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_delete_control_audit",
+        "rejection": "Immutable control audit history",
+        "seconds": 0.01,
+        "sha256": "74b40ae3a9216fa9ee3090cd2f2c5aea0d342d71dd89f7b59ea7a938bcaabbb6"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_truncate_control_audit",
+        "rejection": "Immutable control audit history",
+        "seconds": 0.02,
+        "sha256": "74b40ae3a9216fa9ee3090cd2f2c5aea0d342d71dd89f7b59ea7a938bcaabbb6"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_update_exchange_files",
+        "rejection": "Immutable exchange history",
+        "seconds": 0.02,
+        "sha256": "1616de5830ce272596f36785f365b767377526f6e38ca8554ddce39edf58add1"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_delete_exchange_files",
+        "rejection": "Immutable exchange history",
+        "seconds": 0.02,
+        "sha256": "1616de5830ce272596f36785f365b767377526f6e38ca8554ddce39edf58add1"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_truncate_exchange_files",
+        "rejection": "Immutable exchange history",
+        "seconds": 0.02,
+        "sha256": "1616de5830ce272596f36785f365b767377526f6e38ca8554ddce39edf58add1"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_update_exchange_events",
+        "rejection": "Immutable exchange history",
+        "seconds": 0.02,
+        "sha256": "1616de5830ce272596f36785f365b767377526f6e38ca8554ddce39edf58add1"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_delete_exchange_events",
+        "rejection": "Immutable exchange history",
+        "seconds": 0.02,
+        "sha256": "1616de5830ce272596f36785f365b767377526f6e38ca8554ddce39edf58add1"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_truncate_exchange_events",
+        "rejection": "Immutable exchange history",
+        "seconds": 0.02,
+        "sha256": "1616de5830ce272596f36785f365b767377526f6e38ca8554ddce39edf58add1"
+      },
+      {
+        "exit": 3,
+        "name": "blocked_fk",
+        "rejection": "cannot truncate a table referenced in a foreign key constraint",
+        "seconds": 0.01,
+        "sha256": "da30c8f1475a20b602451d0e2ab56a2e5737fd60679547dbcd766e9c1d16ab3b"
+      },
+      {
+        "exit": 1,
+        "name": "blocked_downgrade",
+        "rejection": "Cannot remove exchange history",
+        "seconds": 1.01,
+        "sha256": "299ac61d89db27d6adcde41db7b3adcf953b9c16e5cb527477ab9091f98cccc5"
+      },
+      {
+        "exit": 0,
+        "name": "protected",
+        "rejection": null,
+        "seconds": 0.1,
+        "sha256": "65b98f3c2f7a754f2a8ab95e417a0ed8a3f3338d5c1d2a02647d622101aae482"
+      },
+      {
+        "exit": 0,
+        "name": "legacy_final",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "1419f9a583c82a2618e5d959f83620dd9fde884de056b440ee103d0703c8597e"
+      },
+      {
+        "exit": 0,
+        "name": "grants_after",
+        "rejection": null,
+        "seconds": 0.04,
+        "sha256": "f60c88660aee4176239f5224167c198faf3c77cbd291c56c2b95eca0acc8cc06"
+      },
+      {
+        "exit": 0,
+        "name": "profit_tax_after",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "fb533f7351e5d3de966165d5657e09bee7fcfb8afbcb4befd305f53f8a6d37f0"
+      },
+      {
+        "exit": 0,
+        "name": "management_after",
+        "rejection": null,
+        "seconds": 0.01,
+        "sha256": "a06ffe1c9cfea194538a58cf1bd236512e54b949620b373d80c0189f7de4ff8c"
+      },
+      {
+        "exit": 0,
+        "name": "budget_after",
+        "rejection": null,
+        "seconds": 0.01,
+        "sha256": "ce0dcce72547a530aecb2800b16157d007e2451bcbe98fdc725ddc48103a1a38"
+      },
+      {
+        "exit": 0,
+        "name": "treasury_after",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "914a56911057c360277f437a87ab5ab0c2e73e6c5ef8911042bef6b34dfe3763"
+      },
+      {
+        "exit": 0,
+        "name": "fx_after",
+        "rejection": null,
+        "seconds": 0.01,
+        "sha256": "2e5a32f6d9e9b57b171a8a70ee48fc92a3cae05c5407f320ae864eb4ca4c7f86"
+      },
+      {
+        "exit": 0,
+        "name": "reports_after",
+        "rejection": null,
+        "seconds": 0.01,
+        "sha256": "52a8cc27c7df000b2a0c208dcce4807c67e3d6df0b6b4dd1db0ed78158e57334"
+      },
+      {
+        "exit": 0,
+        "name": "control_after",
+        "rejection": null,
+        "seconds": 0.01,
+        "sha256": "240aa9d54e93bd55fbf2429908066a93267821953adcb711fe96e33ea7642252"
+      },
+      {
+        "exit": 0,
+        "name": "exchange_after",
+        "rejection": null,
+        "seconds": 0.01,
+        "sha256": "4902df601956d1a9265ab3f2916c9f7e190b91bca50eef9373c827b76adebbb9"
+      },
+      {
+        "exit": 0,
+        "name": "schema_final",
+        "rejection": null,
+        "seconds": 1.54,
+        "sha256": "df30bcc928cc22dd74436c31878aca2d6f3f246b008b7bca7ca10cafdc012835"
+      },
+      {
+        "exit": 0,
+        "name": "final_head",
+        "rejection": null,
+        "seconds": 0.02,
+        "sha256": "2901d577191ebbaecb42b077fbe9d99512ad61dc4436ce0b80940d7944fa4e3a"
+      },
+      {
+        "exit": 0,
+        "name": "shutdown",
+        "rejection": null,
+        "seconds": 0.11,
+        "sha256": "ca19178a35ab4153b75b494963b66ce8243e1b94c173107c87b44d09db23652d"
+      }
+    ],
+    "suite": "postgresql",
+    "tree": "344da2735a5f6e32cef7085df50a7382730d8f3c",
+    "versions": {
+      "SQLAlchemy": "2.0.52",
+      "alembic": "1.19.1",
+      "asyncpg": "0.31.0",
+      "pytest": "9.1.1",
+      "pytest-asyncio": "1.4.0"
+    }
+  },
+  "production_accessed": false,
+  "result": {
+    "additional_settlement": 9,
+    "errors": 0,
+    "excluded_subtests": 64,
+    "failures": 0,
+    "passed": 9998,
+    "prior_results_counted": 0,
+    "release_suite": 9989,
+    "skipped": 0,
+    "warnings": 9864
+  },
+  "scope": "General 291 payroll accrual, budget actuals, isolated demo",
+  "status": "PASS",
+  "submissions": false,
+  "tested_changes": {
+    "app/services/accounting_account_role_resolver.py": "740f5a157c4173ab6f949cdb0ebef033277a99ddb0d9c47401a798f920a32a0d",
+    "app/services/budget_actuals.py": "78cdbc5ba1688d3dacad90c0c0081861e00b54af3fd132b94ded59b88feb4f58",
+    "app/services/company_chart_of_accounts_seeding_service.py": "28b948cd686df3a0ffb86adfef3de41f5e469bc60c3033707c98a6966c43f6a5",
+    "app/services/ukrainian_chart_general_291_working_subaccounts_source.py": "bf3486ee3342f928a2e708ee9356ae91618d55b4a16ac060ebb7c9fb32422871",
+    "app/services/ukrainian_chart_working_profiles.py": "d338c9d253f1e00efcc8f7833d6b3356fd9ae93d96a75b263d16143fb2450c8b",
+    "app/services/ukrainian_working_subaccount_metadata.py": "39db4fee54938083fb5291719e0512fb7a4d4ea2b2699838ec0f279f564e546f",
+    "docs/payroll_64_rules.md": "0d85a3fb3896354330759ab89dc0b317f094b16288ca7bbcbcbaae2317a487bc",
+    "docs/payroll_64_sources.json": "907bf27de7f9b49f95bbbcec06dc8bda528331a9de048c2f5a9b14d233a60b48",
+    "scripts/run_release_acceptance.py": "0bda666a9dc549757f36066c039819e81b3640771d73f2e5307227f1651d0f91",
+    "tests/test_release_payroll_64.py": "a07fe7ba625ee3a3c8eacc1d64d56649de273d671ea96a4f3935e00804732a71",
+    "tests/test_release_payroll_64_postgresql.py": "d20082b99aa681ceea6006a5fbfb83238ad8d28c40d5086ecc3e4fcbfdbae6b9",
+    "tests/test_working_account_profiles.py": "f3358c2cae8defc9a52b2a5579af12b3ba63dd9c2ce79c9a0f5a334ddb75a4f7",
+    "tests/test_working_subaccount_catalog.py": "4b51c1c3a8886d37dd9f586749c62009ad36253fd094115e7b1f336609e68f10"
+  },
+  "tested_source_files": 4030,
+  "tested_tree": "344da2735a5f6e32cef7085df50a7382730d8f3c"
+}

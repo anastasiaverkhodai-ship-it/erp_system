@@ -87,9 +87,11 @@ def _purchases(items, warn):
 def _payroll(items, warn):
     head = items[0]
     if head.payroll_calculation_id is not None or head.severance:
-        # In the general ERP payroll profile 66 is NET, 64 contains PIT + levy.
+        # 66 is net. A legacy tax leaf 64 and split 641/642 are mutually exclusive.
         # Both expenses and employer USC can use 92. A debit-92 sum is not gross.
-        if any(r.code not in {"92", "94", "378", "66", "64", "65"} for r in items):
+        codes = {r.code for r in items}
+        if (codes - {"92", "94", "378", "66", "64", "641", "642", "65"}
+                or ("64" in codes and codes.intersection({"641", "642"}))):
             raise ManagementLedgerError("Перевірте рахунки зарплатного нарахування.")
         selected = _pick(items, ("66", "64"))
         return -_net(selected), selected

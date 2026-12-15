@@ -1,0 +1,254 @@
+{
+  "checked_on": "2026-12-15",
+  "control_dates": [
+    "2026-11-30",
+    "2026-12-15"
+  ],
+  "general_291": {
+    "parent": "64",
+    "payroll_pit_payable": "641",
+    "payroll_military_levy_payable": "642",
+    "unchanged": {
+      "tax_settlement": "641",
+      "vat_output": "643",
+      "vat_input": "644"
+    }
+  },
+  "rada": {
+    "publisher": "Верховна Рада України",
+    "datasets": {
+      "doc": {
+        "url": "https://data.rada.gov.ua/ogd/zak/laws/data/csv/doc.zip",
+        "dataset": "https://data.rada.gov.ua/open/data/doc",
+        "bytes": 13547257,
+        "sha256": "8ae0bf1f5357214048c7a8be7aeec64521a5eac55a64e2f9450affc747d001e0",
+        "member": "doc.txt",
+        "encoding": "windows-1251",
+        "member_sha256": "3e9eddb73fec1dd3c619ad6fc3d58e8b6ff1297f523b35a84d908685096b7439"
+      },
+      "doc-update": {
+        "url": "https://data.rada.gov.ua/ogd/zak/laws/data/csv/doc-update.zip",
+        "dataset": "https://data.rada.gov.ua/open/data/doc-update",
+        "bytes": 2588664,
+        "sha256": "b8b4de7b5226003d7a6dc5c0fd2ddb0148cefaa0f8acd6776769400fd73bdd53",
+        "member": "doc-update.txt",
+        "encoding": "windows-1251",
+        "member_sha256": "28a5988bf1c733eff9b60bbcc587b720e0aadc5a3861101842d294ee1ca319c2"
+      }
+    },
+    "method": "За nreg з doc.txt обрано найбільший ed з doc-update.txt не пізніше контрольної дати. Поле modified показує оновлення картки. Індекс не містить повного тексту.",
+    "acts": [
+      {
+        "nreg": "z0892-99",
+        "document_id": "48940",
+        "scope": "План рахунків, клас 6, рахунок 64",
+        "card_record": "48940\tz0892-99\tПро затвердження Плану рахунків бухгалтерського обліку та Інструкції про його застосування\t0\t9|75\t11:19991130:291\t60:19991221:892/4185\t1\t20220729",
+        "as_of": {
+          "2026-11-30": {
+            "edition": "2022-07-29",
+            "history_record": "2022-08-26T10:30:05\tz0892-99\t20220729",
+            "url": "https://zakon.rada.gov.ua/laws/show/z0892-99/ed20220729#Text"
+          },
+          "2026-12-15": {
+            "edition": "2022-07-29",
+            "history_record": "2022-08-26T10:30:05\tz0892-99\t20220729",
+            "url": "https://zakon.rada.gov.ua/laws/show/z0892-99/ed20220729#Text"
+          }
+        }
+      },
+      {
+        "nreg": "z0893-99",
+        "document_id": "48954",
+        "scope": "Інструкція, клас 6, рахунок 64, опис субрахунків 641–644 та аналітики",
+        "card_record": "48954\tz0893-99\tІнструкція про застосування Плану рахунків бухгалтерського обліку активів, капіталу, зобов'язань і господарських операцій підприємств і організацій\t0\t10\t11:19991130:291\t60:19991221:893/4186\t1\t20261120",
+        "as_of": {
+          "2026-11-30": {
+            "edition": "2026-11-20",
+            "history_record": "2026-11-26T17:00:19\tz0893-99\t20261120",
+            "url": "https://zakon.rada.gov.ua/laws/show/z0893-99/ed20261120#Text"
+          },
+          "2026-12-15": {
+            "edition": "2026-11-20",
+            "history_record": "2026-11-26T17:00:19\tz0893-99\t20261120",
+            "url": "https://zakon.rada.gov.ua/laws/show/z0893-99/ed20261120#Text"
+          }
+        }
+      },
+      {
+        "nreg": "z1471-26",
+        "document_id": "558753",
+        "scope": "Наказ Мінфіну № 565, пп. 1 та 4",
+        "card_record": "558753\tz1471-26\tПро внесення змін до деяких нормативно-правових актів Міністерства фінансів України з бухгалтерського обліку\t5\t9\t11:20261021:565\t60:20261104:1471/46865\t1\t20261021",
+        "as_of": {
+          "2026-11-30": {
+            "edition": "2026-10-21",
+            "history_record": "2026-11-26T12:40:07\tz1471-26\t20261021",
+            "url": "https://zakon.rada.gov.ua/laws/show/z1471-26/ed20261021#Text"
+          },
+          "2026-12-15": {
+            "edition": "2026-10-21",
+            "history_record": "2026-11-26T12:40:07\tz1471-26\t20261021",
+            "url": "https://zakon.rada.gov.ua/laws/show/z1471-26/ed20261021#Text"
+          }
+        }
+      },
+      {
+        "nreg": "2755-17",
+        "document_id": "338198",
+        "scope": "ПКУ, пп. 168.1.1 ст. 168 і пп. 1.4 п. 16¹ підрозд. 10 розд. XX",
+        "card_record": "338198\t2755-17\tПодатковий кодекс України\t5\t21|1|124\t1:20101202:2755-VI\t\t18\t20261213",
+        "as_of": {
+          "2026-11-30": {
+            "edition": "2026-11-28",
+            "history_record": "2026-12-14T17:25:08\t2755-17\t20261128",
+            "url": "https://zakon.rada.gov.ua/laws/show/2755-17/ed20261128#Text"
+          },
+          "2026-12-15": {
+            "edition": "2026-12-13",
+            "history_record": "2026-12-14T17:25:07\t2755-17\t20261213",
+            "url": "https://zakon.rada.gov.ua/laws/show/2755-17/ed20261213#Text"
+          }
+        }
+      },
+      {
+        "nreg": "996-14",
+        "document_id": "39062",
+        "scope": "Закон № 996-XIV, ч. 5 ст. 8 та ч. 3 ст. 9",
+        "card_record": "39062\t996-14\tПро бухгалтерський облік та фінансову звітність в Україні\t5\t1\t1:19990716:996-XIV\t\t17\t20260401",
+        "as_of": {
+          "2026-11-30": {
+            "edition": "2026-04-01",
+            "history_record": "2026-04-01T02:20:05\t996-14\t20260401",
+            "url": "https://zakon.rada.gov.ua/laws/show/996-14/ed20260401#Text"
+          },
+          "2026-12-15": {
+            "edition": "2026-04-01",
+            "history_record": "2026-04-01T02:20:05\t996-14\t20260401",
+            "url": "https://zakon.rada.gov.ua/laws/show/996-14/ed20260401#Text"
+          }
+        }
+      }
+    ]
+  },
+  "justice": {
+    "publisher": "Міністерство юстиції України",
+    "dataset": "Єдиний державний реєстр нормативно-правових актів",
+    "resource": "https://data.gov.ua/dataset/c98e830c-e39e-4da6-a13c-f9ba32a79bec/resource/5616dd04-949a-489c-8efc-54004293b238",
+    "snapshot": "2026-12-06",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "archive": {
+      "name": "25-edrnpa.zip",
+      "bytes": 619984596,
+      "sha256": "4c2b2789aef75b54ec2fe9715970a90d9cf4a8ab11521aea0e6fcf2a86ef401f",
+      "retained": false
+    },
+    "text_xml": {
+      "name": "edrnpa_texts_2026-12-06.xml",
+      "bytes": 3432787759,
+      "sha256": "76648bcb2240d616497e061669d3e667ccb0dc99d05c15857363484cb6fcc7d9",
+      "documents": 145847
+    },
+    "index": "docs/phase15_sources/justice.json",
+    "index_sha256": "bc82ae290ca5adb8e72597844d7d94ea8f1d132549f0a080ee2f6d8966062a09",
+    "note": "Повторно звірено SHA-256 двох текстових XML-витягів із проєктним реєстром. Хеші архіву та великого XML взято з цього реєстру. Координати від початку незапакованого XML у байтах, кінець виключено. Витяги не є зведеною редакцією.",
+    "entries": [
+      {
+        "nreg": "z0893-99",
+        "code": "13383/1999",
+        "publication": null,
+        "registration": "893/4186",
+        "document": {
+          "start": 240897614,
+          "end_exclusive": 241291030,
+          "sha256": "a68ad6155461e137739e10eb5e46add11093dc981558fdb318313eada0ac9bc8"
+        },
+        "fragments": {
+          "credit_debit": {
+            "start": 241125679,
+            "end_exclusive": 241126022,
+            "sha256": "de8fd6c9ebf691ba3ecded736f69a8dd8f2afde6ef97ff911e76861c171e85d3"
+          },
+          "641_title": {
+            "start": 241126150,
+            "end_exclusive": 241126200,
+            "sha256": "71a62b6a0ef6753091bcff3dff8c937344286acebe04fe058d5373f2cf42431e"
+          },
+          "642_title": {
+            "start": 241126202,
+            "end_exclusive": 241126278,
+            "sha256": "5d795d1d6ff816c4d4dbcf1ef56b8e4c8b56f776890db89f42309f0426196dce"
+          },
+          "643_title": {
+            "start": 241126280,
+            "end_exclusive": 241126328,
+            "sha256": "30b09fed801774448e46686f00c3d83ca13c80e0ddeb9c9b57c01a9917af0d5d"
+          },
+          "644_title": {
+            "start": 241126330,
+            "end_exclusive": 241126369,
+            "sha256": "e3dd4de942453d15dd187c0b0fc0ee3252f323342ef7db87bf8fc1af7bc5bf22"
+          },
+          "641_rule": {
+            "start": 241126371,
+            "end_exclusive": 241126738,
+            "sha256": "94c019449d64f7a974ada01649e62bbec59c1483a43980e91b1e6e11e064b9b0"
+          },
+          "642_rule": {
+            "start": 241126740,
+            "end_exclusive": 241127181,
+            "sha256": "f12304e56a5d0ee1c3aabeef4b2ec03e47ce4293d7207fe49fb8e099da062dc3"
+          },
+          "643_rule": {
+            "start": 241127183,
+            "end_exclusive": 241127720,
+            "sha256": "b8dcee57c20d791ad1662e299e578d648439c149c2c95ee6bf951c6e76144bf4"
+          },
+          "644_rule": {
+            "start": 241127722,
+            "end_exclusive": 241127997,
+            "sha256": "000d75d05c921a29f602cdcc6117129cd415790f9f6abbf6ea5b556952aebf23"
+          },
+          "analytics": {
+            "start": 241127999,
+            "end_exclusive": 241128142,
+            "sha256": "8de40bae4389bb92a52497a41354596616aaa3fea67c0b5ee1aecb8be977eb3a"
+          }
+        },
+        "corroboration": {
+          "url": "https://zakononline.ua/documents/show/200079___808556",
+          "edition": "2026-11-20",
+          "note": "Допоміжна недержавна публікація. Усі десять наведених фрагментів без крайніх пробілів дослівно збігаються з текстом Мін’юсту."
+        }
+      },
+      {
+        "nreg": "z1471-26",
+        "code": "142611/2026",
+        "publication": "Офіційний вісник України#20.11.2026#94#6184",
+        "registration": "1471/46865",
+        "document": {
+          "start": 3416873210,
+          "end_exclusive": 3416878421,
+          "sha256": "2d3f7869c1377331918fea2d26e5496cc573e34730da90a6471316e08aa8eff5"
+        },
+        "mof_url": "https://mof.gov.ua/storage/files/%D0%9D%D0%B0%D0%BA%D0%B0%D0%B7%20%E2%84%96%20565.pdf",
+        "effective": "2026-11-20",
+        "publication_source": "Картка № 142611/2026, офіційне опублікування та п. 4 наказу"
+      }
+    ]
+  },
+  "tax_service": [
+    {
+      "url": "https://tax.gov.ua/nk/rozdil-iv--podatok-na-dohodi-fizichnih-o/",
+      "point": "168.1.1"
+    },
+    {
+      "url": "https://dp.tax.gov.ua/media-ark/news-ark/1044957.html",
+      "point": "пп. 1.4 п. 16¹ підрозд. 10 розд. XX"
+    }
+  ],
+  "law_996": {
+    "path": "docs/phase15_sources/d39062.htm",
+    "sha256": "b553584f38d87f30a8304387483a475afc1c8c21a54e7c305cebe8050e4159f2"
+  },
+  "limit": "Офіційний суцільний текст редакції 20.11.2026 завантажити не вдалося. Перевірка охоплює наведені фрагменти та підстави для вибору рахунків."
+}

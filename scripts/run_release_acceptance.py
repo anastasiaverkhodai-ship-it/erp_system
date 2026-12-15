@@ -14,8 +14,8 @@ import xml.etree.ElementTree as ET
 from scripts import run_phase24_acceptance as base
 from scripts.release_recovery import check_private, database_url, restored_database
 
-OFFLINE = ("documents", "server", "setup", "recovery", "install")
-POSTGRES = ("server_postgresql", "setup_postgresql")
+OFFLINE = ("documents", "server", "setup", "recovery", "install", "payroll_64")
+POSTGRES = ("server_postgresql", "payroll_64_postgresql", "setup_postgresql")
 
 
 def check_extra(xml, files, subtests=0):

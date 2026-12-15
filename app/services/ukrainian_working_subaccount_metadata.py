@@ -59,6 +59,10 @@ GENERAL_291_WORKING_SUBACCOUNT_METADATA: Mapping[
             account_type=AccountType.LIABILITY,
             normal_balance=AccountNormalBalance.DEBIT_CREDIT,
         ),
+        "642": UkrainianWorkingSubaccountMetadata(
+            account_type=AccountType.LIABILITY,
+            normal_balance=AccountNormalBalance.DEBIT_CREDIT,
+        ),
         "643": UkrainianWorkingSubaccountMetadata(
             account_type=AccountType.LIABILITY,
             normal_balance=AccountNormalBalance.DEBIT_CREDIT,
